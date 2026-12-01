@@ -50,20 +50,25 @@ export function MenuDoble({
 
       {/* --- CABECERA DE ESCRITORIO: SECCIONES, ESTADO DE LA CAJA Y USUARIO, SIEMPRE A LA VISTA --- */}
       {/* El logo vive en la barra lateral; la caja y el usuario van arriba a la derecha, en el mismo lugar que en
-          celular. En mobile la cabecera esta dentro del contenido */}
-      <header className="hidden shrink-0 lg:ml-60 lg:flex lg:items-center lg:pt-contorno lg:pr-contorno">
-        <div className="min-w-0 flex-1">
-          {seccionesDelModulo.length > 0 && (
-            <PestanasSecciones
-              secciones={seccionesDelModulo}
-              idSeccionActiva={idSeccionActiva}
-              onSeleccionarSeccion={onSeleccionarSeccion}
-            />
-          )}
-        </div>
-        <div className="flex shrink-0 items-center gap-interno">
-          <IndicadorCaja cajaAbierta={cajaAbierta} />
-          <MenuUsuario usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
+          celular. En mobile la cabecera esta dentro del contenido.
+          La franja blanca con borde es la misma de la barra lateral: juntas forman una L y el contenido queda en el
+          gris. El pb-interno va afuera de la franja, como aire extra sobre el contenido: asi no se toca el padding del
+          main, del que dependen los filtros fijos de las pantallas */}
+      <header className="hidden shrink-0 lg:ml-60 lg:block lg:pb-interno">
+        <div className="flex items-center border-b bg-fondo-tarjeta py-interno pr-contorno">
+          <div className="min-w-0 flex-1">
+            {seccionesDelModulo.length > 0 && (
+              <PestanasSecciones
+                secciones={seccionesDelModulo}
+                idSeccionActiva={idSeccionActiva}
+                onSeleccionarSeccion={onSeleccionarSeccion}
+              />
+            )}
+          </div>
+          <div className="flex shrink-0 items-center gap-interno">
+            <IndicadorCaja cajaAbierta={cajaAbierta} />
+            <MenuUsuario usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
+          </div>
         </div>
       </header>
 
@@ -75,12 +80,13 @@ export function MenuDoble({
         style={{ '--alto-cabecera': `${cabeceraVisible ? altoCabecera : 0}px` } as CSSProperties}
         className="relative flex min-h-0 flex-1 flex-col overflow-y-auto p-contorno lg:ml-60"
       >
-        {/* --- CABECERA DE MOBILE: LOGO, USUARIO Y SECCIONES --- */}
+        {/* --- CABECERA DE MOBILE: UNA SOLA BARRA BLANCA CON LOGO, CAJA, USUARIO Y SECCIONES --- */}
         {/* Va dentro del area con scroll y se oculta al bajar; reaparece apenas se sube un poco.
             Los margenes negativos la llevan de borde a borde, sobre el padding del contenido; el top
             negativo compensa ese padding (sticky se mide desde el borde interno).
-            pb-contorno: el aire de abajo es de la cabecera y no un margen de afuera. Asi, al quedar fija, el contenido
-            que pasa por debajo no roza las pestanas: lo cubre el fondo de la cabecera.
+            El contenedor es gris y la barra blanca va adentro: pb-contorno es el aire de abajo, parte de la cabecera y
+            no un margen de afuera. Asi, al quedar fija, el contenido que pasa por debajo no roza la barra: lo cubre
+            el fondo de la cabecera.
             inert: oculta no recibe foco ni lee un lector de pantalla */}
         <div
           ref={cabeceraRef}
@@ -90,23 +96,25 @@ export function MenuDoble({
             !cabeceraVisible && '-translate-y-full',
           )}
         >
-          <div className="flex items-center justify-between gap-interno border-b bg-fondo-tarjeta p-contorno">
-            <p className="shrink-0 text-logo font-bold">PetFlow</p>
-            {/* El estado de la caja y el usuario juntos, igual que en PC: los dos son datos del puesto de trabajo */}
-            <div className="flex min-w-0 items-center gap-interno">
-              <IndicadorCaja cajaAbierta={cajaAbierta} />
-              <MenuUsuario usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
+          <div className="border-b bg-fondo-tarjeta py-contorno">
+            <div className="flex items-center justify-between gap-interno px-contorno">
+              <p className="shrink-0 text-logo font-bold">PetFlow</p>
+              {/* El estado de la caja y el usuario juntos, igual que en PC: los dos son datos del puesto de trabajo */}
+              <div className="flex min-w-0 items-center gap-interno">
+                <IndicadorCaja cajaAbierta={cajaAbierta} />
+                <MenuUsuario usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
+              </div>
             </div>
+            {seccionesDelModulo.length > 0 && (
+              <div className="pt-interno">
+                <PestanasSecciones
+                  secciones={seccionesDelModulo}
+                  idSeccionActiva={idSeccionActiva}
+                  onSeleccionarSeccion={onSeleccionarSeccion}
+                />
+              </div>
+            )}
           </div>
-          {seccionesDelModulo.length > 0 && (
-            <div className="pt-contorno">
-              <PestanasSecciones
-                secciones={seccionesDelModulo}
-                idSeccionActiva={idSeccionActiva}
-                onSeleccionarSeccion={onSeleccionarSeccion}
-              />
-            </div>
-          )}
         </div>
 
         {children}
