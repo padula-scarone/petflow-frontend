@@ -24,9 +24,10 @@ export function MenuUsuario({ usuario, onAbrirMiPerfil, onCerrarSesion }: MenuUs
           type="button"
           aria-label={`Menú de ${usuario.nombre}`}
           title={usuario.nombre}
-          className="shrink-0 rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-foco/50"
+          className="toque-ampliado shrink-0 rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-foco/50"
         >
-          <AvatarUsuario nombre={usuario.nombre} urlFoto={usuario.urlFoto} />
+          {/* Compacto en la cabecera; el area de toque llega a 40 px igual (toque-ampliado) */}
+          <AvatarUsuario nombre={usuario.nombre} urlFoto={usuario.urlFoto} tamano="compacto" />
         </button>
       </DropdownMenuTrigger>
 

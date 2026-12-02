@@ -97,6 +97,15 @@ input::-ms-clear {
   --spacing-interno: 0.5rem;
   /* control: alto de todo lo que se toca o se escribe (boton, pestana, toggle, campo, selector). */
   --spacing-control: 2.5rem;
+  /* compacto: alto VISUAL de los elementos de la cabecera (pestanas de seccion, usuario, estado de la caja). Solo en
+     celular mide menos que control (32 px), para que la cabecera, que ocupa la parte mas valiosa de la pantalla, deje
+     mas lugar al contenido; desde lg vale lo mismo que control (mas abajo). Lo que se toca conserva el area de
+     control (40 px) con la utilidad toque-ampliado. Es el unico lugar donde se usa; un control comun sigue siendo
+     control. */
+  --spacing-compacto: 2rem;
+  /* margen-toque: lo que el area de toque de un elemento compacto sobresale por arriba y por abajo, (control -
+     compacto) / 2: 4 px en celular y 0 desde lg, donde compacto y control miden igual. */
+  --spacing-margen-toque: calc((var(--spacing-control) - var(--spacing-compacto)) / 2);
   /* accion: alto de la accion principal de una pantalla (COBRAR, CONFIRMAR). */
   --spacing-accion: 3rem;
 
@@ -149,6 +158,8 @@ input::-ms-clear {
     --spacing-contorno: 1.5rem;
     --spacing-bloque: 1.5rem;
     --spacing-interno: 0.75rem;
+    /* Con mouse no hace falta ganar altura: la cabecera vuelve a medir lo mismo que un control (40 px) */
+    --spacing-compacto: 2.5rem;
 
     --text-cifra-principal: 1.875rem;
     --text-cifra-principal--line-height: 2.25rem;
@@ -183,6 +194,22 @@ input::-ms-clear {
 }
 
 /* Scroll horizontal que se sigue usando con el dedo o el trackpad, pero sin la barra visible del navegador */
+/* Amplia el area de toque de un elemento compacto hasta la altura de un control (40 px), sin cambiar su tamano
+   visual: un pseudo-elemento invisible lo estira hacia arriba y abajo, no a los costados (las pestanas y el usuario
+   van uno al lado del otro). Si el elemento esta en un contenedor con overflow, ese contenedor debe tener un relleno
+   vertical de margen-toque (py-margen-toque) para que el area no se recorte, y un margen negativo igual
+   (-my-margen-toque) para que ese relleno no ocupe lugar. Desde lg el margen es 0 y no hace nada. */
+@utility toque-ampliado {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block: calc(var(--spacing-margen-toque) * -1);
+  }
+}
+
 @utility sin-barra-desplazamiento {
   scrollbar-width: none;
 
