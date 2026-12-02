@@ -8,6 +8,7 @@ import { EstadoMediosPago } from '@/features/ventas/components/estado-medios-pag
 import { IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
 import { SeccionEntrega } from '@/features/ventas/components/seccion-entrega'
 import { TarjetaDescuentoManual } from '@/features/ventas/components/tarjeta-descuento-manual'
+import { TarjetaProductosVenta } from '@/features/ventas/components/tarjeta-productos-venta'
 import { BloqueDeuda } from '@/features/ventas/deudores/components/bloque-deuda'
 import { ContenedorDialogoDeudor } from '@/features/ventas/deudores/components/contenedor-dialogo-deudor'
 import { DialogoResumenVentaConDeuda } from '@/features/ventas/deudores/components/dialogo-resumen-venta-con-deuda'
@@ -17,7 +18,7 @@ import { PanelResumenPagoConDeuda } from '@/features/ventas/deudores/components/
 import { DATOS_DEUDOR_VACIOS } from '@/features/ventas/deudores/hooks/use-formulario-deudor'
 import type { PropiedadesPagoConDeuda } from '@/features/ventas/deudores/types/pago-con-deuda'
 import type { PropiedadesCobroRegistrarVenta } from '@/features/ventas/types/cobro'
-import type { PropiedadesEntrega } from '@/features/ventas/types/venta'
+import type { ArticuloCarrito, PropiedadesEntrega } from '@/features/ventas/types/venta'
 
 /** Props del paso de pago de Registrar Venta con deuda. */
 interface RegistrarVentaCobroConDeudaProps {
@@ -26,6 +27,10 @@ interface RegistrarVentaCobroConDeudaProps {
   propiedadesCobro: PropiedadesCobroRegistrarVenta
   /** Entrega de la venta: se define aca, al final, y no al armar el carrito. */
   propiedadesEntrega: PropiedadesEntrega
+  /** Los productos de la venta, para mostrarlos de solo lectura mientras se cobra. */
+  articulos: ArticuloCarrito[]
+  /** Suma de los productos, antes de descuentos. */
+  subtotal: number
   onVolverAlCarrito: () => void
   onCancelarVenta: () => void
 }
@@ -39,6 +44,8 @@ export function RegistrarVentaCobroConDeuda({
   propiedadesPago,
   propiedadesCobro,
   propiedadesEntrega,
+  articulos,
+  subtotal,
   onVolverAlCarrito,
   onCancelarVenta,
 }: RegistrarVentaCobroConDeudaProps) {
@@ -73,8 +80,15 @@ export function RegistrarVentaCobroConDeuda({
       </header>
 
       <div className="grid gap-bloque xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
-        {/* --- DESCUENTO, PAGO Y DEUDA --- */}
+        {/* --- PRODUCTOS, DESCUENTO, PAGO, DEUDA Y ENTREGA --- */}
+        {/* El descuento va antes que el pago: de el depende el total, y de ese total, el reparto entre medios y la deuda */}
         <div className="flex min-w-0 flex-col gap-bloque">
+          <TarjetaProductosVenta
+            articulos={articulos}
+            subtotal={subtotal}
+            deshabilitado={enviando}
+            onEditar={onVolverAlCarrito}
+          />
           <TarjetaDescuentoManual
             descuentoManual={estadoCobro.descuentoManual}
             formularioAbierto={propiedadesCobro.formularioDescuentoAbierto}

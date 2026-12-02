@@ -174,18 +174,19 @@ export function TarjetaDescuentoManual({
   return (
     <Card className="gap-bloque p-contorno">
       {/* --- ENCABEZADO --- */}
-      <div className="flex items-center gap-interno">
+      {/* Es opcional y secundario: sin descuento es una sola fila, con el boton a la derecha */}
+      <div className="flex items-center justify-between gap-interno">
         <h2 className="text-titulo-seccion font-bold">Descuento</h2>
         {!descuentoManual && !formularioAbierto && (
           <Button
             type="button"
             variant="outline"
-            size="icon"
             aria-label="Agregar descuento manual"
-            className="size-control rounded-full bg-fondo-tarjeta"
+            className="bg-fondo-tarjeta"
             onClick={onAbrirFormulario}
           >
             <Plus />
+            Agregar
           </Button>
         )}
       </div>
@@ -237,7 +238,6 @@ export function TarjetaDescuentoManual({
           </Button>
         </div>
       )}
-      {/* Sin descuento no hay texto: el encabezado con el boton + ya lo dice */}
     </Card>
   )
 }

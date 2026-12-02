@@ -62,6 +62,8 @@ export function ContenedorCobroConDeuda({
       propiedadesPago={propiedadesPago}
       propiedadesCobro={contexto.propiedadesCobro}
       propiedadesEntrega={propiedadesEntrega}
+      articulos={estadoVenta.articulos}
+      subtotal={estadoVenta.subtotal}
       onVolverAlCarrito={onVolverAlCarrito}
       onCancelarVenta={onCancelarVenta}
     />
