@@ -1,11 +1,13 @@
 import { useId, useRef, useState } from 'react'
-import { Search } from 'lucide-react'
+import { Loader2, Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { EstadoErrorLista } from '@/features/ventas/components/estado-error-lista'
 import { ImagenProducto } from '@/features/ventas/components/imagen-producto'
 import { NombreProducto } from '@/features/ventas/components/nombre-producto'
 import { useNavegacionSugerencias } from '@/features/ventas/hooks/use-navegacion-sugerencias'
+import type { EstadoCargaRecurso } from '@/features/ventas/types/carga'
 import { formatearCantidad } from '@/features/ventas/utils/formatear-cantidad'
 
 /** Producto del catalogo que coincide con el texto buscado. */
@@ -45,6 +47,15 @@ interface BuscadorProductosProps<Identificador extends string | number> {
   sugerencias?: ResultadoBuscadorProducto<Identificador>[]
   /** Encabezado de las sugerencias, por ejemplo "De igual o mayor valor". */
   tituloSugerencias?: string
+  /**
+   * Estado de carga del catalogo donde se busca. Si viene, el campo se ve y se puede usar siempre: mientras carga
+   * muestra un spinner y, si ya se escribio algo, una fila "Cargando productos…" en lugar de "Sin resultados"; lo
+   * escrito se resuelve solo cuando llega el catalogo. Con error, un aviso debajo del campo con Reintentar.
+   * Sin esta prop el buscador se comporta como siempre.
+   */
+  estadoCatalogo?: EstadoCargaRecurso
+  /** Reintenta la carga del catalogo (se usa con `estadoCatalogo` en error). */
+  onReintentarCatalogo?: () => void
 }
 
 export function BuscadorProductos<Identificador extends string | number>({
@@ -58,17 +69,22 @@ export function BuscadorProductos<Identificador extends string | number>({
   bloquearSinStock = false,
   sugerencias = [],
   tituloSugerencias,
+  estadoCatalogo,
+  onReintentarCatalogo,
 }: BuscadorProductosProps<Identificador>) {
   // Solo estado de presentacion: si el foco esta dentro del buscador (el campo o la lista)
   const [enfocado, setEnfocado] = useState(false)
   const campoReferencia = useRef<HTMLInputElement>(null)
+  const cargandoCatalogo = estadoCatalogo?.fase === 'cargando'
+  const errorCatalogo = estadoCatalogo?.fase === 'error'
   const desplegableVisible = textoBusqueda.trim() !== ''
   // Sin texto se ofrecen las sugerencias, solo al enfocar el campo y solo en linea:
   // una lista siempre abierta tapa el formulario
   const mostrarSugerencias =
     !desplegableVisible && enfocado && modoResultados === 'en-linea' && sugerencias.length > 0
   const resultadosVisibles = desplegableVisible ? resultadosBusqueda : sugerencias
-  const listaVisible = desplegableVisible || mostrarSugerencias
+  // Con error no hay nada que listar: lo dice el aviso de debajo del campo, y "Sin resultados" seria enganoso
+  const listaVisible = (desplegableVisible || mostrarSugerencias) && !errorCatalogo
 
   // --- NAVEGACION CON FLECHAS ---
   const idLista = useId()
@@ -117,13 +133,25 @@ export function BuscadorProductos<Identificador extends string | number>({
         aria-hidden="true"
         className="pointer-events-none absolute top-[1.375rem] left-3 size-5 -translate-y-1/2 text-texto-suave"
       />
+      {/* Mientras llega el catalogo el campo sigue siendo usable: solo un spinner a la derecha avisa que carga */}
+      {cargandoCatalogo && (
+        <>
+          <Loader2
+            aria-hidden="true"
+            className="pointer-events-none absolute top-5.5 right-3 size-4 -translate-y-1/2 animate-spin text-texto-suave motion-reduce:animate-none"
+          />
+          <span role="status" className="sr-only">
+            Cargando productos
+          </span>
+        </>
+      )}
       <Input
         ref={campoReferencia}
         type="text"
         autoComplete="off"
         aria-label={etiquetaAccesible}
         placeholder={placeholder}
-        className="bg-fondo-tarjeta pl-10"
+        className={cn('bg-fondo-tarjeta pl-10', cargandoCatalogo && 'pr-10')}
         value={textoBusqueda}
         {...navegacion.propiedadesCampo}
         onChange={(evento) => {
@@ -148,8 +176,16 @@ export function BuscadorProductos<Identificador extends string | number>({
             <li className="px-3 pt-2 pb-1 text-auxiliar font-medium text-texto-suave">{tituloSugerencias}</li>
           )}
           {resultadosVisibles.length === 0 ? (
-            <li className="px-3 py-3 text-cuerpo text-texto-suave">
-              Sin resultados
+            <li className="flex items-center gap-2 px-3 py-3 text-cuerpo text-texto-suave">
+              {/* Sin catalogo todavia no se puede decir que no hay resultados */}
+              {cargandoCatalogo ? (
+                <>
+                  <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin motion-reduce:animate-none" />
+                  Cargando productos…
+                </>
+              ) : (
+                'Sin resultados'
+              )}
             </li>
           ) : (
             resultadosVisibles.map((resultado, indiceResultado) => {
@@ -195,6 +231,18 @@ export function BuscadorProductos<Identificador extends string | number>({
             })
           )}
         </ul>
+      )}
+
+      {/* --- ERROR AL CARGAR EL CATALOGO --- */}
+      {/* En el flujo, debajo del campo y no flotante: es un estado que dura hasta reintentar y no tiene que tapar nada */}
+      {errorCatalogo && (
+        <div className="mt-2">
+          <EstadoErrorLista
+            titulo="No se pudieron cargar los productos"
+            mensaje={estadoCatalogo.mensajeError ?? ''}
+            onReintentar={() => onReintentarCatalogo?.()}
+          />
+        </div>
       )}
     </div>
   )

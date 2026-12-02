@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { cn } from '@/lib/utils'
 import { BuscadorProductos } from '@/features/ventas/components/buscador-productos'
-import { EstadoCatalogoProductos } from '@/features/ventas/components/estado-catalogo-productos'
 import { CLASE_TOP_BAJO_ETAPAS, IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
 import { SelectorCanalVenta } from '@/features/ventas/components/selector-canal-venta'
 import { TarjetaArticuloCarrito } from '@/features/ventas/components/tarjeta-articulo-carrito'
@@ -83,17 +82,16 @@ export function RegistrarVentaCarrito({
         {/* --- COLUMNA PRINCIPAL: BUSCADOR Y ARTICULOS --- */}
         <div className="order-2 flex min-w-0 flex-col gap-bloque xl:col-start-1 xl:row-start-1">
           {/* --- BUSCADOR --- */}
-          {/* Sin catalogo no hay nada que buscar: se muestra la carga o el error con reintento */}
-          {estadoCatalogo.fase === 'listo' ? (
-            <BuscadorProductos
-              textoBusqueda={textoBusqueda}
-              resultadosBusqueda={resultadosBusqueda}
-              onBuscarProducto={onBuscarProducto}
-              onAgregarProducto={onAgregarProducto}
-            />
-          ) : (
-            <EstadoCatalogoProductos estadoCatalogo={estadoCatalogo} onReintentar={onReintentarCatalogo} />
-          )}
+          {/* El campo se ve y se usa siempre: mientras carga el catalogo muestra un spinner, y con error, un aviso
+              debajo con Reintentar (lo resuelve el propio buscador) */}
+          <BuscadorProductos
+            textoBusqueda={textoBusqueda}
+            resultadosBusqueda={resultadosBusqueda}
+            onBuscarProducto={onBuscarProducto}
+            onAgregarProducto={onAgregarProducto}
+            estadoCatalogo={estadoCatalogo}
+            onReintentarCatalogo={onReintentarCatalogo}
+          />
 
           {/* --- LISTA DE PRODUCTOS --- */}
           <div className="flex flex-col gap-interno">
