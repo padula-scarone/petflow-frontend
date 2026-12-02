@@ -39,8 +39,9 @@ interface DialogoResumenVentaConDeudaProps {
 
 /**
  * La confirmacion definitiva antes de registrar cualquier venta: todos sus datos de un vistazo y, con deuda, a quien
- * se le fia y para cuando. Una venta registrada no se edita (solo se anula dentro de los 15 minutos), asi que este es
- * el momento de corregir: "Volver y corregir" deja el carrito y el cobro como estaban.
+ * se le fia y para cuando. Una venta registrada no se edita, asi que este es el momento de corregir: "Volver y
+ * corregir" deja el carrito y el cobro como estaban. El detalle scrollea y el pie (con la cifra a confirmar en el boton)
+ * y la cruz de cerrar quedan siempre a la vista, tambien en celular.
  */
 export function DialogoResumenVentaConDeuda({
   estadoPago,
@@ -70,12 +71,7 @@ export function DialogoResumenVentaConDeuda({
       open
       onOpenChange={(abierto) => !abierto && sePuedeCerrar && onCerrar()}
     >
-      {/* En celular todo el dialogo scrollea, botones incluidos: se lee el detalle hasta el total antes de poder
-          confirmar, y los botones no tapan nada. Desde sm es el dialogo de siempre, con el pie fijo */}
-      <DialogContent
-        className="max-sm:overflow-y-auto"
-        aria-describedby="descripcion-resumen-deuda"
-      >
+      <DialogContent aria-describedby="descripcion-resumen-deuda">
         <DialogHeader>
           <DialogTitle>
             {ventaYaRegistrada
@@ -88,14 +84,15 @@ export function DialogoResumenVentaConDeuda({
           </DialogTitle>
           <DialogDescription id="descripcion-resumen-deuda">
             {mostrarResumen
-              ? `Revisá los datos antes de registrarla. Una venta registrada no se edita: solo se puede anular dentro de los 15 minutos.${
+              ? `Revisá los datos antes de registrarla.${
                   conDeuda ? " La deuda se cobra desde Deudores." : ""
                 }`
               : "Lo que sigue depende de cómo quedó el registro."}
           </DialogDescription>
         </DialogHeader>
 
-        <DialogBody className="max-sm:flex-none max-sm:overflow-visible">
+        {/* sombras-de-scroll: una sombra tenue arriba o abajo avisa que hay mas detalle sin ver */}
+        <DialogBody className="sombras-de-scroll">
           {mostrarResumen && (
             <DetalleConfirmacionVenta resumen={resumenConfirmacion}>
               {conDeuda ? (
@@ -247,7 +244,11 @@ export function DialogoResumenVentaConDeuda({
                     className="animate-spin motion-reduce:animate-none"
                   />
                 )}
-                {enviando ? "Registrando…" : "Confirmar venta"}
+                {/* La cifra va en el boton: se ve justo donde se confirma, aunque el detalle quede scrolleado. Sin
+                    deuda es lo que se cobra; con deuda, el importe de la venta */}
+                {enviando
+                  ? "Registrando…"
+                  : `Confirmar · ${formatearMoneda(conDeuda ? resumen.importeVenta : resumen.cobradoAhora)}`}
               </Button>
             </>
           )}

@@ -210,6 +210,24 @@ input::-ms-clear {
   }
 }
 
+/* Sombra tenue arriba o abajo de una zona con scroll solo cuando hay contenido sin ver. Los dos degradados con
+   background-attachment: local (del color de la tarjeta) viajan con el contenido y tapan la sombra fija cuando se
+   llega al extremo; las sombras (scroll) quedan pegadas al borde. Va sobre fondo-tarjeta. */
+@utility sombras-de-scroll {
+  background:
+    linear-gradient(var(--color-fondo-tarjeta) 30%, transparent) center top,
+    linear-gradient(transparent, var(--color-fondo-tarjeta) 70%) center bottom,
+    radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.16), transparent) center top,
+    radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.16), transparent) center bottom;
+  background-repeat: no-repeat;
+  background-size:
+    100% 2rem,
+    100% 2rem,
+    100% 0.75rem,
+    100% 0.75rem;
+  background-attachment: local, local, scroll, scroll;
+}
+
 @utility sin-barra-desplazamiento {
   scrollbar-width: none;
 
