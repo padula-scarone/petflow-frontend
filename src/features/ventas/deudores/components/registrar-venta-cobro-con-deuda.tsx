@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Check, NotebookPen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { BotonCancelarVenta } from '@/features/ventas/components/boton-cancelar-venta'
@@ -152,31 +152,57 @@ export function RegistrarVentaCobroConDeuda({
 
       {/* --- FOOTER CONFIRMAR (MOBILE) --- */}
       {/* Mismo patron que la Seccion 1: pegado al borde inferior del area con scroll */}
-      <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-interno border-t bg-fondo-tarjeta p-contorno xl:hidden">
-        {/* El estado va en su propia linea: dentro de la columna del total ensancharia y desbordaria el boton */}
-        <EstadoSaldoPago
-          queDebe={resumen.queDebe}
-          excedente={resumen.excedente}
-          puedeAjustarAutomaticamente={formaPago === 'mixto'}
-          onAjustarAutomaticamente={propiedadesPago.onAjustarMontosAutomaticamente}
-        />
+      <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-1.5 border-t bg-fondo-tarjeta px-contorno py-2 xl:hidden">
+        {/* Solo el excedente tiene su propia linea, porque trae el boton de ajustar. El total cubierto es un tilde junto
+            a "Cobrás ahora" y lo que queda debiendo, una linea chica debajo: asi el pie casi no crece */}
+        {resumen.excedente > 0 && (
+          <EstadoSaldoPago
+            queDebe={resumen.queDebe}
+            excedente={resumen.excedente}
+            puedeAjustarAutomaticamente={formaPago === 'mixto'}
+            onAjustarAutomaticamente={propiedadesPago.onAjustarMontosAutomaticamente}
+          />
+        )}
         {motivoNoConfirmable && !puedeConfirmar && (
           <p role="status" className="text-auxiliar text-amber-700 tabular-nums">
             {motivoNoConfirmable}
           </p>
         )}
-        <div className="flex items-center justify-between gap-interno">
-          <p className="flex min-w-0 flex-col">
-            <span className="text-cuerpo text-texto-suave">Cobrás ahora</span>
-            <span className="text-cifra-secundaria font-bold tabular-nums">{formatearMoneda(resumen.cobradoAhora)}</span>
-          </p>
+        {/* En 320 px el monto y "REGISTRAR VENTA" no entran lado a lado: el monto va en su fila y el boton, a todo el
+            ancho, debajo. Desde sm vuelven a ir en una fila */}
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+          {/* Fila 1: "Cobrás ahora" y el monto. Fila 2, solo con deuda: lo que queda debiendo, a todo el ancho para que
+              no se parta en dos renglones junto al monto */}
+          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-bloque">
+            <span className="flex items-center gap-1 text-cuerpo text-texto-suave">
+              Cobrás ahora
+              {resumen.queDebe === 0 && resumen.excedente === 0 && (
+                <>
+                  <Check aria-hidden="true" className="size-4 text-green-700" />
+                  <span className="sr-only">(total cubierto)</span>
+                </>
+              )}
+            </span>
+            <span className="text-campo font-bold tabular-nums sm:text-cifra-secundaria">
+              {formatearMoneda(resumen.cobradoAhora)}
+            </span>
+            {resumen.queDebe > 0 && resumen.excedente === 0 && (
+              <span
+                role="status"
+                className="col-span-2 flex items-center gap-1 text-auxiliar font-medium text-amber-700 tabular-nums"
+              >
+                <NotebookPen aria-hidden="true" className="size-3.5 shrink-0" />
+                Queda debiendo {formatearMoneda(resumen.queDebe)}
+              </span>
+            )}
+          </div>
           <BotonConfirmarCobro
             formaPago={deuda ? 'fiado' : 'unico'}
             etiqueta={deuda ? undefined : 'REGISTRAR VENTA'}
             habilitado={puedeConfirmar && !enviando}
             enviando={enviando}
             onConfirmarCobro={propiedadesPago.onConfirmarPago}
-            className="flex-1 sm:flex-none"
+            className="w-full max-sm:h-control sm:w-auto"
           />
         </div>
       </footer>
