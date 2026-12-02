@@ -5,6 +5,7 @@ import { formatearMoneda } from '@/lib/formatear-moneda'
 import { BotonCancelarVenta } from '@/features/ventas/components/boton-cancelar-venta'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
 import { EstadoMediosPago } from '@/features/ventas/components/estado-medios-pago'
+import { IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
 import { SeccionEntrega } from '@/features/ventas/components/seccion-entrega'
 import { TarjetaDescuentoManual } from '@/features/ventas/components/tarjeta-descuento-manual'
 import { BloqueDeuda } from '@/features/ventas/deudores/components/bloque-deuda'
@@ -54,6 +55,9 @@ export function RegistrarVentaCobroConDeuda({
 
   return (
     <section className="flex min-h-full flex-col gap-bloque">
+      {/* --- ETAPAS (FIJAS ARRIBA) --- */}
+      <IndicadorEtapasVenta etapaActual="cobro" />
+
       {/* --- ENCABEZADO --- */}
       <header>
         <Button

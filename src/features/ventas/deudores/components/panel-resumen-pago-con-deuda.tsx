@@ -1,5 +1,7 @@
 import { Card } from '@/components/ui/card'
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
+import { cn } from '@/lib/utils'
+import { CLASE_TOP_BAJO_ETAPAS } from '@/features/ventas/components/indicador-etapas-venta'
 import { BotonCancelarVenta } from '@/features/ventas/components/boton-cancelar-venta'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
 import { EstadoSaldoPago } from '@/features/ventas/deudores/components/estado-saldo-pago'
@@ -35,7 +37,8 @@ export function PanelResumenPagoConDeuda({
   const enviando = estadoEnvio.fase === 'enviando' || registrandoConDeuda
 
   return (
-    <Card className="gap-bloque p-contorno xl:sticky xl:top-0">
+    // Fijo debajo de la franja de etapas
+    <Card className={cn('gap-bloque p-contorno xl:sticky', CLASE_TOP_BAJO_ETAPAS)}>
       {/* --- DESGLOSE --- */}
       <dl className="flex flex-col gap-interno text-cuerpo">
         <div className="flex justify-between gap-interno">
