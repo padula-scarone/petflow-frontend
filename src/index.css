@@ -90,7 +90,7 @@ input::-ms-clear {
      Para espacios de hasta 8 px dentro de un mismo componente (icono y texto, filas muy juntas) se sigue usando
      la escala numerica de Tailwind: ahi el valor no debe crecer en PC. */
   /* contorno: relleno de todo contenedor (pagina, tarjeta, barra, dialogo). */
-  --spacing-contorno: 0.75rem;
+  --spacing-contorno: 0.5rem;
   /* bloque: separacion entre bloques hermanos (tarjetas, secciones de una pagina, de una tarjeta o de un dialogo). */
   --spacing-bloque: 1rem;
   /* interno: separacion entre elementos de un mismo grupo (etiqueta y control, filas de una lista, botones contiguos). */
