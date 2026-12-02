@@ -63,9 +63,7 @@ export function RegistrarVentaCarrito({
           </div>
 
           {carritoVacio ? (
-            <p className="rounded-grande border border-dashed bg-fondo-tarjeta px-contorno py-10 text-center text-texto-suave">
-              Todavía no agregaste artículos
-            </p>
+            <p className="py-10 text-center text-texto-suave">Todavía no agregaste artículos</p>
           ) : (
             <ul className="flex flex-col gap-interno">
               {articulos.map((articulo) => (
