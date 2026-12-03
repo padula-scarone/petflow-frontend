@@ -114,9 +114,10 @@ export function RegistrarVentaCarrito({
 
           {/* --- LISTA DE PRODUCTOS --- */}
           {/* Vacio: el mismo estado vacio de las listas del sistema, en lugar del titulo y la lista. Sin boton: la
-              salida es el buscador, que esta justo arriba */}
+              salida es el buscador, que esta justo arriba. En celular y tablet va sin marco ni lineas: no hay nada que
+              separar y un recuadro o dos lineas alrededor de un aviso no significan nada. Desde lg es la tarjeta */}
           {carritoVacio ? (
-            <div className="secciones-planas">
+            <div className="max-lg:[&>[data-slot=card]]:border-0 max-lg:[&>[data-slot=card]]:bg-transparent max-lg:[&>[data-slot=card]]:px-1">
               <EstadoVacioLista
                 icono={ShoppingCart}
                 titulo="Todavía no agregaste artículos"
