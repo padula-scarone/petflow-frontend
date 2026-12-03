@@ -36,9 +36,9 @@ function Calendar({
         [UI.Day]: "size-control p-0 text-center text-cuerpo",
         [UI.DayButton]:
           "size-control rounded-full tabular-nums outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50",
-        [SelectionState.range_start]: "rounded-l-mediano bg-primario",
-        [SelectionState.range_middle]: "bg-fondo-seleccion",
-        [SelectionState.range_end]: "rounded-r-mediano bg-primario",
+        [SelectionState.range_start]: "rounded-l-full bg-fondo-seleccion",
+        [SelectionState.range_middle]: "bg-fondo-seleccion/50",
+        [SelectionState.range_end]: "rounded-r-full bg-fondo-seleccion",
         [SelectionState.selected]: "font-bold",
         [DayFlag.today]: "font-bold underline underline-offset-4",
         [DayFlag.outside]: "text-texto-suave opacity-60",

@@ -1,5 +1,6 @@
 import { CalendarDays } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { Calendar } from '@/components/ui/calendar'
 import { CalendarioEmergente } from '@/features/ventas/components/calendario-emergente'
 import { EtiquetaFiltro, type VarianteFiltro } from '@/features/ventas/components/etiqueta-filtro'
@@ -45,6 +46,8 @@ function describirSeleccion(
   return desde ? `Desde ${desde}` : `Hasta ${hasta}`
 }
 
+const CLASE_ATAJO_ELEGIDO = 'bg-fondo-seleccion hover:bg-fondo-seleccion'
+
 export function FiltroRangoFechas({
   idCampo,
   variante,
@@ -85,9 +88,9 @@ export function FiltroRangoFechas({
                 <Button
                   key={periodo}
                   type="button"
-                  variant={periodoRapidoActivo === periodo ? 'secondary' : 'ghost'}
+                  variant="ghost"
                   aria-pressed={periodoRapidoActivo === periodo}
-                  className="justify-start px-3"
+                  className={cn('justify-start px-3', periodoRapidoActivo === periodo && CLASE_ATAJO_ELEGIDO)}
                   onClick={() => {
                     onSeleccionarPeriodoRapido(periodo)
                     cerrar()
@@ -98,9 +101,9 @@ export function FiltroRangoFechas({
               ))}
               <Button
                 type="button"
-                variant={hayFechas ? 'ghost' : 'secondary'}
+                variant="ghost"
                 aria-pressed={!hayFechas}
-                className="justify-start px-3"
+                className={cn('justify-start px-3', !hayFechas && CLASE_ATAJO_ELEGIDO)}
                 onClick={() => {
                   onCambiarFiltros({ fechaDesde: null, fechaHasta: null })
                   cerrar()

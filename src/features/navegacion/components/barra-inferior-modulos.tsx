@@ -47,7 +47,7 @@ export function BarraInferiorModulos({
                 <span
                   className={cn(
                     'flex h-6 w-11 items-center justify-center rounded-full sm:w-14',
-                    activo && 'bg-primario text-texto-sobre-primario',
+                    activo && 'bg-fondo-seleccion text-texto-principal',
                   )}
                 >
                   <Icono aria-hidden="true" className="size-5" />

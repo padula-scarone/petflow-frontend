@@ -43,7 +43,7 @@ export function FiltroProducto({
 
       {/* --- PRODUCTO ELEGIDO --- */}
       {productoSeleccionado ? (
-        <div className="flex h-control items-center justify-between gap-1 rounded-full border border-borde-campo bg-fondo-seleccion pl-4">
+        <div className="flex h-control items-center justify-between gap-1 rounded-full border border-fondo-seleccion bg-fondo-seleccion pl-4">
           <span id={idCampo} className="truncate text-cuerpo font-medium">
             <span className="sr-only">Producto: </span>
             <NombreProducto nombre={productoSeleccionado.nombreProducto} formato={productoSeleccionado.formato} />

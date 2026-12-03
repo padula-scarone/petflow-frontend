@@ -107,7 +107,7 @@ function FormularioDescuentoManual({ descuentoManual, error, onCerrar, onAplicar
             {OPCIONES_TIPO.map((opcion) => (
               <label
                 key={opcion.valor}
-                className="flex h-control min-w-12 cursor-pointer items-center justify-center px-4 text-cuerpo font-medium first:rounded-l-full last:rounded-r-full hover:bg-fondo-hover has-[:checked]:bg-fondo-seleccion has-[:checked]:hover:bg-fondo-seleccion has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-foco/50"
+                className="flex h-control min-w-12 cursor-pointer items-center justify-center px-4 text-cuerpo font-medium first:rounded-l-full last:rounded-r-full hover:bg-fondo-hover has-[:checked]:bg-fondo-seleccion has-[:checked]:outline-1 has-[:checked]:outline-solid has-[:checked]:outline-fondo-seleccion has-[:checked]:hover:bg-fondo-seleccion has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-foco/50"
               >
                 <input
                   type="radio"

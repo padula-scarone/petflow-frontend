@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { Toggle as TogglePrimitive } from "radix-ui"
 
 const toggleVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-full text-cuerpo font-medium whitespace-nowrap transition-[color,box-shadow] outline-none hover:bg-fondo-hover hover:text-texto-principal focus-visible:border-foco focus-visible:ring-[3px] focus-visible:ring-foco/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-peligro aria-invalid:ring-peligro/20 data-[state=on]:bg-fondo-seleccion data-[state=on]:hover:bg-fondo-seleccion data-[state=on]:text-texto-principal [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex items-center justify-center gap-2 rounded-full text-cuerpo font-medium whitespace-nowrap transition-[color,box-shadow] outline-none hover:bg-fondo-hover hover:text-texto-principal focus-visible:border-foco focus-visible:ring-[3px] focus-visible:ring-foco/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-peligro aria-invalid:ring-peligro/20 data-[state=on]:bg-fondo-seleccion data-[state=on]:border-fondo-seleccion data-[state=on]:outline-1 data-[state=on]:outline-solid data-[state=on]:outline-fondo-seleccion data-[state=on]:hover:bg-fondo-seleccion data-[state=on]:text-texto-principal [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {

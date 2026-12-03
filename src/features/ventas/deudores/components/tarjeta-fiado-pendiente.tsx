@@ -36,7 +36,7 @@ export function TarjetaFiadoPendiente({ fila, onAlternarFiado, onCambiarMontoFia
       ref={referencia}
       className={cn(
         'h-full min-w-0 gap-interno p-contorno',
-        fila.seleccionado && 'border-texto-principal bg-fondo-seleccion/50',
+        fila.seleccionado && 'border-fondo-seleccion bg-fondo-seleccion',
         fila.resaltado && 'bg-fondo-seleccion',
       )}
     >

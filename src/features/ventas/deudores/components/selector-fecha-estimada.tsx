@@ -19,7 +19,7 @@ interface SelectorFechaEstimadaProps {
 }
 
 const CLASE_OPCION = 'flex-1 justify-center bg-fondo-tarjeta sm:flex-none sm:min-w-40'
-const CLASE_OPCION_ELEGIDA = 'border-texto-principal bg-fondo-seleccion font-bold hover:bg-fondo-seleccion'
+const CLASE_OPCION_ELEGIDA = 'border-fondo-seleccion bg-fondo-seleccion font-bold hover:bg-fondo-seleccion'
 
 /**
  * Fecha estimada de pago de la deuda. Es obligatorio decidir: una fecha del calendario (nunca pasada) o "Sin fecha".
@@ -59,7 +59,7 @@ export function SelectorFechaEstimada({ fechaEstimada, onCambiarFechaEstimada }:
               selected={fechaElegida ? parsearFechaCalendario(fechaElegida) : undefined}
               // Nunca una fecha pasada: no tiene sentido estimar un pago para ayer
               disabled={{ before: hoy }}
-              classNames={{ selected: 'rounded-full bg-primario text-texto-sobre-primario' }}
+              classNames={{ selected: 'rounded-full bg-fondo-seleccion font-bold' }}
               onSelect={(fecha) => {
                 if (!fecha) return
                 onCambiarFechaEstimada({ modo: 'fecha', fecha: formatearFechaCalendario(fecha) })

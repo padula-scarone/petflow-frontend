@@ -38,7 +38,7 @@ export function PestanasSecciones({
             aria-current={activa ? 'page' : undefined}
             className={cn(
               'shrink-0 rounded-full',
-              activa ? 'bg-primario text-texto-sobre-primario font-medium hover:bg-primario' : 'font-normal',
+              activa ? 'bg-fondo-seleccion text-texto-principal font-medium hover:bg-fondo-seleccion' : 'font-normal',
             )}
             onClick={() => onSeleccionarSeccion(seccion.idSeccion)}
           >

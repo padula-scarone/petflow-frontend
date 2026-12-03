@@ -30,7 +30,7 @@ input::-ms-clear {
 
   /* Estados de elementos interactivos: el hover es mas claro que el seleccionado */
   --color-fondo-hover: #f1efff;
-  --color-fondo-seleccion: #e9e6ff;
+  --color-fondo-seleccion: #d9d3ff;
   /* Esqueleto de carga: #e9e6ff al 70 % sobre blanco, pero solido (la transparencia se repintaba en amarillo en Edge) */
   --color-esqueleto: #f0eeff;
 
@@ -227,6 +227,14 @@ input::-ms-clear {
       padding: 1.25rem 0.75rem;
     }
   }
+}
+
+/* Sobre lo elegido (fondo-seleccion) el texto secundario va un paso mas oscuro, para que se siga leyendo */
+.bg-fondo-seleccion,
+[data-slot='toggle-group-item'][data-state='on'],
+label:has(:checked, [data-state='checked']),
+[aria-selected='true'] {
+  --color-texto-suave: var(--color-slate-600);
 }
 
 @utility toque-ampliado {

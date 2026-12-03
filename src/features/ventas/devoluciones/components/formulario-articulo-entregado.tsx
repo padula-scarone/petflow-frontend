@@ -63,7 +63,7 @@ export function FormularioArticuloEntregado({
       />
 
       {articulo && (
-        <div className="flex flex-col gap-interno rounded-grande border bg-fondo-seleccion/40 p-contorno">
+        <div className="flex flex-col gap-interno rounded-grande border border-fondo-seleccion bg-fondo-seleccion/50 p-contorno">
           <div className="flex items-start justify-between gap-2">
             <p className="min-w-0 font-medium wrap-break-word">
               <NombreProducto nombre={articulo.nombreProducto} formato={articulo.formatoVenta} />

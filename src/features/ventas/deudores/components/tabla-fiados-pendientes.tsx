@@ -55,7 +55,7 @@ function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado }: FilaTabl
           CLASE_FILA,
           'min-h-16 py-2 transition-colors hover:bg-fondo-hover/60',
           pagosAbiertos ? 'border-b-0' : 'last:border-b-0',
-          fila.seleccionado && 'bg-fondo-seleccion/50 hover:bg-fondo-seleccion/50',
+          fila.seleccionado && 'bg-fondo-seleccion hover:bg-fondo-seleccion',
           fila.resaltado && 'bg-fondo-seleccion hover:bg-fondo-seleccion',
         )}
       >

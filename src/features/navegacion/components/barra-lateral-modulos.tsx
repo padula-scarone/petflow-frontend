@@ -32,7 +32,7 @@ export function BarraLateralModulos({
               aria-current={activo ? 'page' : undefined}
               className={cn(
                 'justify-start gap-interno rounded-full has-[>svg]:px-4',
-                activo ? 'bg-primario text-texto-sobre-primario font-medium hover:bg-primario' : 'font-normal',
+                activo ? 'bg-fondo-seleccion text-texto-principal font-medium hover:bg-fondo-seleccion' : 'font-normal',
               )}
               onClick={() => onSeleccionarModulo(modulo.idModulo)}
             >
