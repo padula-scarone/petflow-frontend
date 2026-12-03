@@ -38,7 +38,7 @@ export function GrillaMediosPago({
       {/* --- MEDIOS --- */}
       <ToggleGroup
         type="single"
-        spacing={3}
+        spacing={2}
         aria-label="Medio de pago"
         // items-stretch: el grupo trae items-center, y con el cada tarjeta conserva su alto; una con el nombre en tres
         // lineas (Transferencia) salia mas alta que las demas
@@ -55,16 +55,19 @@ export function GrillaMediosPago({
             <ToggleGroupItem
               key={medio.idMedioPago}
               value={String(medio.idMedioPago)}
+              // Icono al costado: la tarjeta queda baja y pueden sumarse medios sin alargar tanto el cobro
               // whitespace-normal: el boton base no corta lineas y un nombre largo ("Transferencia (demo)") se salia de la tarjeta
-              className="h-auto min-h-24 w-full flex-col gap-1 rounded-grande border border-borde-campo bg-fondo-tarjeta p-contorno whitespace-normal"
+              className="h-auto min-h-14 w-full justify-start gap-1.5 rounded-grande border border-borde-campo bg-fondo-tarjeta px-1.5 py-1.5 text-left whitespace-normal sm:px-contorno"
             >
-              <Icono className="size-6" />
-              <span className="text-center font-medium wrap-break-word">{medio.nombre}</span>
-              {mostrarAjustes && (
-                <span className="text-cuerpo font-normal text-texto-suave tabular-nums">
-                  {describirAjusteMedio(medio)}
-                </span>
-              )}
+              <Icono className="size-4 shrink-0 sm:size-5" />
+              <span className="flex min-w-0 flex-col">
+                <span className="font-medium wrap-break-word">{medio.nombre}</span>
+                {mostrarAjustes && (
+                  <span className="text-auxiliar font-normal text-texto-suave tabular-nums">
+                    {describirAjusteMedio(medio)}
+                  </span>
+                )}
+              </span>
             </ToggleGroupItem>
           )
         })}

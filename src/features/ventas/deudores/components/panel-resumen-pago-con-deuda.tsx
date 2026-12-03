@@ -34,11 +34,14 @@ export function PanelResumenPagoConDeuda({
   onAjustarMontosAutomaticamente,
 }: PanelResumenPagoConDeudaProps) {
   const { resumen, puedeConfirmar, motivoNoConfirmable, faltaElegir, deuda, formaPago } = estadoPago
+  // Sin descuentos ni recargos el desglose solo repetiria el total del pie
+  const sinDescuentosNiRecargos = resumen.montoDescuentoManual === 0 && resumen.ajusteMediosPago === 0
   const enviando = estadoEnvio.fase === 'enviando' || registrandoConDeuda
 
   return (
-    // Fijo debajo de la franja de etapas
-    <Card className={cn('gap-bloque p-contorno xl:sticky', CLASE_TOP_BAJO_ETAPAS)}>
+    // Fijo debajo de la franja de etapas. Hasta xl, donde solo se ve el desglose, la tarjeta aparece unicamente si hay
+    // un descuento o un recargo que explicar
+    <Card className={cn('gap-bloque p-contorno xl:sticky', CLASE_TOP_BAJO_ETAPAS, sinDescuentosNiRecargos && 'max-xl:hidden')}>
       {/* --- DESGLOSE --- */}
       <dl className="flex flex-col gap-interno text-cuerpo">
         <div className="flex justify-between gap-interno">

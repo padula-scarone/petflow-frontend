@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, Check, NotebookPen } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { Check, NotebookPen } from 'lucide-react'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { BotonCancelarVenta } from '@/features/ventas/components/boton-cancelar-venta'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
@@ -69,22 +68,9 @@ export function RegistrarVentaCobroConDeuda({
       {/* --- ETAPAS (FIJAS ARRIBA) --- */}
       <IndicadorEtapasVenta etapaActual="cobro" />
 
-      {/* --- ENCABEZADO --- */}
-      <header>
-        <Button
-          type="button"
-          variant="ghost"
-          className="-ml-3"
-          disabled={enviando}
-          onClick={onVolverAlCarrito}
-        >
-          <ArrowLeft />
-          Volver al carrito
-        </Button>
-      </header>
-
       <div className="grid gap-bloque xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
         {/* --- PRODUCTOS, DESCUENTO, PAGO, DEUDA, CANAL Y ENTREGA --- */}
+        {/* Se vuelve al carrito con "Editar", en la tarjeta de productos */}
         {/* El descuento va antes que el pago: de el depende el total, y de ese total, el reparto entre medios y la deuda */}
         <div className="flex min-w-0 flex-col gap-bloque">
           <TarjetaProductosVenta

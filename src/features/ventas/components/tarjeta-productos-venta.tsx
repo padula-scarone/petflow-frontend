@@ -57,19 +57,17 @@ export function TarjetaProductosVenta({ articulos, subtotal, deshabilitado, onEd
             />
           </button>
         </h2>
-        {/* En celular solo el lapiz (con su nombre para el lector de pantalla): el texto no entra en 320 px */}
+        {/* Es la forma de volver al carrito desde el cobro: por eso lleva el texto tambien en celular */}
         <Button
           type="button"
           variant="ghost"
           aria-label="Editar productos"
-          className="shrink-0 text-texto-suave max-sm:size-control max-sm:px-0"
+          className="shrink-0 text-texto-suave"
           disabled={deshabilitado}
           onClick={onEditar}
         >
           <Pencil />
-          <span aria-hidden="true" className="max-sm:hidden">
-            Editar
-          </span>
+          Editar
         </Button>
       </div>
 
