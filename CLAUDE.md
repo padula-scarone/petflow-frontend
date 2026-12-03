@@ -31,11 +31,12 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
 
   | Rol | Celular | PC | Uso |
   |---|---|---|---|
-  | `contorno` | 12 | 24 | Relleno de todo contenedor: página, tarjeta, barra, diálogo |
+  | `contorno` | 8 | 24 | Relleno de todo contenedor: página, tarjeta, barra, diálogo |
   | `bloque` | 16 | 24 | Separación entre bloques hermanos: tarjetas, secciones |
   | `interno` | 8 | 12 | Separación dentro de un grupo: etiqueta y control, filas, botones contiguos |
   | `control` | 40 | 40 | Alto de todo lo que se toca o se escribe: botón, pestaña, toggle, campo |
   | `accion` | 48 | 48 | Alto de la acción principal de la pantalla (COBRAR, CONFIRMAR) |
+  | `compacto` | 32 | 40 | Solo la cabecera: pestañas y usuario. En celular se ve de 32 y responde al toque como uno de 40 (`toque-ampliado`) |
 
 - **Tipografía** (clases `text-<rol>`; el interlineado viene incluido):
 
@@ -49,9 +50,9 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
   | `campo` | 16 | 14 | Texto dentro de un campo (en celular 16 px para que Safari no haga zoom) |
   | `cuerpo` | 14 | 14 | Contenido, etiquetas, botones, pestañas, valores de listas |
   | `auxiliar` | 12 | 12 | Ayudas, metadatos, contadores |
-| `logo` | 24 | 24 | Solo la marca "PetFlow" (barras y acceso) |
-| `menu` | 10 | 10 | Solo las etiquetas de la barra inferior del celular |
-| `decorativo` | 60 | 60 | Solo el "404" |
+  | `logo` | 24 | 24 | Solo la marca "PetFlow" (barras y acceso) |
+  | `menu` | 10 | 10 | Solo las etiquetas de la barra inferior del celular |
+  | `decorativo` | 60 | 60 | Solo el "404" |
 
 - **Pesos:** solo tres. `font-normal` para texto corrido, `font-medium` para etiquetas y énfasis leve, `font-bold` para títulos y cifras. No usar `font-semibold`.
 - **Reglas:**
@@ -60,7 +61,35 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
   - Los espacios de hasta 8 px dentro de un mismo componente (icono y texto) usan la escala numérica de Tailwind: ahí el valor no debe crecer en PC.
   - Al agregar un token nuevo, sumarlo también a `src/lib/utils.ts` (configuración de `tailwind-merge`); si no, `cn()` no resuelve los conflictos con las clases nuevas.
   - Los componentes base de `src/components/ui/` ya traen estos tamaños por defecto: no hace falta repetirlos en cada uso.
+  - **La menor cantidad posible de variantes:** en celular un componente se ve igual en todas las pantallas. No sumar un diseño aparte para un ancho o un alto puntual.
   - Los **tamaños** (letra, espacios, alturas) cambian en `lg`. El **reordenamiento de columnas** de una pantalla (por ejemplo pasar a dos columnas) depende del ancho del contenido, no del de la ventana: la barra lateral ocupa 240 px desde `lg`, así que a 1024 px el contenido mide unos 736 px. Por eso esos cambios de diseño usan `xl:` y no `lg:`.
+
+# Formas (Diseño)
+La forma dice qué se puede hacer con un elemento.
+
+| Si el elemento… | Forma | Ejemplos |
+|---|---|---|
+| **Se toca o se escribe** | Redondeado | Botones, filtros, selectores, buscadores, todos los campos, pasos de cantidad, motivos, medios de pago, opciones de las listas, días del calendario |
+| **Agrupa cosas** | Rectangular con esquinas suaves | Tarjetas (`rounded-extragrande`), diálogos, listas desplegables, avisos (`rounded-grande`) |
+| **Solo informa** | Sin forma: texto, con ícono si ayuda | Estados, estado de la caja, contadores, avisos de una línea |
+
+- Lo de un renglón usa `rounded-full`. Lo que puede ocupar dos o más (motivos, medios de pago, textarea, opciones de lista) usa `rounded-alto`: en un renglón se ve como cápsula y en dos no se deforma.
+- **Única excepción:** las casillas quedan cuadradas, porque la forma es lo que las distingue de un botón de opción.
+- Nada que solo informe lleva borde ni fondo en forma de cápsula: se confunde con un botón. Los contadores van entre paréntesis ("Artículos agregados (3)").
+- En un campo redondeado, el ícono o el prefijo va a `left-4` para no quedar sobre la curva.
+- Los componentes base de `src/components/ui/` ya traen la forma: no repetirla ni pisarla en cada uso.
+
+# Colores, Estados y Mensajes (Diseño)
+- **Estados** (ícono y texto de su color, sin cápsula), como un semáforo: verde para completada, activa y caja abierta; amarillo (`text-yellow-700`) para pendiente de pago y deuda; rojo para anulada y caja cerrada. El texto lleva el significado; el color solo lo refuerza.
+- **Mensajes y validaciones:** los errores van en rojo; las advertencias y lo que falta completar, en gris.
+- **El sistema no avisa que algo está bien** en mensajes ni validaciones: nada de "Total cubierto" ni tildes de campo correcto. Solo se señala lo que hay que mirar. Los estados de la lista de arriba no entran en esta regla.
+- **Nada elegido de antemano** en lo que el vendedor tiene que decidir (forma y medio de pago, canal, entrega). Si el botón de confirmar queda apagado, se dice en gris qué falta elegir.
+
+# Patrones de Interfaz
+- **Avanzar de paso:** el botón que lleva al paso siguiente de una venta usa la flecha `ArrowRight`.
+- **Estados vacíos:** usar `EstadoVacioLista`. En celular el ícono va al costado del texto y el botón, si hay, debajo a todo el ancho.
+- **Buscadores:** cápsula con lupa. El objetivo es que en celular y tablet (antes de `lg`) ocupen toda la pantalla al tocarlos, con una flecha para volver y cerrando también con el "atrás" del teléfono; hoy lo hace el buscador de productos del carrito (`pantallaCompletaEnCelular`). El texto de ayuda tiene que entrar entero a 320 px.
+- **Indicador de etapas de la venta:** nombres unidos por líneas finas, la actual en negrita. Queda fijo solo desde `lg`.
 
 # Sombras y Bordes (Diseño)
 - **Una sombra significa que algo flota sobre la página.** Todo lo que está apoyado en ella va plano, sin sombra: tarjetas, campos, selectores, toggles y todos los botones, incluida la acción principal. Se distinguen por borde y color.
