@@ -64,15 +64,17 @@ export function RegistrarVentaCobroConDeuda({
   const resumenAbierto = estadoConfirmacion.fase !== 'cerrada'
 
   return (
-    <section className="flex min-h-full flex-col gap-bloque">
+    <section className="pantalla-plana flex min-h-full flex-col gap-bloque">
       {/* --- ETAPAS (FIJAS ARRIBA) --- */}
-      <IndicadorEtapasVenta etapaActual="cobro" />
+      {/* En celular y tablet el cobro va sobre el fondo de la pagina, con secciones separadas por lineas: las etapas, "Cancelar" y el pie
+          se alinean con su margen de 12 px */}
+      <IndicadorEtapasVenta etapaActual="cobro" className="max-lg:px-3" />
 
-      <div className="grid gap-bloque xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
+      <div className="secciones-planas grid gap-bloque max-lg:gap-0 xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
         {/* --- PRODUCTOS, DESCUENTO, PAGO, DEUDA, CANAL Y ENTREGA --- */}
         {/* Se vuelve al carrito con "Editar", en la tarjeta de productos */}
         {/* El descuento va antes que el pago: de el depende el total, y de ese total, el reparto entre medios y la deuda */}
-        <div className="flex min-w-0 flex-col gap-bloque">
+        <div className="secciones-planas flex min-w-0 flex-col gap-bloque max-lg:gap-0">
           <TarjetaProductosVenta
             articulos={articulos}
             subtotal={subtotal}
@@ -138,13 +140,13 @@ export function RegistrarVentaCobroConDeuda({
 
       {/* --- CANCELAR (MOBILE) --- */}
       {/* Al final del contenido, lejos del pulgar, para evitar toques accidentales */}
-      <div className="xl:hidden">
+      <div className="max-lg:-mx-contorno max-lg:-mt-bloque max-lg:border-t max-lg:px-3 max-lg:pt-5 xl:hidden">
         <BotonCancelarVenta etiqueta="Cancelar venta" onCancelarVenta={onCancelarVenta} deshabilitado={enviando} />
       </div>
 
       {/* --- FOOTER CONFIRMAR (MOBILE) --- */}
       {/* Mismo patron que la Seccion 1: pegado al borde inferior del area con scroll */}
-      <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-1.5 border-t bg-fondo-tarjeta px-contorno py-2 xl:hidden">
+      <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-1.5 border-t bg-fondo-tarjeta px-contorno py-2 max-lg:px-3 xl:hidden">
         {/* Solo el excedente tiene su propia linea, porque trae el boton de ajustar. Lo que queda debiendo es una linea
             chica bajo el monto, asi el pie casi no crece. Con el total cubierto no se muestra nada */}
         {resumen.excedente > 0 && (
