@@ -1,9 +1,10 @@
-import { HandCoins } from 'lucide-react'
+import { HandCoins, ShoppingCart } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { cn } from '@/lib/utils'
 import { BuscadorProductos } from '@/features/ventas/components/buscador-productos'
+import { EstadoVacioLista } from '@/features/ventas/components/estado-vacio-lista'
 import { CLASE_TOP_BAJO_ETAPAS, IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
 import { SelectorCanalVenta } from '@/features/ventas/components/selector-canal-venta'
 import { TarjetaArticuloCarrito } from '@/features/ventas/components/tarjeta-articulo-carrito'
@@ -94,17 +95,23 @@ export function RegistrarVentaCarrito({
           />
 
           {/* --- LISTA DE PRODUCTOS --- */}
-          <div className="flex flex-col gap-interno">
-            <div className="flex items-center gap-2">
-              <h2 className="text-titulo-seccion font-bold">Artículos agregados</h2>
-              <Badge variant="outline" className="bg-fondo-tarjeta tabular-nums">
-                {articulos.length}
-              </Badge>
-            </div>
+          {/* Vacio: el mismo estado vacio de las listas del sistema, en lugar del titulo y la lista. Sin boton: la
+              salida es el buscador, que esta justo arriba */}
+          {carritoVacio ? (
+            <EstadoVacioLista
+              icono={ShoppingCart}
+              titulo="Todavía no agregaste artículos"
+              descripcion="Buscá un producto por su nombre para empezar la venta."
+            />
+          ) : (
+            <div className="flex flex-col gap-interno">
+              <div className="flex items-center gap-2">
+                <h2 className="text-titulo-seccion font-bold">Artículos agregados</h2>
+                <Badge variant="outline" className="bg-fondo-tarjeta tabular-nums">
+                  {articulos.length}
+                </Badge>
+              </div>
 
-            {carritoVacio ? (
-              <p className="py-10 text-center text-texto-suave">Todavía no agregaste artículos</p>
-            ) : (
               <ul className="flex flex-col gap-interno">
                 {articulos.map((articulo) => (
                   <li key={articulo.idProducto} className="@container">
@@ -119,8 +126,8 @@ export function RegistrarVentaCarrito({
                   </li>
                 ))}
               </ul>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

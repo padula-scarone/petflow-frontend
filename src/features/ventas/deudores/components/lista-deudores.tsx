@@ -43,7 +43,6 @@ export function ListaDeudoresEstados({
         titulo="No hay deudores con saldo pendiente"
         descripcion="Cuando fíes una venta en Registrar Venta, vas a ver acá a quién se le fió."
         // Sin accion: los deudores nacen al fiar una venta, no desde aca
-        accion={null}
       />
     )
   }
