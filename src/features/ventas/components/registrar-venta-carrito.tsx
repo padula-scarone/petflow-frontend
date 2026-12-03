@@ -1,5 +1,4 @@
 import { ArrowRight, ShoppingCart } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { cn } from '@/lib/utils'
@@ -123,12 +122,7 @@ export function RegistrarVentaCarrito({
             />
           ) : (
             <div className="flex flex-col gap-interno">
-              <div className="flex items-center gap-2">
-                <h2 className="text-titulo-seccion font-bold">Artículos agregados</h2>
-                <Badge variant="outline" className="bg-fondo-tarjeta tabular-nums">
-                  {articulos.length}
-                </Badge>
-              </div>
+              <h2 className="text-titulo-seccion font-bold">Artículos agregados ({articulos.length})</h2>
 
               <ul className="flex flex-col gap-interno">
                 {articulos.map((articulo) => (

@@ -14,7 +14,7 @@ export const PRESENTACION_ESTADO_VENTA: Record<EstadoVentaHistorial, Presentacio
   PENDIENTE_PAGO: {
     etiqueta: 'Pendiente de pago',
     icono: Clock,
-    claseInsignia: 'text-amber-700',
+    claseInsignia: 'text-yellow-700',
   },
   // Rojo y no gris: el gris se lee como algo neutral y una venta anulada no lo es
   ANULADA: {

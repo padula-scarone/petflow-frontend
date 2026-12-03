@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
@@ -55,13 +54,9 @@ export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorPro
               </p>
               <p className="flex items-center justify-between gap-interno text-cuerpo text-texto-suave">
                 {fiado.estadoResultante === 'COMPLETADA' ? (
-                  <Badge variant="outline" className="text-green-700">
-                    Completado
-                  </Badge>
+                  <span className="font-medium text-green-700">Completado</span>
                 ) : (
-                  <Badge variant="outline" className="text-amber-700">
-                    Sigue pendiente
-                  </Badge>
+                  <span className="font-medium text-yellow-700">Sigue pendiente</span>
                 )}
                 {fiado.estadoResultante === 'PENDIENTE_PAGO' && (
                   <span className="tabular-nums">Falta {formatearMoneda(fiado.montoFaltanteResultante)}</span>

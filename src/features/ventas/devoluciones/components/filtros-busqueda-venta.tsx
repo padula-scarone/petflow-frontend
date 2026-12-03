@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { FilterX, SlidersHorizontal } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { PropiedadesBusquedaVenta } from '@/features/ventas/devoluciones/types/devolucion'
 import { contarFiltrosBusquedaVenta } from '@/features/ventas/devoluciones/utils/estados-iniciales-devolucion'
@@ -58,10 +57,10 @@ export function FiltrosBusquedaVenta({ propiedades }: FiltrosBusquedaVentaProps)
           <SlidersHorizontal />
           Más filtros
           {cantidadSinComprobante > 0 && (
-            <Badge className="size-6 justify-center rounded-full p-0 tabular-nums">
-              <span className="sr-only">Activos: </span>
-              {cantidadSinComprobante}
-            </Badge>
+            <span className="tabular-nums">
+              (<span className="sr-only">Activos: </span>
+              {cantidadSinComprobante})
+            </span>
           )}
         </Button>
       </div>

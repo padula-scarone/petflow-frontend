@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { FilterX, SlidersHorizontal } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -51,10 +50,10 @@ export function HojaFiltros({
           {/* sr-only por debajo de sm: el icono solo no se anuncia */}
           <span className="max-sm:sr-only">Filtros</span>
           {cantidadFiltrosActivos > 0 && (
-            <Badge className="size-6 justify-center rounded-full p-0 tabular-nums">
-              <span className="sr-only">Activos: </span>
-              {cantidadFiltrosActivos}
-            </Badge>
+            <span className="tabular-nums">
+              (<span className="sr-only">Activos: </span>
+              {cantidadFiltrosActivos})
+            </span>
           )}
         </Button>
       </SheetTrigger>
