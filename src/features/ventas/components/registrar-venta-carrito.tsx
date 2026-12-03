@@ -59,8 +59,14 @@ export function RegistrarVentaCarrito({
           {/* --- FOOTER COBRO --- */}
           {/* En mobile queda pegado al borde inferior del area con scroll; -bottom-contorno y los margenes negativos
               compensan el padding del contenedor. Desde xl es una tarjeta bajo el canal: el subtotal y el boton a todo
-              el ancho */}
-          <footer className="sticky -bottom-contorno z-10 order-3 mt-auto -mx-contorno -mb-contorno flex items-center justify-between gap-interno border-t bg-fondo-tarjeta p-contorno xl:static xl:mx-0 xl:mb-0 xl:mt-0 xl:flex-col xl:items-stretch xl:gap-bloque xl:rounded-extragrande xl:border">
+              el ancho. Con el carrito vacio la barra pegada abajo no se muestra, porque no hay nada que cobrar y quita
+              alto; aparece al agregar el primer producto. La tarjeta de xl si se mantiene: ahi no le quita lugar a nada */}
+          <footer
+            className={cn(
+              'sticky -bottom-contorno z-10 order-3 mt-auto -mx-contorno -mb-contorno flex items-center justify-between gap-interno border-t bg-fondo-tarjeta p-contorno xl:static xl:mx-0 xl:mb-0 xl:mt-0 xl:flex-col xl:items-stretch xl:gap-bloque xl:rounded-extragrande xl:border',
+              carritoVacio && 'max-xl:hidden',
+            )}
+          >
             <p className="flex flex-col xl:flex-row xl:items-baseline xl:justify-between xl:gap-2">
               <span className="text-cuerpo text-texto-suave">Subtotal:</span>
               <span className="text-cifra-secundaria font-bold tabular-nums">{formatearMoneda(subtotal)}</span>
