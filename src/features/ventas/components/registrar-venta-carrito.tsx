@@ -1,4 +1,4 @@
-import { HandCoins, ShoppingCart } from 'lucide-react'
+import { ArrowRight, ShoppingCart } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formatearMoneda } from '@/lib/formatear-moneda'
@@ -83,7 +83,7 @@ export function RegistrarVentaCarrito({
               onClick={onContinuarACobro}
             >
               COBRAR
-              <HandCoins className="size-5 lg:size-6" />
+              <ArrowRight aria-hidden="true" className="size-5 lg:size-6" />
             </Button>
           </footer>
         </div>

@@ -93,6 +93,7 @@ export function PanelResumenPagoConDeuda({
       {/* --- ACCIONES (ESCRITORIO) --- */}
       <div className="hidden flex-col gap-interno border-t pt-bloque xl:flex">
         <BotonConfirmarCobro
+          avanzaDePaso
           formaPago={deuda ? 'fiado' : 'unico'}
           etiqueta={deuda ? undefined : 'REGISTRAR VENTA'}
           habilitado={puedeConfirmar && !enviando}

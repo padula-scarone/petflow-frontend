@@ -195,6 +195,7 @@ export function RegistrarVentaCobroConDeuda({
             )}
           </div>
           <BotonConfirmarCobro
+            avanzaDePaso
             formaPago={deuda ? 'fiado' : 'unico'}
             etiqueta={deuda ? undefined : 'REGISTRAR VENTA'}
             habilitado={puedeConfirmar && !enviando}
