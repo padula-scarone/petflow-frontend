@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
@@ -15,7 +15,7 @@ interface CampoCantidadProps {
   /** Mensaje de error del campo; se asocia con aria-describedby. */
   error?: string
   /** Ayuda debajo del campo, por ejemplo el maximo disponible. */
-  ayuda?: string
+  ayuda?: ReactNode
   onCambiar: (cantidad: number | null) => void
 }
 

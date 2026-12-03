@@ -100,7 +100,7 @@ export function TarjetaArticuloCarrito({
             <p className="text-cuerpo text-texto-suave">{articulo.categoria}</p>
             {/* El stock es un dato del producto, no de la cuenta: va con el producto y siempre a la vista, asi se sabe
                 cuanto se puede agregar antes de que salte el aviso */}
-            <p className="text-cuerpo text-texto-suave tabular-nums">
+            <p className="text-cuerpo tabular-nums">
               Stock: {formatearCantidad(articulo.stockDisponible, articulo.formato)}
             </p>
             {/* Solo con la tarjeta ancha: ahi el bloque del nombre es ancho. En mobile el aviso va en su propia fila, abajo */}

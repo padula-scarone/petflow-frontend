@@ -46,7 +46,10 @@ input::-ms-clear {
   --color-texto-principal: var(--color-slate-900);
   --color-texto-tarjeta: var(--color-slate-900);
   --color-texto-desplegable: var(--color-slate-900);
-  --color-texto-suave: var(--color-slate-500);
+  /* Gris solo para lo que se puede saltear: etiquetas, categorias, unidades y ayudas. Lo que se lee para decidir va en
+     texto principal. texto-ayuda es el de dentro de un campo vacio: mas claro, para que no parezca escrito */
+  --color-texto-suave: var(--color-slate-600);
+  --color-texto-ayuda: var(--color-slate-500);
   --color-texto-sobre-secundario: var(--color-slate-900);
   /* slate-900 sobre el morado: el blanco no alcanza contraste AA */
   --color-texto-sobre-primario: var(--color-slate-900);
@@ -236,14 +239,6 @@ input::-ms-clear {
   .secciones-planas:last-child > [data-slot='card'] {
     border-bottom-width: 1px;
   }
-}
-
-/* Sobre lo elegido (fondo-seleccion) el texto secundario va un paso mas oscuro, para que se siga leyendo */
-.bg-fondo-seleccion,
-[data-slot='toggle-group-item'][data-state='on'],
-label:has(:checked, [data-state='checked']),
-[aria-selected='true'] {
-  --color-texto-suave: var(--color-slate-600);
 }
 
 @utility toque-ampliado {

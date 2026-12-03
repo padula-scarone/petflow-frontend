@@ -92,7 +92,11 @@ export function FormularioArticuloEntregado({
             admiteDecimales={articulo.formatoVenta === 'GRANEL'}
             unidad={articulo.formatoVenta === 'GRANEL' ? 'kg' : 'u'}
             error={erroresCampo.cantidadEntregada}
-            ayuda={`Stock disponible: ${articulo.stockDisponible} ${articulo.formatoVenta === 'GRANEL' ? 'kg' : 'u'}`}
+            ayuda={
+              <span className="text-texto-principal">
+                {`Stock disponible: ${articulo.stockDisponible} ${articulo.formatoVenta === 'GRANEL' ? 'kg' : 'u'}`}
+              </span>
+            }
             onCambiar={acciones.onCambiarCantidadEntregada}
           />
         </div>

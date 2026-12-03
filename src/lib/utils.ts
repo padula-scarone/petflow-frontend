@@ -17,6 +17,7 @@ const combinarClasesTailwind = extendTailwindMerge({
         'texto-tarjeta',
         'texto-desplegable',
         'texto-suave',
+        'texto-ayuda',
         'texto-sobre-secundario',
         'texto-sobre-primario',
         'primario',

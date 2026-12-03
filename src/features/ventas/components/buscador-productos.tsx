@@ -277,7 +277,7 @@ export function BuscadorProductos<Identificador extends string | number>({
                     <span className="font-medium">
                       {formatearMoneda(resultado.precioUnitario)}
                     </span>
-                    <span className={resultadoSinStock ? 'font-medium text-peligro' : 'text-texto-suave'}>
+                    <span className={resultadoSinStock ? 'font-medium text-peligro' : 'text-texto-principal'}>
                       {/* Con el formato conocido el stock lleva su unidad ("89 u", "73,445 kg"), igual que en el carrito */}
                       {resultadoSinStock
                         ? 'Sin stock'
