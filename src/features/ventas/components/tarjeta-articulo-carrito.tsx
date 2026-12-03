@@ -23,7 +23,7 @@ function AvisoSuperaStock({ className }: { className: string }) {
     <p
       role="alert"
       className={cn(
-        'flex w-fit items-center gap-2 rounded-mediano bg-amber-50 px-3 py-2 text-cuerpo font-medium text-amber-800',
+        'flex w-fit items-center gap-2 rounded-mediano bg-fondo-suave px-3 py-2 text-cuerpo font-medium text-texto-suave',
         className,
       )}
     >

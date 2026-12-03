@@ -1,4 +1,4 @@
-import { Check, TriangleAlert } from 'lucide-react'
+import { TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { formatearMoneda } from '@/lib/formatear-moneda'
@@ -11,7 +11,7 @@ interface EstadoCoberturaProps {
   className?: string
 }
 
-/** Muestra siempre uno de tres estados: falta cubrir, cubierto o excedido. */
+/** Muestra solo lo que hay que mirar: lo que falta cubrir (en gris) o el excedente. Cubierto, no muestra nada. */
 export function EstadoCobertura({
   faltaCubrir,
   excedente,
@@ -47,7 +47,7 @@ export function EstadoCobertura({
       <p
         role="status"
         className={cn(
-          'flex items-center justify-between gap-interno text-cuerpo font-medium text-amber-700 tabular-nums',
+          'flex items-center justify-between gap-interno text-cuerpo font-medium text-texto-suave tabular-nums',
           className,
         )}
       >
@@ -57,13 +57,5 @@ export function EstadoCobertura({
     )
   }
 
-  return (
-    <p
-      role="status"
-      className={cn('flex items-center gap-1 text-cuerpo font-medium text-green-700', className)}
-    >
-      <Check aria-hidden="true" className="size-4 shrink-0" />
-      Total cubierto
-    </p>
-  )
+  return null
 }

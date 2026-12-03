@@ -1,4 +1,4 @@
-import { Check, NotebookPen, TriangleAlert } from 'lucide-react'
+import { NotebookPen, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { formatearMoneda } from '@/lib/formatear-moneda'
@@ -14,8 +14,8 @@ interface EstadoSaldoPagoProps {
 }
 
 /**
- * Siempre muestra uno de tres estados: queda debiendo, total cubierto o excedido. Evoluciona el "Falta cubrir" del
- * pago mixto: ya no es un error, porque lo que no se paga ahora puede quedar como deuda.
+ * Muestra solo lo que hay que mirar: lo que queda debiendo o el excedente. Con el total cubierto no muestra nada. Lo
+ * que no se paga ahora no es un error, porque puede quedar como deuda: va en gris.
  */
 export function EstadoSaldoPago({
   queDebe,
@@ -45,7 +45,7 @@ export function EstadoSaldoPago({
       <p
         role="status"
         className={cn(
-          'flex items-center justify-between gap-interno text-cuerpo font-medium text-amber-700 tabular-nums',
+          'flex items-center justify-between gap-interno text-cuerpo font-medium text-texto-suave tabular-nums',
           className,
         )}
       >
@@ -58,10 +58,5 @@ export function EstadoSaldoPago({
     )
   }
 
-  return (
-    <p role="status" className={cn('flex items-center gap-1 text-cuerpo font-medium text-green-700', className)}>
-      <Check aria-hidden="true" className="size-4 shrink-0" />
-      Total cubierto
-    </p>
-  )
+  return null
 }

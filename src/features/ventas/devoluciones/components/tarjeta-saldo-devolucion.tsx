@@ -1,4 +1,4 @@
-import { CircleCheck, TriangleAlert } from 'lucide-react'
+import { TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import { MENSAJE_PRECIO_IGUAL_O_MAYOR } from '@/features/ventas/devoluciones/config/reglas-devoluciones'
@@ -49,10 +49,7 @@ export function TarjetaSaldoDevolucion({ resumen }: TarjetaSaldoDevolucionProps)
         <p className="text-cuerpo text-texto-suave">El cliente abona la diferencia con un medio de pago.</p>
       )}
       {situacion === 'SIN_DIFERENCIA' && (
-        <p className="flex items-center gap-1.5 text-cuerpo text-texto-suave">
-          <CircleCheck aria-hidden="true" className="size-4 text-green-700" />
-          Mismo valor: no hay nada para cobrar.
-        </p>
+        <p className="text-cuerpo text-texto-suave">Mismo valor: no hay nada para cobrar.</p>
       )}
       {situacion === 'NEGATIVO' && (
         <Alert variant="destructive">

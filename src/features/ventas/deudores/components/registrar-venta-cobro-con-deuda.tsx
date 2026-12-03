@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, NotebookPen } from 'lucide-react'
+import { NotebookPen } from 'lucide-react'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { BotonCancelarVenta } from '@/features/ventas/components/boton-cancelar-venta'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
@@ -145,8 +145,8 @@ export function RegistrarVentaCobroConDeuda({
       {/* --- FOOTER CONFIRMAR (MOBILE) --- */}
       {/* Mismo patron que la Seccion 1: pegado al borde inferior del area con scroll */}
       <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-1.5 border-t bg-fondo-tarjeta px-contorno py-2 xl:hidden">
-        {/* Solo el excedente tiene su propia linea, porque trae el boton de ajustar. El total cubierto es un tilde junto
-            a "Cobrás ahora" y lo que queda debiendo, una linea chica debajo: asi el pie casi no crece */}
+        {/* Solo el excedente tiene su propia linea, porque trae el boton de ajustar. Lo que queda debiendo es una linea
+            chica bajo el monto, asi el pie casi no crece. Con el total cubierto no se muestra nada */}
         {resumen.excedente > 0 && (
           <EstadoSaldoPago
             queDebe={resumen.queDebe}
@@ -156,7 +156,7 @@ export function RegistrarVentaCobroConDeuda({
           />
         )}
         {motivoNoConfirmable && !puedeConfirmar && (
-          <p role="status" className="text-auxiliar text-amber-700 tabular-nums">
+          <p role="status" className="text-auxiliar text-texto-suave tabular-nums">
             {motivoNoConfirmable}
           </p>
         )}
@@ -172,22 +172,14 @@ export function RegistrarVentaCobroConDeuda({
           {/* Fila 1: "Cobrás ahora" y el monto. Fila 2, solo con deuda: lo que queda debiendo, a todo el ancho para que
               no se parta en dos renglones junto al monto */}
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-bloque">
-            <span className="flex items-center gap-1 text-cuerpo text-texto-suave">
-              Cobrás ahora
-              {resumen.queDebe === 0 && resumen.excedente === 0 && (
-                <>
-                  <Check aria-hidden="true" className="size-4 text-green-700" />
-                  <span className="sr-only">(total cubierto)</span>
-                </>
-              )}
-            </span>
+            <span className="text-cuerpo text-texto-suave">Cobrás ahora</span>
             <span className="text-campo font-bold tabular-nums sm:text-cifra-secundaria">
               {formatearMoneda(resumen.cobradoAhora)}
             </span>
             {resumen.queDebe > 0 && resumen.excedente === 0 && (
               <span
                 role="status"
-                className="col-span-2 flex items-center gap-1 text-auxiliar font-medium text-amber-700 tabular-nums"
+                className="col-span-2 flex items-center gap-1 text-auxiliar font-medium text-texto-suave tabular-nums"
               >
                 <NotebookPen aria-hidden="true" className="size-3.5 shrink-0" />
                 Queda debiendo {formatearMoneda(resumen.queDebe)}
