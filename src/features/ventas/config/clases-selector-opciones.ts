@@ -3,7 +3,7 @@
 // fila, con el titulo arriba: nunca comparte fila con otro control.
 
 /** Contenedor: ocupa todo el ancho de la tarjeta. */
-export const CLASE_GRUPO_SELECTOR = 'w-full rounded-grande border border-borde-campo bg-fondo-tarjeta'
+export const CLASE_GRUPO_SELECTOR = 'w-full rounded-full border border-borde-campo bg-fondo-tarjeta'
 
 /** Cada opcion: reparten el ancho en partes iguales y llevan el mismo padding en todos los tamanos. */
 export const CLASE_OPCION_SELECTOR = 'flex-1 px-4'

@@ -77,7 +77,7 @@ export function CampoCantidad({
           autoComplete="off"
           aria-invalid={error ? true : undefined}
           aria-describedby={hayMensaje ? idMensaje : undefined}
-          className="bg-fondo-tarjeta pr-10 tabular-nums"
+          className="bg-fondo-tarjeta pr-11 tabular-nums"
           value={texto}
           onChange={(evento) => {
             const textoLimpio = limpiarTexto(evento.target.value, admiteDecimales)
@@ -89,7 +89,7 @@ export function CampoCantidad({
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-cuerpo text-texto-suave"
+          className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-cuerpo text-texto-suave"
         >
           {unidad}
         </span>

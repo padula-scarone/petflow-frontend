@@ -57,7 +57,7 @@ export function GrillaMediosPago({
               value={String(medio.idMedioPago)}
               // Icono al costado: la tarjeta queda baja y pueden sumarse medios sin alargar tanto el cobro
               // whitespace-normal: el boton base no corta lineas y un nombre largo ("Transferencia (demo)") se salia de la tarjeta
-              className="h-auto min-h-14 w-full justify-start gap-1.5 rounded-grande border border-borde-campo bg-fondo-tarjeta px-1.5 py-1.5 text-left whitespace-normal sm:px-contorno"
+              className="h-auto min-h-14 w-full justify-start gap-1.5 rounded-alto border border-borde-campo bg-fondo-tarjeta px-1.5 py-1.5 text-left whitespace-normal sm:px-contorno"
             >
               <Icono className="size-4 shrink-0 sm:size-5" />
               <span className="flex min-w-0 flex-col">

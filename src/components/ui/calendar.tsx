@@ -25,9 +25,9 @@ function Calendar({
         [UI.CaptionLabel]: "text-cuerpo font-bold capitalize",
         [UI.Nav]: "absolute inset-x-0 top-0 z-10 flex h-control items-center justify-between",
         [UI.PreviousMonthButton]:
-          "flex size-control items-center justify-center rounded-mediano outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50",
+          "flex size-control items-center justify-center rounded-full outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50",
         [UI.NextMonthButton]:
-          "flex size-control items-center justify-center rounded-mediano outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50",
+          "flex size-control items-center justify-center rounded-full outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50",
         [UI.Chevron]: "size-4 fill-current",
         [UI.MonthGrid]: "w-full border-collapse",
         [UI.Weekdays]: "flex",
@@ -35,7 +35,7 @@ function Calendar({
         [UI.Week]: "flex",
         [UI.Day]: "size-control p-0 text-center text-cuerpo",
         [UI.DayButton]:
-          "size-control rounded-mediano tabular-nums outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50",
+          "size-control rounded-full tabular-nums outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50",
         [SelectionState.range_start]: "rounded-l-mediano bg-primario",
         [SelectionState.range_middle]: "bg-fondo-seleccion",
         [SelectionState.range_end]: "rounded-r-mediano bg-primario",

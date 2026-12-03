@@ -53,7 +53,7 @@ function DialogContent({
           data-slot="dialog-close-icon"
           aria-label="Cerrar"
           // Fondo casi opaco: si el contenido scrollea por debajo, no se mezcla con la X
-          className="absolute top-interno right-interno flex size-control items-center justify-center rounded-mediano bg-fondo-tarjeta/90 text-texto-suave outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50"
+          className="absolute top-interno right-interno flex size-control items-center justify-center rounded-full bg-fondo-tarjeta/90 text-texto-suave outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50"
         >
           <XIcon aria-hidden="true" className="size-5" />
         </DialogPrimitive.Close>

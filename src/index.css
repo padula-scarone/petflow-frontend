@@ -69,6 +69,9 @@ input::-ms-clear {
   --radius-mediano: 0.375rem;
   --radius-grande: 0.5rem;
   --radius-extragrande: 0.75rem;
+  /* Lo que se toca o se escribe y puede ocupar mas de un renglon: en uno se ve como capsula (rounded-full) y en dos
+     no se deforma. Lo de un solo renglon usa rounded-full; lo que agrupa, grande o extragrande */
+  --radius-alto: 1.5rem;
 
   /* Sombras. Solo hay tres y significan una cosa: algo flota sobre la pagina. Todo lo que esta apoyado en ella
      (tarjetas, campos, selectores, toggles y botones, incluida la accion principal) va plano y se distingue por

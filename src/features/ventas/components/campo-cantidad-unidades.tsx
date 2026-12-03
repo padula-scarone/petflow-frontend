@@ -46,7 +46,7 @@ export function CampoCantidadUnidades({
   }
 
   return (
-    <div className={cn('flex items-center rounded-grande border border-borde-campo', className)}>
+    <div className={cn('flex items-center rounded-full border border-borde-campo', className)}>
       <Button
         type="button"
         variant="ghost"

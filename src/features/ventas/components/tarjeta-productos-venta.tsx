@@ -38,7 +38,7 @@ export function TarjetaProductosVenta({ articulos, subtotal, deshabilitado, onEd
             type="button"
             aria-expanded={abierta}
             aria-controls="lista-productos-cobro"
-            className="flex w-full items-center justify-between gap-interno rounded-grande text-left font-bold focus-visible:ring-[3px] focus-visible:ring-foco/50 focus-visible:outline-none"
+            className="flex w-full items-center justify-between gap-interno rounded-full text-left font-bold focus-visible:ring-[3px] focus-visible:ring-foco/50 focus-visible:outline-none"
             onClick={() => setAbiertaPorUsuario(!abierta)}
           >
             {/* Cerrada, el subtotal va debajo del titulo: al lado no entra en 320 px junto con el boton Editar */}
