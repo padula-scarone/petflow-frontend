@@ -38,6 +38,8 @@ interface DatoCuentaProps {
   etiqueta: string
   /** Lugar del dato en la tarjeta: ancho, alineacion y margenes. */
   className?: string
+  /** Estilo de la etiqueta: por ejemplo, dejarla solo para el lector de pantalla. */
+  claseEtiqueta?: string
   /** Estilo del renglon del valor: alto y alineacion. */
   claseValor?: string
   children: ReactNode
@@ -47,10 +49,10 @@ interface DatoCuentaProps {
  * Un dato de la cuenta (precio o subtotal): la etiqueta arriba y el valor pegado debajo. Nunca van separados a los
  * extremos: con mas ancho, etiqueta y valor seguirian lejos y se leerian como cosas distintas.
  */
-function DatoCuenta({ etiqueta, className, claseValor, children }: DatoCuentaProps) {
+function DatoCuenta({ etiqueta, className, claseEtiqueta, claseValor, children }: DatoCuentaProps) {
   return (
     <div className={cn('flex flex-col', className)}>
-      <span className="text-auxiliar whitespace-nowrap text-texto-suave">{etiqueta}</span>
+      <span className={cn('text-auxiliar whitespace-nowrap text-texto-suave', claseEtiqueta)}>{etiqueta}</span>
       <div className={cn('flex items-center', claseValor)}>{children}</div>
     </div>
   )
@@ -80,31 +82,36 @@ export function TarjetaArticuloCarrito({
 
   return (
     // Se adapta al ancho de la propia tarjeta (el <li> que la contiene es el contenedor), no al de la ventana: la
-    // columna de productos mide unos 800 px incluso en una pantalla grande. Angosta se apila en dos bloques, separados
-    // por bloque: el producto arriba y la cuenta (precio, cantidad y subtotal) debajo. Desde 56 rem de tarjeta todo
-    // va en una sola fila
+    // columna de productos mide unos 800 px incluso en una pantalla grande. Angosta (celular) va compacta y sin lineas
+    // adentro: el producto con su precio y stock arriba, y debajo el subtotal a la izquierda y la cantidad a la derecha,
+    // al alcance del pulgar de quien sostiene el celular con la derecha. Desde 32 rem
+    // de tarjeta la cuenta muestra precio, cantidad y subtotal con sus etiquetas; desde 56 rem todo va en una sola fila
     <Card className="flex flex-col gap-bloque p-contorno @4xl:flex-row @4xl:items-center">
       {/* --- PRODUCTO: IMAGEN, DATOS, ELIMINAR Y AVISO DE STOCK --- */}
       <div className="flex flex-col gap-interno @4xl:contents">
         <div className="flex items-start gap-interno @4xl:contents">
-          {/* 80 px: el alto de cuatro renglones de texto (nombre en dos, categoria y stock), asi la foto y los datos
-              terminan a la misma altura */}
-          <ImagenProducto urlImagen={articulo.urlImagen} className="size-20 @4xl:size-26" />
+          <ImagenProducto urlImagen={articulo.urlImagen} className="size-16 @lg:size-20 @4xl:size-26" />
 
-          <div className="min-w-0 flex-1">
-            {/* Nada se corta con puntos suspensivos: lo que no entra en un renglon pasa al siguiente. La presentacion
-                va con el nombre y no con la categoria: son datos distintos */}
+          {/* El aire entre el nombre y sus datos evita que se lean como un solo parrafo */}
+          <div className="flex min-w-0 flex-1 flex-col gap-interno">
+            {/* Nada se corta con puntos suspensivos: lo que no entra en un renglon pasa al siguiente */}
             <p className="font-bold tabular-nums">
               <NombreProducto nombre={articulo.nombreProducto} formato={articulo.formato} />
             </p>
-            <p className="text-cuerpo text-texto-suave">{articulo.categoria}</p>
-            {/* El stock es un dato del producto, no de la cuenta: va con el producto y siempre a la vista, asi se sabe
-                cuanto se puede agregar antes de que salte el aviso */}
-            <p className="text-cuerpo tabular-nums">
-              Stock: {formatearCantidad(articulo.stockDisponible, articulo.formato)}
+            {/* El precio va con el producto en la tarjeta angosta (desde 32 rem tiene su columna). El stock esta siempre a la
+                vista, asi se sabe cuanto se puede agregar antes de que salte el aviso. La etiqueta va en gris y el dato en
+                negro: se distinguen sin necesidad de leer todo */}
+            <p className="flex flex-wrap gap-x-bloque gap-y-1 text-cuerpo tabular-nums">
+              <span className="whitespace-nowrap @lg:hidden">
+                {formatearMoneda(articulo.precioUnitario)}{' '}
+                <span className="text-texto-suave">{esGranel ? '/kg' : 'c/u'}</span>
+              </span>
+              <span className="whitespace-nowrap">
+                <span className="text-texto-suave">Stock:</span> {formatearCantidad(articulo.stockDisponible, articulo.formato)}
+              </span>
             </p>
-            {/* Solo con la tarjeta ancha: ahi el bloque del nombre es ancho. En mobile el aviso va en su propia fila, abajo */}
-            {excedeStock && <AvisoSuperaStock className="mt-2 hidden @4xl:flex" />}
+            {/* Solo con la tarjeta ancha: ahi el bloque del nombre es ancho. En la angosta el aviso va en su propia fila */}
+            {excedeStock && <AvisoSuperaStock className="hidden @4xl:flex" />}
           </div>
 
           {/* En una esquina, lejos de los botones de la cantidad: un toque de mas no borra el articulo. Con la tarjeta ancha pasa
@@ -121,28 +128,26 @@ export function TarjetaArticuloCarrito({
           </Button>
         </div>
 
-        {/* --- AVISO DE STOCK (MOBILE Y TABLET) --- */}
+        {/* --- AVISO DE STOCK (TARJETA ANGOSTA) --- */}
         {/* En una fila propia entra en un renglon; dentro del bloque del nombre se partia en dos */}
         {excedeStock && <AvisoSuperaStock className="self-start @4xl:hidden" />}
       </div>
 
       {/* --- CUENTA: PRECIO, CANTIDAD Y SUBTOTAL --- */}
-      {/* Se leen como una cuenta: precio, cantidad y el resultado. En mobile el precio y la cantidad comparten fila
-          (si no entran, la cantidad baja a su propia fila a todo el ancho) y el subtotal cierra debajo. Desde sm
-          los tres van en una fila. Con la tarjeta ancha siguen siendo un solo bloque, centrado en la tarjeta, para que sus
-          etiquetas queden a la misma altura aunque el campo de cantidad sea mas alto (el "1 kg" del granel) */}
-      <div className="flex flex-wrap items-start gap-x-bloque gap-y-interno @4xl:flex-nowrap">
-        {/* Con la tarjeta ancha el precio es una columna de cifras: va a la derecha, con su etiqueta */}
+      {/* Angosta: el subtotal a la izquierda y la cantidad a la derecha, sin etiquetas (quedan para el lector de
+          pantalla); si no entran, la cantidad baja de renglon. Desde 32 rem se suma la columna del precio y cada
+          dato lleva su etiqueta */}
+      <div className="flex flex-wrap items-start gap-x-interno gap-y-interno @lg:gap-x-bloque @4xl:flex-nowrap">
         <DatoCuenta
           etiqueta={esGranel ? 'Precio por kg' : 'Precio unidad'}
-          className="@4xl:min-w-28 @4xl:items-end"
-          claseValor="h-control @4xl:justify-end"
+          className="hidden @lg:flex @4xl:min-w-28 @4xl:items-end"
+          claseValor="h-control justify-end"
         >
           <span className="tabular-nums">{formatearMoneda(articulo.precioUnitario)}</span>
         </DatoCuenta>
 
-        <div className="flex min-w-36 flex-1 flex-col gap-1 sm:flex-none">
-          <span aria-hidden="true" className="text-auxiliar text-texto-suave">
+        <div className={cn('ml-auto flex flex-none flex-col gap-1 sm:w-auto @lg:ml-0 @4xl:min-w-36', esGranel ? 'w-38' : 'w-36')}>
+          <span aria-hidden="true" className="hidden text-auxiliar text-texto-suave @lg:block">
             Cantidad
           </span>
           {esGranel ? (
@@ -164,12 +169,11 @@ export function TarjetaArticuloCarrito({
           )}
         </div>
 
-        {/* El resultado de la cuenta. En mobile cierra la tarjeta, separado por una linea, como el total de un
-            ticket; desde sm queda a la derecha de la fila */}
         <DatoCuenta
           etiqueta="Subtotal producto"
-          className="min-w-20 basis-full items-end border-t pt-interno sm:ml-auto sm:basis-auto sm:border-t-0 sm:pt-0 @4xl:ml-0 @4xl:min-w-28"
-          claseValor="justify-end sm:h-control"
+          claseEtiqueta="sr-only @lg:not-sr-only"
+          className="order-first min-w-20 items-start @lg:order-none @lg:ml-auto @lg:items-end @4xl:ml-0 @4xl:min-w-28"
+          claseValor="h-control justify-end"
         >
           <span className="text-cifra-secundaria font-bold tabular-nums">{formatearMoneda(articulo.montoTotal)}</span>
         </DatoCuenta>

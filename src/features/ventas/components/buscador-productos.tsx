@@ -19,8 +19,6 @@ export interface ResultadoBuscadorProducto<Identificador extends string | number
   nombreProducto: string
   /** URL de la miniatura del producto; conviene que sea una version chica, no la original. */
   urlImagen?: string
-  /** Si viene, se muestra bajo el nombre. */
-  categoria?: string
   /** Si viene, se muestra bajo el nombre como "Unidad" o "Granel". */
   formato?: 'unidad' | 'granel'
   precioUnitario: number
@@ -268,9 +266,6 @@ export function BuscadorProductos<Identificador extends string | number>({
                       <span className="font-medium tabular-nums">
                         <NombreProducto nombre={resultado.nombreProducto} formato={resultado.formato} />
                       </span>
-                      {resultado.categoria && (
-                        <span className="text-auxiliar text-texto-suave">{resultado.categoria}</span>
-                      )}
                     </span>
                   </span>
                   <span className="flex shrink-0 flex-col items-end text-auxiliar tabular-nums sm:flex-row sm:gap-interno">
