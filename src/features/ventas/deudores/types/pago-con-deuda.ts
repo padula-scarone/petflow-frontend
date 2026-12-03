@@ -78,8 +78,8 @@ export interface EstadoPagoConDeuda {
    * (medio, deudor, fecha) no tiene texto: bloquea el boton y nada mas.
    */
   motivoNoConfirmable?: string
-  /** "Falta elegir ...": lo que el vendedor todavia no eligio; undefined si no falta nada. */
-  faltaElegir?: string
+  /** Lo proximo que el vendedor tiene que elegir ("Elegí ..."); undefined si no falta nada. */
+  siguientePaso?: string
   /** Por que el monto del pago unico no es valido, ej. "Ingresa un monto mayor a cero". */
   errorMontoAhora?: string
 }

@@ -51,7 +51,7 @@ import {
   convertirPesosACentavos,
 } from '@/features/ventas/utils/calcular-centavos'
 import { construirDatosEnvioSolicitud } from '@/features/ventas/utils/construir-datos-envio-solicitud'
-import { describirPendientes } from '@/features/ventas/deudores/utils/describir-pendientes'
+import { describirSiguientePaso } from '@/features/ventas/deudores/utils/describir-siguiente-paso'
 import { construirResumenConfirmacionVenta } from '@/features/ventas/utils/construir-resumen-confirmacion-venta'
 import { FILTROS_HISTORIAL_VACIOS } from '@/features/ventas/utils/contar-filtros-activos'
 
@@ -230,7 +230,8 @@ export function usePagoConDeuda({
   const contadoConfirmable = estadoCobro.puedeConfirmar && estadoCobro.formaPago !== 'fiado'
   const hayCanalYEntrega = canalVenta !== null && tipoEntrega !== null
   const puedeConfirmar = confirmable && hayCanalYEntrega && (hayDeuda || contadoConfirmable)
-  const faltaElegir = describirPendientes({
+  const siguientePaso = describirSiguientePaso({
+    formaPago: !fiarTodo && formaPago === null,
     medioPago: !hayMedioElegido,
     deudor: mostrarDeuda && deuda.deudorElegido === null,
     fechaEstimada: mostrarDeuda && deuda.fechaEstimada === null,
@@ -279,7 +280,7 @@ export function usePagoConDeuda({
       : null,
     puedeConfirmar,
     motivoNoConfirmable: motivoPago,
-    faltaElegir,
+    siguientePaso,
     errorMontoAhora,
   }
 

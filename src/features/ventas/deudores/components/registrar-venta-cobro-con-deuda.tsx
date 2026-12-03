@@ -54,7 +54,7 @@ export function RegistrarVentaCobroConDeuda({
 }: RegistrarVentaCobroConDeudaProps) {
   const { estadoPago, estadoConfirmacion } = propiedadesPago
   const { estadoCobro, estadoEnvio } = propiedadesCobro
-  const { resumen, deuda, puedeConfirmar, motivoNoConfirmable, faltaElegir, formaPago } = estadoPago
+  const { resumen, deuda, puedeConfirmar, motivoNoConfirmable, siguientePaso, formaPago } = estadoPago
   // Solo estado de presentacion: si el dialogo de nuevo deudor esta abierto
   const [dialogoDeudorAbierto, setDialogoDeudorAbierto] = useState(false)
 
@@ -162,10 +162,10 @@ export function RegistrarVentaCobroConDeuda({
             {motivoNoConfirmable}
           </p>
         )}
-        {/* Sin un error que mostrar, el boton apagado dice que falta */}
-        {!motivoNoConfirmable && faltaElegir && (
+        {/* Sin un error que mostrar, el boton apagado dice que elegir ahora, de a un paso */}
+        {!motivoNoConfirmable && siguientePaso && (
           <p role="status" className="text-auxiliar text-texto-suave">
-            {faltaElegir}
+            {siguientePaso}
           </p>
         )}
         {/* En 320 px el monto y "REGISTRAR VENTA" no entran lado a lado: el monto va en su fila y el boton, a todo el

@@ -33,7 +33,7 @@ export function PanelResumenPagoConDeuda({
   onCancelarVenta,
   onAjustarMontosAutomaticamente,
 }: PanelResumenPagoConDeudaProps) {
-  const { resumen, puedeConfirmar, motivoNoConfirmable, faltaElegir, deuda, formaPago } = estadoPago
+  const { resumen, puedeConfirmar, motivoNoConfirmable, siguientePaso, deuda, formaPago } = estadoPago
   // Sin descuentos ni recargos el desglose solo repetiria el total del pie
   const sinDescuentosNiRecargos = resumen.montoDescuentoManual === 0 && resumen.ajusteMediosPago === 0
   const enviando = estadoEnvio.fase === 'enviando' || registrandoConDeuda
@@ -106,9 +106,9 @@ export function PanelResumenPagoConDeuda({
             {motivoNoConfirmable}
           </p>
         )}
-        {!motivoNoConfirmable && faltaElegir && (
+        {!motivoNoConfirmable && siguientePaso && (
           <p role="status" className="text-center text-cuerpo text-texto-suave">
-            {faltaElegir}
+            {siguientePaso}
           </p>
         )}
         <BotonCancelarVenta etiqueta="Cancelar" onCancelarVenta={onCancelarVenta} deshabilitado={enviando} />
