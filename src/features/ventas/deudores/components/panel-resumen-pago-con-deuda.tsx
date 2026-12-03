@@ -77,7 +77,7 @@ export function PanelResumenPagoConDeuda({
       {/* --- LO QUE SE COBRA AHORA --- */}
       {/* Solo desde xl: en celular esto y lo que queda debiendo estan en el pie fijo, que siempre se ve */}
       <p className="hidden items-baseline justify-between gap-interno border-t pt-bloque xl:flex">
-        <span className="text-cuerpo text-texto-suave">Cobrás ahora</span>
+        <span className="text-cuerpo text-texto-suave">{formaPago === null && !estadoPago.fiarTodo ? 'Total' : 'Cobrás ahora'}</span>
         <span className="text-cifra-principal font-bold tabular-nums">{formatearMoneda(resumen.cobradoAhora)}</span>
       </p>
 

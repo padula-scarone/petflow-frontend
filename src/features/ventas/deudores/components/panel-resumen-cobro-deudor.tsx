@@ -67,7 +67,7 @@ export function PanelResumenCobroDeudor({
       <div className="hidden flex-col gap-interno border-t pt-bloque xl:flex">
         {puedeReintentar && (
           <BotonConfirmarCobro
-            formaPago={formaPago}
+            formaPago={formaPago ?? 'unico'}
             habilitado={puedeConfirmar && !enviando}
             enviando={enviando}
             onConfirmarCobro={onConfirmarCobro}

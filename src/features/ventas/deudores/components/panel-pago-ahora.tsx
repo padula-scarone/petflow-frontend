@@ -68,8 +68,8 @@ export function PanelPagoAhora({
             type="single"
             aria-label="Forma de pago"
             className={cn(CLASE_GRUPO_SELECTOR, 'sm:col-span-2 sm:row-start-2')}
-            value={formaPago}
-            // Radix emite '' al des-seleccionar; la forma de pago siempre debe tener valor
+            value={formaPago ?? ''}
+            // Arranca sin elegir; una vez elegida, solo se cambia por la otra (Radix emite '' al des-seleccionar)
             onValueChange={(valor) => {
               if (valor) onCambiarFormaPago(valor as FormaPagoAhora)
             }}

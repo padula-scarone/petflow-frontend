@@ -76,7 +76,8 @@ export interface ResumenCobro {
 
 /** Estado del cobro en curso. */
 export interface EstadoCobro {
-  formaPago: FormaPago
+  /** null hasta que el vendedor la elige. */
+  formaPago: FormaPago | null
   mediosDisponibles: MedioPago[]
   /** Pago unico. */
   idMedioSeleccionado: number | null

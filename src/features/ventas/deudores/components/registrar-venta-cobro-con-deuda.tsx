@@ -172,7 +172,7 @@ export function RegistrarVentaCobroConDeuda({
           {/* Fila 1: "Cobrás ahora" y el monto. Fila 2, solo con deuda: lo que queda debiendo, a todo el ancho para que
               no se parta en dos renglones junto al monto */}
           <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-bloque">
-            <span className="text-cuerpo text-texto-suave">Cobrás ahora</span>
+            <span className="text-cuerpo text-texto-suave">{formaPago === null && !estadoPago.fiarTodo ? 'Total' : 'Cobrás ahora'}</span>
             <span className="text-campo font-bold tabular-nums sm:text-cifra-secundaria">
               {formatearMoneda(resumen.cobradoAhora)}
             </span>

@@ -128,7 +128,8 @@ export function usePagoConDeuda({
   const avisoPagoDescartadoRef = useRef<string | null>(null)
 
   // --- CALCULOS ---
-  const formaPago: FormaPagoAhora = estadoCobro.formaPago === 'mixto' ? 'mixto' : 'unico'
+  const formaPago: FormaPagoAhora | null =
+    estadoCobro.formaPago === null ? null : estadoCobro.formaPago === 'mixto' ? 'mixto' : 'unico'
   const importeVentaCentavos =
     convertirPesosACentavos(estadoCobro.resumen.subtotalProductos) -
     convertirPesosACentavos(estadoCobro.resumen.montoDescuentoManual)
@@ -145,6 +146,8 @@ export function usePagoConDeuda({
 
   const pagadoAhoraBaseCentavos = (() => {
     if (fiarTodo) return 0
+    // Sin forma de pago todavia no se decidio dejar nada a deber: se muestra el total, sin deuda
+    if (formaPago === null) return importeVentaCentavos
     if (formaPago === 'unico') return convertirPesosACentavos(montoAhoraUnico ?? 0)
     return estadoCobro.lineasPagoMixto.reduce(
       (acumulado, linea) => acumulado + convertirPesosACentavos(linea.montoACubrir ?? 0),

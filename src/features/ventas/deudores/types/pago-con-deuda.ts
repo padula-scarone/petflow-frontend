@@ -47,7 +47,8 @@ export interface EstadoDeuda {
 
 /** Estado del paso de pago con deuda. */
 export interface EstadoPagoConDeuda {
-  formaPago: FormaPagoAhora
+  /** null hasta que el vendedor elige Unico o Mixto. */
+  formaPago: FormaPagoAhora | null
   /** Intencion explicita de no pagar nada ahora. */
   fiarTodo: boolean
   mediosDisponibles: MedioPago[]

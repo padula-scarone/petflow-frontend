@@ -8,7 +8,8 @@ import { formatearMoneda } from '@/lib/formatear-moneda'
 
 /** Todo lo que decide si el pago se puede confirmar. */
 interface EntradaEvaluacionPago {
-  formaPago: FormaPagoAhora
+  /** null: todavia no se eligio Unico ni Mixto. */
+  formaPago: FormaPagoAhora | null
   fiarTodo: boolean
   estadoMediosPago: EstadoCargaRecurso
   resumen: ResumenPagoConDeuda
@@ -71,6 +72,8 @@ export function evaluarPagoConDeuda(entrada: EntradaEvaluacionPago): EvaluacionP
   if (resumen.importeVenta <= 0) {
     return bloquearCon('El descuento deja el total en cero: no hay nada para cobrar')
   }
+
+  if (!fiarTodo && entrada.formaPago === null) return FALTA_ELEGIR
 
   if (!fiarTodo && entrada.formaPago === 'unico') {
     if (!entrada.hayMedioUnicoElegido) return FALTA_ELEGIR
