@@ -64,7 +64,7 @@ export function BuscadorDeudor({
         <div className="relative flex-1">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-texto-suave"
+            className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-texto-suave"
           />
           <Input
             id={idCampo}
@@ -72,7 +72,7 @@ export function BuscadorDeudor({
             type="text"
             autoComplete="off"
             placeholder="Ej.: Marta o 20111222"
-            className="bg-fondo-tarjeta pl-10"
+            className="rounded-full bg-fondo-tarjeta pl-11"
             value={textoBusqueda}
             {...navegacion.propiedadesCampo}
             onChange={(evento) => {

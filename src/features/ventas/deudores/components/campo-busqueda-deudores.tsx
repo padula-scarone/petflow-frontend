@@ -14,7 +14,7 @@ export function CampoBusquedaDeudores({ idCampo, busqueda, onCambiarBusqueda }: 
     <div className="relative min-w-0">
       <Search
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-texto-suave"
+        className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-texto-suave"
       />
       <Input
         id={idCampo}
@@ -23,7 +23,7 @@ export function CampoBusquedaDeudores({ idCampo, busqueda, onCambiarBusqueda }: 
         aria-label="Buscar deudor por nombre o DNI"
         // Corto a proposito: en mobile comparte la fila con el boton de filtros
         placeholder="Nombre o DNI"
-        className="bg-fondo-tarjeta pl-10"
+        className="rounded-full bg-fondo-tarjeta pl-11"
         value={busqueda}
         onChange={(evento) => onCambiarBusqueda(evento.target.value)}
         onKeyDown={(evento) => {

@@ -72,7 +72,7 @@ export function HojaFiltrosHistorial({ propiedades }: HojaFiltrosHistorialProps)
             type="text"
             autoComplete="off"
             placeholder="Buscar por nombre"
-            className="bg-fondo-tarjeta"
+            className="rounded-full bg-fondo-tarjeta px-4"
             value={filtros.textoCliente}
             onChange={(evento) => onCambiarFiltros({ textoCliente: evento.target.value })}
           />

@@ -72,7 +72,7 @@ export function BarraFiltrosHistorial({ propiedades }: BarraFiltrosHistorialProp
           autoComplete="off"
           placeholder="Buscar deudor"
           aria-label="Deudor"
-          className="bg-fondo-tarjeta"
+          className="rounded-full bg-fondo-tarjeta px-4"
           value={filtros.textoCliente}
           onChange={(evento) => onCambiarFiltros({ textoCliente: evento.target.value })}
         />

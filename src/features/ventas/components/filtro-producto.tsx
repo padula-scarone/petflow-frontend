@@ -43,7 +43,7 @@ export function FiltroProducto({
 
       {/* --- PRODUCTO ELEGIDO --- */}
       {productoSeleccionado ? (
-        <div className="flex h-control items-center justify-between gap-1 rounded-mediano border border-borde-campo bg-fondo-seleccion pl-3">
+        <div className="flex h-control items-center justify-between gap-1 rounded-full border border-borde-campo bg-fondo-seleccion pl-4">
           <span id={idCampo} className="truncate text-cuerpo font-medium">
             <span className="sr-only">Producto: </span>
             <NombreProducto nombre={productoSeleccionado.nombreProducto} formato={productoSeleccionado.formato} />
@@ -53,7 +53,7 @@ export function FiltroProducto({
             variant="ghost"
             size="icon"
             aria-label="Quitar el filtro por producto"
-            className="size-control shrink-0"
+            className="size-control shrink-0 rounded-full"
             onClick={() => onSeleccionarProducto(null)}
           >
             <X />
@@ -63,7 +63,7 @@ export function FiltroProducto({
         <div className="relative">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-texto-suave"
+            className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-texto-suave"
           />
           <Input
             id={idCampo}
@@ -72,7 +72,7 @@ export function FiltroProducto({
             // Corto en la barra (en mobile comparte la fila con el boton de filtros); con etiqueta, el texto completo
             placeholder={variante === 'barra' ? 'Producto' : 'Buscar producto'}
             aria-label={variante === 'barra' ? 'Producto' : undefined}
-            className="bg-fondo-tarjeta pl-10"
+            className="rounded-full bg-fondo-tarjeta pl-11"
             value={textoBusqueda}
             {...navegacion.propiedadesCampo}
             onChange={(evento) => {
