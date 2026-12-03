@@ -60,9 +60,9 @@ export function TarjetaProductosVenta({ articulos, subtotal, deshabilitado, onEd
         {/* Es la forma de volver al carrito desde el cobro: por eso lleva el texto tambien en celular */}
         <Button
           type="button"
-          variant="ghost"
+          variant="outline"
           aria-label="Editar productos"
-          className="shrink-0 text-texto-suave"
+          className="shrink-0 bg-fondo-tarjeta"
           disabled={deshabilitado}
           onClick={onEditar}
         >
