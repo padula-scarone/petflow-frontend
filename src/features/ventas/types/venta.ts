@@ -58,7 +58,8 @@ export interface ProductoCatalogo extends ResultadoBusqueda {
  * personales: nunca van en un log ni en un mensaje.
  */
 export interface PropiedadesEntrega {
-  tipoEntrega: TipoEntrega
+  /** null hasta que el vendedor la elige. */
+  tipoEntrega: TipoEntrega | null
   /** Direccion tal como la escribe el vendedor (sin recortar). Solo se usa con Envio: al pasar a Retiro se vacia. */
   direccionEnvio: string
   /** Quien recibe el envio, tal como lo escribe el vendedor (sin recortar). Opcional; se vacia con Retiro. */
@@ -81,9 +82,15 @@ export interface ErroresDatosEnvio {
   destinatarioEnvio?: string
 }
 
+/** Canal de la venta tal como se elige en el cobro. */
+export interface PropiedadesCanal {
+  /** null hasta que el vendedor lo elige. */
+  canalVenta: CanalVenta | null
+  onCambiarCanal: (canalVenta: CanalVenta) => void
+}
+
 /** Estado de la venta en curso; la vista solo lo renderiza. */
 export interface EstadoVentaEnCurso {
-  canalVenta: CanalVenta
   articulos: ArticuloCarrito[]
   subtotal: number
   /** true si algun articulo supera su stock disponible: mientras sea asi no se puede cobrar. */
@@ -102,7 +109,6 @@ export interface RegistrarVentaCarritoProps {
   onReintentarCatalogo: () => void
   onBuscarProducto: (textoBusqueda: string) => void
   onAgregarProducto: (idProducto: string) => void
-  onCambiarCanal: (canalVenta: CanalVenta) => void
   onAumentarCantidad: (idProducto: string) => void
   onDisminuirCantidad: (idProducto: string) => void
   /** Peso de un producto a granel, en gramos enteros y de al menos el minimo. */

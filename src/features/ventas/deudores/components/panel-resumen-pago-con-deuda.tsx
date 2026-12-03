@@ -15,7 +15,7 @@ interface PanelResumenPagoConDeudaProps {
   /** Estado del envio de una venta de contado (la que va al back real). */
   estadoEnvio: EstadoEnvioVenta
   /** Para que el resumen diga como se entrega, aunque la seccion Entrega quede fuera de la vista. */
-  tipoEntrega: TipoEntrega
+  tipoEntrega: TipoEntrega | null
   /** Verdadero mientras se registra una venta con deuda. */
   registrandoConDeuda: boolean
   onConfirmarPago: () => void
@@ -33,7 +33,7 @@ export function PanelResumenPagoConDeuda({
   onCancelarVenta,
   onAjustarMontosAutomaticamente,
 }: PanelResumenPagoConDeudaProps) {
-  const { resumen, puedeConfirmar, motivoNoConfirmable, deuda, formaPago } = estadoPago
+  const { resumen, puedeConfirmar, motivoNoConfirmable, faltaElegir, deuda, formaPago } = estadoPago
   const enviando = estadoEnvio.fase === 'enviando' || registrandoConDeuda
 
   return (
@@ -63,10 +63,12 @@ export function PanelResumenPagoConDeuda({
             {formatearMonedaConSigno(resumen.ajusteMediosPago)}
           </dd>
         </div>
-        <div className="flex justify-between gap-interno">
-          <dt className="text-texto-suave">Entrega</dt>
-          <dd className="shrink-0 font-medium">{tipoEntrega === 'envio' ? 'Envío' : 'Retiro'}</dd>
-        </div>
+        {tipoEntrega !== null && (
+          <div className="flex justify-between gap-interno">
+            <dt className="text-texto-suave">Entrega</dt>
+            <dd className="shrink-0 font-medium">{tipoEntrega === 'envio' ? 'Envío' : 'Retiro'}</dd>
+          </div>
+        )}
       </dl>
 
       {/* --- LO QUE SE COBRA AHORA --- */}
@@ -98,6 +100,11 @@ export function PanelResumenPagoConDeuda({
         {!puedeConfirmar && motivoNoConfirmable && (
           <p role="status" className="text-center text-cuerpo text-amber-700 tabular-nums">
             {motivoNoConfirmable}
+          </p>
+        )}
+        {!motivoNoConfirmable && faltaElegir && (
+          <p role="status" className="text-center text-cuerpo text-texto-suave">
+            {faltaElegir}
           </p>
         )}
         <BotonCancelarVenta etiqueta="Cancelar" onCancelarVenta={onCancelarVenta} deshabilitado={enviando} />

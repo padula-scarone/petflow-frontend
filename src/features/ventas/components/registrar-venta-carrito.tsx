@@ -6,7 +6,6 @@ import { cn } from '@/lib/utils'
 import { BuscadorProductos } from '@/features/ventas/components/buscador-productos'
 import { EstadoVacioLista } from '@/features/ventas/components/estado-vacio-lista'
 import { CLASE_TOP_BAJO_ETAPAS, IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
-import { SelectorCanalVenta } from '@/features/ventas/components/selector-canal-venta'
 import { TarjetaArticuloCarrito } from '@/features/ventas/components/tarjeta-articulo-carrito'
 import type { RegistrarVentaCarritoProps } from '@/features/ventas/types/venta'
 
@@ -18,7 +17,6 @@ export function RegistrarVentaCarrito({
   onReintentarCatalogo,
   onBuscarProducto,
   onAgregarProducto,
-  onCambiarCanal,
   onAumentarCantidad,
   onDisminuirCantidad,
   onCambiarPesoGranel,
@@ -26,13 +24,13 @@ export function RegistrarVentaCarrito({
   onEliminarArticulo,
   onContinuarACobro,
 }: RegistrarVentaCarritoProps) {
-  const { canalVenta, articulos, subtotal, algunArticuloSuperaStock } = estadoVenta
+  const { articulos, subtotal, algunArticuloSuperaStock } = estadoVenta
   const carritoVacio = articulos.length === 0
 
   return (
-    // En celular y tablet: una columna (etapas, canal, productos y el cobro pegado abajo; el orden lo da `order`).
-    // Desde xl, igual que el cobro: las etapas arriba y debajo una grilla con los productos a la izquierda y, a la
-    // derecha, el canal y el cobro juntos
+    // En celular y tablet: una columna (etapas, productos y el cobro pegado abajo; el orden lo da `order`).
+    // Desde xl, igual que el cobro: las etapas arriba y debajo una grilla con los productos a la izquierda y el cobro a
+    // la derecha
     <section className="flex min-h-full flex-col gap-bloque">
       {/* --- ETAPAS (FIJAS ARRIBA) --- */}
       {/* Hija directa de la seccion: dentro de la grilla solo quedaria fija mientras se viera su propia fila */}
@@ -41,21 +39,15 @@ export function RegistrarVentaCarrito({
       {/* --- GRILLA (DESDE XL) --- */}
       {/* Hasta lg no es una caja (contents): sus hijos lo son de la seccion */}
       <div className="contents xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start xl:gap-bloque">
-        {/* --- COLUMNA DERECHA: CANAL Y COBRO --- */}
-        {/* Hasta lg tampoco es una caja: el canal, los productos y el pie siguen siendo hijos de la columna de la
-            seccion, en el orden de `order`. Desde xl es una sola columna fija, debajo de las etapas: no se mueve al
-            bajar por la lista */}
+        {/* --- COLUMNA DERECHA: COBRO --- */}
+        {/* Hasta lg tampoco es una caja: los productos y el pie siguen siendo hijos de la columna de la seccion, en el
+            orden de `order`. Desde xl es una columna fija, debajo de las etapas: no se mueve al bajar por la lista */}
         <div
           className={cn(
             'contents xl:sticky xl:col-start-2 xl:row-start-1 xl:flex xl:flex-col xl:gap-bloque',
             CLASE_TOP_BAJO_ETAPAS,
           )}
         >
-          {/* --- CANAL --- */}
-          <div className="order-1">
-            <SelectorCanalVenta canalVenta={canalVenta} onCambiarCanal={onCambiarCanal} />
-          </div>
-
           {/* --- FOOTER COBRO --- */}
           {/* En mobile queda pegado al borde inferior del area con scroll; -bottom-contorno y los margenes negativos
               compensan el padding del contenedor. Desde xl es una tarjeta bajo el canal: el subtotal y el boton a todo

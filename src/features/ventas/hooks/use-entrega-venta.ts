@@ -6,11 +6,11 @@ import { sinErroresDatosEnvio, validarDatosEnvio } from '@/features/ventas/utils
  * Entrega de la venta en curso: Retiro o Envio y, con Envio, la direccion y el destinatario. Se define en el cobro,
  * al final de la charla con el cliente. Vive en el contexto de Registrar Venta, asi sobrevive a la navegacion entre
  * pantallas. Los datos del envio son personales: nunca se escriben en un log ni en un mensaje.
- * @param tipoEntregaInicial Con que modalidad arranca la venta.
+ * Arranca sin modalidad: la elige el vendedor, asi un envio no se registra como retiro por pasarlo por alto.
  */
-export function useEntregaVenta(tipoEntregaInicial: TipoEntrega) {
+export function useEntregaVenta() {
   // --- ESTADOS ---
-  const [tipoEntrega, setTipoEntrega] = useState<TipoEntrega>(tipoEntregaInicial)
+  const [tipoEntrega, setTipoEntrega] = useState<TipoEntrega | null>(null)
   const [direccionEnvio, setDireccionEnvio] = useState('')
   const [destinatarioEnvio, setDestinatarioEnvio] = useState('')
   // Hasta el primer intento de confirmar no se marca "obligatorio" en un campo que el vendedor todavia no toco

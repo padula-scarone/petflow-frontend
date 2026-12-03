@@ -77,6 +77,8 @@ export interface EstadoPagoConDeuda {
    * (medio, deudor, fecha) no tiene texto: bloquea el boton y nada mas.
    */
   motivoNoConfirmable?: string
+  /** "Falta elegir ...": lo que el vendedor todavia no eligio; undefined si no falta nada. */
+  faltaElegir?: string
   /** Por que el monto del pago unico no es valido, ej. "Ingresa un monto mayor a cero". */
   errorMontoAhora?: string
 }
@@ -108,7 +110,8 @@ export interface PropiedadesPagoConDeuda {
   estadoPago: EstadoPagoConDeuda
   estadoConfirmacion: EstadoConfirmacionConDeuda
   /** Todo lo que se revisa en la confirmacion antes de registrar. */
-  resumenConfirmacion: ResumenConfirmacionVenta
+  /** null mientras falte el canal o la entrega. */
+  resumenConfirmacion: ResumenConfirmacionVenta | null
   // --- Forma y medios de pago ---
   onCambiarFormaPago: (formaPago: FormaPagoAhora) => void
   onSeleccionarMedioPago: (idMedioPago: number) => void

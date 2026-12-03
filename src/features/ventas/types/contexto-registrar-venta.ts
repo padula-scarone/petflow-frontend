@@ -3,6 +3,7 @@ import type { EstadoComprobanteVenta } from '@/features/ventas/types/comprobante
 import type { RegistroVenta } from '@/features/ventas/types/registro-venta'
 import type {
   ErroresDatosEnvio,
+  PropiedadesCanal,
   PropiedadesEntrega,
   RegistrarVentaCarritoProps,
 } from '@/features/ventas/types/venta'
@@ -14,6 +15,8 @@ export type PropiedadesCarrito = Omit<RegistrarVentaCarritoProps, 'onContinuarAC
 export interface ContextoRegistrarVenta {
   propiedadesCarrito: PropiedadesCarrito
   propiedadesCobro: PropiedadesCobroRegistrarVenta
+  /** Canal de la venta (Mostrador o Digital): se elige en el cobro. */
+  propiedadesCanal: PropiedadesCanal
   /** Entrega de la venta (Retiro o Envio y sus datos): se elige en el cobro. */
   propiedadesEntrega: PropiedadesEntrega
   /** null hasta que el back confirma el alta; desde entonces la venta existe y no se puede volver a confirmar. */

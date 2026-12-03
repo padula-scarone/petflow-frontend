@@ -51,14 +51,17 @@ import {
   convertirPesosACentavos,
 } from '@/features/ventas/utils/calcular-centavos'
 import { construirDatosEnvioSolicitud } from '@/features/ventas/utils/construir-datos-envio-solicitud'
+import { describirPendientes } from '@/features/ventas/deudores/utils/describir-pendientes'
 import { construirResumenConfirmacionVenta } from '@/features/ventas/utils/construir-resumen-confirmacion-venta'
 import { FILTROS_HISTORIAL_VACIOS } from '@/features/ventas/utils/contar-filtros-activos'
 
 /** Lo que necesita el pago con deuda de la venta en curso. */
 interface OpcionesPagoConDeuda {
   articulos: ArticuloCarrito[]
-  canalVenta: CanalVenta
-  tipoEntrega: TipoEntrega
+  /** null hasta que el vendedor lo elige; sin el no se puede confirmar. */
+  canalVenta: CanalVenta | null
+  /** null hasta que el vendedor la elige; sin ella no se puede confirmar. */
+  tipoEntrega: TipoEntrega | null
   /** Tal como los escribio el vendedor en el carrito; aca se recortan y se descartan con Retiro. Datos personales. */
   direccionEnvio: string
   destinatarioEnvio: string
@@ -222,7 +225,15 @@ export function usePagoConDeuda({
   })
   // Sin deuda es una venta de contado: ademas se exige lo que exige el cobro real (envio posible, forma de pago valida)
   const contadoConfirmable = estadoCobro.puedeConfirmar && estadoCobro.formaPago !== 'fiado'
-  const puedeConfirmar = confirmable && (hayDeuda || contadoConfirmable)
+  const hayCanalYEntrega = canalVenta !== null && tipoEntrega !== null
+  const puedeConfirmar = confirmable && hayCanalYEntrega && (hayDeuda || contadoConfirmable)
+  const faltaElegir = describirPendientes({
+    medioPago: !hayMedioElegido,
+    deudor: mostrarDeuda && deuda.deudorElegido === null,
+    fechaEstimada: mostrarDeuda && deuda.fechaEstimada === null,
+    canal: canalVenta === null,
+    entrega: tipoEntrega === null,
+  })
 
   /**
    * Lo que muestra la confirmacion. Una venta con deuda lleva su propio estado. Una de contado lo toma del envio, que ya
@@ -265,6 +276,7 @@ export function usePagoConDeuda({
       : null,
     puedeConfirmar,
     motivoNoConfirmable: motivoPago,
+    faltaElegir,
     errorMontoAhora,
   }
 
@@ -316,6 +328,7 @@ export function usePagoConDeuda({
    * Ante un resultado incierto mira el Historial antes de decidir: nunca reenvia a ciegas.
    */
   const registrarFiado = async (deudor: Deudor, fechaEstimada: FechaEstimadaPago): Promise<number | null> => {
+    if (canalVenta === null || tipoEntrega === null) return null
     setEstadoConfirmacion({ fase: 'enviando', paso: 'venta' })
     const descuento = estadoCobro.descuentoManual
     const solicitud: SolicitudVenta = {
@@ -502,15 +515,19 @@ export function usePagoConDeuda({
     void confirmarVentaConDeuda()
   }
 
-  const resumenConfirmacion = construirResumenConfirmacionVenta({
-    articulos,
-    canalVenta,
-    tipoEntrega,
-    direccionEnvio,
-    destinatarioEnvio,
-    descuentoManual: estadoCobro.descuentoManual,
-    estadoPago,
-  })
+  // Sin canal o sin entrega no hay venta completa que resumir, y tampoco se puede abrir la confirmacion
+  const resumenConfirmacion =
+    canalVenta === null || tipoEntrega === null
+      ? null
+      : construirResumenConfirmacionVenta({
+          articulos,
+          canalVenta,
+          tipoEntrega,
+          direccionEnvio,
+          destinatarioEnvio,
+          descuentoManual: estadoCobro.descuentoManual,
+          estadoPago,
+        })
 
   const propiedadesPago: PropiedadesPagoConDeuda = {
     estadoPago,

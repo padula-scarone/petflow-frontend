@@ -7,6 +7,7 @@ import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirma
 import { EstadoMediosPago } from '@/features/ventas/components/estado-medios-pago'
 import { IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
 import { SeccionEntrega } from '@/features/ventas/components/seccion-entrega'
+import { SelectorCanalVenta } from '@/features/ventas/components/selector-canal-venta'
 import { TarjetaDescuentoManual } from '@/features/ventas/components/tarjeta-descuento-manual'
 import { TarjetaProductosVenta } from '@/features/ventas/components/tarjeta-productos-venta'
 import { BloqueDeuda } from '@/features/ventas/deudores/components/bloque-deuda'
@@ -18,13 +19,15 @@ import { PanelResumenPagoConDeuda } from '@/features/ventas/deudores/components/
 import { DATOS_DEUDOR_VACIOS } from '@/features/ventas/deudores/hooks/use-formulario-deudor'
 import type { PropiedadesPagoConDeuda } from '@/features/ventas/deudores/types/pago-con-deuda'
 import type { PropiedadesCobroRegistrarVenta } from '@/features/ventas/types/cobro'
-import type { ArticuloCarrito, PropiedadesEntrega } from '@/features/ventas/types/venta'
+import type { ArticuloCarrito, PropiedadesCanal, PropiedadesEntrega } from '@/features/ventas/types/venta'
 
 /** Props del paso de pago de Registrar Venta con deuda. */
 interface RegistrarVentaCobroConDeudaProps {
   propiedadesPago: PropiedadesPagoConDeuda
   /** El cobro de siempre: de el salen el descuento manual, los medios y el envio de una venta de contado. */
   propiedadesCobro: PropiedadesCobroRegistrarVenta
+  /** Canal de la venta: se define aca y no al armar el carrito. */
+  propiedadesCanal: PropiedadesCanal
   /** Entrega de la venta: se define aca, al final, y no al armar el carrito. */
   propiedadesEntrega: PropiedadesEntrega
   /** Los productos de la venta, para mostrarlos de solo lectura mientras se cobra. */
@@ -43,6 +46,7 @@ interface RegistrarVentaCobroConDeudaProps {
 export function RegistrarVentaCobroConDeuda({
   propiedadesPago,
   propiedadesCobro,
+  propiedadesCanal,
   propiedadesEntrega,
   articulos,
   subtotal,
@@ -51,7 +55,7 @@ export function RegistrarVentaCobroConDeuda({
 }: RegistrarVentaCobroConDeudaProps) {
   const { estadoPago, estadoConfirmacion } = propiedadesPago
   const { estadoCobro, estadoEnvio } = propiedadesCobro
-  const { resumen, deuda, puedeConfirmar, motivoNoConfirmable, formaPago } = estadoPago
+  const { resumen, deuda, puedeConfirmar, motivoNoConfirmable, faltaElegir, formaPago } = estadoPago
   // Solo estado de presentacion: si el dialogo de nuevo deudor esta abierto
   const [dialogoDeudorAbierto, setDialogoDeudorAbierto] = useState(false)
 
@@ -80,7 +84,7 @@ export function RegistrarVentaCobroConDeuda({
       </header>
 
       <div className="grid gap-bloque xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
-        {/* --- PRODUCTOS, DESCUENTO, PAGO, DEUDA Y ENTREGA --- */}
+        {/* --- PRODUCTOS, DESCUENTO, PAGO, DEUDA, CANAL Y ENTREGA --- */}
         {/* El descuento va antes que el pago: de el depende el total, y de ese total, el reparto entre medios y la deuda */}
         <div className="flex min-w-0 flex-col gap-bloque">
           <TarjetaProductosVenta
@@ -128,7 +132,9 @@ export function RegistrarVentaCobroConDeuda({
               onNuevoDeudor={() => setDialogoDeudorAbierto(true)}
             />
           )}
-          {/* --- ENTREGA: lo ultimo que se define con el cliente --- */}
+          {/* --- CANAL Y ENTREGA: sin nada elegido de antemano --- */}
+          <SelectorCanalVenta propiedades={propiedadesCanal} deshabilitado={enviando} />
+          {/* La entrega es lo ultimo que se define con el cliente */}
           <SeccionEntrega propiedades={propiedadesEntrega} deshabilitado={enviando} />
         </div>
 
@@ -166,6 +172,12 @@ export function RegistrarVentaCobroConDeuda({
         {motivoNoConfirmable && !puedeConfirmar && (
           <p role="status" className="text-auxiliar text-amber-700 tabular-nums">
             {motivoNoConfirmable}
+          </p>
+        )}
+        {/* Sin un error que mostrar, el boton apagado dice que falta */}
+        {!motivoNoConfirmable && faltaElegir && (
+          <p role="status" className="text-auxiliar text-texto-suave">
+            {faltaElegir}
           </p>
         )}
         {/* En 320 px el monto y "REGISTRAR VENTA" no entran lado a lado: el monto va en su fila y el boton, a todo el
@@ -219,7 +231,7 @@ export function RegistrarVentaCobroConDeuda({
           onCerrar={() => setDialogoDeudorAbierto(false)}
         />
       )}
-      {resumenAbierto && (
+      {resumenAbierto && propiedadesPago.resumenConfirmacion !== null && (
         <DialogoResumenVentaConDeuda
           estadoPago={estadoPago}
           estadoConfirmacion={estadoConfirmacion}

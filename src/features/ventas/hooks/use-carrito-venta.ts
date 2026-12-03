@@ -9,7 +9,6 @@ import {
 import type { PropiedadesCarrito } from '@/features/ventas/types/contexto-registrar-venta'
 import type {
   ArticuloCarrito,
-  CanalVenta,
   ProductoCatalogo,
 } from '@/features/ventas/types/venta'
 import {
@@ -57,13 +56,12 @@ export type PropiedadesCarritoBase = Omit<
 >
 
 /**
- * Carrito de la venta en curso: canal, entrega, buscador y articulos. Busca en el catalogo ya cargado,
+ * Carrito de la venta en curso: buscador y articulos. Busca en el catalogo ya cargado,
  * sin pedir nada al back. Los articulos toman precio y stock del catalogo vigente, asi que una recarga
  * del catalogo (por ejemplo tras un rechazo por stock) se refleja en el carrito.
  */
 export function useCarritoVenta(catalogo: ProductoCatalogo[]) {
   // --- ESTADOS ---
-  const [canalVenta, setCanalVenta] = useState<CanalVenta>('mostrador')
   const [textoBusqueda, setTextoBusqueda] = useState('')
   const [articulosAgregados, setArticulosAgregados] = useState<ArticuloCarrito[]>([])
 
@@ -162,7 +160,6 @@ export function useCarritoVenta(catalogo: ProductoCatalogo[]) {
 
   const propiedadesCarrito: PropiedadesCarritoBase = {
     estadoVenta: {
-      canalVenta,
       articulos,
       subtotal: convertirCentavosAPesos(subtotalCentavos),
       algunArticuloSuperaStock: articulos.some(superaStockDisponible),
@@ -171,7 +168,6 @@ export function useCarritoVenta(catalogo: ProductoCatalogo[]) {
     resultadosBusqueda,
     onBuscarProducto: setTextoBusqueda,
     onAgregarProducto: agregarProducto,
-    onCambiarCanal: setCanalVenta,
     onAumentarCantidad: (idProducto) => cambiarCantidad(idProducto, 1),
     onDisminuirCantidad: (idProducto) => cambiarCantidad(idProducto, -1),
     onCambiarPesoGranel: cambiarPesoGranel,
@@ -183,7 +179,6 @@ export function useCarritoVenta(catalogo: ProductoCatalogo[]) {
   }
 
   return {
-    canalVenta,
     articulos,
     subtotalCentavos,
     propiedadesCarrito,

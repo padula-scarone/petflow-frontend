@@ -37,7 +37,7 @@ export interface EvaluacionPagoConDeuda {
   confirmable: boolean
   /**
    * Error que se le muestra al vendedor; undefined si no hay ninguno. Lo que todavia falta elegir (medio, deudor,
-   * fecha) bloquea la confirmacion sin texto: el boton deshabilitado y el bloque a completar ya lo dicen.
+   * fecha) bloquea la confirmacion sin motivo: eso se dice aparte, con la lista de pendientes.
    */
   motivoNoConfirmable: string | undefined
   /** Error del campo "Cobrar ahora" del pago unico. */

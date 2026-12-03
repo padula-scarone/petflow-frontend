@@ -15,11 +15,11 @@ export const MENSAJE_DESTINATARIO_ENVIO_LARGO = `El destinatario admite hasta ${
  * Los mensajes son fijos: nunca repiten lo que escribio el vendedor (son datos personales).
  */
 export function validarDatosEnvio(
-  tipoEntrega: TipoEntrega,
+  tipoEntrega: TipoEntrega | null,
   direccionEnvio: string,
   destinatarioEnvio: string,
 ): ErroresDatosEnvio {
-  if (tipoEntrega === 'retiro') return {}
+  if (tipoEntrega !== 'envio') return {}
 
   const direccion = direccionEnvio.trim()
   const destinatario = destinatarioEnvio.trim()

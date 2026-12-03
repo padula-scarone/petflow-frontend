@@ -1,3 +1,4 @@
+import { useCanalVenta } from '@/features/ventas/hooks/use-canal-venta'
 import { useCarritoVenta } from '@/features/ventas/hooks/use-carrito-venta'
 import { useCatalogoProductos } from '@/features/ventas/hooks/use-catalogo-productos'
 import { useCobroVenta } from '@/features/ventas/hooks/use-cobro-venta'
@@ -31,8 +32,9 @@ export function useRegistrarVenta({ alIniciarNuevaVenta }: OpcionesRegistrarVent
 
   // --- VENTA EN CURSO ---
   const carrito = useCarritoVenta(catalogo.datos ?? SIN_PRODUCTOS)
-  // La entrega se define en el cobro; arranca en Retiro
-  const entrega = useEntregaVenta('retiro')
+  // El canal y la entrega se definen en el cobro; los dos arrancan sin elegir
+  const canal = useCanalVenta()
+  const entrega = useEntregaVenta()
   // Tras un rechazo por stock, producto o medio inexistente, lo que se ve puede estar desactualizado
   const envio = useEnvioVenta({
     articulos: carrito.articulos,
@@ -57,9 +59,10 @@ export function useRegistrarVenta({ alIniciarNuevaVenta }: OpcionesRegistrarVent
   // --- ACCIONES ---
   const confirmarCobro = async () => {
     if (!cobro.propiedadesCobro.estadoCobro.puedeConfirmar) return
+    if (canal.canalVenta === null || entrega.tipoEntrega === null) return
     await envio.enviarVenta(
       construirSolicitudVenta({
-        canalVenta: carrito.canalVenta,
+        canalVenta: canal.canalVenta,
         tipoEntrega: entrega.tipoEntrega,
         direccionEnvio: entrega.direccionEnvio,
         destinatarioEnvio: entrega.destinatarioEnvio,
@@ -76,6 +79,7 @@ export function useRegistrarVenta({ alIniciarNuevaVenta }: OpcionesRegistrarVent
       onReintentarCatalogo: catalogo.recargar,
     },
     propiedadesCobro: cobro.propiedadesCobro,
+    propiedadesCanal: canal.propiedadesCanal,
     propiedadesEntrega: entrega.propiedadesEntrega,
     registro,
     estadoComprobante: comprobante.estadoComprobante,
