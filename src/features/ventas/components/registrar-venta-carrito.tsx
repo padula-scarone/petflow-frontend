@@ -40,10 +40,11 @@ export function RegistrarVentaCarrito({
     // En celular y tablet: una columna (etapas, productos y el cobro pegado abajo; el orden lo da `order`).
     // Desde xl, igual que el cobro: las etapas arriba y debajo una grilla con los productos a la izquierda y el cobro a
     // la derecha
-    <section className="flex min-h-full flex-col gap-bloque">
+    <section className="pantalla-plana flex min-h-full flex-col gap-bloque">
       {/* --- ETAPAS (FIJAS ARRIBA DESDE LG) --- */}
       {/* Hija directa de la seccion: dentro de la grilla solo quedaria fija mientras se viera su propia fila */}
-      <IndicadorEtapasVenta etapaActual="carrito" />
+      {/* En celular y tablet va como el cobro: secciones planas separadas por lineas, con un margen de 12 px */}
+      <IndicadorEtapasVenta etapaActual="carrito" className="max-lg:px-3" />
 
       {/* --- GRILLA (DESDE XL) --- */}
       {/* Hasta lg no es una caja (contents): sus hijos lo son de la seccion */}
@@ -64,7 +65,7 @@ export function RegistrarVentaCarrito({
               alto; aparece al agregar el primer producto. La tarjeta de xl si se mantiene: ahi no le quita lugar a nada */}
           <footer
             className={cn(
-              'sticky -bottom-contorno z-10 order-3 mt-auto -mx-contorno -mb-contorno flex items-center justify-between gap-interno border-t bg-fondo-tarjeta p-contorno xl:static xl:mx-0 xl:mb-0 xl:mt-0 xl:flex-col xl:items-stretch xl:gap-bloque xl:rounded-extragrande xl:border',
+              'sticky -bottom-contorno z-10 order-3 mt-auto -mx-contorno -mb-contorno flex items-center justify-between gap-interno border-t bg-fondo-tarjeta p-contorno max-lg:px-3 xl:static xl:mx-0 xl:mb-0 xl:mt-0 xl:flex-col xl:items-stretch xl:gap-bloque xl:rounded-extragrande xl:border',
               carritoVacio && 'max-xl:hidden',
             )}
           >
@@ -95,7 +96,7 @@ export function RegistrarVentaCarrito({
               producto sin volver al inicio. Con la busqueda a pantalla completa pasa por encima de la cabecera */}
           <div
             className={cn(
-              '-mb-3 bg-fondo-pagina pb-3 transition-[top] duration-200 motion-reduce:transition-none has-[[data-busqueda-completa]]:z-50 max-xl:-mx-contorno max-xl:px-contorno',
+              '-mb-3 bg-fondo-pagina pb-3 transition-[top] duration-200 motion-reduce:transition-none has-[[data-busqueda-completa]]:z-50 max-xl:-mx-contorno max-xl:px-contorno max-lg:px-3',
               CLASE_BUSCADOR_FIJO,
             )}
           >
@@ -115,18 +116,20 @@ export function RegistrarVentaCarrito({
           {/* Vacio: el mismo estado vacio de las listas del sistema, en lugar del titulo y la lista. Sin boton: la
               salida es el buscador, que esta justo arriba */}
           {carritoVacio ? (
-            <EstadoVacioLista
-              icono={ShoppingCart}
-              titulo="Todavía no agregaste artículos"
-              descripcion="Buscá un producto por su nombre para empezar la venta."
-            />
+            <div className="secciones-planas">
+              <EstadoVacioLista
+                icono={ShoppingCart}
+                titulo="Todavía no agregaste artículos"
+                descripcion="Buscá un producto por su nombre para empezar la venta."
+              />
+            </div>
           ) : (
             <div className="flex flex-col gap-interno">
-              <h2 className="text-titulo-seccion font-bold">Artículos agregados ({articulos.length})</h2>
+              <h2 className="text-titulo-seccion font-bold max-lg:px-1">Artículos agregados ({articulos.length})</h2>
 
-              <ul className="flex flex-col gap-interno">
+              <ul className="flex flex-col gap-interno max-lg:gap-0">
                 {articulos.map((articulo) => (
-                  <li key={articulo.idProducto} data-articulo={articulo.idProducto} className="@container scroll-mt-40">
+                  <li key={articulo.idProducto} data-articulo={articulo.idProducto} className="secciones-planas @container scroll-mt-40">
                     <TarjetaArticuloCarrito
                       articulo={articulo}
                       onAumentarCantidad={onAumentarCantidad}

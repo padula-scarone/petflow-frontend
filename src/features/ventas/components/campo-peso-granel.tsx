@@ -48,7 +48,7 @@ export function CampoPesoGranel({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <div className="flex items-center rounded-full border border-borde-campo">
+      <div className="flex items-center rounded-full border border-borde-campo bg-fondo-tarjeta">
         <Button
           type="button"
           variant="ghost"

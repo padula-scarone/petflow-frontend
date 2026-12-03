@@ -225,7 +225,16 @@ input::-ms-clear {
       border-radius: 0;
       background-color: transparent;
       padding: 1.25rem 0.75rem;
+      /* Los rellenos suaves (imagen, icono) van un paso mas oscuros: del color de la pagina no se verian */
+      --color-fondo-suave: var(--color-slate-200);
     }
+  }
+}
+
+/* La ultima seccion de una lista tambien se cierra con linea abajo */
+@media (width < 64rem) {
+  .secciones-planas:last-child > [data-slot='card'] {
+    border-bottom-width: 1px;
   }
 }
 
