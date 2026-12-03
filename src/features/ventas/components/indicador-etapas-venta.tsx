@@ -12,12 +12,22 @@ const ETAPAS: { id: EtapaVenta; etiqueta: string }[] = [
 
 /**
  * Top de los paneles fijos de la columna derecha (desde xl), para que queden debajo de la franja de etapas y no se
- * metan por debajo de ella. La franja mide, desde el borde del area con scroll: un contorno de relleno arriba, 2rem de
- * contenido (barra de 8 px + 6 px de aire + 28 px de texto = 2.625rem) y un interno abajo. El top de un sticky se mide
+ * metan por debajo de ella. La franja mide, desde el borde del area con scroll: un contorno de relleno arriba, 2.625rem de
+ * contenido (barra de 8 px + 6 px de aire + 28 px de texto) y un interno abajo. El top de un sticky se mide
  * desde el borde interno (despues de un contorno), asi que alcanza con 2.625rem + un interno, mas otro interno de
  * separacion. Si cambia el alto de la barra o del texto, hay que actualizar esta cuenta.
  */
 export const CLASE_TOP_BAJO_ETAPAS = 'xl:top-[calc(2.625rem+var(--spacing-interno)*2)]'
+
+/** Alto del contenido de la franja de etapas en cada tamano (barra + aire + texto), para fijar algo debajo de ella. */
+export const CLASE_ALTO_ETAPAS = '[--alto-etapas:2rem] sm:[--alto-etapas:2.375rem] lg:[--alto-etapas:2.625rem]'
+
+/**
+ * Top de algo que queda fijo pegado debajo de la franja de etapas, tambien en celular, donde la franja baja y sube con
+ * la cabecera: es el mismo top de la franja mas su alto. Necesita CLASE_ALTO_ETAPAS en un contenedor.
+ */
+export const CLASE_TOP_PEGADO_A_ETAPAS =
+  'top-[calc(max(calc(var(--spacing-contorno)*-1),calc(var(--alto-cabecera,0px)-var(--spacing-contorno)*2))+var(--spacing-contorno)+var(--alto-etapas)+var(--spacing-interno))]'
 
 /** Props del indicador de etapas. */
 interface IndicadorEtapasVentaProps {

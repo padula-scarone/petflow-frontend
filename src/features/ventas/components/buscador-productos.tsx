@@ -1,11 +1,14 @@
-import { useId, useRef, useState } from 'react'
-import { Loader2, Search } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { ArrowLeft, Loader2, Search } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { EstadoErrorLista } from '@/features/ventas/components/estado-error-lista'
 import { ImagenProducto } from '@/features/ventas/components/imagen-producto'
 import { NombreProducto } from '@/features/ventas/components/nombre-producto'
+import { useAltoVisible } from '@/features/ventas/hooks/use-alto-visible'
+import { useBusquedaPantallaCompleta } from '@/features/ventas/hooks/use-busqueda-pantalla-completa'
 import { useNavegacionSugerencias } from '@/features/ventas/hooks/use-navegacion-sugerencias'
 import type { EstadoCargaRecurso } from '@/features/ventas/types/carga'
 import { formatearCantidad } from '@/features/ventas/utils/formatear-cantidad'
@@ -32,7 +35,7 @@ interface BuscadorProductosProps<Identificador extends string | number> {
   resultadosBusqueda: ResultadoBuscadorProducto<Identificador>[]
   onBuscarProducto: (textoBusqueda: string) => void
   onAgregarProducto: (idProducto: Identificador) => void
-  /** Por defecto "Buscar producto por nombre". */
+  /** Por defecto "Buscar producto": corto para que entre entero en celular. */
   placeholder?: string
   /** Por defecto "Buscar producto por nombre". */
   etiquetaAccesible?: string
@@ -56,6 +59,13 @@ interface BuscadorProductosProps<Identificador extends string | number> {
   estadoCatalogo?: EstadoCargaRecurso
   /** Reintenta la carga del catalogo (se usa con `estadoCatalogo` en error). */
   onReintentarCatalogo?: () => void
+  /**
+   * true: en celular y tablet, al tocar el campo el buscador ocupa toda la pantalla, con una flecha para volver. Al
+   * elegir un producto se cierra. En escritorio se comporta como siempre. Solo para el modo flotante.
+   */
+  pantallaCompletaEnCelular?: boolean
+  /** Con pantalla completa: se llama cuando ya se cerro tras elegir un producto, para llevar la vista hasta el. */
+  onCerradoTrasElegir?: (idProducto: Identificador) => void
 }
 
 export function BuscadorProductos<Identificador extends string | number>({
@@ -63,7 +73,7 @@ export function BuscadorProductos<Identificador extends string | number>({
   resultadosBusqueda,
   onBuscarProducto,
   onAgregarProducto,
-  placeholder = 'Buscar producto por nombre',
+  placeholder = 'Buscar producto',
   etiquetaAccesible = 'Buscar producto por nombre',
   modoResultados = 'flotante',
   bloquearSinStock = false,
@@ -71,6 +81,8 @@ export function BuscadorProductos<Identificador extends string | number>({
   tituloSugerencias,
   estadoCatalogo,
   onReintentarCatalogo,
+  pantallaCompletaEnCelular = false,
+  onCerradoTrasElegir,
 }: BuscadorProductosProps<Identificador>) {
   // Solo estado de presentacion: si el foco esta dentro del buscador (el campo o la lista)
   const [enfocado, setEnfocado] = useState(false)
@@ -83,6 +95,23 @@ export function BuscadorProductos<Identificador extends string | number>({
   const mostrarSugerencias =
     !desplegableVisible && enfocado && modoResultados === 'en-linea' && sugerencias.length > 0
   const resultadosVisibles = desplegableVisible ? resultadosBusqueda : sugerencias
+
+  // --- PANTALLA COMPLETA (CELULAR Y TABLET) ---
+  const { abierta, abrir, cerrar } = useBusquedaPantallaCompleta(pantallaCompletaEnCelular)
+  const altoVisible = useAltoVisible()
+  const estabaAbiertaRef = useRef(false)
+  const idElegidoRef = useRef<Identificador | null>(null)
+  // Se cierra por la flecha, por el "atras" del telefono o al elegir: en los tres casos queda como antes de abrirla
+  useEffect(() => {
+    const seCerro = estabaAbiertaRef.current && !abierta
+    estabaAbiertaRef.current = abierta
+    if (!seCerro) return
+    onBuscarProducto('')
+    campoReferencia.current?.blur()
+    const idElegido = idElegidoRef.current
+    idElegidoRef.current = null
+    if (idElegido !== null) onCerradoTrasElegir?.(idElegido)
+  }, [abierta, onBuscarProducto, onCerradoTrasElegir])
   // Con error no hay nada que listar: lo dice el aviso de debajo del campo, y "Sin resultados" seria enganoso
   const listaVisible = (desplegableVisible || mostrarSugerencias) && !errorCatalogo
 
@@ -94,6 +123,10 @@ export function BuscadorProductos<Identificador extends string | number>({
     onAgregarProducto(resultado.idProducto)
     // Elegido el producto, la lista se cierra; el campo se vuelve a abrir al enfocarlo
     campoReferencia.current?.blur()
+    if (abierta) {
+      idElegidoRef.current = resultado.idProducto
+      cerrar()
+    }
   }
   const navegacion = useNavegacionSugerencias({
     idLista,
@@ -105,7 +138,16 @@ export function BuscadorProductos<Identificador extends string | number>({
 
   return (
     <div
-      className="relative"
+      className={cn(
+        'relative',
+        // El campo es el mismo elemento antes y despues de abrirse: no pierde el foco y el teclado se abre con el toque
+        abierta &&
+          'max-lg:fixed max-lg:inset-x-0 max-lg:top-0 max-lg:z-50 max-lg:flex max-lg:h-[var(--alto-visible,100dvh)] max-lg:flex-col max-lg:bg-fondo-tarjeta',
+      )}
+      style={abierta && altoVisible !== null ? ({ '--alto-visible': `${altoVisible}px` } as CSSProperties) : undefined}
+      role={abierta ? 'dialog' : undefined}
+      aria-label={abierta ? etiquetaAccesible : undefined}
+      data-busqueda-completa={abierta ? '' : undefined}
       // Marca para el modal que lo contiene: con la lista abierta, Escape es del buscador y no cierra el modal
       data-buscador-abierto={listaVisible ? '' : undefined}
       onFocus={() => setEnfocado(true)}
@@ -116,6 +158,8 @@ export function BuscadorProductos<Identificador extends string | number>({
         if (textoBusqueda !== '') {
           evento.stopPropagation()
           onBuscarProducto('')
+        } else if (abierta) {
+          cerrar()
         } else if (mostrarSugerencias) {
           evento.stopPropagation()
           if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
@@ -129,37 +173,47 @@ export function BuscadorProductos<Identificador extends string | number>({
       }}
     >
       {/* --- CAMPO DE BUSQUEDA --- */}
-      <Search
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[1.375rem] left-3 size-5 -translate-y-1/2 text-texto-suave"
-      />
-      {/* Mientras llega el catalogo el campo sigue siendo usable: solo un spinner a la derecha avisa que carga */}
-      {cargandoCatalogo && (
-        <>
-          <Loader2
+      <div className={cn('flex items-center gap-1', abierta && 'max-lg:border-b max-lg:p-contorno')}>
+        {abierta && (
+          <Button type="button" variant="ghost" size="icon" aria-label="Volver" className="shrink-0 lg:hidden" onClick={cerrar}>
+            <ArrowLeft className="size-5" />
+          </Button>
+        )}
+        <div className="relative min-w-0 flex-1">
+          <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-5.5 right-3 size-4 -translate-y-1/2 animate-spin text-texto-suave motion-reduce:animate-none"
+            className="pointer-events-none absolute top-[1.375rem] left-3 size-5 -translate-y-1/2 text-texto-suave"
           />
-          <span role="status" className="sr-only">
-            Cargando productos
-          </span>
-        </>
-      )}
-      <Input
-        ref={campoReferencia}
-        type="text"
-        autoComplete="off"
-        aria-label={etiquetaAccesible}
-        placeholder={placeholder}
-        className={cn('bg-fondo-tarjeta pl-10', cargandoCatalogo && 'pr-10')}
-        value={textoBusqueda}
-        {...navegacion.propiedadesCampo}
-        onChange={(evento) => {
-          // Otro texto, otra lista: se empieza de nuevo sin nada resaltado
-          navegacion.reiniciar()
-          onBuscarProducto(evento.target.value)
-        }}
-      />
+          {/* Mientras llega el catalogo el campo sigue siendo usable: solo un spinner a la derecha avisa que carga */}
+          {cargandoCatalogo && (
+            <>
+              <Loader2
+                aria-hidden="true"
+                className="pointer-events-none absolute top-5.5 right-3 size-4 -translate-y-1/2 animate-spin text-texto-suave motion-reduce:animate-none"
+              />
+              <span role="status" className="sr-only">
+                Cargando productos
+              </span>
+            </>
+          )}
+          <Input
+            ref={campoReferencia}
+            type="text"
+            autoComplete="off"
+            aria-label={etiquetaAccesible}
+            placeholder={placeholder}
+            className={cn('bg-fondo-tarjeta pl-10', cargandoCatalogo && 'pr-10')}
+            value={textoBusqueda}
+            {...navegacion.propiedadesCampo}
+            onFocus={abrir}
+            onChange={(evento) => {
+              // Otro texto, otra lista: se empieza de nuevo sin nada resaltado
+              navegacion.reiniciar()
+              onBuscarProducto(evento.target.value)
+            }}
+          />
+        </div>
+      </div>
 
       {/* --- DESPLEGABLE DE RESULTADOS --- */}
       {listaVisible && (
@@ -170,6 +224,11 @@ export function BuscadorProductos<Identificador extends string | number>({
           className={cn(
             'max-h-72 overflow-y-auto rounded-grande border bg-fondo-desplegable p-1 text-texto-desplegable shadow-flotante',
             modoResultados === 'flotante' ? 'absolute inset-x-0 top-full z-20 mt-1' : 'mt-2',
+            // En escritorio la lista de este buscador llega hasta cerca del borde inferior de la ventana
+            pantallaCompletaEnCelular && 'lg:max-h-[calc(100dvh-14.5rem)]',
+            // A pantalla completa la lista deja de flotar y ocupa todo el alto que queda bajo el campo
+            abierta &&
+              'max-lg:static max-lg:mt-0 max-lg:max-h-none max-lg:min-h-0 max-lg:flex-1 max-lg:overscroll-contain max-lg:rounded-none max-lg:border-0 max-lg:bg-fondo-tarjeta max-lg:shadow-none',
           )}
         >
           {mostrarSugerencias && tituloSugerencias && (
@@ -236,7 +295,7 @@ export function BuscadorProductos<Identificador extends string | number>({
       {/* --- ERROR AL CARGAR EL CATALOGO --- */}
       {/* En el flujo, debajo del campo y no flotante: es un estado que dura hasta reintentar y no tiene que tapar nada */}
       {errorCatalogo && (
-        <div className="mt-2">
+        <div className={cn('mt-2', abierta && 'max-lg:px-contorno')}>
           <EstadoErrorLista
             titulo="No se pudieron cargar los productos"
             mensaje={estadoCatalogo.mensajeError ?? ''}

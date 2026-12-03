@@ -5,7 +5,12 @@ import { formatearMoneda } from '@/lib/formatear-moneda'
 import { cn } from '@/lib/utils'
 import { BuscadorProductos } from '@/features/ventas/components/buscador-productos'
 import { EstadoVacioLista } from '@/features/ventas/components/estado-vacio-lista'
-import { CLASE_TOP_BAJO_ETAPAS, IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
+import {
+  CLASE_ALTO_ETAPAS,
+  CLASE_TOP_BAJO_ETAPAS,
+  CLASE_TOP_PEGADO_A_ETAPAS,
+  IndicadorEtapasVenta,
+} from '@/features/ventas/components/indicador-etapas-venta'
 import { TarjetaArticuloCarrito } from '@/features/ventas/components/tarjeta-articulo-carrito'
 import type { RegistrarVentaCarritoProps } from '@/features/ventas/types/venta'
 
@@ -26,12 +31,18 @@ export function RegistrarVentaCarrito({
 }: RegistrarVentaCarritoProps) {
   const { articulos, subtotal, algunArticuloSuperaStock } = estadoVenta
   const carritoVacio = articulos.length === 0
+  // Tras elegir en la busqueda a pantalla completa se lleva la vista al producto, para ver que entro y ajustarlo. El
+  // scroll-mt de cada producto deja lugar a lo que queda fijo arriba: cabecera, etapas y buscador
+  const mostrarArticulo = (idProducto: string) =>
+    requestAnimationFrame(() =>
+      document.querySelector(`[data-articulo="${CSS.escape(idProducto)}"]`)?.scrollIntoView({ block: 'start' }),
+    )
 
   return (
     // En celular y tablet: una columna (etapas, productos y el cobro pegado abajo; el orden lo da `order`).
     // Desde xl, igual que el cobro: las etapas arriba y debajo una grilla con los productos a la izquierda y el cobro a
     // la derecha
-    <section className="flex min-h-full flex-col gap-bloque">
+    <section className={cn('flex min-h-full flex-col gap-bloque', CLASE_ALTO_ETAPAS)}>
       {/* --- ETAPAS (FIJAS ARRIBA) --- */}
       {/* Hija directa de la seccion: dentro de la grilla solo quedaria fija mientras se viera su propia fila */}
       <IndicadorEtapasVenta etapaActual="carrito" />
@@ -82,15 +93,25 @@ export function RegistrarVentaCarrito({
         <div className="order-2 flex min-w-0 flex-col gap-bloque xl:col-start-1 xl:row-start-1">
           {/* --- BUSCADOR --- */}
           {/* El campo se ve y se usa siempre: mientras carga el catalogo muestra un spinner, y con error, un aviso
-              debajo con Reintentar (lo resuelve el propio buscador) */}
-          <BuscadorProductos
-            textoBusqueda={textoBusqueda}
-            resultadosBusqueda={resultadosBusqueda}
-            onBuscarProducto={onBuscarProducto}
-            onAgregarProducto={onAgregarProducto}
-            estadoCatalogo={estadoCatalogo}
-            onReintentarCatalogo={onReintentarCatalogo}
-          />
+              debajo con Reintentar (lo resuelve el propio buscador). Queda fijo bajo las etapas: se puede agregar otro
+              producto sin volver arriba. Con la busqueda a pantalla completa pasa por encima de la cabecera */}
+          <div
+            className={cn(
+              'sticky z-20 -my-interno bg-fondo-pagina py-interno transition-[top] duration-200 motion-reduce:transition-none has-[[data-busqueda-completa]]:z-50 max-xl:-mx-contorno max-xl:px-contorno',
+              CLASE_TOP_PEGADO_A_ETAPAS,
+            )}
+          >
+            <BuscadorProductos
+              textoBusqueda={textoBusqueda}
+              resultadosBusqueda={resultadosBusqueda}
+              onBuscarProducto={onBuscarProducto}
+              onAgregarProducto={onAgregarProducto}
+              estadoCatalogo={estadoCatalogo}
+              onReintentarCatalogo={onReintentarCatalogo}
+              pantallaCompletaEnCelular
+              onCerradoTrasElegir={mostrarArticulo}
+            />
+          </div>
 
           {/* --- LISTA DE PRODUCTOS --- */}
           {/* Vacio: el mismo estado vacio de las listas del sistema, en lugar del titulo y la lista. Sin boton: la
@@ -112,7 +133,7 @@ export function RegistrarVentaCarrito({
 
               <ul className="flex flex-col gap-interno">
                 {articulos.map((articulo) => (
-                  <li key={articulo.idProducto} className="@container">
+                  <li key={articulo.idProducto} data-articulo={articulo.idProducto} className="@container scroll-mt-52">
                     <TarjetaArticuloCarrito
                       articulo={articulo}
                       onAumentarCantidad={onAumentarCantidad}
