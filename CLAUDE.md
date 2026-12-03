@@ -82,24 +82,28 @@ La forma dice qué se puede hacer con un elemento.
 # Pantallas en Celular (Diseño)
 Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) **no usa tarjetas**.
 
-- La pantalla lleva `pantalla-plana` y el contenedor de sus secciones, `secciones-planas` (las dos en `src/index.css`): las tarjetas hijas se ven como secciones de borde a borde, separadas por una línea de 1 px, sobre el gris de la página.
-- **En blanco** quedan las barras fijas y todo lo que se toca o se escribe. El gris no separa nada: de eso se encargan las líneas.
+- La pantalla lleva `pantalla-plana` y el contenedor de sus secciones, `secciones-planas` (las dos en `src/index.css`): toda la página va **sobre blanco** y las tarjetas hijas se ven como secciones de borde a borde, separadas por una línea de 1 px.
+- En esas pantallas las líneas son suaves y **el borde de lo que se toca o se escribe, más marcado**, para que los controles se distingan sin fondo. El blanco es el del contenido: no ponerlo sobre un fondo gris.
+- **La línea solo separa una cosa de otra** (un producto del siguiente). Adentro no hay líneas: las partes se agrupan con aire.
 - Hay un solo margen de 12 px: etapas, buscador y pie usan `max-lg:px-3`.
-- No separar con franjas gruesas ni poner secciones blancas sobre el gris.
-- Desde `lg` se mantienen las tarjetas, que ordenan las columnas. Las listas de cosas que se comparan (Historial, Deudores, Devoluciones) siguen con tarjetas.
+- No separar con franjas gruesas.
+- Desde `lg` se mantienen el gris y las tarjetas, que ordenan las columnas. Las listas de cosas que se comparan (Historial, Deudores, Devoluciones) siguen con tarjetas.
 
 # Colores, Estados y Mensajes (Diseño)
 - **Estados** (ícono y texto de su color, sin cápsula), como un semáforo: verde para completada, activa y caja abierta; amarillo (`text-yellow-700`) para pendiente de pago y deuda; rojo para anulada y caja cerrada. El texto lleva el significado; el color solo lo refuerza.
 - **Mensajes y validaciones:** los errores van en rojo; las advertencias y lo que falta completar, en gris.
 - **El sistema no avisa que algo está bien** en mensajes ni validaciones: nada de "Total cubierto" ni tildes de campo correcto. Solo se señala lo que hay que mirar. Los estados de la lista de arriba no entran en esta regla.
-- **Lo elegido se ve igual en todo el sistema:** relleno `bg-fondo-seleccion` y borde del mismo color, sin gris alrededor. Vale para módulos, pestañas, selectores, medios de pago, filtros, calendario, casillas y filas marcadas. El texto secundario sobre lo elegido va un paso más oscuro (lo resuelve `src/index.css`). El interruptor y el punto del botón de opción quedan oscuros, porque en ese violeta no se distinguirían.
+- **Lo elegido se ve igual en todo el sistema:** relleno `bg-fondo-seleccion` y borde del mismo color, sin gris alrededor. Vale para módulos, pestañas, selectores, medios de pago, filtros, calendario, casillas y filas marcadas. El interruptor y el punto del botón de opción quedan oscuros, porque en ese violeta no se distinguirían.
 - El **violeta pleno** (`bg-primario`) es del botón principal y del avatar, no de una selección: así no se confunden.
+- **El gris es jerarquía, no un significado:** solo para lo que se puede saltear sin perder información (etiquetas, categorías, unidades, ayudas), con `text-texto-suave`. **Todo dato que se lee para decidir va en texto principal**, como el stock. El texto de ayuda dentro de un campo vacío usa `text-texto-ayuda`, más claro, para que no parezca escrito.
 - **Una acción con texto se ve como botón**, con borde o relleno (por ejemplo "Editar").
-- **Nada elegido de antemano** en lo que el vendedor tiene que decidir (forma y medio de pago, canal, entrega). Si el botón de confirmar queda apagado, se dice en gris qué falta elegir.
+- **Nada elegido de antemano** en lo que el vendedor tiene que decidir (forma y medio de pago, canal, entrega). Si el botón de confirmar queda apagado, se dice en gris **solo el siguiente paso**, como indicación y no como falta ("Elegí el canal"), nunca la lista de todo lo pendiente.
 
 # Patrones de Interfaz
 - **Avanzar de paso:** el botón que lleva al paso siguiente de una venta usa la flecha `ArrowRight`.
-- **Estados vacíos:** usar `EstadoVacioLista`. En celular el ícono va al costado del texto y el botón, si hay, debajo a todo el ancho.
+- **Estados vacíos:** usar `EstadoVacioLista`. En celular el ícono va al costado del texto y el botón, si hay, debajo a todo el ancho. En una pantalla plana va sin marco ni líneas: no hay nada que separar.
+- **Producto en el carrito:** angosto va compacto (producto con precio y stock; debajo el subtotal a la izquierda y la cantidad a la derecha, al alcance del pulgar). La categoría no se muestra al vender: sirve para filtrar en Inventario, no para decidir. El peso a granel muestra siempre su equivalencia en kg, a la derecha bajo el campo.
+- **Selectores partidos:** mientras no hay nada elegido llevan una línea entre las opciones (lo resuelve el componente).
 - **Buscadores:** cápsula con lupa. El objetivo es que en celular y tablet (antes de `lg`) ocupen toda la pantalla al tocarlos, con una flecha para volver y cerrando también con el "atrás" del teléfono; hoy lo hace el buscador de productos del carrito (`pantallaCompletaEnCelular`). El texto de ayuda tiene que entrar entero a 320 px.
 - **Indicador de etapas de la venta:** nombres unidos por líneas finas, la actual en negrita. Queda fijo solo desde `lg`.
 
