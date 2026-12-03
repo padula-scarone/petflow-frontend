@@ -79,10 +79,22 @@ La forma dice qué se puede hacer con un elemento.
 - En un campo redondeado, el ícono o el prefijo va a `left-4` para no quedar sobre la curva.
 - Los componentes base de `src/components/ui/` ya traen la forma: no repetirla ni pisarla en cada uso.
 
+# Pantallas en Celular (Diseño)
+Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) **no usa tarjetas**.
+
+- La pantalla lleva `pantalla-plana` y el contenedor de sus secciones, `secciones-planas` (las dos en `src/index.css`): las tarjetas hijas se ven como secciones de borde a borde, separadas por una línea de 1 px, sobre el gris de la página.
+- **En blanco** quedan las barras fijas y todo lo que se toca o se escribe. El gris no separa nada: de eso se encargan las líneas.
+- Hay un solo margen de 12 px: etapas, buscador y pie usan `max-lg:px-3`.
+- No separar con franjas gruesas ni poner secciones blancas sobre el gris.
+- Desde `lg` se mantienen las tarjetas, que ordenan las columnas. Las listas de cosas que se comparan (Historial, Deudores, Devoluciones) siguen con tarjetas.
+
 # Colores, Estados y Mensajes (Diseño)
 - **Estados** (ícono y texto de su color, sin cápsula), como un semáforo: verde para completada, activa y caja abierta; amarillo (`text-yellow-700`) para pendiente de pago y deuda; rojo para anulada y caja cerrada. El texto lleva el significado; el color solo lo refuerza.
 - **Mensajes y validaciones:** los errores van en rojo; las advertencias y lo que falta completar, en gris.
 - **El sistema no avisa que algo está bien** en mensajes ni validaciones: nada de "Total cubierto" ni tildes de campo correcto. Solo se señala lo que hay que mirar. Los estados de la lista de arriba no entran en esta regla.
+- **Lo elegido se ve igual en todo el sistema:** relleno `bg-fondo-seleccion` y borde del mismo color, sin gris alrededor. Vale para módulos, pestañas, selectores, medios de pago, filtros, calendario, casillas y filas marcadas. El texto secundario sobre lo elegido va un paso más oscuro (lo resuelve `src/index.css`). El interruptor y el punto del botón de opción quedan oscuros, porque en ese violeta no se distinguirían.
+- El **violeta pleno** (`bg-primario`) es del botón principal y del avatar, no de una selección: así no se confunden.
+- **Una acción con texto se ve como botón**, con borde o relleno (por ejemplo "Editar").
 - **Nada elegido de antemano** en lo que el vendedor tiene que decidir (forma y medio de pago, canal, entrega). Si el botón de confirmar queda apagado, se dice en gris qué falta elegir.
 
 # Patrones de Interfaz
