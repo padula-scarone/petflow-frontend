@@ -30,7 +30,7 @@ input::-ms-clear {
 
   /* Estados de elementos interactivos: el hover es mas claro que el seleccionado */
   --color-fondo-hover: #f1efff;
-  --color-fondo-seleccion: #e9e6ff;
+  --color-fondo-seleccion: #d9d3ff;
   /* Esqueleto de carga: #e9e6ff al 70 % sobre blanco, pero solido (la transparencia se repintaba en amarillo en Edge) */
   --color-esqueleto: #f0eeff;
 
@@ -46,7 +46,10 @@ input::-ms-clear {
   --color-texto-principal: var(--color-slate-900);
   --color-texto-tarjeta: var(--color-slate-900);
   --color-texto-desplegable: var(--color-slate-900);
-  --color-texto-suave: var(--color-slate-500);
+  /* Gris solo para lo que se puede saltear: etiquetas, categorias, unidades y ayudas. Lo que se lee para decidir va en
+     texto principal. texto-ayuda es el de dentro de un campo vacio: mas claro, para que no parezca escrito */
+  --color-texto-suave: var(--color-slate-600);
+  --color-texto-ayuda: var(--color-slate-500);
   --color-texto-sobre-secundario: var(--color-slate-900);
   /* slate-900 sobre el morado: el blanco no alcanza contraste AA */
   --color-texto-sobre-primario: var(--color-slate-900);
@@ -69,6 +72,9 @@ input::-ms-clear {
   --radius-mediano: 0.375rem;
   --radius-grande: 0.5rem;
   --radius-extragrande: 0.75rem;
+  /* Lo que se toca o se escribe y puede ocupar mas de un renglon: en uno se ve como capsula (rounded-full) y en dos
+     no se deforma. Lo de un solo renglon usa rounded-full; lo que agrupa, grande o extragrande */
+  --radius-alto: 1.5rem;
 
   /* Sombras. Solo hay tres y significan una cosa: algo flota sobre la pagina. Todo lo que esta apoyado en ella
      (tarjetas, campos, selectores, toggles y botones, incluida la accion principal) va plano y se distingue por
@@ -90,13 +96,22 @@ input::-ms-clear {
      Para espacios de hasta 8 px dentro de un mismo componente (icono y texto, filas muy juntas) se sigue usando
      la escala numerica de Tailwind: ahi el valor no debe crecer en PC. */
   /* contorno: relleno de todo contenedor (pagina, tarjeta, barra, dialogo). */
-  --spacing-contorno: 0.75rem;
+  --spacing-contorno: 0.5rem;
   /* bloque: separacion entre bloques hermanos (tarjetas, secciones de una pagina, de una tarjeta o de un dialogo). */
   --spacing-bloque: 1rem;
   /* interno: separacion entre elementos de un mismo grupo (etiqueta y control, filas de una lista, botones contiguos). */
   --spacing-interno: 0.5rem;
   /* control: alto de todo lo que se toca o se escribe (boton, pestana, toggle, campo, selector). */
   --spacing-control: 2.5rem;
+  /* compacto: alto VISUAL de los elementos de la cabecera (pestanas de seccion, usuario, estado de la caja). Solo en
+     celular mide menos que control (32 px), para que la cabecera, que ocupa la parte mas valiosa de la pantalla, deje
+     mas lugar al contenido; desde lg vale lo mismo que control (mas abajo). Lo que se toca conserva el area de
+     control (40 px) con la utilidad toque-ampliado. Es el unico lugar donde se usa; un control comun sigue siendo
+     control. */
+  --spacing-compacto: 2rem;
+  /* margen-toque: lo que el area de toque de un elemento compacto sobresale por arriba y por abajo, (control -
+     compacto) / 2: 4 px en celular y 0 desde lg, donde compacto y control miden igual. */
+  --spacing-margen-toque: calc((var(--spacing-control) - var(--spacing-compacto)) / 2);
   /* accion: alto de la accion principal de una pantalla (COBRAR, CONFIRMAR). */
   --spacing-accion: 3rem;
 
@@ -132,10 +147,6 @@ input::-ms-clear {
   /* logo: la marca "PetFlow". Negrita. Igual en celular y en PC. */
   --text-logo: 1.5rem;
   --text-logo--line-height: 1;
-  /* menu: las etiquetas de la barra inferior del celular. Mas chico que auxiliar a proposito: con seis modulos y
-     320 px de ancho, a 12 px o 11 px las etiquetas quedan pegadas. Solo se usa ahi. Igual en celular y en PC. */
-  --text-menu: 0.625rem;
-  --text-menu--line-height: 1;
   /* decorativo: el "404". Negrita. Igual en celular y en PC. */
   --text-decorativo: 3.75rem;
   --text-decorativo--line-height: 1;
@@ -149,6 +160,8 @@ input::-ms-clear {
     --spacing-contorno: 1.5rem;
     --spacing-bloque: 1.5rem;
     --spacing-interno: 0.75rem;
+    /* Con mouse no hace falta ganar altura: la cabecera vuelve a medir lo mismo que un control (40 px) */
+    --spacing-compacto: 2.5rem;
 
     --text-cifra-principal: 1.875rem;
     --text-cifra-principal--line-height: 2.25rem;
@@ -183,6 +196,74 @@ input::-ms-clear {
 }
 
 /* Scroll horizontal que se sigue usando con el dedo o el trackpad, pero sin la barra visible del navegador */
+/* Amplia el area de toque de un elemento compacto hasta la altura de un control (40 px), sin cambiar su tamano
+   visual: un pseudo-elemento invisible lo estira hacia arriba y abajo, no a los costados (las pestanas y el usuario
+   van uno al lado del otro). Si el elemento esta en un contenedor con overflow, ese contenedor debe tener un relleno
+   vertical de margen-toque (py-margen-toque) para que el area no se recorte, y un margen negativo igual
+   (-my-margen-toque) para que ese relleno no ocupe lugar. Desde lg el margen es 0 y no hace nada. */
+/* Pantalla plana, en celular y tablet (antes de lg): toda la pagina va sobre blanco, que es donde se lee el contenido.
+   Las lineas que separan secciones y barras son suaves, y el borde de lo que se toca o se escribe es mas marcado, para
+   que los controles se distingan sin necesidad de fondo. La pone la pantalla entera. */
+@media (width < 64rem) {
+  :root:has(.pantalla-plana) {
+    --color-fondo-pagina: var(--color-fondo-tarjeta);
+    --color-borde: var(--color-slate-200);
+    --color-borde-campo: var(--color-slate-300);
+  }
+}
+
+/* En celular y tablet (antes de lg) las tarjetas hijas se muestran como secciones planas: de borde a borde, sin
+   esquinas y separadas por una linea fina arriba de cada una. Quien las contiene no deja gap: el aire lo pone cada
+   seccion. Asi no hay curva de tarjeta que choque con la de los botones ni relleno doble contra la pantalla: queda un
+   solo margen de 12 px. */
+@utility secciones-planas {
+  @media (width < 64rem) {
+    & > [data-slot='card'] {
+      margin-inline: calc(var(--spacing-contorno) * -1);
+      border-width: 1px 0 0;
+      border-radius: 0;
+      background-color: transparent;
+      padding: 1.25rem 0.75rem;
+    }
+  }
+}
+
+/* La ultima seccion de una lista tambien se cierra con linea abajo */
+@media (width < 64rem) {
+  .secciones-planas:last-child > [data-slot='card'] {
+    border-bottom-width: 1px;
+  }
+}
+
+@utility toque-ampliado {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block: calc(var(--spacing-margen-toque) * -1);
+  }
+}
+
+/* Sombra tenue arriba o abajo de una zona con scroll solo cuando hay contenido sin ver. Los dos degradados con
+   background-attachment: local (del color de la tarjeta) viajan con el contenido y tapan la sombra fija cuando se
+   llega al extremo; las sombras (scroll) quedan pegadas al borde. Va sobre fondo-tarjeta. */
+@utility sombras-de-scroll {
+  background:
+    linear-gradient(var(--color-fondo-tarjeta) 30%, transparent) center top,
+    linear-gradient(transparent, var(--color-fondo-tarjeta) 70%) center bottom,
+    radial-gradient(farthest-side at 50% 0, rgb(0 0 0 / 0.16), transparent) center top,
+    radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.16), transparent) center bottom;
+  background-repeat: no-repeat;
+  background-size:
+    100% 2rem,
+    100% 2rem,
+    100% 0.75rem,
+    100% 0.75rem;
+  background-attachment: local, local, scroll, scroll;
+}
+
 @utility sin-barra-desplazamiento {
   scrollbar-width: none;
 

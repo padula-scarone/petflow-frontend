@@ -1,4 +1,5 @@
 import { descartarSiHayNulos } from '@/features/ventas/api/descartar-si-hay-nulos'
+import { convertirDatosEnvioApi } from '@/features/ventas/api/datos-envio-api'
 import {
   convertirTextoABasisPoints,
   convertirTextoACentavos,
@@ -100,9 +101,7 @@ export function convertirDetalleApiAVentaDetalle(
         ? null
         : { idDeudor: venta.deudor.idDeudor, nombreCompleto: venta.deudor.nombreCompleto },
     fechaEstimadaPago: venta.fechaEstimadaPago ?? null,
-    // Un back que todavia no los manda equivale a "sin dato": la pantalla no dibuja la fila
-    direccionEnvio: venta.direccionEnvio ?? null,
-    destinatarioEnvio: venta.destinatarioEnvio ?? null,
+    ...convertirDatosEnvioApi(venta),
     origen: venta.origen,
     modalidadEntrega: venta.modalidadEntrega,
     fechaHoraLimiteModificacion: venta.fechaHoraLimiteModificacion,

@@ -1,6 +1,5 @@
 import { TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
@@ -31,9 +30,9 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
             <p className="text-cuerpo text-texto-suave">Comprobante</p>
             <p className="text-titulo-pagina font-bold tabular-nums">{comprobante.numeroComprobante}</p>
           </div>
-          <Badge variant="outline" className="h-7 px-3 text-cuerpo text-amber-700">
+          <span className="text-cuerpo font-medium text-yellow-700">
             {comprobante.tipoDeuda === 'TOTAL' ? 'Deuda total' : 'Pago parcial'}
-          </Badge>
+          </span>
         </div>
 
         <dl className="grid grid-cols-2 gap-x-bloque gap-y-interno text-cuerpo">
@@ -54,13 +53,7 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
             <dd className="font-medium">{comprobante.nombreVendedor}</dd>
           </div>
           {/* Solo con Envio y con valor: un dato null no deja una fila vacia */}
-          <FilasDatosEnvio
-            datos={listarDatosEnvio(
-              comprobante.tipoEntrega === 'envio',
-              comprobante.direccionEnvio,
-              comprobante.destinatarioEnvio,
-            )}
-          />
+          <FilasDatosEnvio datos={listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante)} />
         </dl>
       </div>
 

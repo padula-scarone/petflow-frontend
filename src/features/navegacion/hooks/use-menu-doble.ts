@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router'
 import { RUTA_PERFIL } from '@/features/navegacion/config/rutas'
-import type { ModuloMenu } from '@/features/navegacion/types/menu'
+import type { ModuloMenu, OpcionesSeleccionModulo } from '@/features/navegacion/types/menu'
 import { construirRutaSeccion } from '@/features/navegacion/utils/construir-ruta-seccion'
 
 /** Deriva el modulo y la seccion activos de la URL, y navega al seleccionarlos. */
@@ -10,7 +10,7 @@ export function useMenuDoble(modulos: ModuloMenu[]) {
 
   // --- ESTADO DERIVADO DE LA URL ---
   // El router no distingue mayusculas, por eso se compara en minusculas
-  const [segmentoModulo = '', segmentoSeccion = ''] = pathname
+  const [segmentoModulo = '', segmentoSeccion = '', ...segmentosInternos] = pathname
     .toLowerCase()
     .split('/')
     .filter((segmento) => segmento !== '')
@@ -22,11 +22,14 @@ export function useMenuDoble(modulos: ModuloMenu[]) {
     moduloActivo?.secciones[0]?.idSeccion ??
     ''
 
+  // La pantalla principal de una pestana, no una de adentro (como el cobro o la ficha de un deudor)
+  const esRaizDeSeccion = segmentoSeccion !== '' && segmentoSeccion === idSeccionActiva && segmentosInternos.length === 0
+
   // --- ACCIONES ---
   // /<modulo> abre su primera seccion: el router redirige los modulos con subrutas
-  const seleccionarModulo = (idModulo: string) => {
+  const seleccionarModulo = (idModulo: string, { reemplazarEntrada = false }: OpcionesSeleccionModulo = {}) => {
     if (!modulos.some((modulo) => modulo.idModulo === idModulo)) return
-    navegar(`/${idModulo}`)
+    navegar(`/${idModulo}`, { replace: reemplazarEntrada })
   }
 
   const seleccionarSeccion = (idSeccion: string) => {
@@ -36,5 +39,5 @@ export function useMenuDoble(modulos: ModuloMenu[]) {
 
   const abrirMiPerfil = () => navegar(RUTA_PERFIL)
 
-  return { idModuloActivo, idSeccionActiva, seleccionarModulo, seleccionarSeccion, abrirMiPerfil }
+  return { idModuloActivo, idSeccionActiva, esRaizDeSeccion, seleccionarModulo, seleccionarSeccion, abrirMiPerfil }
 }

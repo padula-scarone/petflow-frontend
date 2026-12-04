@@ -24,38 +24,45 @@ interface CargaResuelta<Dato> {
  * Carga un recurso del back al montar y permite recargarlo. Sin dato todavia, la recarga muestra "cargando";
  * con un dato ya cargado, la recarga es silenciosa: se sigue mostrando el dato anterior hasta que llegue el nuevo.
  * `cargar` debe ser una funcion estable (de modulo), porque cambia la dependencia del efecto.
+ * @param entrada Para quien se mantiene montado aunque su pantalla no se vea: con 0 todavia no se pide nada, y cada
+ * numero nuevo vuelve a pedir el recurso. Sin indicarlo se pide al montar.
  */
 export function useRecursoRemoto<Dato>(
   cargar: (cliente: ClienteHttp) => Promise<ResultadoApi<Dato>>,
   descripcion: DescripcionRecurso,
+  entrada = 1,
 ) {
   const { cliente } = useSesion()
 
   // --- ESTADOS ---
   const [numeroIntento, setNumeroIntento] = useState(0)
   const [carga, setCarga] = useState<CargaResuelta<Dato> | null>(null)
+  // Cambia con cada recarga y con cada entrada: los dos solo suben, asi que no se repite
+  const intento = numeroIntento + entrada
+  const pedido = entrada > 0
 
   // --- EFECTOS ---
   // "vigente" descarta la respuesta de un efecto ya desmontado (por ejemplo al empezar una venta nueva)
   useEffect(() => {
+    if (!pedido) return
     let vigente = true
     void cargar(cliente).then((resultado) => {
       if (!vigente) return
       setCarga((actual) =>
         resultado.exitoso
-          ? { datos: resultado.datos, error: null, intentoResuelto: numeroIntento }
-          : { datos: actual?.datos ?? null, error: resultado.error, intentoResuelto: numeroIntento },
+          ? { datos: resultado.datos, error: null, intentoResuelto: intento }
+          : { datos: actual?.datos ?? null, error: resultado.error, intentoResuelto: intento },
       )
     })
     return () => {
       vigente = false
     }
-  }, [cargar, cliente, numeroIntento])
+  }, [cargar, cliente, intento, pedido])
 
   // --- CALCULOS ---
   const datos = carga?.datos ?? null
   const huboErrorEnEsteIntento =
-    carga !== null && carga.error !== null && carga.intentoResuelto === numeroIntento
+    carga !== null && carga.error !== null && carga.intentoResuelto === intento
   const estado: EstadoCargaRecurso =
     datos !== null
       ? { fase: 'listo', mensajeError: null }

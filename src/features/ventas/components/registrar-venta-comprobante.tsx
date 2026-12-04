@@ -3,6 +3,8 @@ import { Separator } from '@/components/ui/separator'
 import { AccionesComprobante } from '@/features/ventas/components/acciones-comprobante'
 import { BotonNuevaVenta } from '@/features/ventas/components/boton-nueva-venta'
 import { EncabezadoExitoVenta } from '@/features/ventas/components/encabezado-exito-venta'
+import { CLASE_TOP_BAJO_ETAPAS, IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
+import { cn } from '@/lib/utils'
 import { TarjetaComprobante } from '@/features/ventas/components/tarjeta-comprobante'
 import type { RegistrarVentaComprobanteProps } from '@/features/ventas/types/comprobante'
 
@@ -16,6 +18,8 @@ export function RegistrarVentaComprobante({
 
   return (
     <section className="flex min-h-full flex-col gap-bloque">
+      <IndicadorEtapasVenta etapaActual="comprobante" />
+
       {/* --- ENCABEZADO DE EXITO --- */}
       <EncabezadoExitoVenta estado={comprobante.estado} />
 
@@ -30,7 +34,7 @@ export function RegistrarVentaComprobante({
         <TarjetaComprobante comprobante={comprobante} />
 
         {/* --- ACCIONES (ESCRITORIO) --- */}
-        <Card className="hidden gap-bloque p-contorno xl:sticky xl:top-0 xl:flex">
+        <Card className={cn('hidden gap-bloque p-contorno xl:sticky xl:flex', CLASE_TOP_BAJO_ETAPAS)}>
           <AccionesComprobante {...propiedadesAcciones} variante="completa" />
           <Separator />
           <BotonNuevaVenta onNuevaVenta={onNuevaVenta} className="w-full" />

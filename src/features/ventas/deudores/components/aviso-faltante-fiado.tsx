@@ -14,7 +14,7 @@ export function AvisoFaltanteFiado({ fila, className }: AvisoFaltanteFiadoProps)
   if (fila.estado !== 'PENDIENTE_PAGO' || montoFaltante === undefined || montoFaltante >= fila.montoTotal) return null
 
   return (
-    <span className={cn('text-auxiliar font-medium whitespace-nowrap text-amber-700 tabular-nums', className)}>
+    <span className={cn('text-auxiliar font-medium whitespace-nowrap text-texto-suave tabular-nums', className)}>
       Falta {formatearMoneda(montoFaltante)} de {formatearMoneda(fila.montoTotal)}
     </span>
   )

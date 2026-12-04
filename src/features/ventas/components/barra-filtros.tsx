@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { SlidersHorizontal } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
@@ -34,10 +33,10 @@ export function BarraFiltros({
             <SlidersHorizontal />
             Más filtros
             {cantidadFiltrosAdicionales > 0 && (
-              <Badge className="size-6 justify-center rounded-full p-0 tabular-nums">
-                <span className="sr-only">Activos: </span>
-                {cantidadFiltrosAdicionales}
-              </Badge>
+              <span className="tabular-nums">
+                (<span className="sr-only">Activos: </span>
+                {cantidadFiltrosAdicionales})
+              </span>
             )}
           </Button>
         </PopoverTrigger>

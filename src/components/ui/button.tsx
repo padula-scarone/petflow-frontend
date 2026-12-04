@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-mediano text-cuerpo font-medium whitespace-nowrap transition-all outline-none focus-visible:border-foco focus-visible:ring-[3px] focus-visible:ring-foco/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-peligro aria-invalid:ring-peligro/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-cuerpo font-medium whitespace-nowrap transition-all outline-none focus-visible:border-foco focus-visible:ring-[3px] focus-visible:ring-foco/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-peligro aria-invalid:ring-peligro/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -22,10 +22,13 @@ const buttonVariants = cva(
         link: "text-primario underline-offset-4 hover:underline",
       },
       size: {
-        // Solo hay dos alturas: control (todo lo que se toca) y accion (la accion principal de la pantalla)
+        // Alturas: control (todo lo que se toca), accion (la accion principal de la pantalla) y compacto (solo la
+        // cabecera: se ve de 32 px en celular, 40 px en PC, y responde al toque como uno de 40, ver toque-ampliado en
+        // index.css)
         default: "h-control px-4 has-[>svg]:px-3",
         lg: "h-accion px-6 text-accion font-bold has-[>svg]:px-4",
         icon: "size-control",
+        compacto: "toque-ampliado h-compacto px-4 has-[>svg]:px-3",
       },
     },
     defaultVariants: {

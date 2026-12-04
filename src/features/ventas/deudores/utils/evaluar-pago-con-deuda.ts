@@ -8,7 +8,8 @@ import { formatearMoneda } from '@/lib/formatear-moneda'
 
 /** Todo lo que decide si el pago se puede confirmar. */
 interface EntradaEvaluacionPago {
-  formaPago: FormaPagoAhora
+  /** null: todavia no se eligio Unico ni Mixto. */
+  formaPago: FormaPagoAhora | null
   fiarTodo: boolean
   estadoMediosPago: EstadoCargaRecurso
   resumen: ResumenPagoConDeuda
@@ -37,7 +38,7 @@ export interface EvaluacionPagoConDeuda {
   confirmable: boolean
   /**
    * Error que se le muestra al vendedor; undefined si no hay ninguno. Lo que todavia falta elegir (medio, deudor,
-   * fecha) bloquea la confirmacion sin texto: el boton deshabilitado y el bloque a completar ya lo dicen.
+   * fecha) bloquea la confirmacion sin motivo: eso se dice aparte, con la lista de pendientes.
    */
   motivoNoConfirmable: string | undefined
   /** Error del campo "Cobrar ahora" del pago unico. */
@@ -71,6 +72,8 @@ export function evaluarPagoConDeuda(entrada: EntradaEvaluacionPago): EvaluacionP
   if (resumen.importeVenta <= 0) {
     return bloquearCon('El descuento deja el total en cero: no hay nada para cobrar')
   }
+
+  if (!fiarTodo && entrada.formaPago === null) return FALTA_ELEGIR
 
   if (!fiarTodo && entrada.formaPago === 'unico') {
     if (!entrada.hayMedioUnicoElegido) return FALTA_ELEGIR

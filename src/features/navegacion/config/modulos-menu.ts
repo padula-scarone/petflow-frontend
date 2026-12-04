@@ -1,4 +1,11 @@
-import { ChartColumn, Package, Receipt, ShieldCheck, ShoppingCart, Wallet } from 'lucide-react'
+import {
+  ChartBarIcon,
+  PackageIcon,
+  ReceiptIcon,
+  ShieldCheckIcon,
+  ShoppingCartIcon,
+  WalletIcon,
+} from '@phosphor-icons/react'
 import type { ModuloMenu } from '@/features/navegacion/types/menu'
 
 /** Estructura de navegacion de la aplicacion. */
@@ -6,7 +13,7 @@ export const MODULOS_MENU: ModuloMenu[] = [
   {
     idModulo: 'ventas',
     etiqueta: 'Ventas',
-    icono: ShoppingCart,
+    icono: ShoppingCartIcon,
     secciones: [
       { idSeccion: 'registrar-venta', etiqueta: 'Registrar venta' },
       { idSeccion: 'historial', etiqueta: 'Historial' },
@@ -19,13 +26,13 @@ export const MODULOS_MENU: ModuloMenu[] = [
   {
     idModulo: 'inventario',
     etiqueta: 'Inventario',
-    icono: Package,
+    icono: PackageIcon,
     // Provisorio: el wireframe todavia no define las secciones de Inventario
     secciones: [{ idSeccion: 'catalogo', etiqueta: 'Catálogo' }],
   },
   // Provisorio: modulos sin secciones definidas, solo para completar visualmente el menu
-  { idModulo: 'gastos', etiqueta: 'Gastos', icono: Receipt, secciones: [] },
-  { idModulo: 'caja', etiqueta: 'Caja', icono: Wallet, secciones: [] },
-  { idModulo: 'estadisticas', etiqueta: 'Estadísticas', icono: ChartColumn, secciones: [] },
-  { idModulo: 'seguridad', etiqueta: 'Seguridad', icono: ShieldCheck, secciones: [] },
+  { idModulo: 'gastos', etiqueta: 'Gastos', icono: ReceiptIcon, secciones: [] },
+  { idModulo: 'caja', etiqueta: 'Caja', icono: WalletIcon, secciones: [] },
+  { idModulo: 'estadisticas', etiqueta: 'Estadísticas', icono: ChartBarIcon, secciones: [] },
+  { idModulo: 'seguridad', etiqueta: 'Seguridad', icono: ShieldCheckIcon, secciones: [] },
 ]

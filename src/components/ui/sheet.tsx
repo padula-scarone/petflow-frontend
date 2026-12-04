@@ -59,7 +59,7 @@ function SheetContent({
         <SheetPrimitive.Close
           data-slot="sheet-close-icon"
           aria-label="Cerrar"
-          className="absolute top-interno right-interno flex size-control items-center justify-center rounded-mediano text-texto-suave outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50"
+          className="absolute top-interno right-interno flex size-control items-center justify-center rounded-full text-texto-suave outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50"
         >
           <XIcon aria-hidden="true" className="size-5" />
         </SheetPrimitive.Close>

@@ -41,7 +41,7 @@ export function EstadoEnvioCobro({ estadoEnvio, className }: EstadoEnvioCobroPro
           />
         </div>
         {segundosTranscurridos >= SEGUNDOS_ENVIO_LENTO && (
-          <p className="text-auxiliar text-amber-700">
+          <p className="text-auxiliar text-texto-suave">
             Está tardando más de lo normal. No cierres ni toques nada.
           </p>
         )}

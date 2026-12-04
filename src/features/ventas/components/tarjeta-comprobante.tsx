@@ -1,4 +1,3 @@
-import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { cn } from '@/lib/utils'
@@ -27,15 +26,9 @@ export function TarjetaComprobante({ comprobante }: TarjetaComprobanteProps) {
             <p className="text-cuerpo text-texto-suave">Comprobante</p>
             <p className="text-titulo-pagina font-bold tabular-nums">{comprobante.numeroComprobante}</p>
           </div>
-          <Badge
-            variant="outline"
-            className={cn(
-              'h-7 px-3 text-cuerpo',
-              cobrada ? 'text-green-700' : 'text-amber-700',
-            )}
-          >
+          <span className={cn('text-cuerpo font-medium', cobrada ? 'text-green-700' : 'text-yellow-700')}>
             {cobrada ? 'Completada' : 'Pendiente de pago'}
-          </Badge>
+          </span>
         </div>
 
         {/* Dos columnas, una por lado de la venta, igual que en el detalle del Historial: a la izquierda lo de quien
@@ -60,13 +53,7 @@ export function TarjetaComprobante({ comprobante }: TarjetaComprobanteProps) {
             <dd className="font-medium">{comprobante.nombreVendedor}</dd>
           </div>
           {/* Solo con Envio y con valor: un dato null no deja una fila vacia */}
-          <FilasDatosEnvio
-            datos={listarDatosEnvio(
-              comprobante.tipoEntrega === 'envio',
-              comprobante.direccionEnvio,
-              comprobante.destinatarioEnvio,
-            )}
-          />
+          <FilasDatosEnvio datos={listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante)} />
         </dl>
       </div>
 

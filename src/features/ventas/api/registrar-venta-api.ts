@@ -44,6 +44,9 @@ export function convertirSolicitudACuerpo(solicitud: SolicitudVenta): RegistrarV
     ...(solicitud.fechaEstimadaPago !== undefined && { fechaEstimadaPago: solicitud.fechaEstimadaPago }),
     ...(solicitud.direccionEnvio !== undefined && { direccionEnvio: solicitud.direccionEnvio }),
     ...(solicitud.destinatarioEnvio !== undefined && { destinatarioEnvio: solicitud.destinatarioEnvio }),
+    ...(solicitud.fechaEntrega !== undefined && { fechaEntrega: solicitud.fechaEntrega }),
+    ...(solicitud.horaEntregaDesde !== undefined && { horaEntregaDesde: solicitud.horaEntregaDesde }),
+    ...(solicitud.horaEntregaHasta !== undefined && { horaEntregaHasta: solicitud.horaEntregaHasta }),
   }
 }
 

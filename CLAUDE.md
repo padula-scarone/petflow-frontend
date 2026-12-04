@@ -31,11 +31,12 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
 
   | Rol | Celular | PC | Uso |
   |---|---|---|---|
-  | `contorno` | 12 | 24 | Relleno de todo contenedor: página, tarjeta, barra, diálogo |
+  | `contorno` | 8 | 24 | Relleno de todo contenedor: página, tarjeta, barra, diálogo |
   | `bloque` | 16 | 24 | Separación entre bloques hermanos: tarjetas, secciones |
   | `interno` | 8 | 12 | Separación dentro de un grupo: etiqueta y control, filas, botones contiguos |
   | `control` | 40 | 40 | Alto de todo lo que se toca o se escribe: botón, pestaña, toggle, campo |
   | `accion` | 48 | 48 | Alto de la acción principal de la pantalla (COBRAR, CONFIRMAR) |
+  | `compacto` | 32 | 40 | Solo la cabecera: pestañas y usuario. En celular se ve de 32 y responde al toque como uno de 40 (`toque-ampliado`) |
 
 - **Tipografía** (clases `text-<rol>`; el interlineado viene incluido):
 
@@ -49,9 +50,8 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
   | `campo` | 16 | 14 | Texto dentro de un campo (en celular 16 px para que Safari no haga zoom) |
   | `cuerpo` | 14 | 14 | Contenido, etiquetas, botones, pestañas, valores de listas |
   | `auxiliar` | 12 | 12 | Ayudas, metadatos, contadores |
-| `logo` | 24 | 24 | Solo la marca "PetFlow" (barras y acceso) |
-| `menu` | 10 | 10 | Solo las etiquetas de la barra inferior del celular |
-| `decorativo` | 60 | 60 | Solo el "404" |
+  | `logo` | 24 | 24 | Solo la marca "PetFlow" (barras y acceso) |
+  | `decorativo` | 60 | 60 | Solo el "404" |
 
 - **Pesos:** solo tres. `font-normal` para texto corrido, `font-medium` para etiquetas y énfasis leve, `font-bold` para títulos y cifras. No usar `font-semibold`.
 - **Reglas:**
@@ -60,7 +60,71 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
   - Los espacios de hasta 8 px dentro de un mismo componente (icono y texto) usan la escala numérica de Tailwind: ahí el valor no debe crecer en PC.
   - Al agregar un token nuevo, sumarlo también a `src/lib/utils.ts` (configuración de `tailwind-merge`); si no, `cn()` no resuelve los conflictos con las clases nuevas.
   - Los componentes base de `src/components/ui/` ya traen estos tamaños por defecto: no hace falta repetirlos en cada uso.
+  - **La menor cantidad posible de variantes:** en celular un componente se ve igual en todas las pantallas. No sumar un diseño aparte para un ancho o un alto puntual.
   - Los **tamaños** (letra, espacios, alturas) cambian en `lg`. El **reordenamiento de columnas** de una pantalla (por ejemplo pasar a dos columnas) depende del ancho del contenido, no del de la ventana: la barra lateral ocupa 240 px desde `lg`, así que a 1024 px el contenido mide unos 736 px. Por eso esos cambios de diseño usan `xl:` y no `lg:`.
+
+# Formas (Diseño)
+La forma dice qué se puede hacer con un elemento.
+
+| Si el elemento… | Forma | Ejemplos |
+|---|---|---|
+| **Se toca o se escribe** | Redondeado | Botones, filtros, selectores, buscadores, todos los campos, pasos de cantidad, motivos, medios de pago, días del calendario |
+| **Agrupa cosas** | Rectangular con esquinas suaves | Tarjetas (`rounded-extragrande`), diálogos, listas desplegables, avisos (`rounded-grande`) |
+| **Solo informa** | Sin forma: texto, con ícono si ayuda | Estados, estado de la caja, contadores, avisos de una línea |
+
+- Lo de un renglón usa `rounded-full`. Lo que puede ocupar dos o más (motivos, medios de pago, textarea) usa `rounded-alto`: en un renglón se ve como cápsula y en dos no se deforma.
+- **Excepciones:**
+  - Las casillas quedan cuadradas, porque la forma es lo que las distingue de un botón de opción.
+  - Las opciones dentro de una ventana flotante (menús, desplegables, listas de resultados) usan `rounded-chico`: la selección y el resaltado acompañan las esquinas de la ventana (8 px, con 4 px de separación). Igual en la búsqueda a pantalla completa.
+- Nada que solo informe lleva borde ni fondo en forma de cápsula: se confunde con un botón. Los contadores van entre paréntesis ("Artículos agregados (3)").
+- En un campo redondeado, el ícono o el prefijo va a `left-4` para no quedar sobre la curva.
+- **Ningún texto se corta:** ni con puntos suspensivos ni partiendo palabras. En una grilla con nombres que vienen del back, como los medios de pago, ninguna columna es más angosta que su palabra más larga (`minmax(min-content,1fr)`).
+- Los componentes base de `src/components/ui/` ya traen la forma: no repetirla ni pisarla en cada uso.
+
+# Pantallas en Celular (Diseño)
+Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) **no usa tarjetas**.
+
+- La pantalla lleva `pantalla-plana` y el contenedor de sus secciones, `secciones-planas` (las dos en `src/index.css`): toda la página va **sobre blanco** y las tarjetas hijas se ven como secciones de borde a borde, separadas por una línea de 1 px.
+- En esas pantallas las líneas son suaves y **el borde de lo que se toca o se escribe, más marcado**, para que los controles se distingan sin fondo. El blanco es el del contenido: no ponerlo sobre un fondo gris.
+- **La línea solo separa una cosa de otra** (un producto del siguiente). Adentro no hay líneas: las partes se agrupan con aire.
+- Hay un solo margen de 12 px: etapas, buscador y pie usan `max-lg:px-3`.
+- No separar con franjas gruesas.
+- Desde `lg` se mantienen el gris y las tarjetas, que ordenan las columnas. Las listas de cosas que se comparan (Historial, Deudores, Devoluciones) siguen con tarjetas.
+
+# Navegación (Diseño)
+- **Íconos de módulos:** de Phosphor (`@phosphor-icons/react`), de línea en reposo y rellenos (`weight="fill"`) en el módulo activo. El resto del sistema usa `lucide-react`.
+- **Barra inferior (antes de `lg`):** hasta cinco lugares del mismo ancho. Si los módulos no entran, van cuatro y "Más", que abre un menú como el del usuario (`repartirModulosBarra`). Los nombres van completos, sin abreviar.
+- La barra molesta lo menos posible: letra `auxiliar`, unos 53 px de alto y el relleno dentro de cada botón, para que se toque en toda su altura. No sumarle alto. Además se oculta al bajar.
+- En la barra lateral de PC se ven todos los módulos.
+- **Pestaña elegida a la vista:** si las pestañas no entran, la fila se desliza sola hasta mostrarla entera y, si se puede, centrada (`usePestanaActivaALaVista`). El desplazamiento hecho a mano se respeta.
+- **Deslizar cambia de pestaña (antes de `lg`, `useGestoSecciones`):** el contenido sigue al dedo; la cabecera y la barra inferior quedan quietas. Pasado un tercio del ancho, el violeta salta a la pestaña vecina y al soltar entra esa pantalla; antes de ese punto, vuelve. Un deslizón corto y rápido también cambia. Sin vecina de ese lado, se mueve apenas y vuelve; con una sola pestaña no hay gesto.
+- En el hueco que deja el contenido no va nada, ni cartel con el destino ni esqueleto: adónde se va ya lo dicen las pestañas.
+- **Dónde no actúa:** solo funciona en la pantalla principal de una pestaña (`/modulo/seccion`). Una pantalla intermedia (cobro, ficha de un deudor) tiene su propia ruta o se abre en un diálogo, y así queda afuera. Tampoco actúa en los bordes de la pantalla (son del "atrás" del teléfono), sobre campos o cosas que se desplazan de costado, ni con una búsqueda a pantalla completa, un diálogo o un menú abierto. Un control nuevo que use el movimiento horizontal se suma a `admiteGestoHorizontal`.
+
+# Colores, Estados y Mensajes (Diseño)
+- **Estados** (ícono y texto de su color, sin cápsula), como un semáforo: verde para completada, activa y caja abierta; amarillo (`text-yellow-700`) para pendiente de pago y deuda; rojo para anulada y caja cerrada. El texto lleva el significado; el color solo lo refuerza.
+- **Mensajes y validaciones:** los errores van en rojo; las advertencias y lo que falta completar, en gris.
+- **El sistema no avisa que algo está bien** en mensajes ni validaciones: nada de "Total cubierto" ni tildes de campo correcto. Solo se señala lo que hay que mirar. Los estados de la lista de arriba no entran en esta regla.
+- **Lo elegido se ve igual en todo el sistema:** relleno `bg-fondo-seleccion` y borde del mismo color, sin gris alrededor. Vale para módulos, pestañas, selectores, medios de pago, filtros, calendario, casillas y filas marcadas. El interruptor y el punto del botón de opción quedan oscuros, porque en ese violeta no se distinguirían.
+- **Elegir no mueve nada:** lo elegido se marca solo con color, sin pasar a negrita. En el calendario, la negrita es del día de hoy.
+- El **violeta pleno** (`bg-primario`) es del botón principal y del avatar, no de una selección: así no se confunden.
+- **El gris es jerarquía, no un significado:** solo para lo que se puede saltear sin perder información (etiquetas, categorías, unidades, ayudas), con `text-texto-suave`. **Todo dato que se lee para decidir va en texto principal**, como el stock. El texto de ayuda dentro de un campo vacío usa `text-texto-ayuda`, más claro, para que no parezca escrito.
+- **Una acción con texto se ve como botón**, con borde o relleno (por ejemplo "Editar").
+- **Nada elegido de antemano** en lo que el vendedor tiene que decidir (forma y medio de pago, canal, entrega). Si el botón de confirmar queda apagado, se dice en gris **solo el siguiente paso**, como indicación y no como falta ("Elegí el canal"), nunca la lista de todo lo pendiente.
+
+# Patrones de Interfaz
+- **Avanzar de paso:** el botón que lleva al paso siguiente de una venta usa la flecha `ArrowRight`.
+- **Estados vacíos:** usar `EstadoVacioLista`. En celular el ícono va al costado del texto y el botón, si hay, debajo a todo el ancho. En una pantalla plana va sin marco ni líneas: no hay nada que separar.
+- **Producto en el carrito:** angosto va compacto (producto con precio y stock; debajo el subtotal a la izquierda y la cantidad a la derecha, al alcance del pulgar). La categoría no se muestra al vender: sirve para filtrar en Inventario, no para decidir. El peso a granel muestra siempre su equivalencia en kg, a la derecha bajo el campo.
+- **Selectores partidos:** mientras no hay nada elegido llevan una línea entre las opciones (lo resuelve el componente).
+- **Buscadores:** cápsula con lupa. El objetivo es que en celular y tablet (antes de `lg`) ocupen toda la pantalla al tocarlos, con una flecha para volver, cerrando también con el "atrás" del teléfono y al elegir un resultado (`useBusquedaPantallaCompleta`); hoy lo hacen el de productos del carrito (`pantallaCompletaEnCelular`) y el de deudor. El texto de ayuda tiene que entrar entero a 320 px.
+- **Listas desplegables:** se usa el `Select` de `src/components/ui/`, no la lista nativa del navegador, así se ven igual en celular y PC. Un toque la abre y otro la cierra; tocar afuera solo cierra, sin activar lo de abajo (`anularClicDelToque`). Un desplegable nuevo tiene que cumplir lo mismo.
+- **Teclado en los buscadores:** a pantalla completa, arrastrar los resultados oculta el teclado; la búsqueda sigue abierta y tocar el campo lo trae de vuelta (`useOcultarTecladoAlArrastrar`).
+- **"Atrás" cierra:** la búsqueda a pantalla completa y el menú "Más" guardan que están abiertos en el historial del navegador, así el "atrás" del teléfono los cierra sin salir de la pantalla.
+- **La venta en curso no se pierde** al cambiar de pestaña o de módulo: vive por encima del menú (`ProveedorVentaEnCurso`). Termina al registrarla, cancelarla o cerrar sesión; recargar la página la pierde. Al volver se piden de nuevo los productos y los medios de pago. Un fiado que quedó guardado, o que no se sabe si se guardó, se marca (`marcarVentaConDeudaGuardada`) para que la venta no reaparezca y se registre dos veces.
+- **Campos que se despliegan** al elegir una opción: se abren en su lugar, no en una ventana, y la vista se desplaza lo necesario para mostrarlos (`useMostrarAlAparecer` con `CLASE_MARGEN_APARICION`).
+- **Campos vacíos:** en los formularios de la venta llevan un ejemplo ("Ej.: Marta Gómez"; en los montos, "0,00"). El ejemplo no reemplaza a la etiqueta.
+- **Indicador de etapas de la venta:** nombres unidos por líneas finas, la actual en negrita. Queda fijo solo desde `lg`.
 
 # Sombras y Bordes (Diseño)
 - **Una sombra significa que algo flota sobre la página.** Todo lo que está apoyado en ella va plano, sin sombra: tarjetas, campos, selectores, toggles y todos los botones, incluida la acción principal. Se distinguen por borde y color.

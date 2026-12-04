@@ -1,3 +1,4 @@
+import { CLASE_MARGEN_APARICION, useMostrarAlAparecer } from '@/features/ventas/hooks/use-mostrar-al-aparecer'
 import { NotebookPen } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
@@ -49,9 +50,10 @@ export function PanelPagoAhora({
   onCompletarConRestante,
 }: PanelPagoAhoraProps) {
   const { formaPago, fiarTodo, resumen, errorMontoAhora } = estadoPago
+  const referencia = useMostrarAlAparecer<HTMLDivElement>(!fiarTodo && formaPago === 'mixto')
 
   return (
-    <Card className="gap-bloque p-contorno">
+    <Card ref={referencia} className={cn('gap-bloque p-contorno', CLASE_MARGEN_APARICION)}>
       {/* --- ENCABEZADO: TITULO, FIAR TODO Y FORMA DE PAGO --- */}
       {/* Celular: titulo, selector y "Fiar todo" apilados. Desde sm: "Fiar todo" sube a la fila del titulo, a la derecha,
           y el selector queda debajo a todo el ancho, igual que en Canal y Entrega */}
@@ -68,8 +70,8 @@ export function PanelPagoAhora({
             type="single"
             aria-label="Forma de pago"
             className={cn(CLASE_GRUPO_SELECTOR, 'sm:col-span-2 sm:row-start-2')}
-            value={formaPago}
-            // Radix emite '' al des-seleccionar; la forma de pago siempre debe tener valor
+            value={formaPago ?? ''}
+            // Arranca sin elegir; una vez elegida, solo se cambia por la otra (Radix emite '' al des-seleccionar)
             onValueChange={(valor) => {
               if (valor) onCambiarFormaPago(valor as FormaPagoAhora)
             }}

@@ -1,11 +1,14 @@
 import { cn } from '@/lib/utils'
-import type { ModuloMenu } from '@/features/navegacion/types/menu'
+import { BotonBarraInferior } from '@/features/navegacion/components/boton-barra-inferior'
+import { MenuMasModulos } from '@/features/navegacion/components/menu-mas-modulos'
+import type { MenuDobleProps, ModuloMenu } from '@/features/navegacion/types/menu'
+import { repartirModulosBarra } from '@/features/navegacion/utils/repartir-modulos-barra'
 
 /** Props de la barra inferior de modulos (solo mobile). */
 interface BarraInferiorModulosProps {
   modulos: ModuloMenu[]
   idModuloActivo: string
-  onSeleccionarModulo: (idModulo: string) => void
+  onSeleccionarModulo: MenuDobleProps['onSeleccionarModulo']
   /** false mientras se desplaza el contenido hacia abajo: la barra se esconde y libera su lugar. */
   visible: boolean
 }
@@ -16,6 +19,8 @@ export function BarraInferiorModulos({
   onSeleccionarModulo,
   visible,
 }: BarraInferiorModulosProps) {
+  const { modulosALaVista, modulosEnMas } = repartirModulosBarra(modulos)
+
   return (
     // La barra se esconde achicando su alto hasta 0 (y no solo desplazandola): asi el area de contenido y los pies
     // fijos de Ventas ocupan el lugar que queda libre, pegados al borde de la pantalla. El alto se anima con la fila
@@ -29,33 +34,27 @@ export function BarraInferiorModulos({
       )}
     >
       <div className="min-h-0 overflow-hidden">
-        <nav
-          aria-label="Modulos"
-          className="sin-barra-desplazamiento flex overflow-x-auto border-t bg-fondo-tarjeta py-interno"
-        >
-          {modulos.map((modulo) => {
-            const Icono = modulo.icono
+        <nav aria-label="Modulos" className="flex border-t bg-fondo-tarjeta">
+          {modulosALaVista.map((modulo) => {
             const activo = modulo.idModulo === idModuloActivo
             return (
-              <button
+              <BotonBarraInferior
                 key={modulo.idModulo}
-                type="button"
+                icono={modulo.icono}
+                etiqueta={modulo.etiqueta}
+                activo={activo}
                 aria-current={activo ? 'page' : undefined}
-                className="flex h-control min-w-control flex-auto flex-col items-center justify-center gap-1 px-1 text-menu outline-none focus-visible:bg-fondo-hover sm:flex-1"
                 onClick={() => onSeleccionarModulo(modulo.idModulo)}
-              >
-                <span
-                  className={cn(
-                    'flex h-6 w-11 items-center justify-center rounded-full sm:w-14',
-                    activo && 'bg-primario text-texto-sobre-primario',
-                  )}
-                >
-                  <Icono aria-hidden="true" className="size-5" />
-                </span>
-                <span className={cn(activo && 'font-medium')}>{modulo.etiqueta}</span>
-              </button>
+              />
             )
           })}
+          {modulosEnMas.length > 0 && (
+            <MenuMasModulos
+              modulos={modulosEnMas}
+              idModuloActivo={idModuloActivo}
+              onSeleccionarModulo={onSeleccionarModulo}
+            />
+          )}
         </nav>
       </div>
     </div>

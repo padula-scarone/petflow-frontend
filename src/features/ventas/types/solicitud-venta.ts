@@ -48,4 +48,9 @@ export interface SolicitudVenta extends DatosCobroSolicitud {
    * prohibido con Retiro. Tambien es un dato personal.
    */
   destinatarioEnvio?: string
+  /** AAAA-MM-DD. El back la exige con Envio y la rechaza con Retiro. No puede ser anterior a hoy (hora de Argentina). */
+  fechaEntrega?: string
+  /** HH:MM. Opcionales, prohibidas con Retiro; si se omiten, no hay ese limite. */
+  horaEntregaDesde?: string
+  horaEntregaHasta?: string
 }

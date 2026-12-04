@@ -4,7 +4,7 @@ import type {
   PagoResumenVenta,
   ResumenConfirmacionVenta,
 } from '@/features/ventas/types/resumen-confirmacion-venta'
-import type { ArticuloCarrito, CanalVenta, TipoEntrega } from '@/features/ventas/types/venta'
+import type { ArticuloCarrito, CanalVenta, DatosEnvioCargados, TipoEntrega } from '@/features/ventas/types/venta'
 import { describirAjusteMedio } from '@/features/ventas/utils/describir-ajuste-medio'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
 
@@ -13,9 +13,8 @@ interface DatosResumenConfirmacion {
   articulos: ArticuloCarrito[]
   canalVenta: CanalVenta
   tipoEntrega: TipoEntrega
-  /** Tal como los escribio el vendedor: aca se recortan, igual que en la solicitud. */
-  direccionEnvio: string
-  destinatarioEnvio: string
+  /** Tal como los cargo el vendedor: los textos se recortan aca, igual que en la solicitud. */
+  datosEnvio: DatosEnvioCargados
   descuentoManual: DescuentoManual | null
   estadoPago: EstadoPagoConDeuda
 }
@@ -65,8 +64,7 @@ export function construirResumenConfirmacionVenta({
   articulos,
   canalVenta,
   tipoEntrega,
-  direccionEnvio,
-  destinatarioEnvio,
+  datosEnvio,
   descuentoManual,
   estadoPago,
 }: DatosResumenConfirmacion): ResumenConfirmacionVenta {
@@ -80,11 +78,13 @@ export function construirResumenConfirmacionVenta({
     })),
     canalVenta,
     tipoEntrega,
-    datosEnvio: listarDatosEnvio(
-      tipoEntrega === 'envio',
-      recortarOmitiendoVacio(direccionEnvio),
-      recortarOmitiendoVacio(destinatarioEnvio),
-    ),
+    datosEnvio: listarDatosEnvio(tipoEntrega === 'envio', {
+      direccionEnvio: recortarOmitiendoVacio(datosEnvio.direccionEnvio),
+      destinatarioEnvio: recortarOmitiendoVacio(datosEnvio.destinatarioEnvio),
+      fechaEntrega: datosEnvio.fechaEntrega,
+      horaEntregaDesde: datosEnvio.horaEntregaDesde,
+      horaEntregaHasta: datosEnvio.horaEntregaHasta,
+    }),
     descuentoManual:
       descuentoManual === null
         ? null

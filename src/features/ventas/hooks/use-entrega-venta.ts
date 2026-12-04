@@ -1,18 +1,29 @@
 import { useState } from 'react'
-import type { ErroresDatosEnvio, PropiedadesEntrega, TipoEntrega } from '@/features/ventas/types/venta'
-import { sinErroresDatosEnvio, validarDatosEnvio } from '@/features/ventas/utils/validar-datos-envio'
+import type { DatosEnvioCargados, ErroresDatosEnvio, PropiedadesEntrega, TipoEntrega } from '@/features/ventas/types/venta'
+import {
+  combinarErroresDatosEnvio,
+  sinErroresDatosEnvio,
+  validarDatosEnvio,
+} from '@/features/ventas/utils/validar-datos-envio'
+
+const SIN_DATOS_ENVIO: DatosEnvioCargados = {
+  direccionEnvio: '',
+  destinatarioEnvio: '',
+  fechaEntrega: null,
+  horaEntregaDesde: null,
+  horaEntregaHasta: null,
+}
 
 /**
- * Entrega de la venta en curso: Retiro o Envio y, con Envio, la direccion y el destinatario. Se define en el cobro,
+ * Entrega de la venta en curso: Retiro o Envio y, con Envio, a donde, para quien y cuando. Se define en el cobro,
  * al final de la charla con el cliente. Vive en el contexto de Registrar Venta, asi sobrevive a la navegacion entre
- * pantallas. Los datos del envio son personales: nunca se escriben en un log ni en un mensaje.
- * @param tipoEntregaInicial Con que modalidad arranca la venta.
+ * pantallas. La direccion y el destinatario son personales: nunca se escriben en un log ni en un mensaje.
+ * Arranca sin modalidad ni fecha: las elige el vendedor, asi un envio no se registra como retiro por pasarlo por alto.
  */
-export function useEntregaVenta(tipoEntregaInicial: TipoEntrega) {
+export function useEntregaVenta() {
   // --- ESTADOS ---
-  const [tipoEntrega, setTipoEntrega] = useState<TipoEntrega>(tipoEntregaInicial)
-  const [direccionEnvio, setDireccionEnvio] = useState('')
-  const [destinatarioEnvio, setDestinatarioEnvio] = useState('')
+  const [tipoEntrega, setTipoEntrega] = useState<TipoEntrega | null>(null)
+  const [datosEnvio, setDatosEnvio] = useState<DatosEnvioCargados>(SIN_DATOS_ENVIO)
   // Hasta el primer intento de confirmar no se marca "obligatorio" en un campo que el vendedor todavia no toco
   const [validacionIntentada, setValidacionIntentada] = useState(false)
   // Lo que rechazo el back (400): se muestra en el campo hasta que el vendedor lo edite
@@ -21,63 +32,75 @@ export function useEntregaVenta(tipoEntregaInicial: TipoEntrega) {
   const [intentosFallidos, setIntentosFallidos] = useState(0)
 
   // --- CALCULOS ---
-  const erroresValidacion = validacionIntentada
-    ? validarDatosEnvio(tipoEntrega, direccionEnvio, destinatarioEnvio)
-    : {}
   // El error del back manda sobre el de la validacion local: es el ultimo que vio el vendedor
-  const erroresDatosEnvio: ErroresDatosEnvio = {
-    direccionEnvio: erroresDelBack.direccionEnvio ?? erroresValidacion.direccionEnvio,
-    destinatarioEnvio: erroresDelBack.destinatarioEnvio ?? erroresValidacion.destinatarioEnvio,
-  }
+  const erroresDatosEnvio = combinarErroresDatosEnvio(
+    erroresDelBack,
+    validacionIntentada ? validarDatosEnvio(tipoEntrega, datosEnvio) : {},
+  )
 
   // --- ACCIONES ---
   // Con Retiro el back rechaza estos campos (400): al cambiar a Retiro se descartan, con sus errores
   const cambiarEntrega = (nuevaEntrega: TipoEntrega) => {
     setTipoEntrega(nuevaEntrega)
     if (nuevaEntrega === 'retiro') {
-      setDireccionEnvio('')
-      setDestinatarioEnvio('')
+      setDatosEnvio(SIN_DATOS_ENVIO)
       setValidacionIntentada(false)
       setErroresDelBack({})
     }
   }
 
-  // Al editar un campo se descarta el error que habia puesto el back: ya no corresponde a lo escrito
-  const cambiarDireccionEnvio = (texto: string) => {
-    setDireccionEnvio(texto)
-    setErroresDelBack((actuales) => ({ ...actuales, direccionEnvio: undefined }))
+  // Al editar un campo se descarta el error que habia puesto el back: ya no corresponde a lo cargado
+  const cambiarDatosEnvio = (cambios: Partial<DatosEnvioCargados>) => {
+    setDatosEnvio((actuales) => ({ ...actuales, ...cambios }))
+    setErroresDelBack((actuales) => ({
+      ...actuales,
+      ...Object.fromEntries(Object.keys(cambios).map((campo) => [campo, undefined])),
+    }))
   }
-  const cambiarDestinatarioEnvio = (texto: string) => {
-    setDestinatarioEnvio(texto)
-    setErroresDelBack((actuales) => ({ ...actuales, destinatarioEnvio: undefined }))
+
+  const cambiarHoraEntregaDesde = (hora: string | null) => {
+    const { horaEntregaHasta } = datosEnvio
+    // Un "hasta" que quedaria antes del nuevo "desde" se quita: la franja no puede terminar antes de empezar
+    const hastaQuedaAntes = hora !== null && horaEntregaHasta !== null && horaEntregaHasta < hora
+    cambiarDatosEnvio({ horaEntregaDesde: hora, ...(hastaQuedaAntes && { horaEntregaHasta: null }) })
   }
 
   /** Valida antes de confirmar. Devuelve true si se puede seguir; false si hay algo que corregir (queda marcado). */
   const validarDatosDelEnvio = () => {
     setValidacionIntentada(true)
-    const sinErrores = sinErroresDatosEnvio(validarDatosEnvio(tipoEntrega, direccionEnvio, destinatarioEnvio))
+    const sinErrores = sinErroresDatosEnvio(validarDatosEnvio(tipoEntrega, datosEnvio))
     if (!sinErrores) setIntentosFallidos((actuales) => actuales + 1)
     return sinErrores
   }
 
+  const reiniciar = () => {
+    setTipoEntrega(null)
+    setDatosEnvio(SIN_DATOS_ENVIO)
+    setValidacionIntentada(false)
+    setErroresDelBack({})
+    setIntentosFallidos(0)
+  }
+
   const propiedadesEntrega: PropiedadesEntrega = {
     tipoEntrega,
-    direccionEnvio,
-    destinatarioEnvio,
+    ...datosEnvio,
     erroresDatosEnvio,
     intentosFallidos,
     onCambiarEntrega: cambiarEntrega,
-    onCambiarDireccionEnvio: cambiarDireccionEnvio,
-    onCambiarDestinatarioEnvio: cambiarDestinatarioEnvio,
+    onCambiarDireccionEnvio: (direccionEnvio) => cambiarDatosEnvio({ direccionEnvio }),
+    onCambiarDestinatarioEnvio: (destinatarioEnvio) => cambiarDatosEnvio({ destinatarioEnvio }),
+    onCambiarFechaEntrega: (fechaEntrega) => cambiarDatosEnvio({ fechaEntrega }),
+    onCambiarHoraEntregaDesde: cambiarHoraEntregaDesde,
+    onCambiarHoraEntregaHasta: (horaEntregaHasta) => cambiarDatosEnvio({ horaEntregaHasta }),
   }
 
   return {
     tipoEntrega,
-    direccionEnvio,
-    destinatarioEnvio,
+    datosEnvio,
     propiedadesEntrega,
     validarDatosDelEnvio,
     /** Muestra en los campos lo que el back rechazo del envio. */
     mostrarErroresDelBack: setErroresDelBack,
+    reiniciar,
   }
 }

@@ -56,14 +56,18 @@ export function FormularioArticuloEntregado({
         // Un producto sin stock se ve pero no se puede elegir; sin texto se sugieren los de igual o mayor valor
         bloquearSinStock
         // Tambien con un articulo ya elegido: asi se puede cambiar por otro sin saber los precios
-        sugerencias={sugerencias.filter((producto) => producto.idProducto !== articulo?.idProducto)}
-        tituloSugerencias="Sugeridos, de menor a mayor precio"
+        gruposSugerencias={[
+          {
+            titulo: 'Sugeridos, de menor a mayor precio',
+            productos: sugerencias.filter((producto) => producto.idProducto !== articulo?.idProducto),
+          },
+        ]}
         onBuscarProducto={acciones.onBuscarProductoEntregado}
         onAgregarProducto={acciones.onSeleccionarProductoEntregado}
       />
 
       {articulo && (
-        <div className="flex flex-col gap-interno rounded-grande border bg-fondo-seleccion/40 p-contorno">
+        <div className="flex flex-col gap-interno rounded-grande border border-fondo-seleccion bg-fondo-seleccion/50 p-contorno">
           <div className="flex items-start justify-between gap-2">
             <p className="min-w-0 font-medium wrap-break-word">
               <NombreProducto nombre={articulo.nombreProducto} formato={articulo.formatoVenta} />
@@ -92,7 +96,11 @@ export function FormularioArticuloEntregado({
             admiteDecimales={articulo.formatoVenta === 'GRANEL'}
             unidad={articulo.formatoVenta === 'GRANEL' ? 'kg' : 'u'}
             error={erroresCampo.cantidadEntregada}
-            ayuda={`Stock disponible: ${articulo.stockDisponible} ${articulo.formatoVenta === 'GRANEL' ? 'kg' : 'u'}`}
+            ayuda={
+              <span className="text-texto-principal">
+                {`Stock disponible: ${articulo.stockDisponible} ${articulo.formatoVenta === 'GRANEL' ? 'kg' : 'u'}`}
+              </span>
+            }
             onCambiar={acciones.onCambiarCantidadEntregada}
           />
         </div>

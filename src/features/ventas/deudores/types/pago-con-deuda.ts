@@ -47,7 +47,8 @@ export interface EstadoDeuda {
 
 /** Estado del paso de pago con deuda. */
 export interface EstadoPagoConDeuda {
-  formaPago: FormaPagoAhora
+  /** null hasta que el vendedor elige Unico o Mixto. */
+  formaPago: FormaPagoAhora | null
   /** Intencion explicita de no pagar nada ahora. */
   fiarTodo: boolean
   mediosDisponibles: MedioPago[]
@@ -77,6 +78,8 @@ export interface EstadoPagoConDeuda {
    * (medio, deudor, fecha) no tiene texto: bloquea el boton y nada mas.
    */
   motivoNoConfirmable?: string
+  /** Lo proximo que el vendedor tiene que elegir ("Elegí ..."); undefined si no falta nada. */
+  siguientePaso?: string
   /** Por que el monto del pago unico no es valido, ej. "Ingresa un monto mayor a cero". */
   errorMontoAhora?: string
 }
@@ -108,7 +111,8 @@ export interface PropiedadesPagoConDeuda {
   estadoPago: EstadoPagoConDeuda
   estadoConfirmacion: EstadoConfirmacionConDeuda
   /** Todo lo que se revisa en la confirmacion antes de registrar. */
-  resumenConfirmacion: ResumenConfirmacionVenta
+  /** null mientras falte el canal o la entrega. */
+  resumenConfirmacion: ResumenConfirmacionVenta | null
   // --- Forma y medios de pago ---
   onCambiarFormaPago: (formaPago: FormaPagoAhora) => void
   onSeleccionarMedioPago: (idMedioPago: number) => void

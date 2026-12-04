@@ -167,7 +167,7 @@ export function CobroDeudor({
               <span className="text-cifra-secundaria font-bold tabular-nums">{formatearMoneda(resumen.total)}</span>
             </p>
             <BotonConfirmarCobro
-              formaPago={formaPago}
+              formaPago={formaPago ?? 'unico'}
               habilitado={puedeConfirmar && !enviando}
               enviando={enviando}
               onConfirmarCobro={onConfirmarCobro}

@@ -1,21 +1,20 @@
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import type { PresentacionEstado } from '@/features/ventas/types/compartidos'
 
-/** Props de la insignia de un estado. */
+/** Props de un estado. */
 interface InsigniaEstadoProps {
   presentacion: PresentacionEstado
   className?: string
 }
 
-/** Insignia con icono y texto; cada modulo le pasa la presentacion de sus estados. */
+/** Estado con icono y texto de su color, sin borde ni fondo para que no parezca un boton; cada modulo pasa los suyos. */
 export function InsigniaEstado({ presentacion, className }: InsigniaEstadoProps) {
   const { etiqueta, icono: Icono, claseInsignia } = presentacion
 
   return (
-    <Badge variant="outline" className={cn('h-7 gap-1.5 px-3 text-cuerpo', claseInsignia, className)}>
-      <Icono aria-hidden="true" />
+    <span className={cn('inline-flex w-fit shrink-0 items-center gap-1.5 text-cuerpo font-medium whitespace-nowrap', claseInsignia, className)}>
+      <Icono aria-hidden="true" className="size-4 shrink-0" />
       {etiqueta}
-    </Badge>
+    </span>
   )
 }

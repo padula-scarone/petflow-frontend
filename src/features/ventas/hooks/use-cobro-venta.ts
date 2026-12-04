@@ -70,9 +70,11 @@ export function useCobroVenta({
   propiedadesCobro: PropiedadesCobroRegistrarVenta
   /** Lo que el cobro aporta a la solicitud de alta; ya validado por `puedeConfirmar`. */
   datosCobro: DatosCobroSolicitud
+  /** Vuelve al cobro sin nada elegido, para la venta siguiente. */
+  reiniciar: () => void
 } {
   // --- ESTADOS ---
-  const [formaPago, setFormaPago] = useState<FormaPago>('unico')
+  const [formaPago, setFormaPago] = useState<FormaPago | null>(null)
   const [idMedioSeleccionado, setIdMedioSeleccionado] = useState<number | null>(null)
   const [pagaConCentavos, setPagaConCentavos] = useState<number | null>(null)
   const [entradasMixtas, setEntradasMixtas] = useState<EntradaLineaMixta[]>([])
@@ -148,6 +150,7 @@ export function useCobroVenta({
       // El back exige montos positivos en cada pago: con total cero solo queda registrarlo como fiado
       if (baseCentavos <= 0) return 'El descuento deja el total en cero: no hay nada para cobrar'
     }
+    if (formaPago === null) return 'Elegí la forma de pago'
     if (formaPago === 'unico') {
       if (!medioUnico) return MOTIVO_ELEGIR_MEDIO_PAGO
       if (medioUnico.admiteVuelto) {
@@ -332,7 +335,18 @@ export function useCobroVenta({
     setErrorFormularioDescuento(undefined)
   }
 
+  const reiniciar = () => {
+    setFormaPago(null)
+    setIdMedioSeleccionado(null)
+    setPagaConCentavos(null)
+    setEntradasMixtas([])
+    setDatosDescuento(null)
+    cerrarFormularioDescuento()
+    setNombreClienteFiado('')
+  }
+
   return {
+    reiniciar,
     propiedadesCobro: {
       estadoCobro,
       onCambiarFormaPago: cambiarFormaPago,

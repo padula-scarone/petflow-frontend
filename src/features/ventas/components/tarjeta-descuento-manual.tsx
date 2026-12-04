@@ -1,7 +1,9 @@
+import { CLASE_MARGEN_APARICION, useMostrarAlAparecer } from '@/features/ventas/hooks/use-mostrar-al-aparecer'
 import { useState, type FormEvent } from 'react'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { formatearMoneda } from '@/lib/formatear-moneda'
@@ -103,11 +105,11 @@ function FormularioDescuentoManual({ descuentoManual, error, onCerrar, onAplicar
       <div className="grid grid-cols-[auto_1fr] items-end gap-interno">
         <fieldset className="flex flex-col gap-1.5">
           <legend className="mb-1.5 text-cuerpo text-texto-suave">Tipo</legend>
-          <div className="flex rounded-grande border border-borde-campo bg-fondo-tarjeta">
+          <div className="flex rounded-full border border-borde-campo bg-fondo-tarjeta">
             {OPCIONES_TIPO.map((opcion) => (
               <label
                 key={opcion.valor}
-                className="flex h-control min-w-12 cursor-pointer items-center justify-center px-4 text-cuerpo font-medium first:rounded-l-grande last:rounded-r-grande hover:bg-fondo-hover has-[:checked]:bg-fondo-seleccion has-[:checked]:hover:bg-fondo-seleccion has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-foco/50"
+                className="flex h-control min-w-12 cursor-pointer items-center justify-center px-4 text-cuerpo font-medium first:rounded-l-full last:rounded-r-full hover:bg-fondo-hover has-[:checked]:bg-fondo-seleccion has-[:checked]:outline-1 has-[:checked]:outline-solid has-[:checked]:outline-fondo-seleccion has-[:checked]:hover:bg-fondo-seleccion has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-foco/50"
               >
                 <input
                   type="radio"
@@ -134,6 +136,7 @@ function FormularioDescuentoManual({ descuentoManual, error, onCerrar, onAplicar
             pattern="[0-9]+([,.][0-9]{1,2})?"
             title="Ingresá un número, con hasta 2 decimales (por ejemplo 1500 o 1500,50)"
             autoComplete="off"
+            placeholder="Ej.: 10"
             defaultValue={
               descuentoManual?.tipo === 'monto'
                 ? formatearMontoParaCampo(descuentoManual.valor)
@@ -171,21 +174,24 @@ export function TarjetaDescuentoManual({
   onAplicar,
   onQuitar,
 }: TarjetaDescuentoManualProps) {
+  const referencia = useMostrarAlAparecer<HTMLDivElement>(formularioAbierto)
+
   return (
-    <Card className="gap-bloque p-contorno">
+    <Card ref={referencia} className={cn('gap-bloque p-contorno', CLASE_MARGEN_APARICION)}>
       {/* --- ENCABEZADO --- */}
-      <div className="flex items-center gap-interno">
+      {/* Es opcional y secundario: sin descuento es una sola fila, con el boton a la derecha */}
+      <div className="flex items-center justify-between gap-interno">
         <h2 className="text-titulo-seccion font-bold">Descuento</h2>
         {!descuentoManual && !formularioAbierto && (
           <Button
             type="button"
             variant="outline"
-            size="icon"
             aria-label="Agregar descuento manual"
-            className="size-control rounded-full bg-fondo-tarjeta"
+            className="bg-fondo-tarjeta"
             onClick={onAbrirFormulario}
           >
             <Plus />
+            Agregar
           </Button>
         )}
       </div>
@@ -237,7 +243,6 @@ export function TarjetaDescuentoManual({
           </Button>
         </div>
       )}
-      {/* Sin descuento no hay texto: el encabezado con el boton + ya lo dice */}
     </Card>
   )
 }

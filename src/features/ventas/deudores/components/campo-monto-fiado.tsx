@@ -50,7 +50,7 @@ export function CampoMontoFiado({
       <div className="relative">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-texto-suave tabular-nums"
+          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-texto-suave tabular-nums"
         >
           $
         </span>
@@ -59,11 +59,12 @@ export function CampoMontoFiado({
           type="text"
           inputMode="decimal"
           autoComplete="off"
+          placeholder="0,00"
           aria-label={etiquetaAccesible}
           aria-invalid={error !== null}
           aria-describedby={error !== null ? idError : undefined}
           disabled={deshabilitado}
-          className="bg-fondo-tarjeta pl-7 text-right tabular-nums"
+          className="bg-fondo-tarjeta pl-8 text-right tabular-nums"
           value={texto}
           onChange={(evento) => {
             const textoLimpio = limpiarTextoMonto(evento.target.value)

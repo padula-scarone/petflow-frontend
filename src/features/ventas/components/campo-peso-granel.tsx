@@ -48,7 +48,7 @@ export function CampoPesoGranel({
 
   return (
     <div className={cn('flex flex-col gap-1', className)}>
-      <div className="flex items-center rounded-grande border border-borde-campo">
+      <div className="flex items-center rounded-full border border-borde-campo bg-fondo-tarjeta">
         <Button
           type="button"
           variant="ghost"
@@ -70,7 +70,7 @@ export function CampoPesoGranel({
             inputMode="numeric"
             autoComplete="off"
             aria-label={`Peso en gramos de ${nombreProducto}`}
-            className="w-20 rounded-none border-0 px-1 text-center font-medium tabular-nums focus-visible:ring-0"
+            className="w-14 rounded-none border-0 px-0 text-center font-medium tabular-nums focus-visible:ring-0 sm:w-20 sm:px-1"
             value={borrador ?? String(gramos)}
             // Con el peso seleccionado, tipear lo reemplaza en lugar de sumarse a el (un 1000 + un 5 daria 10005)
             onFocus={(evento) => evento.target.select()}
@@ -95,8 +95,9 @@ export function CampoPesoGranel({
           <Plus />
         </Button>
       </div>
-      {/* El peso en kilos, que es en lo que esta el precio */}
-      <span aria-live="polite" className="text-auxiliar text-texto-suave tabular-nums">
+      {/* El peso en kilos, que es en lo que esta el precio. Es una aclaracion del numero de arriba: va a la derecha bajo el
+          campo, metida lo justo para no quedar fuera de su curva */}
+      <span aria-live="polite" className="pr-4 text-right text-auxiliar text-texto-suave tabular-nums">
         {formatearCantidad(gramos / 1000, 'granel')}
       </span>
     </div>

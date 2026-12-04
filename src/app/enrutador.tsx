@@ -8,6 +8,7 @@ import { LayoutMenu } from '@/features/navegacion/paginas/layout-menu'
 import { PaginaNoEncontrada } from '@/features/navegacion/paginas/pagina-no-encontrada'
 import { construirRutasMenu } from '@/features/navegacion/utils/construir-rutas-menu'
 import { RUTAS_REGISTRAR_VENTA } from '@/features/ventas/config/rutas-registrar-venta'
+import { ProveedorVentaEnCurso } from '@/features/ventas/paginas/proveedor-venta-en-curso'
 import { RUTAS_VENTAS } from '@/features/ventas/rutas/rutas-ventas'
 
 /** Une las rutas que declara cada feature en un solo arbol. */
@@ -19,11 +20,17 @@ export const enrutador = createBrowserRouter([
     children: [
       { index: true, loader: () => redirect(RUTAS_REGISTRAR_VENTA.carrito) },
       {
-        element: <LayoutMenu />,
+        // La venta en curso vive por encima del menu: no se pierde al cambiar de pestana o de modulo
+        element: <ProveedorVentaEnCurso />,
         children: [
-          ...construirRutasMenu(MODULOS_MENU, RUTAS_VENTAS),
-          // Mi perfil no es un modulo del menu: vive dentro del marco, sin pestana ni modulo marcado
-          { path: RUTA_PERFIL, element: <SeccionEnConstruccion /> },
+          {
+            element: <LayoutMenu />,
+            children: [
+              ...construirRutasMenu(MODULOS_MENU, RUTAS_VENTAS),
+              // Mi perfil no es un modulo del menu: vive dentro del marco, sin pestana ni modulo marcado
+              { path: RUTA_PERFIL, element: <SeccionEnConstruccion /> },
+            ],
+          },
         ],
       },
     ],

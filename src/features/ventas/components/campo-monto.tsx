@@ -44,7 +44,7 @@ export function CampoMonto({
       <div className="relative">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-texto-suave tabular-nums"
+          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-texto-suave tabular-nums"
         >
           $
         </span>
@@ -53,7 +53,8 @@ export function CampoMonto({
           type="text"
           inputMode="decimal"
           autoComplete="off"
-          className="bg-fondo-tarjeta pl-7 tabular-nums"
+          placeholder="0,00"
+          className="bg-fondo-tarjeta pl-8 tabular-nums"
           value={texto}
           onChange={(evento) => {
             const textoLimpio = limpiarTextoMonto(evento.target.value)

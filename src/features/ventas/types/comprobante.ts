@@ -1,5 +1,5 @@
 import type { RegistroVenta } from '@/features/ventas/types/registro-venta'
-import type { CanalVenta, FormatoArticulo, TipoEntrega } from '@/features/ventas/types/venta'
+import type { CanalVenta, DatosEnvioGuardados, FormatoArticulo, TipoEntrega } from '@/features/ventas/types/venta'
 
 /** Renglon de producto del comprobante. */
 export interface DetalleComprobante {
@@ -52,17 +52,13 @@ export interface PagoSinVueltoComprobante extends PagoComprobanteBase {
 export type PagoComprobante = PagoConVueltoComprobante | PagoSinVueltoComprobante
 
 /** Datos comunes a toda venta registrada, cobrada o fiada. */
-interface ComprobanteBase {
+interface ComprobanteBase extends DatosEnvioGuardados {
   idVenta: string
   numeroComprobante: string
   /** Fecha y hora de la venta en formato ISO 8601. */
   fechaHora: string
   canalVenta: CanalVenta
   tipoEntrega: TipoEntrega
-  /** Direccion de envio; null con Retiro o si el back no la manda. Dato personal: nunca va en un log ni en un mensaje. */
-  direccionEnvio: string | null
-  /** Quien recibe el envio; null con Retiro, si no se indico o si el back no lo manda. Dato personal. */
-  destinatarioEnvio: string | null
   nombreVendedor: string
   detalles: DetalleComprobante[]
   /** null cuando la venta no tuvo descuento manual. */

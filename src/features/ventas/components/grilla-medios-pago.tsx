@@ -1,7 +1,9 @@
+import { CLASE_MARGEN_APARICION, useMostrarAlAparecer } from '@/features/ventas/hooks/use-mostrar-al-aparecer'
 import { CreditCard } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { cn } from '@/lib/utils'
 import { convertirPesosACentavos } from '@/features/ventas/utils/calcular-centavos'
 import { CampoMonto } from '@/features/ventas/components/campo-monto'
 import { describirAjusteMedio } from '@/features/ventas/utils/describir-ajuste-medio'
@@ -32,17 +34,24 @@ export function GrillaMediosPago({
   montoPagaJusto,
 }: GrillaMediosPagoProps) {
   const medioSeleccionado = medios.find((medio) => medio.idMedioPago === idMedioSeleccionado)
+  const referenciaPagaCon = useMostrarAlAparecer<HTMLDivElement>(medioSeleccionado?.admiteVuelto === true)
 
   return (
     <div className="flex flex-col gap-bloque">
       {/* --- MEDIOS --- */}
       <ToggleGroup
         type="single"
-        spacing={3}
+        spacing={2}
         aria-label="Medio de pago"
-        // items-stretch: el grupo trae items-center, y con el cada tarjeta conserva su alto; una con el nombre en tres
-        // lineas (Transferencia) salia mas alta que las demas
-        className="grid w-full grid-cols-2 items-stretch lg:grid-cols-4"
+        // items-stretch: el grupo trae items-center, y con el cada tarjeta conserva su alto; una con el nombre en dos
+        // lineas saldria mas alta que las demas.
+        // Una columna nunca es mas angosta que su palabra mas larga (min-content): un nombre pasa de renglon entre
+        // palabras, pero no se parte. Desde xl el cobro suma la columna del resumen y entran menos por fila
+        className={cn(
+          'grid w-full items-stretch',
+          'grid-cols-[repeat(2,minmax(min-content,1fr))] lg:grid-cols-[repeat(4,minmax(min-content,1fr))]',
+          'xl:grid-cols-[repeat(3,minmax(min-content,1fr))] 2xl:grid-cols-[repeat(4,minmax(min-content,1fr))]',
+        )}
         value={idMedioSeleccionado === null ? '' : String(idMedioSeleccionado)}
         // Radix emite '' al des-seleccionar; en pago unico siempre debe haber un medio
         onValueChange={(valor) => {
@@ -55,16 +64,19 @@ export function GrillaMediosPago({
             <ToggleGroupItem
               key={medio.idMedioPago}
               value={String(medio.idMedioPago)}
-              // whitespace-normal: el boton base no corta lineas y un nombre largo ("Transferencia (demo)") se salia de la tarjeta
-              className="h-auto min-h-24 w-full flex-col gap-1 rounded-grande border border-borde-campo bg-fondo-tarjeta p-contorno whitespace-normal"
+              // Icono al costado: la tarjeta queda baja y pueden sumarse medios sin alargar tanto el cobro
+              // whitespace-normal: el boton base no pasa de renglon y un nombre de varias palabras se saldria de la tarjeta
+              className="h-auto min-h-14 w-full justify-start gap-1.5 rounded-alto border border-borde-campo bg-fondo-tarjeta py-1.5 pr-2 pl-4 text-left whitespace-normal"
             >
-              <Icono className="size-6" />
-              <span className="text-center font-medium wrap-break-word">{medio.nombre}</span>
-              {mostrarAjustes && (
-                <span className="text-cuerpo font-normal text-texto-suave tabular-nums">
-                  {describirAjusteMedio(medio)}
-                </span>
-              )}
+              <Icono className="size-4 shrink-0 sm:size-5" />
+              <span className="flex flex-col">
+                <span className="font-medium">{medio.nombre}</span>
+                {mostrarAjustes && (
+                  <span className="text-auxiliar font-normal whitespace-nowrap text-texto-suave tabular-nums">
+                    {describirAjusteMedio(medio)}
+                  </span>
+                )}
+              </span>
             </ToggleGroupItem>
           )
         })}
@@ -73,7 +85,7 @@ export function GrillaMediosPago({
       {/* --- PAGA CON Y VUELTO (SOLO EFECTIVO) --- */}
       {medioSeleccionado?.admiteVuelto && (
         // gap-y-1: el atajo queda pegado al campo, como "Sumar el restante". En celular el vuelto baja con su propio aire
-        <div className="grid gap-x-bloque gap-y-1 sm:grid-cols-2 sm:items-end">
+        <div ref={referenciaPagaCon} className={cn('grid gap-x-bloque gap-y-1 sm:grid-cols-2 sm:items-end', CLASE_MARGEN_APARICION)}>
           <CampoMonto
             idCampo="paga-con"
             etiqueta="Paga con"

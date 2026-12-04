@@ -30,19 +30,19 @@ export function ContenedorCobroConDeuda({
   onNuevaVenta,
 }: ContenedorCobroConDeudaProps) {
   const { estadoVenta } = contexto.propiedadesCarrito
-  const { propiedadesEntrega } = contexto
+  const { propiedadesCanal, propiedadesEntrega } = contexto
   const { propiedadesPago, comprobante } = usePagoConDeuda({
     articulos: estadoVenta.articulos,
-    canalVenta: estadoVenta.canalVenta,
+    canalVenta: propiedadesCanal.canalVenta,
     tipoEntrega: propiedadesEntrega.tipoEntrega,
-    direccionEnvio: propiedadesEntrega.direccionEnvio,
-    destinatarioEnvio: propiedadesEntrega.destinatarioEnvio,
+    datosEnvio: propiedadesEntrega,
     validarDatosEnvio: contexto.validarDatosEnvio,
     alRechazarDatosEnvio: contexto.mostrarErroresDatosEnvio,
     propiedadesCobro: contexto.propiedadesCobro,
     confirmarCobro: contexto.confirmarCobro,
     descartarRechazoEnvio: contexto.descartarRechazoEnvio,
     alAbandonarVenta: onNuevaVenta,
+    alGuardarVenta: contexto.marcarVentaConDeudaGuardada,
   })
 
   if (comprobante) {
@@ -61,7 +61,10 @@ export function ContenedorCobroConDeuda({
     <RegistrarVentaCobroConDeuda
       propiedadesPago={propiedadesPago}
       propiedadesCobro={contexto.propiedadesCobro}
+      propiedadesCanal={propiedadesCanal}
       propiedadesEntrega={propiedadesEntrega}
+      articulos={estadoVenta.articulos}
+      subtotal={estadoVenta.subtotal}
       onVolverAlCarrito={onVolverAlCarrito}
       onCancelarVenta={onCancelarVenta}
     />

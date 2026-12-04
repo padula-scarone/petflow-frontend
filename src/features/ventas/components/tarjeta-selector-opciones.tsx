@@ -18,7 +18,8 @@ interface TarjetaSelectorOpcionesProps<Valor extends string> {
   idTitulo: string
   titulo: string
   opciones: OpcionSelector<Valor>[]
-  valor: Valor
+  /** null: todavia no se eligio ninguna. */
+  valor: Valor | null
   onCambiar: (valor: Valor) => void
   /** Verdadero mientras la venta viaja al back: no se cambia nada. */
   deshabilitado?: boolean
@@ -28,7 +29,7 @@ interface TarjetaSelectorOpcionesProps<Valor extends string> {
 
 /**
  * Tarjeta con el titulo arriba y, debajo, un selector que ocupa todo el ancho de la tarjeta, con las opciones del
- * mismo tamano. Canal (carrito) y Entrega (cobro) lo usan, asi se ven igual en todas las pantallas.
+ * mismo tamano. Canal y Entrega (cobro) lo usan, asi se ven igual.
  */
 export function TarjetaSelectorOpciones<Valor extends string>({
   idTitulo,
@@ -49,9 +50,9 @@ export function TarjetaSelectorOpciones<Valor extends string>({
           type="single"
           aria-labelledby={idTitulo}
           className={CLASE_GRUPO_SELECTOR}
-          value={valor}
+          value={valor ?? ''}
           disabled={deshabilitado}
-          // Radix emite '' al des-seleccionar; el selector siempre debe tener valor
+          // Radix emite '' al des-seleccionar; una vez elegida una opcion, solo se puede cambiar por otra
           onValueChange={(nuevoValor) => {
             if (nuevoValor) onCambiar(nuevoValor as Valor)
           }}

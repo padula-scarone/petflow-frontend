@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { Icon } from '@phosphor-icons/react'
 
 /** Pestana de segundo nivel dentro de un modulo. */
 export interface SeccionMenu {
@@ -7,11 +7,23 @@ export interface SeccionMenu {
   etiqueta: string
 }
 
+/** Hacia donde lleva un gesto horizontal: a la pestana de la izquierda o a la de la derecha. */
+export type LadoGesto = 'anterior' | 'siguiente'
+
+/** A donde va el gesto de deslizar en curso. */
+export interface DestinoGesto {
+  idSeccion: string
+  lado: LadoGesto
+  /** true: ya se llego al punto en el que, al soltar, se cambia. */
+  alcanzado: boolean
+}
+
 /** Entrada de primer nivel del menu, con las secciones que contiene. */
 export interface ModuloMenu {
   idModulo: string
   etiqueta: string
-  icono: LucideIcon
+  /** Icono de Phosphor: de linea en reposo y relleno en el modulo activo. */
+  icono: Icon
   secciones: SeccionMenu[]
 }
 
@@ -35,6 +47,12 @@ export interface MenuUsuarioProps {
   onCerrarSesion: () => void
 }
 
+/** Como navegar al elegir un modulo. */
+export interface OpcionesSeleccionModulo {
+  /** El modulo toma el lugar de la entrada actual del historial en lugar de sumar una. */
+  reemplazarEntrada?: boolean
+}
+
 /** Props del menu doble: modulos (primer nivel) y secciones (segundo nivel). */
 export interface MenuDobleProps {
   modulos: ModuloMenu[]
@@ -43,10 +61,12 @@ export interface MenuDobleProps {
   usuario: UsuarioMenu
   /** Estado de la caja: un chip al lado del usuario, arriba a la derecha en celular y en PC. */
   cajaAbierta: boolean
-  onSeleccionarModulo: (idModulo: string) => void
+  onSeleccionarModulo: (idModulo: string, opciones?: OpcionesSeleccionModulo) => void
   onSeleccionarSeccion: (idSeccion: string) => void
   onAbrirMiPerfil: () => void
   onCerrarSesion: () => void
+  /** true en la pantalla principal de una pestana: ahi deslizar de costado cambia a la vecina. */
+  permiteGestoSecciones?: boolean
   /** Identifica la pantalla mostrada; al cambiar, el contenido vuelve a su inicio en lugar de conservar el scroll. */
   claveContenido?: string
   /** Contenido de la pantalla activa, que se renderiza dentro del marco del menu. */
