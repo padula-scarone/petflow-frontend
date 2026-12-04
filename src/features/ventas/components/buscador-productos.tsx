@@ -253,7 +253,7 @@ export function BuscadorProductos<Identificador extends string | number>({
                   type="button"
                   disabled={resultadoSinStock}
                   {...navegacion.propiedadesOpcion(indiceResultado)}
-                  className="flex min-h-control w-full items-center justify-between gap-interno rounded-alto px-3 py-2 text-left text-cuerpo aria-selected:bg-fondo-seleccion focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex min-h-control w-full items-center justify-between gap-interno rounded-chico px-3 py-2 text-left text-cuerpo aria-selected:bg-fondo-seleccion focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                   onClick={() => elegirResultado(resultado)}
                 >
                   <span className="flex min-w-0 items-center gap-interno">

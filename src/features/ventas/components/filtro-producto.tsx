@@ -101,7 +101,7 @@ export function FiltroProducto({
                     <button
                       type="button"
                       {...navegacion.propiedadesOpcion(indiceProducto)}
-                      className="flex min-h-control w-full items-center rounded-alto px-3 py-2 text-left text-cuerpo aria-selected:bg-fondo-seleccion focus-visible:outline-none"
+                      className="flex min-h-control w-full items-center rounded-chico px-3 py-2 text-left text-cuerpo aria-selected:bg-fondo-seleccion focus-visible:outline-none"
                       onClick={() => onSeleccionarProducto(producto)}
                     >
                       <NombreProducto nombre={producto.nombreProducto} formato={producto.formato} />
