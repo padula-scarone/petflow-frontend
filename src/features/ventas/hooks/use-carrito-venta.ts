@@ -52,7 +52,7 @@ function crearArticulo(producto: ProductoCatalogo): ArticuloCarrito {
 /** Props del carrito que no dependen de la carga del catalogo; el orquestador agrega las que si. */
 export type PropiedadesCarritoBase = Omit<
   PropiedadesCarrito,
-  'estadoCatalogo' | 'onReintentarCatalogo'
+  'estadoCatalogo' | 'onReintentarCatalogo' | 'gruposSugerencias'
 >
 
 /**

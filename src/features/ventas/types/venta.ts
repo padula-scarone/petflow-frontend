@@ -37,6 +37,19 @@ export interface ResultadoBusqueda {
   stockDisponible: number
 }
 
+/** Ids de los productos que el back sugiere para vender, en orden de mostrado. */
+export interface SugerenciasProductos {
+  idsMasVendidos: string[]
+  /** Los vendidos mas recientemente que no estan entre los mas vendidos. */
+  idsUltimosVendidos: string[]
+}
+
+/** Productos que el buscador ofrece antes de escribir, bajo un mismo titulo. */
+export interface GrupoSugerenciasProductos {
+  titulo: string
+  productos: ProductoCatalogo[]
+}
+
 /** Datos con los que un producto en unidades se puede devolver como "bolsa abierta" (los usa Devoluciones). */
 export interface DatosBolsaAbierta {
   idProductoGranel: number
@@ -127,6 +140,8 @@ export interface RegistrarVentaCarritoProps {
   textoBusqueda: string
   /** Coincidencias a mostrar en el desplegable; vacio si no hay texto buscado. */
   resultadosBusqueda: ProductoCatalogo[]
+  /** Lo que se ofrece al tocar el buscador sin escribir; vacio si no hay sugerencias. */
+  gruposSugerencias: GrupoSugerenciasProductos[]
   /** Carga del catalogo de productos: mientras no este listo no hay nada que buscar. */
   estadoCatalogo: EstadoCargaRecurso
   onReintentarCatalogo: () => void

@@ -126,6 +126,15 @@ export interface PagoRegistradoApi {
   vuelto: string | null
 }
 
+// --- GET /api/productos/sugerencias ---
+
+/** Respuesta 200: ids de producto en orden de mostrado; cualquiera de las listas puede venir vacia. */
+export interface ConsultarSugerenciasResponse {
+  masVendidos: number[]
+  /** Del vendido mas recientemente al mas antiguo, sin repetir los de `masVendidos`. */
+  vendidosRecien: number[]
+}
+
 /** Respuesta 201 de POST /api/ventas. */
 export interface RegistrarVentaResponse {
   venta: {

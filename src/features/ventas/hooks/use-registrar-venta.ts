@@ -7,9 +7,11 @@ import { useComprobanteVenta } from '@/features/ventas/hooks/use-comprobante-ven
 import { useEntregaVenta } from '@/features/ventas/hooks/use-entrega-venta'
 import { useEnvioVenta } from '@/features/ventas/hooks/use-envio-venta'
 import { useMediosPago } from '@/features/ventas/hooks/use-medios-pago'
+import { useSugerenciasProductos } from '@/features/ventas/hooks/use-sugerencias-productos'
 import type { MedioPago } from '@/features/ventas/types/cobro'
 import type { ContextoRegistrarVenta } from '@/features/ventas/types/contexto-registrar-venta'
 import type { ProductoCatalogo } from '@/features/ventas/types/venta'
+import { agruparSugerencias } from '@/features/ventas/utils/agrupar-sugerencias'
 import { construirSolicitudVenta } from '@/features/ventas/utils/construir-solicitud-venta'
 
 // Listas vacias estables: asi un recurso todavia sin cargar no cambia de identidad en cada render
@@ -26,6 +28,7 @@ export function useRegistrarVenta(entrada: number): ContextoRegistrarVenta {
   // --- DATOS DEL BACK ---
   const catalogo = useCatalogoProductos(entrada)
   const mediosPago = useMediosPago(entrada)
+  const sugerencias = useSugerenciasProductos(entrada)
   const medios = mediosPago.datos ?? SIN_MEDIOS
 
   // --- VENTA EN CURSO ---
@@ -68,6 +71,7 @@ export function useRegistrarVenta(entrada: number): ContextoRegistrarVenta {
     setNumeroVenta((actual) => actual + 1)
     catalogo.recargar()
     mediosPago.recargar()
+    sugerencias.recargar()
   }
 
   // --- ACCIONES ---
@@ -88,6 +92,7 @@ export function useRegistrarVenta(entrada: number): ContextoRegistrarVenta {
   return {
     propiedadesCarrito: {
       ...carrito.propiedadesCarrito,
+      gruposSugerencias: agruparSugerencias(sugerencias.datos, catalogo.datos ?? SIN_PRODUCTOS),
       estadoCatalogo: catalogo.estado,
       onReintentarCatalogo: catalogo.recargar,
     },

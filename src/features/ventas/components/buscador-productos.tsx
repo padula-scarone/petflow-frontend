@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { Fragment, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { ArrowLeft, Loader2, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -28,6 +28,12 @@ export interface ResultadoBuscadorProducto<Identificador extends string | number
 
 
 
+/** Productos que se ofrecen antes de escribir, bajo un mismo titulo. */
+export interface GrupoSugerenciasBuscador<Identificador extends string | number> {
+  titulo: string
+  productos: ResultadoBuscadorProducto<Identificador>[]
+}
+
 /** Props del buscador de productos con desplegable de coincidencias. */
 interface BuscadorProductosProps<Identificador extends string | number> {
   textoBusqueda: string
@@ -45,10 +51,8 @@ interface BuscadorProductosProps<Identificador extends string | number> {
   modoResultados?: 'flotante' | 'en-linea'
   /** true: un producto sin stock se ve en la lista pero no se puede elegir. */
   bloquearSinStock?: boolean
-  /** Productos que se ofrecen mientras no hay texto (solo con modoResultados en-linea). */
-  sugerencias?: ResultadoBuscadorProducto<Identificador>[]
-  /** Encabezado de las sugerencias, por ejemplo "De igual o mayor valor". */
-  tituloSugerencias?: string
+  /** Productos que se ofrecen al tocar el campo, mientras no hay texto. */
+  gruposSugerencias?: GrupoSugerenciasBuscador<Identificador>[]
   /**
    * Estado de carga del catalogo donde se busca. Si viene, el campo se ve y se puede usar siempre: mientras carga
    * muestra un spinner y, si ya se escribio algo, una fila "Cargando productos…" en lugar de "Sin resultados"; lo
@@ -76,8 +80,7 @@ export function BuscadorProductos<Identificador extends string | number>({
   etiquetaAccesible = 'Buscar producto por nombre',
   modoResultados = 'flotante',
   bloquearSinStock = false,
-  sugerencias = [],
-  tituloSugerencias,
+  gruposSugerencias = [],
   estadoCatalogo,
   onReintentarCatalogo,
   pantallaCompletaEnCelular = false,
@@ -89,14 +92,26 @@ export function BuscadorProductos<Identificador extends string | number>({
   const cargandoCatalogo = estadoCatalogo?.fase === 'cargando'
   const errorCatalogo = estadoCatalogo?.fase === 'error'
   const desplegableVisible = textoBusqueda.trim() !== ''
-  // Sin texto se ofrecen las sugerencias, solo al enfocar el campo y solo en linea:
-  // una lista siempre abierta tapa el formulario
-  const mostrarSugerencias =
-    !desplegableVisible && enfocado && modoResultados === 'en-linea' && sugerencias.length > 0
-  const resultadosVisibles = desplegableVisible ? resultadosBusqueda : sugerencias
 
   // --- PANTALLA COMPLETA (CELULAR Y TABLET) ---
   const { abierta, abrir, cerrar } = useBusquedaPantallaCompleta(pantallaCompletaEnCelular)
+
+  // Al cerrarse ya no se esta buscando. Con la flecha el foco queda en ella y desaparece sin avisar que se perdio: sin
+  // esto las sugerencias seguirian desplegadas bajo el campo
+  const [abiertaAntes, setAbiertaAntes] = useState(abierta)
+  if (abiertaAntes !== abierta) {
+    setAbiertaAntes(abierta)
+    if (!abierta) setEnfocado(false)
+  }
+
+  // --- SUGERENCIAS ---
+  const gruposConProductos = gruposSugerencias.filter((grupo) => grupo.productos.length > 0)
+  const sugeridos = gruposConProductos.flatMap((grupo) => grupo.productos)
+  // Sin texto se ofrecen las sugerencias, solo mientras se esta buscando: una lista siempre abierta tapa el contenido.
+  // A pantalla completa quedan aunque se oculte el teclado, que saca el foco del campo
+  const mostrarSugerencias = !desplegableVisible && (enfocado || abierta) && sugeridos.length > 0
+  const resultadosVisibles = desplegableVisible ? resultadosBusqueda : sugeridos
+
   const altoVisible = useAltoVisible()
   const estabaAbiertaRef = useRef(false)
   const idElegidoRef = useRef<Identificador | null>(null)
@@ -135,6 +150,46 @@ export function BuscadorProductos<Identificador extends string | number>({
     opcionesHabilitadas: listaVisible ? resultadosVisibles.map((resultado) => !sinStock(resultado)) : [],
     alElegir: (indiceOpcion) => elegirResultado(resultadosVisibles[indiceOpcion]),
   })
+
+  // --- UNA FILA DE LA LISTA ---
+  const dibujarOpcion = (resultado: ResultadoBuscadorProducto<Identificador>, indiceResultado: number) => {
+    const resultadoSinStock = sinStock(resultado)
+    return (
+      <li key={resultado.idProducto} role="presentation">
+        <button
+          type="button"
+          disabled={resultadoSinStock}
+          {...navegacion.propiedadesOpcion(indiceResultado)}
+          className="flex min-h-control w-full items-center justify-between gap-interno rounded-chico px-3 py-2 text-left text-cuerpo aria-selected:bg-fondo-seleccion focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+          onClick={() => elegirResultado(resultado)}
+        >
+          <span className="flex min-w-0 items-center gap-interno">
+            <ImagenProducto
+              urlImagen={resultado.urlImagen}
+              className="size-10"
+            />
+            {/* Nada se corta con puntos suspensivos: lo que no entra pasa al renglon siguiente */}
+            <span className="flex min-w-0 flex-col">
+              <span className="font-medium tabular-nums">
+                <NombreProducto nombre={resultado.nombreProducto} formato={resultado.formato} />
+              </span>
+            </span>
+          </span>
+          <span className="flex shrink-0 flex-col items-end text-auxiliar tabular-nums sm:flex-row sm:gap-interno">
+            <span className="font-medium">
+              {formatearMoneda(resultado.precioUnitario)}
+            </span>
+            <span className={resultadoSinStock ? 'font-medium text-peligro' : 'text-texto-principal'}>
+              {/* Con el formato conocido el stock lleva su unidad ("89 u", "73,445 kg"), igual que en el carrito */}
+              {resultadoSinStock
+                ? 'Sin stock'
+                : `Stock: ${resultado.formato ? formatearCantidad(resultado.stockDisponible, resultado.formato) : resultado.stockDisponible}`}
+            </span>
+          </span>
+        </button>
+      </li>
+    )
+  }
 
   return (
     <div
@@ -232,10 +287,20 @@ export function BuscadorProductos<Identificador extends string | number>({
               'max-lg:static max-lg:mt-0 max-lg:max-h-none max-lg:min-h-0 max-lg:flex-1 max-lg:overscroll-contain max-lg:rounded-none max-lg:border-0 max-lg:bg-fondo-tarjeta max-lg:shadow-none',
           )}
         >
-          {mostrarSugerencias && tituloSugerencias && (
-            <li className="px-3 pt-2 pb-1 text-auxiliar font-medium text-texto-suave">{tituloSugerencias}</li>
-          )}
-          {resultadosVisibles.length === 0 ? (
+          {mostrarSugerencias ? (
+            gruposConProductos.map((grupo, indiceGrupo) => {
+              // Las flechas recorren todas las sugerencias seguidas: cada grupo arranca donde termino el anterior
+              const anteriores = gruposConProductos.slice(0, indiceGrupo).flatMap((previo) => previo.productos).length
+              return (
+                <Fragment key={grupo.titulo}>
+                  <li role="presentation" className="px-3 pt-2 pb-1 text-auxiliar font-medium text-texto-suave">
+                    {grupo.titulo}
+                  </li>
+                  {grupo.productos.map((producto, indice) => dibujarOpcion(producto, anteriores + indice))}
+                </Fragment>
+              )
+            })
+          ) : resultadosVisibles.length === 0 ? (
             <li className="flex items-center gap-2 px-3 py-3 text-cuerpo text-texto-suave">
               {/* Sin catalogo todavia no se puede decir que no hay resultados */}
               {cargandoCatalogo ? (
@@ -248,44 +313,7 @@ export function BuscadorProductos<Identificador extends string | number>({
               )}
             </li>
           ) : (
-            resultadosVisibles.map((resultado, indiceResultado) => {
-              const resultadoSinStock = sinStock(resultado)
-              return (
-              <li key={resultado.idProducto} role="presentation">
-                <button
-                  type="button"
-                  disabled={resultadoSinStock}
-                  {...navegacion.propiedadesOpcion(indiceResultado)}
-                  className="flex min-h-control w-full items-center justify-between gap-interno rounded-chico px-3 py-2 text-left text-cuerpo aria-selected:bg-fondo-seleccion focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
-                  onClick={() => elegirResultado(resultado)}
-                >
-                  <span className="flex min-w-0 items-center gap-interno">
-                    <ImagenProducto
-                      urlImagen={resultado.urlImagen}
-                      className="size-10"
-                    />
-                    {/* Nada se corta con puntos suspensivos: lo que no entra pasa al renglon siguiente */}
-                    <span className="flex min-w-0 flex-col">
-                      <span className="font-medium tabular-nums">
-                        <NombreProducto nombre={resultado.nombreProducto} formato={resultado.formato} />
-                      </span>
-                    </span>
-                  </span>
-                  <span className="flex shrink-0 flex-col items-end text-auxiliar tabular-nums sm:flex-row sm:gap-interno">
-                    <span className="font-medium">
-                      {formatearMoneda(resultado.precioUnitario)}
-                    </span>
-                    <span className={resultadoSinStock ? 'font-medium text-peligro' : 'text-texto-principal'}>
-                      {/* Con el formato conocido el stock lleva su unidad ("89 u", "73,445 kg"), igual que en el carrito */}
-                      {resultadoSinStock
-                        ? 'Sin stock'
-                        : `Stock: ${resultado.formato ? formatearCantidad(resultado.stockDisponible, resultado.formato) : resultado.stockDisponible}`}
-                    </span>
-                  </span>
-                </button>
-              </li>
-              )
-            })
+            resultadosVisibles.map(dibujarOpcion)
           )}
         </ul>
       )}

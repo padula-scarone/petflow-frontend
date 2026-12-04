@@ -16,6 +16,7 @@ export function RegistrarVentaCarrito({
   estadoVenta,
   textoBusqueda,
   resultadosBusqueda,
+  gruposSugerencias,
   estadoCatalogo,
   onReintentarCatalogo,
   onBuscarProducto,
@@ -103,6 +104,7 @@ export function RegistrarVentaCarrito({
             <BuscadorProductos
               textoBusqueda={textoBusqueda}
               resultadosBusqueda={resultadosBusqueda}
+              gruposSugerencias={gruposSugerencias}
               onBuscarProducto={onBuscarProducto}
               onAgregarProducto={onAgregarProducto}
               estadoCatalogo={estadoCatalogo}

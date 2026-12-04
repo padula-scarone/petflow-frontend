@@ -56,8 +56,12 @@ export function FormularioArticuloEntregado({
         // Un producto sin stock se ve pero no se puede elegir; sin texto se sugieren los de igual o mayor valor
         bloquearSinStock
         // Tambien con un articulo ya elegido: asi se puede cambiar por otro sin saber los precios
-        sugerencias={sugerencias.filter((producto) => producto.idProducto !== articulo?.idProducto)}
-        tituloSugerencias="Sugeridos, de menor a mayor precio"
+        gruposSugerencias={[
+          {
+            titulo: 'Sugeridos, de menor a mayor precio',
+            productos: sugerencias.filter((producto) => producto.idProducto !== articulo?.idProducto),
+          },
+        ]}
         onBuscarProducto={acciones.onBuscarProductoEntregado}
         onAgregarProducto={acciones.onSeleccionarProductoEntregado}
       />
