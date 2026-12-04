@@ -51,7 +51,6 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
   | `cuerpo` | 14 | 14 | Contenido, etiquetas, botones, pestañas, valores de listas |
   | `auxiliar` | 12 | 12 | Ayudas, metadatos, contadores |
   | `logo` | 24 | 24 | Solo la marca "PetFlow" (barras y acceso) |
-  | `menu` | 10 | 10 | Solo las etiquetas de la barra inferior del celular |
   | `decorativo` | 60 | 60 | Solo el "404" |
 
 - **Pesos:** solo tres. `font-normal` para texto corrido, `font-medium` para etiquetas y énfasis leve, `font-bold` para títulos y cifras. No usar `font-semibold`.
@@ -69,12 +68,14 @@ La forma dice qué se puede hacer con un elemento.
 
 | Si el elemento… | Forma | Ejemplos |
 |---|---|---|
-| **Se toca o se escribe** | Redondeado | Botones, filtros, selectores, buscadores, todos los campos, pasos de cantidad, motivos, medios de pago, opciones de las listas, días del calendario |
+| **Se toca o se escribe** | Redondeado | Botones, filtros, selectores, buscadores, todos los campos, pasos de cantidad, motivos, medios de pago, días del calendario |
 | **Agrupa cosas** | Rectangular con esquinas suaves | Tarjetas (`rounded-extragrande`), diálogos, listas desplegables, avisos (`rounded-grande`) |
 | **Solo informa** | Sin forma: texto, con ícono si ayuda | Estados, estado de la caja, contadores, avisos de una línea |
 
-- Lo de un renglón usa `rounded-full`. Lo que puede ocupar dos o más (motivos, medios de pago, textarea, opciones de lista) usa `rounded-alto`: en un renglón se ve como cápsula y en dos no se deforma.
-- **Única excepción:** las casillas quedan cuadradas, porque la forma es lo que las distingue de un botón de opción.
+- Lo de un renglón usa `rounded-full`. Lo que puede ocupar dos o más (motivos, medios de pago, textarea) usa `rounded-alto`: en un renglón se ve como cápsula y en dos no se deforma.
+- **Excepciones:**
+  - Las casillas quedan cuadradas, porque la forma es lo que las distingue de un botón de opción.
+  - Las opciones dentro de una ventana flotante (menús, desplegables, listas de resultados) usan `rounded-chico`: la selección y el resaltado acompañan las esquinas de la ventana (8 px, con 4 px de separación). Igual en la búsqueda a pantalla completa.
 - Nada que solo informe lleva borde ni fondo en forma de cápsula: se confunde con un botón. Los contadores van entre paréntesis ("Artículos agregados (3)").
 - En un campo redondeado, el ícono o el prefijo va a `left-4` para no quedar sobre la curva.
 - Los componentes base de `src/components/ui/` ya traen la forma: no repetirla ni pisarla en cada uso.
@@ -88,6 +89,13 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 - Hay un solo margen de 12 px: etapas, buscador y pie usan `max-lg:px-3`.
 - No separar con franjas gruesas.
 - Desde `lg` se mantienen el gris y las tarjetas, que ordenan las columnas. Las listas de cosas que se comparan (Historial, Deudores, Devoluciones) siguen con tarjetas.
+
+# Navegación (Diseño)
+- **Íconos de módulos:** de Phosphor (`@phosphor-icons/react`), de línea en reposo y rellenos (`weight="fill"`) en el módulo activo. El resto del sistema usa `lucide-react`.
+- **Elegir no mueve nada:** módulos y pestañas mantienen el mismo peso de letra elegidos o no; en negrita se ensanchan y corren a los demás.
+- **Barra inferior (antes de `lg`):** hasta cinco lugares del mismo ancho. Si los módulos no entran, van cuatro y "Más", que abre un menú como el del usuario (`repartirModulosBarra`). Los nombres van completos, sin abreviar.
+- La barra molesta lo menos posible: letra `auxiliar`, unos 53 px de alto y el relleno dentro de cada botón, para que se toque en toda su altura. No sumarle alto. Además se oculta al bajar.
+- En la barra lateral de PC se ven todos los módulos.
 
 # Colores, Estados y Mensajes (Diseño)
 - **Estados** (ícono y texto de su color, sin cápsula), como un semáforo: verde para completada, activa y caja abierta; amarillo (`text-yellow-700`) para pendiente de pago y deuda; rojo para anulada y caja cerrada. El texto lleva el significado; el color solo lo refuerza.
@@ -104,7 +112,10 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 - **Estados vacíos:** usar `EstadoVacioLista`. En celular el ícono va al costado del texto y el botón, si hay, debajo a todo el ancho. En una pantalla plana va sin marco ni líneas: no hay nada que separar.
 - **Producto en el carrito:** angosto va compacto (producto con precio y stock; debajo el subtotal a la izquierda y la cantidad a la derecha, al alcance del pulgar). La categoría no se muestra al vender: sirve para filtrar en Inventario, no para decidir. El peso a granel muestra siempre su equivalencia en kg, a la derecha bajo el campo.
 - **Selectores partidos:** mientras no hay nada elegido llevan una línea entre las opciones (lo resuelve el componente).
-- **Buscadores:** cápsula con lupa. El objetivo es que en celular y tablet (antes de `lg`) ocupen toda la pantalla al tocarlos, con una flecha para volver y cerrando también con el "atrás" del teléfono; hoy lo hace el buscador de productos del carrito (`pantallaCompletaEnCelular`). El texto de ayuda tiene que entrar entero a 320 px.
+- **Buscadores:** cápsula con lupa. El objetivo es que en celular y tablet (antes de `lg`) ocupen toda la pantalla al tocarlos, con una flecha para volver, cerrando también con el "atrás" del teléfono y al elegir un resultado (`useBusquedaPantallaCompleta`); hoy lo hacen el de productos del carrito (`pantallaCompletaEnCelular`) y el de deudor. El texto de ayuda tiene que entrar entero a 320 px.
+- **"Atrás" cierra:** la búsqueda a pantalla completa y el menú "Más" guardan que están abiertos en el historial del navegador, así el "atrás" del teléfono los cierra sin salir de la pantalla.
+- **Campos que se despliegan** al elegir una opción: se abren en su lugar, no en una ventana, y la vista se desplaza lo necesario para mostrarlos (`useMostrarAlAparecer` con `CLASE_MARGEN_APARICION`).
+- **Campos vacíos:** en los formularios de la venta llevan un ejemplo ("Ej.: Marta Gómez"; en los montos, "0,00"). El ejemplo no reemplaza a la etiqueta.
 - **Indicador de etapas de la venta:** nombres unidos por líneas finas, la actual en negrita. Queda fijo solo desde `lg`.
 
 # Sombras y Bordes (Diseño)
