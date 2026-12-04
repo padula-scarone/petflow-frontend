@@ -1,10 +1,13 @@
-import { useId, useRef } from 'react'
-import { Loader2, Plus, Search } from 'lucide-react'
+import { useEffect, useId, useRef, type CSSProperties } from 'react'
+import { ArrowLeft, Loader2, Plus, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { DatosContactoDeudor } from '@/features/ventas/deudores/components/datos-contacto-deudor'
+import { useAltoVisible } from '@/features/ventas/hooks/use-alto-visible'
+import { useBusquedaPantallaCompleta } from '@/features/ventas/hooks/use-busqueda-pantalla-completa'
 import { useNavegacionSugerencias } from '@/features/ventas/hooks/use-navegacion-sugerencias'
+import { cn } from '@/lib/utils'
 import type { Deudor, EstadoBusquedaDeudor } from '@/features/ventas/deudores/types/deudor'
 
 /** Props del buscador de deudores por nombre o DNI. */
@@ -19,7 +22,8 @@ interface BuscadorDeudorProps {
 
 /**
  * Buscador de deudores con lista de coincidencias (combobox): nombre o DNI, parcial y sin distinguir mayusculas.
- * La lista flota debajo del campo, con la misma estetica que la del buscador de productos de Registrar Venta.
+ * La lista flota debajo del campo, con la misma estetica que la del buscador de productos de Registrar Venta. En
+ * celular y tablet, al tocar el campo ocupa toda la pantalla, con una flecha para volver; al elegir se cierra.
  * Siempre ofrece "Nuevo deudor" para quien todavia no esta cargado.
  */
 export function BuscadorDeudor({
@@ -36,9 +40,27 @@ export function BuscadorDeudor({
   const listaVisible = estadoBusqueda.fase !== 'inactivo'
   const deudoresVisibles = estadoBusqueda.fase === 'con-resultados' ? estadoBusqueda.deudores : []
 
-  const elegirDeudor = (deudor: Deudor) => {
-    onSeleccionarDeudor(deudor)
+  // --- PANTALLA COMPLETA (CELULAR Y TABLET) ---
+  const { abierta, abrir, cerrar } = useBusquedaPantallaCompleta(true)
+  const altoVisible = useAltoVisible()
+  const estabaAbiertaRef = useRef(false)
+  // Se cierra por la flecha o por el "atras" del telefono: queda como antes de abrirla
+  useEffect(() => {
+    const seCerro = estabaAbiertaRef.current && !abierta
+    estabaAbiertaRef.current = abierta
+    if (!seCerro) return
+    onBuscarDeudor('')
     campoReferencia.current?.blur()
+  }, [abierta, onBuscarDeudor])
+
+  const elegirDeudor = (deudor: Deudor) => {
+    campoReferencia.current?.blur()
+    cerrar()
+    onSeleccionarDeudor(deudor)
+  }
+  const cargarNuevoDeudor = () => {
+    cerrar()
+    onNuevoDeudor()
   }
   const navegacion = useNavegacionSugerencias({
     idLista,
@@ -49,19 +71,40 @@ export function BuscadorDeudor({
 
   return (
     <div
-      className="flex flex-col gap-interno"
+      className={cn(
+        'flex flex-col gap-interno',
+        // El campo es el mismo elemento antes y despues de abrirse: no pierde el foco y el teclado se abre con el toque
+        abierta &&
+          'max-lg:fixed max-lg:inset-x-0 max-lg:top-0 max-lg:z-50 max-lg:h-[var(--alto-visible,100dvh)] max-lg:gap-0 max-lg:bg-fondo-tarjeta',
+      )}
+      style={abierta && altoVisible !== null ? ({ '--alto-visible': `${altoVisible}px` } as CSSProperties) : undefined}
+      role={abierta ? 'dialog' : undefined}
+      aria-label={abierta ? 'Buscar deudor' : undefined}
+      data-busqueda-completa={abierta ? '' : undefined}
       // Escape vacia el texto sin cerrar el dialogo o la pantalla que contenga al buscador
       onKeyDown={(evento) => {
-        if (evento.key !== 'Escape' || textoBusqueda === '') return
-        evento.stopPropagation()
-        onBuscarDeudor('')
+        if (evento.key !== 'Escape') return
+        if (textoBusqueda !== '') {
+          evento.stopPropagation()
+          onBuscarDeudor('')
+        } else if (abierta) {
+          cerrar()
+        }
       }}
     >
-      <Label htmlFor={idCampo} className="text-cuerpo text-texto-suave">
+      <Label htmlFor={idCampo} className={cn('text-cuerpo text-texto-suave', abierta && 'max-lg:sr-only')}>
         Buscar deudor por nombre o DNI
       </Label>
-      <div className="flex flex-col gap-interno sm:flex-row">
-        <div className="relative flex-1">
+      <div className={cn('flex flex-col gap-interno sm:flex-row', abierta && 'max-lg:min-h-0 max-lg:flex-1 max-lg:flex-col max-lg:gap-0')}>
+        <div className={cn('relative flex-1', abierta && 'max-lg:flex max-lg:min-h-0 max-lg:flex-col')}>
+          {/* --- CAMPO, CON LA FLECHA PARA VOLVER CUANDO ESTA ABIERTO --- */}
+          <div className={cn('flex items-center gap-1', abierta && 'max-lg:border-b max-lg:p-contorno')}>
+            {abierta && (
+              <Button type="button" variant="ghost" size="icon" aria-label="Volver" className="shrink-0 lg:hidden" onClick={cerrar}>
+                <ArrowLeft className="size-5" />
+              </Button>
+            )}
+            <div className="relative min-w-0 flex-1">
           <Search
             aria-hidden="true"
             className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-texto-suave"
@@ -75,11 +118,14 @@ export function BuscadorDeudor({
             className="rounded-full bg-fondo-tarjeta pl-11"
             value={textoBusqueda}
             {...navegacion.propiedadesCampo}
+            onFocus={abrir}
             onChange={(evento) => {
               navegacion.reiniciar()
               onBuscarDeudor(evento.target.value)
             }}
           />
+            </div>
+          </div>
 
           {/* --- LISTA DE RESULTADOS --- */}
           {/* Dentro del contenedor del campo: flota debajo de el y mide lo mismo */}
@@ -89,7 +135,12 @@ export function BuscadorDeudor({
               aria-label="Deudores encontrados"
               // Tocar un resultado no debe sacar el foco del campo antes del clic: si no, la lista se cierra y el clic se pierde
               onMouseDown={(evento) => evento.preventDefault()}
-              className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-y-auto rounded-grande border bg-fondo-desplegable p-1 text-texto-desplegable shadow-flotante"
+              className={cn(
+                'absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-y-auto rounded-grande border bg-fondo-desplegable p-1 text-texto-desplegable shadow-flotante',
+                // A pantalla completa la lista deja de flotar y ocupa el alto que queda bajo el campo
+                abierta &&
+                  'max-lg:static max-lg:mt-0 max-lg:max-h-none max-lg:min-h-0 max-lg:flex-1 max-lg:overscroll-contain max-lg:rounded-none max-lg:border-0 max-lg:bg-fondo-tarjeta max-lg:shadow-none',
+              )}
             >
               {estadoBusqueda.fase === 'cargando' && (
                 <li role="presentation" className="flex items-center gap-interno px-3 py-3 text-cuerpo text-texto-suave">
@@ -112,7 +163,7 @@ export function BuscadorDeudor({
                   <span role="status" className="text-texto-suave">
                     No encontramos a nadie con «{estadoBusqueda.textoBuscado}».
                   </span>
-                  <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onNuevoDeudor}>
+                  <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={cargarNuevoDeudor}>
                     <Plus aria-hidden="true" />
                     Cargar como nuevo deudor
                   </Button>
@@ -134,7 +185,14 @@ export function BuscadorDeudor({
             </ul>
           )}
         </div>
-        <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onNuevoDeudor}>
+        <Button
+          type="button"
+          variant="outline"
+          className={cn('bg-fondo-tarjeta', abierta && 'max-lg:m-contorno max-lg:mt-auto')}
+          // Tocarlo no debe sacar el foco del campo antes del clic
+          onMouseDown={(evento) => evento.preventDefault()}
+          onClick={cargarNuevoDeudor}
+        >
           <Plus aria-hidden="true" />
           Nuevo deudor
         </Button>
