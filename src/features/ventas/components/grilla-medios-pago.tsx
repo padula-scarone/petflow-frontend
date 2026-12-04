@@ -43,9 +43,15 @@ export function GrillaMediosPago({
         type="single"
         spacing={2}
         aria-label="Medio de pago"
-        // items-stretch: el grupo trae items-center, y con el cada tarjeta conserva su alto; una con el nombre en tres
-        // lineas (Transferencia) salia mas alta que las demas
-        className="grid w-full grid-cols-2 items-stretch lg:grid-cols-4"
+        // items-stretch: el grupo trae items-center, y con el cada tarjeta conserva su alto; una con el nombre en dos
+        // lineas saldria mas alta que las demas.
+        // Una columna nunca es mas angosta que su palabra mas larga (min-content): un nombre pasa de renglon entre
+        // palabras, pero no se parte. Desde xl el cobro suma la columna del resumen y entran menos por fila
+        className={cn(
+          'grid w-full items-stretch',
+          'grid-cols-[repeat(2,minmax(min-content,1fr))] lg:grid-cols-[repeat(4,minmax(min-content,1fr))]',
+          'xl:grid-cols-[repeat(3,minmax(min-content,1fr))] 2xl:grid-cols-[repeat(4,minmax(min-content,1fr))]',
+        )}
         value={idMedioSeleccionado === null ? '' : String(idMedioSeleccionado)}
         // Radix emite '' al des-seleccionar; en pago unico siempre debe haber un medio
         onValueChange={(valor) => {
@@ -59,14 +65,14 @@ export function GrillaMediosPago({
               key={medio.idMedioPago}
               value={String(medio.idMedioPago)}
               // Icono al costado: la tarjeta queda baja y pueden sumarse medios sin alargar tanto el cobro
-              // whitespace-normal: el boton base no corta lineas y un nombre largo ("Transferencia (demo)") se salia de la tarjeta
-              className="h-auto min-h-14 w-full justify-start gap-1.5 rounded-alto border border-borde-campo bg-fondo-tarjeta px-1.5 py-1.5 text-left whitespace-normal sm:px-contorno"
+              // whitespace-normal: el boton base no pasa de renglon y un nombre de varias palabras se saldria de la tarjeta
+              className="h-auto min-h-14 w-full justify-start gap-1.5 rounded-alto border border-borde-campo bg-fondo-tarjeta py-1.5 pr-2 pl-4 text-left whitespace-normal"
             >
               <Icono className="size-4 shrink-0 sm:size-5" />
-              <span className="flex min-w-0 flex-col">
-                <span className="font-medium wrap-break-word">{medio.nombre}</span>
+              <span className="flex flex-col">
+                <span className="font-medium">{medio.nombre}</span>
                 {mostrarAjustes && (
-                  <span className="text-auxiliar font-normal text-texto-suave tabular-nums">
+                  <span className="text-auxiliar font-normal whitespace-nowrap text-texto-suave tabular-nums">
                     {describirAjusteMedio(medio)}
                   </span>
                 )}
