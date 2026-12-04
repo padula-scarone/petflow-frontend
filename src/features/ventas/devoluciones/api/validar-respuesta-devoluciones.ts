@@ -1,5 +1,6 @@
 import { esObjeto } from '@/lib/es-objeto'
 import { esFormatoVentaApi, esModalidadEntregaApi } from '@/features/ventas/api/conversores-enums'
+import { tieneDatosEnvioValidos } from '@/features/ventas/api/datos-envio-api'
 import type {
   DevolucionDetalleApi,
   DevolucionListadoApi,
@@ -107,9 +108,7 @@ export function esDevolucionDetalleApi(valor: unknown): valor is DevolucionDetal
         // Tolerante: si el back no manda los datos del envio, el detalle sigue sirviendo
         (valor.ventaVinculada.modalidadEntrega === undefined ||
           esModalidadEntregaApi(valor.ventaVinculada.modalidadEntrega)) &&
-        (valor.ventaVinculada.direccionEnvio === undefined || esTextoONulo(valor.ventaVinculada.direccionEnvio)) &&
-        (valor.ventaVinculada.destinatarioEnvio === undefined ||
-          esTextoONulo(valor.ventaVinculada.destinatarioEnvio)))) &&
+        tieneDatosEnvioValidos(valor.ventaVinculada))) &&
     esArticuloDevueltoApi(valor.articuloDevuelto) &&
     esObjeto(valor.productoStockIngresado) &&
     typeof valor.productoStockIngresado.idProducto === 'number' &&

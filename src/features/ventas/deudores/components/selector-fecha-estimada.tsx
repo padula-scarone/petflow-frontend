@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Calendar } from '@/components/ui/calendar'
 import { cn } from '@/lib/utils'
 import { CalendarioEmergente } from '@/features/ventas/components/calendario-emergente'
+import { CLASE_BOTON_ELECCION, CLASE_BOTON_ELECCION_ELEGIDO } from '@/features/ventas/config/clases-selector-opciones'
 import type { FechaEstimadaPago } from '@/features/ventas/deudores/types/pago-con-deuda'
 import { obtenerFechaHoy } from '@/features/ventas/deudores/utils/fechas-estimadas'
 import {
@@ -17,9 +18,6 @@ interface SelectorFechaEstimadaProps {
   fechaEstimada: FechaEstimadaPago | null
   onCambiarFechaEstimada: (fecha: FechaEstimadaPago | null) => void
 }
-
-const CLASE_OPCION = 'flex-1 justify-center bg-fondo-tarjeta sm:flex-none sm:min-w-40'
-const CLASE_OPCION_ELEGIDA = 'border-fondo-seleccion bg-fondo-seleccion font-bold hover:bg-fondo-seleccion'
 
 /**
  * Fecha estimada de pago de la deuda. Es obligatorio decidir: una fecha del calendario (nunca pasada) o "Sin fecha".
@@ -43,7 +41,7 @@ export function SelectorFechaEstimada({ fechaEstimada, onCambiarFechaEstimada }:
               type="button"
               variant="outline"
               aria-pressed={fechaElegida !== null}
-              className={cn(CLASE_OPCION, fechaElegida !== null && CLASE_OPCION_ELEGIDA)}
+              className={cn(CLASE_BOTON_ELECCION, fechaElegida !== null && CLASE_BOTON_ELECCION_ELEGIDO)}
             >
               <CalendarDays aria-hidden="true" />
               <span className="tabular-nums">
@@ -74,7 +72,7 @@ export function SelectorFechaEstimada({ fechaEstimada, onCambiarFechaEstimada }:
           type="button"
           variant="outline"
           aria-pressed={sinFecha}
-          className={cn(CLASE_OPCION, sinFecha && CLASE_OPCION_ELEGIDA)}
+          className={cn(CLASE_BOTON_ELECCION, sinFecha && CLASE_BOTON_ELECCION_ELEGIDO)}
           onClick={() => onCambiarFechaEstimada({ modo: 'sin-fecha' })}
         >
           Sin fecha

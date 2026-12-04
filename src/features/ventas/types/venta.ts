@@ -53,17 +53,39 @@ export interface ProductoCatalogo extends ResultadoBusqueda {
   bolsaAbierta?: DatosBolsaAbierta | null
 }
 
+/** Cuando quiere el cliente recibir el envio. */
+export interface FechaHorarioEntrega {
+  /** AAAA-MM-DD; null si no se eligio (o no corresponde). Con Envio es obligatoria. */
+  fechaEntrega: string | null
+  /** HH:MM desde la que se puede entregar; null si no se puso ese limite. */
+  horaEntregaDesde: string | null
+  /** HH:MM hasta la que se puede entregar; null si no se puso ese limite. */
+  horaEntregaHasta: string | null
+}
+
 /**
- * Entrega de la venta tal como se muestra en el cobro: la modalidad y, con Envio, sus dos datos. Los datos son
- * personales: nunca van en un log ni en un mensaje.
+ * Datos del envio tal como los carga el vendedor, con los textos sin recortar. Solo se usan con Envio: al pasar a
+ * Retiro se vacian. La direccion y el destinatario son datos personales: nunca van en un log ni en un mensaje.
  */
-export interface PropiedadesEntrega {
+export interface DatosEnvioCargados extends FechaHorarioEntrega {
+  direccionEnvio: string
+  /** Quien recibe el envio. Opcional. */
+  destinatarioEnvio: string
+}
+
+/**
+ * Datos del envio de una venta registrada, para mostrar. Cada uno es null con Retiro, si no se cargo, en las ventas
+ * anteriores a que se registrara y cuando el back no lo manda. La direccion y el destinatario son datos personales.
+ */
+export interface DatosEnvioGuardados extends FechaHorarioEntrega {
+  direccionEnvio: string | null
+  destinatarioEnvio: string | null
+}
+
+/** Entrega de la venta tal como se muestra en el cobro: la modalidad y, con Envio, sus datos. */
+export interface PropiedadesEntrega extends DatosEnvioCargados {
   /** null hasta que el vendedor la elige. */
   tipoEntrega: TipoEntrega | null
-  /** Direccion tal como la escribe el vendedor (sin recortar). Solo se usa con Envio: al pasar a Retiro se vacia. */
-  direccionEnvio: string
-  /** Quien recibe el envio, tal como lo escribe el vendedor (sin recortar). Opcional; se vacia con Retiro. */
-  destinatarioEnvio: string
   /** Errores que se muestran en cada campo (los de la validacion y los que devolvio el back). */
   erroresDatosEnvio: ErroresDatosEnvio
   /** Sube con cada intento fallido de confirmar: la vista lleva el foco al primer campo con error. */
@@ -71,16 +93,17 @@ export interface PropiedadesEntrega {
   onCambiarEntrega: (tipoEntrega: TipoEntrega) => void
   onCambiarDireccionEnvio: (direccionEnvio: string) => void
   onCambiarDestinatarioEnvio: (destinatarioEnvio: string) => void
+  onCambiarFechaEntrega: (fechaEntrega: string) => void
+  /** null quita el limite. Si "hasta" queda antes que la nueva hora, tambien se quita. */
+  onCambiarHoraEntregaDesde: (hora: string | null) => void
+  onCambiarHoraEntregaHasta: (hora: string | null) => void
 }
 
 /**
  * Error de cada dato del envio, ya con el texto para el vendedor. Un campo sin error no aparece. Los textos son
  * fijos o los del back: nunca repiten lo que escribio el vendedor, porque son datos personales.
  */
-export interface ErroresDatosEnvio {
-  direccionEnvio?: string
-  destinatarioEnvio?: string
-}
+export type ErroresDatosEnvio = Partial<Record<keyof DatosEnvioCargados, string>>
 
 /** Canal de la venta tal como se elige en el cobro. */
 export interface PropiedadesCanal {

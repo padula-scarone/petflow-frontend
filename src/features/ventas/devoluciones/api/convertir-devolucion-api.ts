@@ -2,6 +2,7 @@ import { esObjeto } from '@/lib/es-objeto'
 import type { ResultadoApi } from '@/lib/cliente-http.types'
 import { convertirTextoACentavos, convertirTextoAMilesimas } from '@/features/ventas/api/conversores-numericos'
 import { crearFalloRespuestaInvalida } from '@/features/ventas/api/crear-fallo-respuesta-invalida'
+import { convertirDatosEnvioApi } from '@/features/ventas/api/datos-envio-api'
 import { esDevolucionDetalleApi } from '@/features/ventas/devoluciones/api/validar-respuesta-devoluciones'
 import type {
   DevolucionDetalleApi,
@@ -141,8 +142,7 @@ export function convertirDevolucionDetalleApi(devolucion: DevolucionDetalleApi):
               devolucion.ventaVinculada.modalidadEntrega === undefined
                 ? null
                 : convertirModalidadAEntrega(devolucion.ventaVinculada.modalidadEntrega),
-            direccionEnvio: devolucion.ventaVinculada.direccionEnvio ?? null,
-            destinatarioEnvio: devolucion.ventaVinculada.destinatarioEnvio ?? null,
+            ...convertirDatosEnvioApi(devolucion.ventaVinculada),
           },
     saldoResultante,
     fechaHoraLimiteModificacion: devolucion.fechaHoraLimiteModificacion,

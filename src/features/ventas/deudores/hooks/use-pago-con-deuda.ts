@@ -42,7 +42,13 @@ import {
 } from '@/features/ventas/deudores/utils/verificar-resultado-deuda'
 import type { PropiedadesCobroRegistrarVenta } from '@/features/ventas/types/cobro'
 import type { SolicitudVenta, PagoSolicitud } from '@/features/ventas/types/solicitud-venta'
-import type { ArticuloCarrito, CanalVenta, ErroresDatosEnvio, TipoEntrega } from '@/features/ventas/types/venta'
+import type {
+  ArticuloCarrito,
+  CanalVenta,
+  DatosEnvioCargados,
+  ErroresDatosEnvio,
+  TipoEntrega,
+} from '@/features/ventas/types/venta'
 import {
   calcularAjusteBasisPoints,
   calcularBaseDesdeMontoFinalCentavos,
@@ -62,9 +68,8 @@ interface OpcionesPagoConDeuda {
   canalVenta: CanalVenta | null
   /** null hasta que el vendedor la elige; sin ella no se puede confirmar. */
   tipoEntrega: TipoEntrega | null
-  /** Tal como los escribio el vendedor en el carrito; aca se recortan y se descartan con Retiro. Datos personales. */
-  direccionEnvio: string
-  destinatarioEnvio: string
+  /** Tal como los cargo el vendedor en el cobro; aca se recortan y se descartan con Retiro. Hay datos personales. */
+  datosEnvio: DatosEnvioCargados
   /** Valida los datos del envio antes de confirmar: true si se puede seguir, false si hay algo que corregir. */
   validarDatosEnvio: () => boolean
   /** Marca en la entrega lo que el back rechazo de los datos del envio. */
@@ -102,8 +107,7 @@ export function usePagoConDeuda({
   articulos,
   canalVenta,
   tipoEntrega,
-  direccionEnvio,
-  destinatarioEnvio,
+  datosEnvio,
   validarDatosEnvio,
   alRechazarDatosEnvio,
   propiedadesCobro,
@@ -351,7 +355,7 @@ export function usePagoConDeuda({
       idDeudor: deudor.idDeudor,
       // "Sin fecha" se omite: el back la toma como nula
       ...(fechaEstimada.modo === 'fecha' && { fechaEstimadaPago: fechaEstimada.fecha }),
-      ...construirDatosEnvioSolicitud(tipoEntrega, direccionEnvio, destinatarioEnvio),
+      ...construirDatosEnvioSolicitud(tipoEntrega, datosEnvio),
     }
     const enviadoEnMilisegundos = Date.now()
     // El dia del envio, por si la verificacion cruza la medianoche
@@ -533,8 +537,7 @@ export function usePagoConDeuda({
           articulos,
           canalVenta,
           tipoEntrega,
-          direccionEnvio,
-          destinatarioEnvio,
+          datosEnvio,
           descuentoManual: estadoCobro.descuentoManual,
           estadoPago,
         })

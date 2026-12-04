@@ -1,21 +1,25 @@
 import { useEffect, useRef } from 'react'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import type { ErroresDatosEnvio } from '@/features/ventas/types/venta'
+import { SelectorFechaEntrega } from '@/features/ventas/components/selector-fecha-entrega'
+import { SelectorHoraEntrega } from '@/features/ventas/components/selector-hora-entrega'
+import type { DatosEnvioCargados, PropiedadesEntrega } from '@/features/ventas/types/venta'
+import { listarHorasEntrega } from '@/features/ventas/utils/listar-horas-entrega'
+import { CAMPOS_DATOS_ENVIO } from '@/features/ventas/utils/validar-datos-envio'
 
-const ID_CAMPO_DIRECCION = 'campo-direccion-envio'
-const ID_CAMPO_DESTINATARIO = 'campo-destinatario-envio'
+/** Id en la pagina de cada dato del envio, para llevar el foco al que tenga un error. */
+const IDS_CAMPOS: Record<keyof DatosEnvioCargados, string> = {
+  direccionEnvio: 'campo-direccion-envio',
+  destinatarioEnvio: 'campo-destinatario-envio',
+  fechaEntrega: 'campo-fecha-entrega',
+  horaEntregaDesde: 'campo-hora-entrega-desde',
+  horaEntregaHasta: 'campo-hora-entrega-hasta',
+}
 
 /** Props de los campos del envio. */
 interface CamposDatosEnvioProps {
-  direccionEnvio: string
-  destinatarioEnvio: string
-  errores: ErroresDatosEnvio
-  /** Sube con cada intento fallido de confirmar: el foco va al primer campo con error. */
-  intentosFallidos: number
+  propiedades: PropiedadesEntrega
   deshabilitado: boolean
-  onCambiarDireccionEnvio: (direccionEnvio: string) => void
-  onCambiarDestinatarioEnvio: (destinatarioEnvio: string) => void
 }
 
 /** Props de un campo de texto con su etiqueta y, si hace falta, su error. */
@@ -61,18 +65,12 @@ function CampoTextoEnvio({ id, etiqueta, ejemplo, valor, error, deshabilitado, o
 }
 
 /**
- * Direccion y destinatario del envio. Solo se muestran con la entrega en Envio: con Retiro el back no los admite.
- * La direccion es obligatoria; el destinatario es opcional (no siempre se sabe quien recibe).
+ * Datos del envio: a donde, para quien y cuando. Solo se muestran con la entrega en Envio: con Retiro el back no los
+ * admite. La direccion y la fecha son obligatorias; el destinatario (no siempre se sabe quien recibe) y las horas, no.
  */
-export function CamposDatosEnvio({
-  direccionEnvio,
-  destinatarioEnvio,
-  errores,
-  intentosFallidos,
-  deshabilitado,
-  onCambiarDireccionEnvio,
-  onCambiarDestinatarioEnvio,
-}: CamposDatosEnvioProps) {
+export function CamposDatosEnvio({ propiedades, deshabilitado }: CamposDatosEnvioProps) {
+  const { erroresDatosEnvio: errores, intentosFallidos } = propiedades
+
   // Los errores vigentes, para leerlos al fallar un intento sin que cada tecla vuelva a mover el foco
   const erroresRef = useRef(errores)
   useEffect(() => {
@@ -83,38 +81,62 @@ export function CamposDatosEnvio({
   // queda lejos de este bloque, sobre todo en celular, y sin esto el error pasaria desapercibido
   useEffect(() => {
     if (intentosFallidos === 0) return
-    const idCampo =
-      erroresRef.current.direccionEnvio !== undefined
-        ? ID_CAMPO_DIRECCION
-        : erroresRef.current.destinatarioEnvio !== undefined
-          ? ID_CAMPO_DESTINATARIO
-          : null
-    const campo = idCampo === null ? null : document.getElementById(idCampo)
+    const conError = CAMPOS_DATOS_ENVIO.find((nombre) => erroresRef.current[nombre] !== undefined)
+    const campo = conError === undefined ? null : document.getElementById(IDS_CAMPOS[conError])
     if (campo === null) return
     campo.focus({ preventScroll: true })
     campo.scrollIntoView({ block: 'center' })
   }, [intentosFallidos])
 
   return (
-    <div className="flex flex-col gap-bloque md:flex-row">
-      <CampoTextoEnvio
-        id={ID_CAMPO_DIRECCION}
-        etiqueta="Dirección de envío"
-        ejemplo="Ej.: San Martín 450"
-        valor={direccionEnvio}
-        error={errores.direccionEnvio}
+    <div className="flex flex-col gap-bloque">
+      <div className="flex flex-col gap-bloque md:flex-row">
+        <CampoTextoEnvio
+          id={IDS_CAMPOS.direccionEnvio}
+          etiqueta="Dirección de envío"
+          ejemplo="Ej.: San Martín 450"
+          valor={propiedades.direccionEnvio}
+          error={errores.direccionEnvio}
+          deshabilitado={deshabilitado}
+          onCambiar={propiedades.onCambiarDireccionEnvio}
+        />
+        <CampoTextoEnvio
+          id={IDS_CAMPOS.destinatarioEnvio}
+          etiqueta="Destinatario (opcional)"
+          ejemplo="Ej.: Marta Gómez"
+          valor={propiedades.destinatarioEnvio}
+          error={errores.destinatarioEnvio}
+          deshabilitado={deshabilitado}
+          onCambiar={propiedades.onCambiarDestinatarioEnvio}
+        />
+      </div>
+      <SelectorFechaEntrega
+        id={IDS_CAMPOS.fechaEntrega}
+        fecha={propiedades.fechaEntrega}
+        error={errores.fechaEntrega}
         deshabilitado={deshabilitado}
-        onCambiar={onCambiarDireccionEnvio}
+        onCambiarFecha={propiedades.onCambiarFechaEntrega}
       />
-      <CampoTextoEnvio
-        id={ID_CAMPO_DESTINATARIO}
-        etiqueta="Destinatario (opcional)"
-        ejemplo="Ej.: Marta Gómez"
-        valor={destinatarioEnvio}
-        error={errores.destinatarioEnvio}
-        deshabilitado={deshabilitado}
-        onCambiar={onCambiarDestinatarioEnvio}
-      />
+      <div className="grid grid-cols-2 items-start gap-interno md:gap-bloque">
+        <SelectorHoraEntrega
+          id={IDS_CAMPOS.horaEntregaDesde}
+          etiqueta="Desde (opcional)"
+          hora={propiedades.horaEntregaDesde}
+          horas={listarHorasEntrega()}
+          error={errores.horaEntregaDesde}
+          deshabilitado={deshabilitado}
+          onCambiarHora={propiedades.onCambiarHoraEntregaDesde}
+        />
+        <SelectorHoraEntrega
+          id={IDS_CAMPOS.horaEntregaHasta}
+          etiqueta="Hasta (opcional)"
+          hora={propiedades.horaEntregaHasta}
+          horas={listarHorasEntrega(propiedades.horaEntregaDesde)}
+          error={errores.horaEntregaHasta}
+          deshabilitado={deshabilitado}
+          onCambiarHora={propiedades.onCambiarHoraEntregaHasta}
+        />
+      </div>
     </div>
   )
 }

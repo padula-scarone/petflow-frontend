@@ -178,13 +178,7 @@ export function DetalleVentaHistorial({
                     </div>
                   )}
                   {/* Solo con Envio y con valor: un dato null no deja una fila vacia */}
-                  <FilasDatosEnvio
-                    datos={listarDatosEnvio(
-                      venta.modalidadEntrega === 'ENVIO',
-                      venta.direccionEnvio,
-                      venta.destinatarioEnvio,
-                    )}
-                  />
+                  <FilasDatosEnvio datos={listarDatosEnvio(venta.modalidadEntrega === 'ENVIO', venta)} />
                 </dl>
 
                 {/* --- DEUDA: SOLO UN FIADO PENDIENTE CON DEUDOR --- */}

@@ -13,6 +13,11 @@ export const DIRECCION_ENVIO_LONGITUD_MAXIMA = 200
 /** Largo maximo del destinatario del envio, sin contar los espacios de los extremos (columna VARCHAR(100) del back). */
 export const DESTINATARIO_ENVIO_LONGITUD_MAXIMA = 100
 
+/** Franja de reparto que se puede pedir, en minutos desde la medianoche (08:00 a 21:00), y cada cuanto se ofrece. */
+export const PRIMERA_HORA_ENTREGA_MINUTOS = 8 * 60
+export const ULTIMA_HORA_ENTREGA_MINUTOS = 21 * 60
+export const PASO_HORA_ENTREGA_MINUTOS = 30
+
 /** Tope del monto recibido ("Paga con"): 9.999.999.999,99 en centavos. */
 export const MONTO_RECIBIDO_MAXIMO_CENTAVOS = 999_999_999_999
 

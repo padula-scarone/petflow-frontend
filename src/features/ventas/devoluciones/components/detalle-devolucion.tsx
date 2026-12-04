@@ -194,8 +194,7 @@ export function DetalleDevolucion({ detalle, acciones, onCerrar, onReintentar }:
                     <FilasDatosEnvio
                       datos={listarDatosEnvio(
                         devolucion.ventaVinculada.tipoEntrega === 'envio',
-                        devolucion.ventaVinculada.direccionEnvio,
-                        devolucion.ventaVinculada.destinatarioEnvio,
+                        devolucion.ventaVinculada,
                       )}
                     />
                   )}

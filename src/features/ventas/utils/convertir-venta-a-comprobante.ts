@@ -31,6 +31,9 @@ export function convertirVentaAComprobante(venta: VentaDetalle): Comprobante {
     tipoEntrega: venta.modalidadEntrega === 'RETIRO' ? ('retiro' as const) : ('envio' as const),
     direccionEnvio: venta.direccionEnvio,
     destinatarioEnvio: venta.destinatarioEnvio,
+    fechaEntrega: venta.fechaEntrega,
+    horaEntregaDesde: venta.horaEntregaDesde,
+    horaEntregaHasta: venta.horaEntregaHasta,
     nombreVendedor: venta.vendedor.nombre,
     detalles: venta.items.map((item) => ({
       idProducto: String(item.idProducto),

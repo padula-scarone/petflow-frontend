@@ -78,8 +78,7 @@ export function useRegistrarVenta(entrada: number): ContextoRegistrarVenta {
       construirSolicitudVenta({
         canalVenta: canal.canalVenta,
         tipoEntrega: entrega.tipoEntrega,
-        direccionEnvio: entrega.direccionEnvio,
-        destinatarioEnvio: entrega.destinatarioEnvio,
+        datosEnvio: entrega.datosEnvio,
         articulos: carrito.articulos,
         datosCobro: cobro.datosCobro,
       }),

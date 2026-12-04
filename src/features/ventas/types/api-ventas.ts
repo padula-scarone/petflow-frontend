@@ -96,6 +96,26 @@ export interface RegistrarVentaRequest {
   direccionEnvio?: string
   /** 1 a 100 caracteres. Opcional con ENVIO y prohibido con RETIRO. */
   destinatarioEnvio?: string
+  /** AAAA-MM-DD. Obligatoria con ENVIO y prohibida con RETIRO. */
+  fechaEntrega?: string
+  /** HH:MM. Opcionales con ENVIO y prohibidas con RETIRO. */
+  horaEntregaDesde?: string
+  horaEntregaHasta?: string
+}
+
+/**
+ * Datos del envio tal como quedaron guardados, en el detalle de una venta. null con RETIRO, si no se cargaron y en las
+ * ventas anteriores. Opcionales: un back anterior a alguno de ellos no lo manda. El historial no los trae. La
+ * direccion y el destinatario son datos personales: nunca van en un mensaje ni en un log.
+ */
+export interface DatosEnvioApi {
+  direccionEnvio?: string | null
+  destinatarioEnvio?: string | null
+  /** AAAA-MM-DD. */
+  fechaEntrega?: string | null
+  /** HH:MM. */
+  horaEntregaDesde?: string | null
+  horaEntregaHasta?: string | null
 }
 
 /** Pago de la respuesta del alta. */
@@ -161,7 +181,7 @@ export interface AnulacionApi {
 }
 
 /** Venta del detalle. */
-export interface VentaDetalleApi {
+export interface VentaDetalleApi extends DatosEnvioApi {
   idVenta: number
   numeroComprobante: string | null
   fechaHora: string
@@ -178,13 +198,6 @@ export interface VentaDetalleApi {
   deudor?: { idDeudor: number; nombreCompleto: string; telefono: string; dni: string } | null
   /** AAAA-MM-DD; null si no tiene. Solo informativa. */
   fechaEstimadaPago?: string | null
-  /**
-   * Direccion de envio tal como quedo guardada; null con RETIRO y en las ventas anteriores. El historial no la trae.
-   * Dato personal: nunca va en un mensaje ni en un log.
-   */
-  direccionEnvio?: string | null
-  /** Quien recibe el envio; null con RETIRO, si no se indico y en las ventas anteriores. El historial no lo trae. Dato personal. */
-  destinatarioEnvio?: string | null
   vendedor: { idUsuario: number; nombre: string }
   subtotalBruto: string
   descuentoManual: string

@@ -37,11 +37,7 @@ export function construirTextoComprobanteConDeuda(comprobante: ComprobanteConDeu
       : []
 
   // El comprobante va al propio cliente: lleva a donde se envia y quien recibe
-  const lineasEnvio = listarDatosEnvio(
-    comprobante.tipoEntrega === 'envio',
-    comprobante.direccionEnvio,
-    comprobante.destinatarioEnvio,
-  ).map((dato) => `${dato.etiqueta}: ${dato.valor}`)
+  const lineasEnvio = listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante).map((dato) => `${dato.etiqueta}: ${dato.valor}`)
 
   return [
     `PetFlow - Comprobante ${comprobante.numeroComprobante}`,

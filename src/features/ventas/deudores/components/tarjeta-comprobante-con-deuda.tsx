@@ -53,13 +53,7 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
             <dd className="font-medium">{comprobante.nombreVendedor}</dd>
           </div>
           {/* Solo con Envio y con valor: un dato null no deja una fila vacia */}
-          <FilasDatosEnvio
-            datos={listarDatosEnvio(
-              comprobante.tipoEntrega === 'envio',
-              comprobante.direccionEnvio,
-              comprobante.destinatarioEnvio,
-            )}
-          />
+          <FilasDatosEnvio datos={listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante)} />
         </dl>
       </div>
 

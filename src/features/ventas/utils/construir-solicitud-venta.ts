@@ -1,14 +1,13 @@
 import type { SolicitudVenta, DatosCobroSolicitud } from '@/features/ventas/types/solicitud-venta'
-import type { ArticuloCarrito, CanalVenta, TipoEntrega } from '@/features/ventas/types/venta'
+import type { ArticuloCarrito, CanalVenta, DatosEnvioCargados, TipoEntrega } from '@/features/ventas/types/venta'
 import { construirDatosEnvioSolicitud } from '@/features/ventas/utils/construir-datos-envio-solicitud'
 
 /** Datos de la venta en curso que se necesitan para armar la solicitud. */
 interface DatosVentaEnCurso {
   canalVenta: CanalVenta
   tipoEntrega: TipoEntrega
-  /** Tal como los escribio el vendedor: aca se recortan y se descartan con Retiro. */
-  direccionEnvio: string
-  destinatarioEnvio: string
+  /** Tal como los cargo el vendedor: aca se recortan y se descartan con Retiro. */
+  datosEnvio: DatosEnvioCargados
   articulos: ArticuloCarrito[]
   datosCobro: DatosCobroSolicitud
 }
@@ -17,8 +16,7 @@ interface DatosVentaEnCurso {
 export function construirSolicitudVenta({
   canalVenta,
   tipoEntrega,
-  direccionEnvio,
-  destinatarioEnvio,
+  datosEnvio,
   articulos,
   datosCobro,
 }: DatosVentaEnCurso): SolicitudVenta {
@@ -30,6 +28,6 @@ export function construirSolicitudVenta({
       cantidad: articulo.cantidad,
     })),
     ...datosCobro,
-    ...construirDatosEnvioSolicitud(tipoEntrega, direccionEnvio, destinatarioEnvio),
+    ...construirDatosEnvioSolicitud(tipoEntrega, datosEnvio),
   }
 }

@@ -18,7 +18,7 @@ interface ResumenVentaVinculadaProps {
 /** Comprobante, fecha, origen y total de la venta elegida, con la salida para quitar el vinculo. */
 export function ResumenVentaVinculada({ venta, onDesvincularVenta, etiquetaQuitar }: ResumenVentaVinculadaProps) {
   // Solo con Envio y con valor: un dato null no deja una linea vacia
-  const datosEnvio = listarDatosEnvio(venta.modalidadEntrega === 'ENVIO', venta.direccionEnvio, venta.destinatarioEnvio)
+  const datosEnvio = listarDatosEnvio(venta.modalidadEntrega === 'ENVIO', venta)
 
   return (
     <Card className="flex-col gap-interno p-contorno sm:flex-row sm:items-center sm:justify-between">
