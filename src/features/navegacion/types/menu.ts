@@ -36,6 +36,12 @@ export interface MenuUsuarioProps {
   onCerrarSesion: () => void
 }
 
+/** Como navegar al elegir un modulo. */
+export interface OpcionesSeleccionModulo {
+  /** El modulo toma el lugar de la entrada actual del historial en lugar de sumar una. */
+  reemplazarEntrada?: boolean
+}
+
 /** Props del menu doble: modulos (primer nivel) y secciones (segundo nivel). */
 export interface MenuDobleProps {
   modulos: ModuloMenu[]
@@ -44,7 +50,7 @@ export interface MenuDobleProps {
   usuario: UsuarioMenu
   /** Estado de la caja: un chip al lado del usuario, arriba a la derecha en celular y en PC. */
   cajaAbierta: boolean
-  onSeleccionarModulo: (idModulo: string) => void
+  onSeleccionarModulo: (idModulo: string, opciones?: OpcionesSeleccionModulo) => void
   onSeleccionarSeccion: (idSeccion: string) => void
   onAbrirMiPerfil: () => void
   onCerrarSesion: () => void

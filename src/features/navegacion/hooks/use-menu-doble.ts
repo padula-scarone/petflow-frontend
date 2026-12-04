@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router'
 import { RUTA_PERFIL } from '@/features/navegacion/config/rutas'
-import type { ModuloMenu } from '@/features/navegacion/types/menu'
+import type { ModuloMenu, OpcionesSeleccionModulo } from '@/features/navegacion/types/menu'
 import { construirRutaSeccion } from '@/features/navegacion/utils/construir-ruta-seccion'
 
 /** Deriva el modulo y la seccion activos de la URL, y navega al seleccionarlos. */
@@ -24,9 +24,9 @@ export function useMenuDoble(modulos: ModuloMenu[]) {
 
   // --- ACCIONES ---
   // /<modulo> abre su primera seccion: el router redirige los modulos con subrutas
-  const seleccionarModulo = (idModulo: string) => {
+  const seleccionarModulo = (idModulo: string, { reemplazarEntrada = false }: OpcionesSeleccionModulo = {}) => {
     if (!modulos.some((modulo) => modulo.idModulo === idModulo)) return
-    navegar(`/${idModulo}`)
+    navegar(`/${idModulo}`, { replace: reemplazarEntrada })
   }
 
   const seleccionarSeccion = (idSeccion: string) => {
