@@ -2,6 +2,7 @@ import { useEffect, useRef, type CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 import { IndicadorCaja } from '@/features/caja/components/indicador-caja'
 import { useBarrasDesplazables } from '@/features/navegacion/hooks/use-barras-desplazables'
+import { useGestoSecciones } from '@/features/navegacion/hooks/use-gesto-secciones'
 import { BarraInferiorModulos } from '@/features/navegacion/components/barra-inferior-modulos'
 import { BarraLateralModulos } from '@/features/navegacion/components/barra-lateral-modulos'
 import { MenuUsuario } from '@/features/navegacion/components/menu-usuario'
@@ -18,10 +19,12 @@ export function MenuDoble({
   onSeleccionarSeccion,
   onAbrirMiPerfil,
   onCerrarSesion,
+  permiteGestoSecciones = false,
   claveContenido = '',
   children,
 }: MenuDobleProps) {
   const contenidoRef = useRef<HTMLElement>(null)
+  const cuerpoRef = useRef<HTMLDivElement>(null)
   const {
     cabeceraRef,
     visible: cabeceraVisible,
@@ -29,6 +32,16 @@ export function MenuDoble({
   } = useBarrasDesplazables(contenidoRef)
   const seccionesDelModulo =
     modulos.find((modulo) => modulo.idModulo === idModuloActivo)?.secciones ?? []
+
+  const destinoGesto = useGestoSecciones({
+    cuerpoRef,
+    secciones: seccionesDelModulo,
+    idSeccionActiva,
+    habilitado: permiteGestoSecciones,
+    onSeleccionarSeccion,
+  })
+  // Pasado el punto de cambio, el violeta ya marca la pestana a la que se va
+  const idSeccionResaltada = destinoGesto?.alcanzado ? destinoGesto.idSeccion : undefined
 
   // Al cambiar de modulo, de seccion o de pantalla el contenido vuelve a su inicio. Se mueve el
   // scroll en lugar de cambiar la key: remontar el contenido destruiria el estado de las rutas hijas
@@ -78,7 +91,7 @@ export function MenuDoble({
         // Las pantallas con elementos fijos arriba (como los filtros del Historial) se acomodan debajo
         // de la cabecera con esta variable: vale su alto mientras se ve y 0 cuando se oculta
         style={{ '--alto-cabecera': `${cabeceraVisible ? altoCabecera : 0}px` } as CSSProperties}
-        className="relative flex min-h-0 flex-1 flex-col overflow-y-auto p-contorno lg:ml-60"
+        className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-contorno lg:ml-60"
       >
         {/* --- CABECERA DE MOBILE: UNA SOLA BARRA BLANCA CON LOGO, CAJA, USUARIO Y SECCIONES --- */}
         {/* Va dentro del area con scroll y se oculta al bajar; reaparece apenas se sube un poco.
@@ -110,6 +123,7 @@ export function MenuDoble({
                 <PestanasSecciones
                   secciones={seccionesDelModulo}
                   idSeccionActiva={idSeccionActiva}
+                  idSeccionResaltada={idSeccionResaltada}
                   onSeleccionarSeccion={onSeleccionarSeccion}
                 />
               </div>
@@ -117,7 +131,15 @@ export function MenuDoble({
           </div>
         </div>
 
-        {children}
+        {/* --- PANTALLA ACTIVA --- */}
+        {/* Es lo que sigue al dedo al deslizar de costado; la cabecera y la barra inferior quedan quietas. Con el gesto
+            disponible, el navegador deja el movimiento horizontal para el (sigue desplazando en vertical y ampliando) */}
+        <div
+          ref={cuerpoRef}
+          className={cn('flex flex-1 flex-col', permiteGestoSecciones && 'max-lg:touch-pan-y max-lg:touch-pinch-zoom')}
+        >
+          {children}
+        </div>
       </main>
 
       {/* --- BARRA INFERIOR (MOBILE) --- */}

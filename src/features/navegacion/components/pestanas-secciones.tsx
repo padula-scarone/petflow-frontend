@@ -7,15 +7,19 @@ import type { SeccionMenu } from '@/features/navegacion/types/menu'
 interface PestanasSeccionesProps {
   secciones: SeccionMenu[]
   idSeccionActiva: string
+  /** La pestana marcada mientras un gesto esta por cambiar a ella; sin gesto, la activa. */
+  idSeccionResaltada?: string
   onSeleccionarSeccion: (idSeccion: string) => void
 }
 
 export function PestanasSecciones({
   secciones,
   idSeccionActiva,
+  idSeccionResaltada,
   onSeleccionarSeccion,
 }: PestanasSeccionesProps) {
-  const filaRef = usePestanaActivaALaVista(idSeccionActiva)
+  const idMarcada = idSeccionResaltada ?? idSeccionActiva
+  const filaRef = usePestanaActivaALaVista(idMarcada)
 
   return (
     // Si no entran en pantalla se desplazan en horizontal en lugar de romper el layout, y la activa queda a la vista.
@@ -33,6 +37,7 @@ export function PestanasSecciones({
     >
       {secciones.map((seccion) => {
         const activa = seccion.idSeccion === idSeccionActiva
+        const marcada = seccion.idSeccion === idMarcada
         return (
           <Button
             key={seccion.idSeccion}
@@ -40,10 +45,11 @@ export function PestanasSecciones({
             variant="ghost"
             size="compacto"
             aria-current={activa ? 'page' : undefined}
+            data-marcada={marcada ? '' : undefined}
             className={cn(
               'shrink-0 rounded-full',
               // El peso no cambia al elegirla: en negrita se ensancharia y las demas pestanas se correrian
-              activa && 'bg-fondo-seleccion text-texto-principal hover:bg-fondo-seleccion',
+              marcada && 'bg-fondo-seleccion text-texto-principal hover:bg-fondo-seleccion',
             )}
             onClick={() => onSeleccionarSeccion(seccion.idSeccion)}
           >

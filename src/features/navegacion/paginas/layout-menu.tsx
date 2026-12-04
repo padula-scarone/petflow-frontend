@@ -9,7 +9,7 @@ import { useMenuDoble } from '@/features/navegacion/hooks/use-menu-doble'
 
 /** Marco comun de las pantallas internas: el menu doble con la pantalla activa dentro. */
 export function LayoutMenu() {
-  const { idModuloActivo, idSeccionActiva, seleccionarModulo, seleccionarSeccion, abrirMiPerfil } =
+  const { idModuloActivo, idSeccionActiva, esRaizDeSeccion, seleccionarModulo, seleccionarSeccion, abrirMiPerfil } =
     useMenuDoble(MODULOS_MENU)
   const { cerrarSesion } = useCerrarSesion()
   const usuario = useUsuarioSesion()
@@ -27,6 +27,7 @@ export function LayoutMenu() {
       onSeleccionarSeccion={seleccionarSeccion}
       onAbrirMiPerfil={abrirMiPerfil}
       onCerrarSesion={cerrarSesion}
+      permiteGestoSecciones={esRaizDeSeccion}
       // La ruta completa reinicia el scroll en cada cambio de pantalla
       claveContenido={pathname}
     >

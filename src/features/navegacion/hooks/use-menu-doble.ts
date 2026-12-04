@@ -10,7 +10,7 @@ export function useMenuDoble(modulos: ModuloMenu[]) {
 
   // --- ESTADO DERIVADO DE LA URL ---
   // El router no distingue mayusculas, por eso se compara en minusculas
-  const [segmentoModulo = '', segmentoSeccion = ''] = pathname
+  const [segmentoModulo = '', segmentoSeccion = '', ...segmentosInternos] = pathname
     .toLowerCase()
     .split('/')
     .filter((segmento) => segmento !== '')
@@ -21,6 +21,9 @@ export function useMenuDoble(modulos: ModuloMenu[]) {
     moduloActivo?.secciones.find((seccion) => seccion.idSeccion === segmentoSeccion)?.idSeccion ??
     moduloActivo?.secciones[0]?.idSeccion ??
     ''
+
+  // La pantalla principal de una pestana, no una de adentro (como el cobro o la ficha de un deudor)
+  const esRaizDeSeccion = segmentoSeccion !== '' && segmentoSeccion === idSeccionActiva && segmentosInternos.length === 0
 
   // --- ACCIONES ---
   // /<modulo> abre su primera seccion: el router redirige los modulos con subrutas
@@ -36,5 +39,5 @@ export function useMenuDoble(modulos: ModuloMenu[]) {
 
   const abrirMiPerfil = () => navegar(RUTA_PERFIL)
 
-  return { idModuloActivo, idSeccionActiva, seleccionarModulo, seleccionarSeccion, abrirMiPerfil }
+  return { idModuloActivo, idSeccionActiva, esRaizDeSeccion, seleccionarModulo, seleccionarSeccion, abrirMiPerfil }
 }

@@ -7,6 +7,17 @@ export interface SeccionMenu {
   etiqueta: string
 }
 
+/** Hacia donde lleva un gesto horizontal: a la pestana de la izquierda o a la de la derecha. */
+export type LadoGesto = 'anterior' | 'siguiente'
+
+/** A donde va el gesto de deslizar en curso. */
+export interface DestinoGesto {
+  idSeccion: string
+  lado: LadoGesto
+  /** true: ya se llego al punto en el que, al soltar, se cambia. */
+  alcanzado: boolean
+}
+
 /** Entrada de primer nivel del menu, con las secciones que contiene. */
 export interface ModuloMenu {
   idModulo: string
@@ -54,6 +65,8 @@ export interface MenuDobleProps {
   onSeleccionarSeccion: (idSeccion: string) => void
   onAbrirMiPerfil: () => void
   onCerrarSesion: () => void
+  /** true en la pantalla principal de una pestana: ahi deslizar de costado cambia a la vecina. */
+  permiteGestoSecciones?: boolean
   /** Identifica la pantalla mostrada; al cambiar, el contenido vuelve a su inicio en lugar de conservar el scroll. */
   claveContenido?: string
   /** Contenido de la pantalla activa, que se renderiza dentro del marco del menu. */
