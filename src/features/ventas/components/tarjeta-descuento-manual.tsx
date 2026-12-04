@@ -1,7 +1,9 @@
+import { CLASE_MARGEN_APARICION, useMostrarAlAparecer } from '@/features/ventas/hooks/use-mostrar-al-aparecer'
 import { useState, type FormEvent } from 'react'
 import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { formatearMoneda } from '@/lib/formatear-moneda'
@@ -171,8 +173,10 @@ export function TarjetaDescuentoManual({
   onAplicar,
   onQuitar,
 }: TarjetaDescuentoManualProps) {
+  const referencia = useMostrarAlAparecer<HTMLDivElement>(formularioAbierto)
+
   return (
-    <Card className="gap-bloque p-contorno">
+    <Card ref={referencia} className={cn('gap-bloque p-contorno', CLASE_MARGEN_APARICION)}>
       {/* --- ENCABEZADO --- */}
       {/* Es opcional y secundario: sin descuento es una sola fila, con el boton a la derecha */}
       <div className="flex items-center justify-between gap-interno">

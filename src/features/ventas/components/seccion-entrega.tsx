@@ -1,3 +1,4 @@
+import { CLASE_MARGEN_APARICION, useMostrarAlAparecer } from '@/features/ventas/hooks/use-mostrar-al-aparecer'
 import { CamposDatosEnvio } from '@/features/ventas/components/campos-datos-envio'
 import {
   TarjetaSelectorOpciones,
@@ -32,6 +33,7 @@ export function SeccionEntrega({ propiedades, deshabilitado }: SeccionEntregaPro
     onCambiarDireccionEnvio,
     onCambiarDestinatarioEnvio,
   } = propiedades
+  const referenciaDatosEnvio = useMostrarAlAparecer<HTMLDivElement>(tipoEntrega === 'envio')
 
   return (
     <TarjetaSelectorOpciones
@@ -44,15 +46,17 @@ export function SeccionEntrega({ propiedades, deshabilitado }: SeccionEntregaPro
     >
       {/* --- DATOS DEL ENVIO: solo con Envio --- */}
       {tipoEntrega === 'envio' && (
-        <CamposDatosEnvio
-          direccionEnvio={direccionEnvio}
-          destinatarioEnvio={destinatarioEnvio}
-          errores={erroresDatosEnvio}
-          intentosFallidos={intentosFallidos}
-          deshabilitado={deshabilitado}
-          onCambiarDireccionEnvio={onCambiarDireccionEnvio}
-          onCambiarDestinatarioEnvio={onCambiarDestinatarioEnvio}
-        />
+        <div ref={referenciaDatosEnvio} className={CLASE_MARGEN_APARICION}>
+          <CamposDatosEnvio
+            direccionEnvio={direccionEnvio}
+            destinatarioEnvio={destinatarioEnvio}
+            errores={erroresDatosEnvio}
+            intentosFallidos={intentosFallidos}
+            deshabilitado={deshabilitado}
+            onCambiarDireccionEnvio={onCambiarDireccionEnvio}
+            onCambiarDestinatarioEnvio={onCambiarDestinatarioEnvio}
+          />
+        </div>
       )}
     </TarjetaSelectorOpciones>
   )

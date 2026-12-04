@@ -1,4 +1,7 @@
+import type { Ref } from 'react'
 import { Card } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
+import { CLASE_MARGEN_APARICION } from '@/features/ventas/hooks/use-mostrar-al-aparecer'
 import { BuscadorDeudor } from '@/features/ventas/deudores/components/buscador-deudor'
 import { SelectorFechaEstimada } from '@/features/ventas/deudores/components/selector-fecha-estimada'
 import { TarjetaDeudorElegido } from '@/features/ventas/deudores/components/tarjeta-deudor-elegido'
@@ -16,6 +19,8 @@ interface BloqueDeudaProps
   > {
   deuda: EstadoDeuda
   onNuevoDeudor: () => void
+  /** Para llevar el bloque a la vista cuando se fia todo. */
+  ref?: Ref<HTMLDivElement>
 }
 
 /**
@@ -30,9 +35,10 @@ export function BloqueDeuda({
   onCambiarDeudor,
   onCambiarFechaEstimada,
   onNuevoDeudor,
+  ref,
 }: BloqueDeudaProps) {
   return (
-    <Card className="gap-bloque p-contorno">
+    <Card ref={ref} className={cn('gap-bloque p-contorno', CLASE_MARGEN_APARICION)}>
       <h2 className="text-titulo-seccion font-bold">Deuda</h2>
 
       {/* --- DEUDOR --- */}

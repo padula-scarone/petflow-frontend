@@ -1,7 +1,9 @@
+import { CLASE_MARGEN_APARICION, useMostrarAlAparecer } from '@/features/ventas/hooks/use-mostrar-al-aparecer'
 import { CreditCard } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { cn } from '@/lib/utils'
 import { convertirPesosACentavos } from '@/features/ventas/utils/calcular-centavos'
 import { CampoMonto } from '@/features/ventas/components/campo-monto'
 import { describirAjusteMedio } from '@/features/ventas/utils/describir-ajuste-medio'
@@ -32,6 +34,7 @@ export function GrillaMediosPago({
   montoPagaJusto,
 }: GrillaMediosPagoProps) {
   const medioSeleccionado = medios.find((medio) => medio.idMedioPago === idMedioSeleccionado)
+  const referenciaPagaCon = useMostrarAlAparecer<HTMLDivElement>(medioSeleccionado?.admiteVuelto === true)
 
   return (
     <div className="flex flex-col gap-bloque">
@@ -76,7 +79,7 @@ export function GrillaMediosPago({
       {/* --- PAGA CON Y VUELTO (SOLO EFECTIVO) --- */}
       {medioSeleccionado?.admiteVuelto && (
         // gap-y-1: el atajo queda pegado al campo, como "Sumar el restante". En celular el vuelto baja con su propio aire
-        <div className="grid gap-x-bloque gap-y-1 sm:grid-cols-2 sm:items-end">
+        <div ref={referenciaPagaCon} className={cn('grid gap-x-bloque gap-y-1 sm:grid-cols-2 sm:items-end', CLASE_MARGEN_APARICION)}>
           <CampoMonto
             idCampo="paga-con"
             etiqueta="Paga con"

@@ -5,6 +5,7 @@ import { BotonCancelarVenta } from '@/features/ventas/components/boton-cancelar-
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
 import { EstadoMediosPago } from '@/features/ventas/components/estado-medios-pago'
 import { IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
+import { useMostrarAlAparecer } from '@/features/ventas/hooks/use-mostrar-al-aparecer'
 import { SeccionEntrega } from '@/features/ventas/components/seccion-entrega'
 import { SelectorCanalVenta } from '@/features/ventas/components/selector-canal-venta'
 import { TarjetaDescuentoManual } from '@/features/ventas/components/tarjeta-descuento-manual'
@@ -62,6 +63,7 @@ export function RegistrarVentaCobroConDeuda({
   // Mientras la venta viaja no se puede volver ni cancelar: la venta puede registrarse en ese momento
   const enviando = estadoEnvio.fase === 'enviando' || registrandoConDeuda
   const resumenAbierto = estadoConfirmacion.fase !== 'cerrada'
+  const referenciaDeuda = useMostrarAlAparecer<HTMLDivElement>(estadoPago.fiarTodo)
 
   return (
     <section className="pantalla-plana flex min-h-full flex-col gap-bloque">
@@ -111,6 +113,7 @@ export function RegistrarVentaCobroConDeuda({
           />
           {deuda && (
             <BloqueDeuda
+              ref={referenciaDeuda}
               deuda={deuda}
               onBuscarDeudor={propiedadesPago.onBuscarDeudor}
               onReintentarBusquedaDeudor={propiedadesPago.onReintentarBusquedaDeudor}
