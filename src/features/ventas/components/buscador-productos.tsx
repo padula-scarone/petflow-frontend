@@ -10,6 +10,7 @@ import { NombreProducto } from '@/features/ventas/components/nombre-producto'
 import { useAltoVisible } from '@/features/ventas/hooks/use-alto-visible'
 import { useBusquedaPantallaCompleta } from '@/features/ventas/hooks/use-busqueda-pantalla-completa'
 import { useNavegacionSugerencias } from '@/features/ventas/hooks/use-navegacion-sugerencias'
+import { useOcultarTecladoAlArrastrar } from '@/features/ventas/hooks/use-ocultar-teclado-al-arrastrar'
 import type { EstadoCargaRecurso } from '@/features/ventas/types/carga'
 import { formatearCantidad } from '@/features/ventas/utils/formatear-cantidad'
 
@@ -112,6 +113,7 @@ export function BuscadorProductos<Identificador extends string | number>({
   }, [abierta, onBuscarProducto, onCerradoTrasElegir])
   // Con error no hay nada que listar: lo dice el aviso de debajo del campo, y "Sin resultados" seria enganoso
   const listaVisible = (desplegableVisible || mostrarSugerencias) && !errorCatalogo
+  const arrastreResultados = useOcultarTecladoAlArrastrar(campoReferencia, abierta)
 
   // --- NAVEGACION CON FLECHAS ---
   const idLista = useId()
@@ -217,6 +219,7 @@ export function BuscadorProductos<Identificador extends string | number>({
       {listaVisible && (
         <ul
           {...navegacion.propiedadesLista}
+          {...arrastreResultados}
           // Tocar un sugerido no debe sacar el foco del campo antes del clic: si no, la lista se cierra y el clic se pierde
           onMouseDown={(evento) => evento.preventDefault()}
           className={cn(

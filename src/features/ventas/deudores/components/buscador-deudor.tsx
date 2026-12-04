@@ -7,6 +7,7 @@ import { DatosContactoDeudor } from '@/features/ventas/deudores/components/datos
 import { useAltoVisible } from '@/features/ventas/hooks/use-alto-visible'
 import { useBusquedaPantallaCompleta } from '@/features/ventas/hooks/use-busqueda-pantalla-completa'
 import { useNavegacionSugerencias } from '@/features/ventas/hooks/use-navegacion-sugerencias'
+import { useOcultarTecladoAlArrastrar } from '@/features/ventas/hooks/use-ocultar-teclado-al-arrastrar'
 import { cn } from '@/lib/utils'
 import type { Deudor, EstadoBusquedaDeudor } from '@/features/ventas/deudores/types/deudor'
 
@@ -42,6 +43,7 @@ export function BuscadorDeudor({
 
   // --- PANTALLA COMPLETA (CELULAR Y TABLET) ---
   const { abierta, abrir, cerrar } = useBusquedaPantallaCompleta(true)
+  const arrastreResultados = useOcultarTecladoAlArrastrar(campoReferencia, abierta)
   const altoVisible = useAltoVisible()
   const estabaAbiertaRef = useRef(false)
   // Se cierra por la flecha o por el "atras" del telefono: queda como antes de abrirla
@@ -132,6 +134,7 @@ export function BuscadorDeudor({
           {listaVisible && (
             <ul
               {...navegacion.propiedadesLista}
+              {...arrastreResultados}
               aria-label="Deudores encontrados"
               // Tocar un resultado no debe sacar el foco del campo antes del clic: si no, la lista se cierra y el clic se pierde
               onMouseDown={(evento) => evento.preventDefault()}
