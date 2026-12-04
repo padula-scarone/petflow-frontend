@@ -78,6 +78,7 @@ La forma dice qué se puede hacer con un elemento.
   - Las opciones dentro de una ventana flotante (menús, desplegables, listas de resultados) usan `rounded-chico`: la selección y el resaltado acompañan las esquinas de la ventana (8 px, con 4 px de separación). Igual en la búsqueda a pantalla completa.
 - Nada que solo informe lleva borde ni fondo en forma de cápsula: se confunde con un botón. Los contadores van entre paréntesis ("Artículos agregados (3)").
 - En un campo redondeado, el ícono o el prefijo va a `left-4` para no quedar sobre la curva.
+- **Ningún texto se corta:** ni con puntos suspensivos ni partiendo palabras. En una grilla con nombres que vienen del back, como los medios de pago, ninguna columna es más angosta que su palabra más larga (`minmax(min-content,1fr)`).
 - Los componentes base de `src/components/ui/` ya traen la forma: no repetirla ni pisarla en cada uso.
 
 # Pantallas en Celular (Diseño)
@@ -92,7 +93,6 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 
 # Navegación (Diseño)
 - **Íconos de módulos:** de Phosphor (`@phosphor-icons/react`), de línea en reposo y rellenos (`weight="fill"`) en el módulo activo. El resto del sistema usa `lucide-react`.
-- **Elegir no mueve nada:** módulos y pestañas mantienen el mismo peso de letra elegidos o no; en negrita se ensanchan y corren a los demás.
 - **Barra inferior (antes de `lg`):** hasta cinco lugares del mismo ancho. Si los módulos no entran, van cuatro y "Más", que abre un menú como el del usuario (`repartirModulosBarra`). Los nombres van completos, sin abreviar.
 - La barra molesta lo menos posible: letra `auxiliar`, unos 53 px de alto y el relleno dentro de cada botón, para que se toque en toda su altura. No sumarle alto. Además se oculta al bajar.
 - En la barra lateral de PC se ven todos los módulos.
@@ -106,6 +106,7 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 - **Mensajes y validaciones:** los errores van en rojo; las advertencias y lo que falta completar, en gris.
 - **El sistema no avisa que algo está bien** en mensajes ni validaciones: nada de "Total cubierto" ni tildes de campo correcto. Solo se señala lo que hay que mirar. Los estados de la lista de arriba no entran en esta regla.
 - **Lo elegido se ve igual en todo el sistema:** relleno `bg-fondo-seleccion` y borde del mismo color, sin gris alrededor. Vale para módulos, pestañas, selectores, medios de pago, filtros, calendario, casillas y filas marcadas. El interruptor y el punto del botón de opción quedan oscuros, porque en ese violeta no se distinguirían.
+- **Elegir no mueve nada:** lo elegido se marca solo con color, sin pasar a negrita. En el calendario, la negrita es del día de hoy.
 - El **violeta pleno** (`bg-primario`) es del botón principal y del avatar, no de una selección: así no se confunden.
 - **El gris es jerarquía, no un significado:** solo para lo que se puede saltear sin perder información (etiquetas, categorías, unidades, ayudas), con `text-texto-suave`. **Todo dato que se lee para decidir va en texto principal**, como el stock. El texto de ayuda dentro de un campo vacío usa `text-texto-ayuda`, más claro, para que no parezca escrito.
 - **Una acción con texto se ve como botón**, con borde o relleno (por ejemplo "Editar").
@@ -117,6 +118,7 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 - **Producto en el carrito:** angosto va compacto (producto con precio y stock; debajo el subtotal a la izquierda y la cantidad a la derecha, al alcance del pulgar). La categoría no se muestra al vender: sirve para filtrar en Inventario, no para decidir. El peso a granel muestra siempre su equivalencia en kg, a la derecha bajo el campo.
 - **Selectores partidos:** mientras no hay nada elegido llevan una línea entre las opciones (lo resuelve el componente).
 - **Buscadores:** cápsula con lupa. El objetivo es que en celular y tablet (antes de `lg`) ocupen toda la pantalla al tocarlos, con una flecha para volver, cerrando también con el "atrás" del teléfono y al elegir un resultado (`useBusquedaPantallaCompleta`); hoy lo hacen el de productos del carrito (`pantallaCompletaEnCelular`) y el de deudor. El texto de ayuda tiene que entrar entero a 320 px.
+- **Listas desplegables:** se usa el `Select` de `src/components/ui/`, no la lista nativa del navegador, así se ven igual en celular y PC. Un toque la abre y otro la cierra; tocar afuera solo cierra, sin activar lo de abajo (`anularClicDelToque`). Un desplegable nuevo tiene que cumplir lo mismo.
 - **Teclado en los buscadores:** a pantalla completa, arrastrar los resultados oculta el teclado; la búsqueda sigue abierta y tocar el campo lo trae de vuelta (`useOcultarTecladoAlArrastrar`).
 - **"Atrás" cierra:** la búsqueda a pantalla completa y el menú "Más" guardan que están abiertos en el historial del navegador, así el "atrás" del teléfono los cierra sin salir de la pantalla.
 - **La venta en curso no se pierde** al cambiar de pestaña o de módulo: vive por encima del menú (`ProveedorVentaEnCurso`). Termina al registrarla, cancelarla o cerrar sesión; recargar la página la pierde. Al volver se piden de nuevo los productos y los medios de pago. Un fiado que quedó guardado, o que no se sabe si se guardó, se marca (`marcarVentaConDeudaGuardada`) para que la venta no reaparezca y se registre dos veces.
