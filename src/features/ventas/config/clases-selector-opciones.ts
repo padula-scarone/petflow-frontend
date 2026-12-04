@@ -11,5 +11,5 @@ export const CLASE_OPCION_SELECTOR = 'flex-1 px-4'
 /** Boton suelto con el que se elige una respuesta (fecha estimada de pago, fecha de entrega). */
 export const CLASE_BOTON_ELECCION = 'flex-1 justify-center bg-fondo-tarjeta sm:flex-none sm:min-w-40'
 
-/** El boton elegido, con el color de seleccion de todo el sistema. */
-export const CLASE_BOTON_ELECCION_ELEGIDO = 'border-fondo-seleccion bg-fondo-seleccion font-bold hover:bg-fondo-seleccion'
+/** El boton elegido, con el color de seleccion de todo el sistema. El peso de la letra no cambia: elegir no mueve nada. */
+export const CLASE_BOTON_ELECCION_ELEGIDO = 'border-fondo-seleccion bg-fondo-seleccion hover:bg-fondo-seleccion'

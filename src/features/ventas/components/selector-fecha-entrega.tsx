@@ -85,7 +85,7 @@ export function SelectorFechaEntrega({ id, fecha, error, deshabilitado, onCambia
               defaultMonth={parsearFechaCalendario(fecha ?? hoy)}
               selected={fecha === null ? undefined : parsearFechaCalendario(fecha)}
               disabled={{ before: parsearFechaCalendario(hoy) }}
-              classNames={{ selected: 'rounded-full bg-fondo-seleccion font-bold' }}
+              classNames={{ selected: 'rounded-full bg-fondo-seleccion' }}
               onSelect={(elegida) => {
                 if (!elegida) return
                 onCambiarFecha(formatearFechaCalendario(elegida))

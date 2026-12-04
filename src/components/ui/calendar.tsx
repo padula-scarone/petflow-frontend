@@ -39,7 +39,6 @@ function Calendar({
         [SelectionState.range_start]: "rounded-l-full bg-fondo-seleccion",
         [SelectionState.range_middle]: "bg-fondo-seleccion/50",
         [SelectionState.range_end]: "rounded-r-full bg-fondo-seleccion",
-        [SelectionState.selected]: "font-bold",
         [DayFlag.today]: "font-bold underline underline-offset-4",
         [DayFlag.outside]: "text-texto-suave opacity-60",
         [DayFlag.disabled]: "opacity-40",

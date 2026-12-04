@@ -57,7 +57,7 @@ export function SelectorFechaEstimada({ fechaEstimada, onCambiarFechaEstimada }:
               selected={fechaElegida ? parsearFechaCalendario(fechaElegida) : undefined}
               // Nunca una fecha pasada: no tiene sentido estimar un pago para ayer
               disabled={{ before: hoy }}
-              classNames={{ selected: 'rounded-full bg-fondo-seleccion font-bold' }}
+              classNames={{ selected: 'rounded-full bg-fondo-seleccion' }}
               onSelect={(fecha) => {
                 if (!fecha) return
                 onCambiarFechaEstimada({ modo: 'fecha', fecha: formatearFechaCalendario(fecha) })
