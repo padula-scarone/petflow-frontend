@@ -35,4 +35,9 @@ export interface ContextoRegistrarVenta {
   mostrarErroresDatosEnvio: (errores: ErroresDatosEnvio) => void
   /** Descarta toda la venta (carrito, cobro y comprobante) y empieza una vacia, sin llamar al back. */
   iniciarNuevaVenta: () => void
+  /** Sube con cada venta nueva: las pantallas se vuelven a montar sin nada de la anterior. */
+  numeroVenta: number
+  /** true: el back ya guardo (o pudo guardar) esta venta como fiado; el carrito no se puede volver a usar. */
+  ventaConDeudaGuardada: boolean
+  marcarVentaConDeudaGuardada: () => void
 }

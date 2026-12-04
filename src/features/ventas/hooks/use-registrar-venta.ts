@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useCanalVenta } from '@/features/ventas/hooks/use-canal-venta'
 import { useCarritoVenta } from '@/features/ventas/hooks/use-carrito-venta'
 import { useCatalogoProductos } from '@/features/ventas/hooks/use-catalogo-productos'
@@ -15,19 +16,16 @@ import { construirSolicitudVenta } from '@/features/ventas/utils/construir-solic
 const SIN_PRODUCTOS: ProductoCatalogo[] = []
 const SIN_MEDIOS: MedioPago[] = []
 
-interface OpcionesRegistrarVenta {
-  /** Avisa al layout para que descarte esta venta; el estado se reinicia al remontarse. */
-  alIniciarNuevaVenta: () => void
-}
-
 /**
  * Orquesta Registrar Venta (carrito, cobro y comprobante) contra el back y entrega el contexto que
  * comparten las tres pantallas. Cada parte vive en su propio hook; aca solo se conectan.
+ * @param entrada Cuantas veces se entro a Registrar Venta: con cada una se vuelven a pedir catalogo y medios, porque
+ * el stock y los precios pudieron cambiar. Con 0 todavia no se entro y no se pide nada.
  */
-export function useRegistrarVenta({ alIniciarNuevaVenta }: OpcionesRegistrarVenta): ContextoRegistrarVenta {
+export function useRegistrarVenta(entrada: number): ContextoRegistrarVenta {
   // --- DATOS DEL BACK ---
-  const catalogo = useCatalogoProductos()
-  const mediosPago = useMediosPago()
+  const catalogo = useCatalogoProductos(entrada)
+  const mediosPago = useMediosPago(entrada)
   const medios = mediosPago.datos ?? SIN_MEDIOS
 
   // --- VENTA EN CURSO ---
@@ -55,6 +53,22 @@ export function useRegistrarVenta({ alIniciarNuevaVenta }: OpcionesRegistrarVent
   // --- COMPROBANTE ---
   const registro = envio.estadoEnvio.fase === 'registrada' ? envio.estadoEnvio.registro : null
   const comprobante = useComprobanteVenta(registro, medios)
+
+  // --- CICLO DE LA VENTA ---
+  const [numeroVenta, setNumeroVenta] = useState(0)
+  const [ventaConDeudaGuardada, setVentaConDeudaGuardada] = useState(false)
+  /** Descarta la venta entera y deja una vacia; vuelve a pedir catalogo y medios, porque el stock pudo cambiar. */
+  const iniciarNuevaVenta = () => {
+    carrito.reiniciar()
+    canal.reiniciar()
+    entrega.reiniciar()
+    cobro.reiniciar()
+    envio.reiniciar()
+    setVentaConDeudaGuardada(false)
+    setNumeroVenta((actual) => actual + 1)
+    catalogo.recargar()
+    mediosPago.recargar()
+  }
 
   // --- ACCIONES ---
   const confirmarCobro = async () => {
@@ -88,6 +102,9 @@ export function useRegistrarVenta({ alIniciarNuevaVenta }: OpcionesRegistrarVent
     descartarRechazoEnvio: envio.descartarRechazo,
     validarDatosEnvio: entrega.validarDatosDelEnvio,
     mostrarErroresDatosEnvio: entrega.mostrarErroresDelBack,
-    iniciarNuevaVenta: alIniciarNuevaVenta,
+    iniciarNuevaVenta,
+    numeroVenta,
+    ventaConDeudaGuardada,
+    marcarVentaConDeudaGuardada: () => setVentaConDeudaGuardada(true),
   }
 }

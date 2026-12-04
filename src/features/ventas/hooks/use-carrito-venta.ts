@@ -178,9 +178,15 @@ export function useCarritoVenta(catalogo: ProductoCatalogo[]) {
       ),
   }
 
+  const reiniciar = () => {
+    setTextoBusqueda('')
+    setArticulosAgregados([])
+  }
+
   return {
     articulos,
     subtotalCentavos,
     propiedadesCarrito,
+    reiniciar,
   }
 }

@@ -70,6 +70,8 @@ export function useCobroVenta({
   propiedadesCobro: PropiedadesCobroRegistrarVenta
   /** Lo que el cobro aporta a la solicitud de alta; ya validado por `puedeConfirmar`. */
   datosCobro: DatosCobroSolicitud
+  /** Vuelve al cobro sin nada elegido, para la venta siguiente. */
+  reiniciar: () => void
 } {
   // --- ESTADOS ---
   const [formaPago, setFormaPago] = useState<FormaPago | null>(null)
@@ -333,7 +335,18 @@ export function useCobroVenta({
     setErrorFormularioDescuento(undefined)
   }
 
+  const reiniciar = () => {
+    setFormaPago(null)
+    setIdMedioSeleccionado(null)
+    setPagaConCentavos(null)
+    setEntradasMixtas([])
+    setDatosDescuento(null)
+    cerrarFormularioDescuento()
+    setNombreClienteFiado('')
+  }
+
   return {
+    reiniciar,
     propiedadesCobro: {
       estadoCobro,
       onCambiarFormaPago: cambiarFormaPago,

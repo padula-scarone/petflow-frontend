@@ -8,5 +8,5 @@ import type { CanalVenta, PropiedadesCanal } from '@/features/ventas/types/venta
 export function useCanalVenta() {
   const [canalVenta, setCanalVenta] = useState<CanalVenta | null>(null)
   const propiedadesCanal: PropiedadesCanal = { canalVenta, onCambiarCanal: setCanalVenta }
-  return { canalVenta, propiedadesCanal }
+  return { canalVenta, propiedadesCanal, reiniciar: () => setCanalVenta(null) }
 }

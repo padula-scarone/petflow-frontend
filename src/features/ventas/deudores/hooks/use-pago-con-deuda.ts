@@ -77,6 +77,8 @@ interface OpcionesPagoConDeuda {
   descartarRechazoEnvio: () => void
   /** Descarta la venta en curso y vuelve al carrito vacio: lo usa quien ya no puede reenviarla sin riesgo. */
   alAbandonarVenta: () => void
+  /** El fiado ya esta guardado en el back, o no se puede saber: ese carrito no se debe volver a registrar. */
+  alGuardarVenta: () => void
 }
 
 /** Monto que el vendedor escribio en "Cobrar ahora"; vale solo para el importe con el que se escribio. */
@@ -108,6 +110,7 @@ export function usePagoConDeuda({
   confirmarCobro,
   descartarRechazoEnvio,
   alAbandonarVenta,
+  alGuardarVenta,
 }: OpcionesPagoConDeuda) {
   const { cliente } = useSesion()
   const deuda = useDeudaVenta()
@@ -357,6 +360,7 @@ export function usePagoConDeuda({
     const resultado = await registrarVentaApi(cliente, solicitud)
     if (resultado.exitoso) {
       idFiadoRegistradoRef.current = Number(resultado.datos.idVenta)
+      alGuardarVenta()
       return idFiadoRegistradoRef.current
     }
 
@@ -388,6 +392,7 @@ export function usePagoConDeuda({
       })
       if (encontrada !== undefined) {
         idFiadoRegistradoRef.current = encontrada.idVenta
+        alGuardarVenta()
         return encontrada.idVenta
       }
       setEstadoConfirmacion({
@@ -401,6 +406,7 @@ export function usePagoConDeuda({
 
     // No se puede saber: se bloquea el reenvio
     ventaInciertaRef.current = true
+    alGuardarVenta()
     setEstadoConfirmacion({ fase: 'venta-incierta', mensaje: MENSAJE_FIADO_INCIERTO })
     return null
   }

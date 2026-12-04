@@ -43,6 +43,7 @@ export function ContenedorCobroConDeuda({
     confirmarCobro: contexto.confirmarCobro,
     descartarRechazoEnvio: contexto.descartarRechazoEnvio,
     alAbandonarVenta: onNuevaVenta,
+    alGuardarVenta: contexto.marcarVentaConDeudaGuardada,
   })
 
   if (comprobante) {

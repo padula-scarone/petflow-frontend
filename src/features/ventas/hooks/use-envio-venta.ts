@@ -30,6 +30,8 @@ export function useEnvioVenta({ articulos, alNecesitarRecargarDatos, alRechazarD
   // --- ESTADOS ---
   const [estadoEnvio, setEstadoEnvio] = useState<EstadoEnvioVenta>({ fase: 'inactivo' })
   const envioBloqueadoRef = useRef(false)
+  // Sube al empezar otra venta: la respuesta de un envio anterior ya no le corresponde
+  const numeroVentaRef = useRef(0)
   const inicioEnvioRef = useRef(0)
 
   // --- EFECTOS ---
@@ -51,10 +53,12 @@ export function useEnvioVenta({ articulos, alNecesitarRecargarDatos, alRechazarD
   const enviarVenta = async (solicitud: SolicitudVenta) => {
     if (envioBloqueadoRef.current) return
     envioBloqueadoRef.current = true
+    const numeroVenta = numeroVentaRef.current
     inicioEnvioRef.current = Date.now()
     setEstadoEnvio({ fase: 'enviando', segundosTranscurridos: 0 })
 
     const resultado = await registrarVentaApi(cliente, solicitud)
+    if (numeroVenta !== numeroVentaRef.current) return
 
     if (resultado.exitoso) {
       // El bloqueo se mantiene: la venta ya existe
@@ -84,5 +88,11 @@ export function useEnvioVenta({ articulos, alNecesitarRecargarDatos, alRechazarD
   const descartarRechazo = () =>
     setEstadoEnvio((actual) => (actual.fase === 'rechazado' ? { fase: 'inactivo' } : actual))
 
-  return { estadoEnvio, enviarVenta, descartarRechazo }
+  const reiniciar = () => {
+    numeroVentaRef.current += 1
+    envioBloqueadoRef.current = false
+    setEstadoEnvio({ fase: 'inactivo' })
+  }
+
+  return { estadoEnvio, enviarVenta, descartarRechazo, reiniciar }
 }

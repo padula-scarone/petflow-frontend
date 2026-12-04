@@ -60,6 +60,15 @@ export function useEntregaVenta() {
     return sinErrores
   }
 
+  const reiniciar = () => {
+    setTipoEntrega(null)
+    setDireccionEnvio('')
+    setDestinatarioEnvio('')
+    setValidacionIntentada(false)
+    setErroresDelBack({})
+    setIntentosFallidos(0)
+  }
+
   const propiedadesEntrega: PropiedadesEntrega = {
     tipoEntrega,
     direccionEnvio,
@@ -79,5 +88,6 @@ export function useEntregaVenta() {
     validarDatosDelEnvio,
     /** Muestra en los campos lo que el back rechazo del envio. */
     mostrarErroresDelBack: setErroresDelBack,
+    reiniciar,
   }
 }
