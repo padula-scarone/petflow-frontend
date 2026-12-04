@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { usePestanaActivaALaVista } from '@/features/navegacion/hooks/use-pestana-activa-a-la-vista'
 import type { SeccionMenu } from '@/features/navegacion/types/menu'
 
 /** Props de las pestanas de secciones del modulo activo. */
@@ -14,8 +15,10 @@ export function PestanasSecciones({
   idSeccionActiva,
   onSeleccionarSeccion,
 }: PestanasSeccionesProps) {
+  const filaRef = usePestanaActivaALaVista(idSeccionActiva)
+
   return (
-    // Si no entran en pantalla se desplazan en horizontal en lugar de romper el layout.
+    // Si no entran en pantalla se desplazan en horizontal en lugar de romper el layout, y la activa queda a la vista.
     // El margen lateral es relleno de la propia nav (px-contorno) y no del contenedor: asi la zona que se
     // desplaza llega hasta el borde de la pantalla y las pestanas se cortan ahi, no un contorno antes.
     // En PC el mismo relleno las alinea con el contenido de la pagina.
@@ -24,6 +27,7 @@ export function PestanasSecciones({
     // nav recorta lo que sobresale, el area cabe en su relleno vertical (margen-toque: 4 px por lado en celular, 0 en
     // PC) y el margen negativo igual hace que ese relleno no ocupe lugar: la nav mide lo que miden las pestanas
     <nav
+      ref={filaRef}
       aria-label="Secciones"
       className="sin-barra-desplazamiento -my-margen-toque flex gap-interno overflow-x-auto px-contorno py-margen-toque"
     >
