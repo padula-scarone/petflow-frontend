@@ -20,6 +20,8 @@ interface CampoDatoDeudorProps {
   idFormulario: string
   campo: CampoDeudor
   etiqueta: string
+  /** Ejemplo de lo que va en el campo, con el formato que se espera. */
+  ejemplo: string
   valor: string
   error?: string
   deshabilitado: boolean
@@ -35,6 +37,7 @@ function CampoDatoDeudor({
   idFormulario,
   campo,
   etiqueta,
+  ejemplo,
   valor,
   error,
   deshabilitado,
@@ -57,6 +60,7 @@ function CampoDatoDeudor({
         type={tipo}
         inputMode={modoEntrada}
         autoComplete="off"
+        placeholder={ejemplo}
         autoFocus={autoEnfocar}
         disabled={deshabilitado}
         value={valor}
@@ -102,6 +106,7 @@ export function FormularioDeudor({
         {...propiedadesComunes}
         campo="nombreCompleto"
         etiqueta="Nombre y apellido"
+        ejemplo="Ej.: Marta Gómez"
         tipo="text"
         modoEntrada="text"
         autoEnfocar
@@ -112,6 +117,7 @@ export function FormularioDeudor({
         {...propiedadesComunes}
         campo="dni"
         etiqueta="DNI"
+        ejemplo="Ej.: 20111222"
         tipo="text"
         modoEntrada="numeric"
         valor={valores.dni}
@@ -121,6 +127,7 @@ export function FormularioDeudor({
         {...propiedadesComunes}
         campo="telefono"
         etiqueta="Teléfono"
+        ejemplo="Ej.: 11 2345-6789"
         tipo="tel"
         modoEntrada="tel"
         valor={valores.telefono}

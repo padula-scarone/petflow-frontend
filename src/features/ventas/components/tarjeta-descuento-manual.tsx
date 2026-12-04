@@ -136,6 +136,7 @@ function FormularioDescuentoManual({ descuentoManual, error, onCerrar, onAplicar
             pattern="[0-9]+([,.][0-9]{1,2})?"
             title="Ingresá un número, con hasta 2 decimales (por ejemplo 1500 o 1500,50)"
             autoComplete="off"
+            placeholder="Ej.: 10"
             defaultValue={
               descuentoManual?.tipo === 'monto'
                 ? formatearMontoParaCampo(descuentoManual.valor)

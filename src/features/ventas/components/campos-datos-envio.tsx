@@ -22,6 +22,8 @@ interface CamposDatosEnvioProps {
 interface CampoTextoEnvioProps {
   id: string
   etiqueta: string
+  /** Ejemplo de lo que va en el campo. */
+  ejemplo: string
   valor: string
   error?: string
   deshabilitado: boolean
@@ -29,7 +31,7 @@ interface CampoTextoEnvioProps {
 }
 
 /** Un campo con su etiqueta; el error se anuncia al marcarse y queda unido al campo para los lectores de pantalla. */
-function CampoTextoEnvio({ id, etiqueta, valor, error, deshabilitado, onCambiar }: CampoTextoEnvioProps) {
+function CampoTextoEnvio({ id, etiqueta, ejemplo, valor, error, deshabilitado, onCambiar }: CampoTextoEnvioProps) {
   const idError = `${id}-error`
 
   return (
@@ -41,6 +43,7 @@ function CampoTextoEnvio({ id, etiqueta, valor, error, deshabilitado, onCambiar 
         id={id}
         type="text"
         autoComplete="off"
+        placeholder={ejemplo}
         disabled={deshabilitado}
         value={valor}
         aria-invalid={error !== undefined}
@@ -97,6 +100,7 @@ export function CamposDatosEnvio({
       <CampoTextoEnvio
         id={ID_CAMPO_DIRECCION}
         etiqueta="Dirección de envío"
+        ejemplo="Ej.: San Martín 450"
         valor={direccionEnvio}
         error={errores.direccionEnvio}
         deshabilitado={deshabilitado}
@@ -105,6 +109,7 @@ export function CamposDatosEnvio({
       <CampoTextoEnvio
         id={ID_CAMPO_DESTINATARIO}
         etiqueta="Destinatario (opcional)"
+        ejemplo="Ej.: Marta Gómez"
         valor={destinatarioEnvio}
         error={errores.destinatarioEnvio}
         deshabilitado={deshabilitado}

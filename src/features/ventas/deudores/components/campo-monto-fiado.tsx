@@ -59,6 +59,7 @@ export function CampoMontoFiado({
           type="text"
           inputMode="decimal"
           autoComplete="off"
+          placeholder="0,00"
           aria-label={etiquetaAccesible}
           aria-invalid={error !== null}
           aria-describedby={error !== null ? idError : undefined}
