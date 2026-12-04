@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { LucideIcon } from 'lucide-react'
+import type { Icon } from '@phosphor-icons/react'
 
 /** Pestana de segundo nivel dentro de un modulo. */
 export interface SeccionMenu {
@@ -11,7 +11,8 @@ export interface SeccionMenu {
 export interface ModuloMenu {
   idModulo: string
   etiqueta: string
-  icono: LucideIcon
+  /** Icono de Phosphor: de linea en reposo y relleno en el modulo activo. */
+  icono: Icon
   secciones: SeccionMenu[]
 }
 

@@ -46,13 +46,14 @@ export function BarraInferiorModulos({
               >
                 <span
                   className={cn(
-                    'flex h-6 w-11 items-center justify-center rounded-full sm:w-14',
+                    'flex h-7 w-12 items-center justify-center rounded-full sm:w-14',
                     activo && 'bg-fondo-seleccion text-texto-principal',
                   )}
                 >
-                  <Icono aria-hidden="true" className="size-5" />
+                  <Icono aria-hidden="true" weight={activo ? 'fill' : 'regular'} className="size-6" />
                 </span>
-                <span className={cn(activo && 'font-medium')}>{modulo.etiqueta}</span>
+                {/* El mismo peso activo o no: en negrita el nombre se ensancha y empuja a los demas modulos al tocarlo */}
+                <span className="font-medium">{modulo.etiqueta}</span>
               </button>
             )
           })}

@@ -38,7 +38,8 @@ export function PestanasSecciones({
             aria-current={activa ? 'page' : undefined}
             className={cn(
               'shrink-0 rounded-full',
-              activa ? 'bg-fondo-seleccion text-texto-principal font-medium hover:bg-fondo-seleccion' : 'font-normal',
+              // El peso no cambia al elegirla: en negrita se ensancharia y las demas pestanas se correrian
+              activa && 'bg-fondo-seleccion text-texto-principal hover:bg-fondo-seleccion',
             )}
             onClick={() => onSeleccionarSeccion(seccion.idSeccion)}
           >

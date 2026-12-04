@@ -32,11 +32,11 @@ export function BarraLateralModulos({
               aria-current={activo ? 'page' : undefined}
               className={cn(
                 'justify-start gap-interno rounded-full has-[>svg]:px-4',
-                activo ? 'bg-fondo-seleccion text-texto-principal font-medium hover:bg-fondo-seleccion' : 'font-normal',
+                activo && 'bg-fondo-seleccion text-texto-principal hover:bg-fondo-seleccion',
               )}
               onClick={() => onSeleccionarModulo(modulo.idModulo)}
             >
-              <Icono />
+              <Icono aria-hidden="true" weight={activo ? 'fill' : 'regular'} className="size-5.5" />
               {modulo.etiqueta}
             </Button>
           )
