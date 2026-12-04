@@ -237,14 +237,14 @@ export function BuscadorProductos<Identificador extends string | number>({
         <div className="relative min-w-0 flex-1">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute top-5.5 left-4 size-5 -translate-y-1/2 text-texto-suave"
+            className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-texto-suave"
           />
           {/* Mientras llega el catalogo el campo sigue siendo usable: solo un spinner a la derecha avisa que carga */}
           {cargandoCatalogo && (
             <>
               <Loader2
                 aria-hidden="true"
-                className="pointer-events-none absolute top-5.5 right-4 size-4 -translate-y-1/2 animate-spin text-texto-suave motion-reduce:animate-none"
+                className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 animate-spin text-texto-suave motion-reduce:animate-none"
               />
               <span role="status" className="sr-only">
                 Cargando productos
