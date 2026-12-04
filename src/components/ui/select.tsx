@@ -1,5 +1,6 @@
 import * as React from "react"
 import { CheckIcon, ChevronDownIcon } from "lucide-react"
+import { anularClicDelToque } from "@/lib/anular-clic-del-toque"
 import { cn } from "@/lib/utils"
 import { Select as SelectPrimitive } from "radix-ui"
 
@@ -37,6 +38,7 @@ function SelectContent({
   className,
   children,
   position = "popper",
+  onPointerDownOutside,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
@@ -44,6 +46,12 @@ function SelectContent({
       <SelectPrimitive.Content
         data-slot="select-content"
         position={position}
+        onPointerDownOutside={(evento) => {
+          onPointerDownOutside?.(evento)
+          // Radix cierra apenas se apoya el dedo y el clic que llega despues volveria a abrir la lista o activaria lo
+          // que quedo debajo. Con mouse no pasa
+          if (evento.detail.originalEvent.pointerType !== "mouse") anularClicDelToque()
+        }}
         className={cn(
           "relative z-[60] max-h-72 min-w-[8rem] overflow-hidden rounded-grande border bg-fondo-desplegable text-texto-desplegable shadow-flotante data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
           position === "popper" && "data-[side=bottom]:translate-y-1 data-[side=top]:-translate-y-1",
