@@ -6,6 +6,9 @@ interface EleccionesDelCobro {
   fechaEstimada: boolean
   canal: boolean
   entrega: boolean
+  direccionEnvio: boolean
+  destinatarioEnvio: boolean
+  fechaEntrega: boolean
 }
 
 // En el orden en que aparecen en el cobro: se pide de a uno, siempre el primero que falte
@@ -16,6 +19,9 @@ const PASOS: [keyof EleccionesDelCobro, string][] = [
   ['fechaEstimada', 'Elegí la fecha estimada'],
   ['canal', 'Elegí el canal'],
   ['entrega', 'Elegí la entrega'],
+  ['direccionEnvio', 'Ingresá la dirección de envío'],
+  ['destinatarioEnvio', 'Ingresá el destinatario'],
+  ['fechaEntrega', 'Elegí la fecha de entrega'],
 ]
 
 /** Lo proximo que el vendedor tiene que elegir, por ejemplo "Elegí el canal"; undefined si no falta nada. */

@@ -9,8 +9,8 @@ type DatosEnvioSolicitud = Pick<
 
 /**
  * Los datos del envio que viajan en la solicitud. Con Retiro no viaja nada (el back responde 400 si llegan).
- * Con Envio la direccion va recortada, y lo opcional solo si se cargo: un destinatario o una hora vacios se omiten,
- * porque el back tambien los rechaza si llegan vacios. La fecha ya se valido antes de confirmar.
+ * Con Envio la direccion y el destinatario van recortados, y las horas solo si se cargaron: el back rechaza una vacia.
+ * La direccion, el destinatario y la fecha ya se pidieron antes de confirmar.
  */
 export function construirDatosEnvioSolicitud(
   tipoEntrega: TipoEntrega,
@@ -18,10 +18,9 @@ export function construirDatosEnvioSolicitud(
 ): DatosEnvioSolicitud {
   if (tipoEntrega === 'retiro') return {}
 
-  const destinatario = destinatarioEnvio.trim()
   return {
     direccionEnvio: direccionEnvio.trim(),
-    ...(destinatario !== '' && { destinatarioEnvio: destinatario }),
+    destinatarioEnvio: destinatarioEnvio.trim(),
     ...(fechaEntrega !== null && { fechaEntrega }),
     ...(horaEntregaDesde !== null && { horaEntregaDesde }),
     ...(horaEntregaHasta !== null && { horaEntregaHasta }),

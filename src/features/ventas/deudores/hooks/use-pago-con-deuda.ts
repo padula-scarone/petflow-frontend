@@ -58,6 +58,7 @@ import {
 } from '@/features/ventas/utils/calcular-centavos'
 import { construirDatosEnvioSolicitud } from '@/features/ventas/utils/construir-datos-envio-solicitud'
 import { describirSiguientePaso } from '@/features/ventas/deudores/utils/describir-siguiente-paso'
+import { buscarDatoEnvioFaltante } from '@/features/ventas/utils/validar-datos-envio'
 import { construirResumenConfirmacionVenta } from '@/features/ventas/utils/construir-resumen-confirmacion-venta'
 import { FILTROS_HISTORIAL_VACIOS } from '@/features/ventas/utils/contar-filtros-activos'
 
@@ -236,7 +237,10 @@ export function usePagoConDeuda({
   // Sin deuda es una venta de contado: ademas se exige lo que exige el cobro real (envio posible, forma de pago valida)
   const contadoConfirmable = estadoCobro.puedeConfirmar && estadoCobro.formaPago !== 'fiado'
   const hayCanalYEntrega = canalVenta !== null && tipoEntrega !== null
-  const puedeConfirmar = confirmable && hayCanalYEntrega && (hayDeuda || contadoConfirmable)
+  // Con Envio, sin direccion, destinatario o fecha no se puede seguir: el boton queda apagado y el aviso dice cual falta
+  const datoEnvioFaltante = buscarDatoEnvioFaltante(tipoEntrega, datosEnvio)
+  const puedeConfirmar =
+    confirmable && hayCanalYEntrega && datoEnvioFaltante === null && (hayDeuda || contadoConfirmable)
   const siguientePaso = describirSiguientePaso({
     formaPago: !fiarTodo && formaPago === null,
     medioPago: !hayMedioElegido,
@@ -244,6 +248,9 @@ export function usePagoConDeuda({
     fechaEstimada: mostrarDeuda && deuda.fechaEstimada === null,
     canal: canalVenta === null,
     entrega: tipoEntrega === null,
+    direccionEnvio: datoEnvioFaltante === 'direccionEnvio',
+    destinatarioEnvio: datoEnvioFaltante === 'destinatarioEnvio',
+    fechaEntrega: datoEnvioFaltante === 'fechaEntrega',
   })
 
   /**
@@ -604,7 +611,7 @@ export function usePagoConDeuda({
     onCambiarFechaEstimada: deuda.cambiarFechaEstimada,
     onConfirmarPago: () => {
       if (!puedeConfirmar || estadoConfirmacion.fase !== 'cerrada') return
-      // Con un dato del envio invalido no se abre la confirmacion: el error queda marcado en su campo
+      // Con un dato del envio invalido (muy largo, fecha pasada) no se abre la confirmacion: el error queda marcado en su campo
       if (!validarDatosEnvio()) return
       setEstadoConfirmacion({ fase: 'resumen' })
     },
