@@ -31,16 +31,9 @@ input::-ms-clear {
   /* Estados de elementos interactivos: el hover es mas claro que el seleccionado */
   --color-fondo-hover: #f1efff;
   --color-fondo-seleccion: #d9d3ff;
-  /* Esqueleto de carga: #e9e6ff al 70 % sobre blanco, pero solido (la transparencia se repintaba en amarillo en Edge) */
-  --color-esqueleto: #f0eeff;
-
-  /* Pulso del esqueleto: solo anima la opacidad, un poco mas suave que el de Tailwind */
-  --animate-pulso-suave: pulso-suave 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  @keyframes pulso-suave {
-    50% {
-      opacity: 0.6;
-    }
-  }
+  /* Esqueleto de carga. Un poco mas oscuro que el lila de las superficies para que se vea tambien sobre el fondo de la
+     pagina; la franja de carga (utilidad franja-carga) le pasa una luz por encima */
+  --color-esqueleto: #e9e6fb;
 
   /* Textos */
   --color-texto-principal: var(--color-slate-900);
