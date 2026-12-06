@@ -124,7 +124,8 @@ export function DialogoConfirmarConMotivo({
               </AlertDialogCancel>
               <AlertDialogAction
                 variant={esDestructiva ? 'destructive' : 'default'}
-                disabled={enviando || !motivoValido}
+                disabled={!motivoValido}
+                enCurso={enviando}
                 // preventDefault: el dialogo queda abierto hasta que responda el servidor
                 onClick={(evento) => {
                   evento.preventDefault()

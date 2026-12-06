@@ -45,15 +45,6 @@ export const CANTIDAD_INICIAL_GRANEL_GRAMOS = 1000
 /** Cantidad maxima de coincidencias en el desplegable del buscador: mantiene liviana la lista. */
 export const CANTIDAD_MAXIMA_RESULTADOS_BUSQUEDA = 20
 
-/**
- * Tiempo que espera el cliente HTTP antes de cortar un pedido (ver cliente-http.ts). La barra de progreso
- * del envio se llena hasta este valor.
- */
-export const TIEMPO_LIMITE_ENVIO_SEGUNDOS = 30
-
-/** Segundos a partir de los cuales el envio se considera lento y se le pide al vendedor que no toque nada. */
-export const SEGUNDOS_ENVIO_LENTO = 10
-
 /** Texto que se muestra cuando una venta anterior a los comprobantes no tiene numero (el back lo manda null). */
 export const NUMERO_COMPROBANTE_AUSENTE = 'Sin número'
 

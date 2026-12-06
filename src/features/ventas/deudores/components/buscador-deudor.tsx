@@ -147,7 +147,7 @@ export function BuscadorDeudor({
             >
               {estadoBusqueda.fase === 'cargando' && (
                 <li role="presentation" className="flex items-center gap-interno px-3 py-3 text-cuerpo text-texto-suave">
-                  <Loader2 aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
+                  <Loader2 aria-hidden="true" className="size-4 animate-spin" />
                   Buscando…
                 </li>
               )}

@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
+import { CLASES_BOTON_EN_CURSO, ContenidoEnCurso } from "@/components/ui/contenido-en-curso"
 
 function AlertDialog({
   ...props
@@ -146,16 +147,23 @@ function AlertDialogAction({
   className,
   variant = "default",
   size = "default",
+  enCurso = false,
+  disabled,
+  children,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Action> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size" | "enCurso">) {
   return (
     <Button variant={variant} size={size} asChild>
       <AlertDialogPrimitive.Action
         data-slot="alert-dialog-action"
-        className={cn(className)}
+        className={cn(className, enCurso && CLASES_BOTON_EN_CURSO)}
+        disabled={disabled || enCurso}
+        aria-busy={enCurso || undefined}
         {...props}
-      />
+      >
+        {enCurso ? <ContenidoEnCurso>{children}</ContenidoEnCurso> : children}
+      </AlertDialogPrimitive.Action>
     </Button>
   )
 }

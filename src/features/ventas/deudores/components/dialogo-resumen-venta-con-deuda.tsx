@@ -1,4 +1,4 @@
-import { Loader2, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/dialog";
 import { formatearMoneda } from "@/lib/formatear-moneda";
 import { DetalleConfirmacionVenta } from "@/features/ventas/components/detalle-confirmacion-venta";
-import { EstadoEnvioCobro } from "@/features/ventas/components/estado-envio-cobro";
 import { FilaDetalleConfirmacion } from "@/features/ventas/components/fila-detalle-confirmacion";
 import type {
   EstadoConfirmacionConDeuda,
@@ -136,17 +135,6 @@ export function DialogoResumenVentaConDeuda({
             </DetalleConfirmacionVenta>
           )}
 
-          {/* Una venta de contado viaja de una sola vez: la barra avisa que sigue en camino */}
-          {estadoConfirmacion.fase === "enviando" &&
-            estadoConfirmacion.segundosTranscurridos !== undefined && (
-              <EstadoEnvioCobro
-                estadoEnvio={{
-                  fase: "enviando",
-                  segundosTranscurridos: estadoConfirmacion.segundosTranscurridos,
-                }}
-              />
-            )}
-
           {/* Solo con pago inicial: el pago es un cobro y los cobros no se anulan, asi que el fiado queda firme */}
           {mostrarResumen && conDeuda && resumen.cobradoAhora > 0 && (
             <Alert>
@@ -235,15 +223,10 @@ export function DialogoResumenVentaConDeuda({
               <Button
                 type="button"
                 variant={conDeuda ? "default" : "exito"}
-                disabled={enviando || deudorInexistente}
+                disabled={deudorInexistente}
+                enCurso={enviando}
                 onClick={onConfirmar}
               >
-                {enviando && (
-                  <Loader2
-                    aria-hidden="true"
-                    className="animate-spin motion-reduce:animate-none"
-                  />
-                )}
                 {/* La cifra va en el boton: se ve justo donde se confirma, aunque el detalle quede scrolleado. Sin
                     deuda es lo que se cobra; con deuda, el importe de la venta */}
                 {enviando

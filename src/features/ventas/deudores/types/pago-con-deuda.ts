@@ -94,11 +94,8 @@ export interface EstadoPagoConDeuda {
 export type EstadoConfirmacionConDeuda =
   | { fase: 'cerrada' }
   | { fase: 'resumen' }
-  /**
-   * `paso` dice que esta viajando: la venta, el pago inicial o la carga del comprobante. `segundosTranscurridos` solo
-   * viene en una venta de contado, que lleva la cuenta para la barra de progreso.
-   */
-  | { fase: 'enviando'; paso: 'venta' | 'pago' | 'comprobante'; segundosTranscurridos?: number }
+  /** `paso` dice que esta viajando: la venta, el pago inicial o la carga del comprobante. */
+  | { fase: 'enviando'; paso: 'venta' | 'pago' | 'comprobante' }
   /** El back rechazo la venta sin guardar nada (404: el deudor ya no existe; 400 o 409: dato o stock), o no se encontro. */
   | { fase: 'error'; estadoHttp: 400 | 401 | 403 | 404 | 409 | null; mensaje: string; reintentable: boolean }
   /** Sin respuesta util y no se pudo verificar: la venta pudo guardarse. No se reenvia. */

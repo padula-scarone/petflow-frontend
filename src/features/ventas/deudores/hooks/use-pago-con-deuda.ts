@@ -263,9 +263,7 @@ export function usePagoConDeuda({
     const { estadoEnvio } = propiedadesCobro
     if (estadoEnvio.fase === 'resultado-incierto') return { fase: 'venta-incierta', mensaje: estadoEnvio.mensaje }
     if (estadoConfirmacionLocal.fase === 'cerrada') return estadoConfirmacionLocal
-    if (estadoEnvio.fase === 'enviando') {
-      return { fase: 'enviando', paso: 'venta', segundosTranscurridos: estadoEnvio.segundosTranscurridos }
-    }
+    if (estadoEnvio.fase === 'enviando') return { fase: 'enviando', paso: 'venta' }
     if (estadoEnvio.fase === 'rechazado') {
       return { fase: 'error', estadoHttp: null, mensaje: estadoEnvio.mensaje, reintentable: true }
     }
