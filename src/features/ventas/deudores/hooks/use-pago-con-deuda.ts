@@ -265,6 +265,19 @@ export function usePagoConDeuda({
     return estadoConfirmacionLocal
   })()
 
+  // En pago unico el campo habla en monto final (con el ajuste del medio): el excedente y el total se dicen igual, y el
+  // ajuste del desglose es el del total, no el de lo escrito de mas
+  const excedido = (() => {
+    if (resumen.excedente === 0) return null
+    // En mixto el recargo depende de como se reparta: hasta ajustar los montos no hay uno que mostrar
+    if (formaPago !== 'unico') return { monto: resumen.excedente, total: resumen.importeVenta, ajusteMedios: null }
+    return {
+      monto: convertirCentavosAPesos(cobradoAhoraCentavos - montoMaximoUnicoCentavos),
+      total: convertirCentavosAPesos(montoMaximoUnicoCentavos),
+      ajusteMedios: convertirCentavosAPesos(montoMaximoUnicoCentavos - importeVentaCentavos),
+    }
+  })()
+
   const estadoPago: EstadoPagoConDeuda = {
     formaPago,
     fiarTodo,
@@ -289,6 +302,7 @@ export function usePagoConDeuda({
     motivoNoConfirmable: motivoPago,
     siguientePaso,
     errorMontoAhora,
+    excedido,
   }
 
   // --- ACCIONES ---
@@ -577,7 +591,11 @@ export function usePagoConDeuda({
     },
     onCambiarPagaConLinea: propiedadesCobro.onCambiarPagaConLinea,
     onCompletarConRestante: propiedadesCobro.onCompletarConRestante,
-    onAjustarMontosAutomaticamente: propiedadesCobro.onAjustarMontosAutomaticamente,
+    // En pago unico alcanza con volver a cobrar el total; en mixto se descuenta de los medios
+    onAjustarMontosAutomaticamente: () => {
+      if (formaPago === 'unico') return setMontoAhoraEscrito(null)
+      propiedadesCobro.onAjustarMontosAutomaticamente()
+    },
     onBuscarDeudor: deuda.buscar,
     onReintentarBusquedaDeudor: deuda.reintentarBusqueda,
     onSeleccionarDeudor: deuda.seleccionarDeudor,

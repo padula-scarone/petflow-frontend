@@ -80,6 +80,8 @@ export interface EstadoPagoConDeuda {
   motivoNoConfirmable?: string
   /** Lo proximo que el vendedor tiene que elegir ("Elegí ..."); undefined si no falta nada. */
   siguientePaso?: string
+  /** Lo cargado por encima del total y cual es ese total, en lo que ve el vendedor; null si no hay excedente. */
+  excedido: { monto: number; total: number; ajusteMedios: number | null } | null
   /** Por que el monto del pago unico no es valido, ej. "Ingresa un monto mayor a cero". */
   errorMontoAhora?: string
 }

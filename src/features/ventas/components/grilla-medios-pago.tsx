@@ -6,6 +6,7 @@ import { formatearMoneda } from '@/lib/formatear-moneda'
 import { cn } from '@/lib/utils'
 import { convertirPesosACentavos } from '@/features/ventas/utils/calcular-centavos'
 import { CampoMonto } from '@/features/ventas/components/campo-monto'
+import { CIFRAS_ENTERAS_MONTO_RECIBIDO } from '@/features/ventas/config/reglas-venta'
 import { describirAjusteMedio } from '@/features/ventas/utils/describir-ajuste-medio'
 import type { MedioPago } from '@/features/ventas/types/cobro'
 
@@ -91,6 +92,7 @@ export function GrillaMediosPago({
             etiqueta="Paga con"
             valor={pagaCon}
             onCambiar={onCambiarPagaCon}
+            cifrasEnteras={CIFRAS_ENTERAS_MONTO_RECIBIDO}
           />
           {/* El atajo sobra cuando el campo ya tiene ese monto (recien apretado o escrito a mano); vuelve al cambiarlo o vaciarlo */}
           {montoPagaJusto !== undefined &&

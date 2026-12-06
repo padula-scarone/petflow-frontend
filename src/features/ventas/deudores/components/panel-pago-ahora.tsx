@@ -113,7 +113,8 @@ export function PanelPagoAhora({
             idMedioSeleccionado={estadoPago.idMedioSeleccionado}
             pagaCon={estadoPago.pagaCon}
             vuelto={estadoPago.vuelto}
-            montoPagaJusto={resumen.cobradoAhora}
+            // Con excedente no se ofrece: seria pagar justo un monto que no se puede cobrar
+            montoPagaJusto={resumen.excedente > 0 ? undefined : resumen.cobradoAhora}
             onSeleccionarMedioPago={onSeleccionarMedioPago}
             onCambiarPagaCon={onCambiarPagaCon}
           />
@@ -125,6 +126,7 @@ export function PanelPagoAhora({
           lineas={estadoPago.lineasPagoMixto}
           mediosDisponibles={estadoPago.mediosDisponibles}
           faltaCubrir={resumen.queDebe}
+          ocultarPagaJusto={resumen.excedente > 0}
           restanteFinalPorMedio={estadoPago.restanteFinalPorMedio}
           onAgregarLineaPago={onAgregarLineaPago}
           onQuitarLineaPago={onQuitarLineaPago}

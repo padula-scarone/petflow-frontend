@@ -12,6 +12,9 @@ export const MOTIVO_ELEGIR_MEDIO_PAGO = 'Elegí un medio de pago'
  */
 export const MOTIVO_INGRESAR_PAGA_CON = 'Ingresá con cuánto paga'
 
+/** Motivo por el que no se puede confirmar un cobro mixto con algun medio todavia sin monto. */
+export const MOTIVO_COMPLETAR_MEDIOS = 'Quitá o completá los medios sin monto'
+
 // --- ERRORES DE CONSULTA (CATALOGO, MEDIOS DE PAGO, DETALLE DE LA VENTA) ---
 export const MENSAJE_SIN_RED = 'No hay conexión. Revisá tu internet e intentá de nuevo.'
 export const MENSAJE_TIEMPO_AGOTADO = 'El servidor tardó demasiado en responder. Intentá de nuevo.'

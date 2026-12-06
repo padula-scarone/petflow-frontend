@@ -4,8 +4,10 @@ import { cn } from '@/lib/utils'
 import { CLASE_TOP_BAJO_ETAPAS } from '@/features/ventas/components/indicador-etapas-venta'
 import { BotonCancelarVenta } from '@/features/ventas/components/boton-cancelar-venta'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
-import { EstadoSaldoPago } from '@/features/ventas/deudores/components/estado-saldo-pago'
+import { AvisoConfirmarCobro } from '@/features/ventas/deudores/components/aviso-confirmar-cobro'
+import { FilasPagoParcial } from '@/features/ventas/deudores/components/filas-pago-parcial'
 import type { EstadoPagoConDeuda } from '@/features/ventas/deudores/types/pago-con-deuda'
+import { describirImportesPago } from '@/features/ventas/deudores/utils/describir-importes-pago'
 import type { EstadoEnvioVenta } from '@/features/ventas/types/envio-venta'
 import type { TipoEntrega } from '@/features/ventas/types/venta'
 
@@ -33,9 +35,12 @@ export function PanelResumenPagoConDeuda({
   onCancelarVenta,
   onAjustarMontosAutomaticamente,
 }: PanelResumenPagoConDeudaProps) {
-  const { resumen, puedeConfirmar, motivoNoConfirmable, siguientePaso, deuda, formaPago } = estadoPago
+  const { resumen, puedeConfirmar } = estadoPago
+  const { principal, restoDeuda } = describirImportesPago(estadoPago)
+  // Con un excedente el recargo es el del total y no el de lo escrito de mas; null es "todavia no se sabe" (pago mixto)
+  const ajusteMediosPago = estadoPago.excedido === null ? resumen.ajusteMediosPago : estadoPago.excedido.ajusteMedios
   // Sin descuentos ni recargos el desglose solo repetiria el total del pie
-  const sinDescuentosNiRecargos = resumen.montoDescuentoManual === 0 && resumen.ajusteMediosPago === 0
+  const sinDescuentosNiRecargos = resumen.montoDescuentoManual === 0 && (ajusteMediosPago ?? 0) === 0
   const enviando = estadoEnvio.fase === 'enviando' || registrandoConDeuda
 
   return (
@@ -63,7 +68,7 @@ export function PanelResumenPagoConDeuda({
         <div className="flex justify-between gap-interno">
           <dt className="text-texto-suave">Descuento/recargo medio de pago</dt>
           <dd className="shrink-0 font-medium whitespace-nowrap tabular-nums">
-            {formatearMonedaConSigno(resumen.ajusteMediosPago)}
+            {ajusteMediosPago === null ? '—' : formatearMonedaConSigno(ajusteMediosPago)}
           </dd>
         </div>
         {tipoEntrega !== null && (
@@ -74,43 +79,35 @@ export function PanelResumenPagoConDeuda({
         )}
       </dl>
 
-      {/* --- LO QUE SE COBRA AHORA --- */}
-      {/* Solo desde xl: en celular esto y lo que queda debiendo estan en el pie fijo, que siempre se ve */}
-      <p className="hidden items-baseline justify-between gap-interno border-t pt-bloque xl:flex">
-        <span className="text-cuerpo text-texto-suave">{formaPago === null && !estadoPago.fiarTodo ? 'Total' : 'Cobrás ahora'}</span>
-        <span className="text-cifra-principal font-bold tabular-nums">{formatearMoneda(resumen.cobradoAhora)}</span>
-      </p>
-
-      {/* --- LO QUE QUEDA DEBIENDO --- */}
-      <EstadoSaldoPago
-        queDebe={resumen.queDebe}
-        excedente={resumen.excedente}
-        puedeAjustarAutomaticamente={formaPago === 'mixto'}
-        onAjustarAutomaticamente={onAjustarMontosAutomaticamente}
-        className="hidden border-t pt-bloque xl:flex"
-      />
+      {/* --- IMPORTES: lo que se cobra ahora; en un fiado total, la deuda; en un pago parcial, las dos cosas --- */}
+      {/* Solo desde xl: en celular los importes estan en el pie fijo, que siempre se ve */}
+      {restoDeuda === null ? (
+        // Si la cifra no entra al lado de la etiqueta, baja entera: la etiqueta no se parte
+        <p className="hidden flex-wrap items-baseline justify-between gap-x-interno border-t pt-bloque xl:flex">
+          <span className="text-cuerpo whitespace-nowrap text-texto-suave">{principal.etiqueta}</span>
+          <span className="ml-auto text-cifra-principal font-bold tabular-nums">{formatearMoneda(principal.monto)}</span>
+        </p>
+      ) : (
+        <FilasPagoParcial
+          ahora={principal.monto}
+          debe={restoDeuda}
+          className="hidden grid-cols-[auto_1fr] gap-y-interno border-t pt-bloque xl:grid"
+          claseCifra="text-cifra-secundaria"
+        />
+      )}
 
       {/* --- ACCIONES (ESCRITORIO) --- */}
       <div className="hidden flex-col gap-interno border-t pt-bloque xl:flex">
+        <AvisoConfirmarCobro estadoPago={estadoPago} onAjustarAutomaticamente={onAjustarMontosAutomaticamente} />
         <BotonConfirmarCobro
           avanzaDePaso
-          formaPago={deuda ? 'fiado' : 'unico'}
-          etiqueta={deuda ? undefined : 'REGISTRAR VENTA'}
+          formaPago={estadoPago.fiarTodo ? 'fiado' : 'unico'}
+          etiqueta="REGISTRAR"
           habilitado={puedeConfirmar && !enviando}
           enviando={enviando}
           onConfirmarCobro={onConfirmarPago}
           className="w-full"
         />
-        {!puedeConfirmar && motivoNoConfirmable && (
-          <p role="status" className="text-center text-cuerpo text-texto-suave tabular-nums">
-            {motivoNoConfirmable}
-          </p>
-        )}
-        {!motivoNoConfirmable && siguientePaso && (
-          <p role="status" className="text-center text-cuerpo text-texto-suave">
-            {siguientePaso}
-          </p>
-        )}
         <BotonCancelarVenta etiqueta="Cancelar" onCancelarVenta={onCancelarVenta} deshabilitado={enviando} />
       </div>
     </Card>

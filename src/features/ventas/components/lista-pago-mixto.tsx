@@ -13,6 +13,8 @@ interface ListaPagoMixtoProps {
    * muestran el monto final de cada medio (su parte mas el recargo o descuento) en lugar de la parte sola.
    */
   restanteFinalPorMedio?: Record<number, number>
+  /** true cuando lo cargado supera el total: no se ofrece "Paga justo" en ninguna linea. */
+  ocultarPagaJusto?: boolean
   onAgregarLineaPago: (idMedioPago: number) => void
   onQuitarLineaPago: (idMedioPago: number) => void
   onCambiarMontoLinea: (idMedioPago: number, monto: number | null) => void
@@ -25,6 +27,7 @@ export function ListaPagoMixto({
   mediosDisponibles,
   faltaCubrir,
   restanteFinalPorMedio,
+  ocultarPagaJusto,
   onAgregarLineaPago,
   onQuitarLineaPago,
   onCambiarMontoLinea,
@@ -74,6 +77,7 @@ export function ListaPagoMixto({
             medio={medio}
             faltaCubrir={restanteFinalPorMedio ? (restanteFinalPorMedio[linea.idMedioPago] ?? 0) : faltaCubrir}
             mostrarMontoFinal={restanteFinalPorMedio !== undefined}
+            ocultarPagaJusto={ocultarPagaJusto}
             onQuitar={onQuitarLineaPago}
             onCambiarMonto={onCambiarMontoLinea}
             onCambiarPagaCon={onCambiarPagaConLinea}
