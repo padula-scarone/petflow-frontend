@@ -76,8 +76,7 @@ export function DialogoConfirmarConMotivo({
         if (!estaAbierto && !enviando) onCancelar()
       }}
     >
-      {/* Con la lista de motivos el contenido puede superar la pantalla: scrollea dentro del dialogo */}
-      <AlertDialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto">
+      <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{titulo}</AlertDialogTitle>
           <AlertDialogDescription>{descripcion}</AlertDialogDescription>

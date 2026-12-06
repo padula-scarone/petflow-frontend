@@ -46,8 +46,8 @@ export function BotonCancelarVenta({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel className="h-control">Seguir con la venta</AlertDialogCancel>
-          <AlertDialogAction variant="destructive" className="h-control" onClick={onCancelarVenta}>
+          <AlertDialogCancel>Seguir con la venta</AlertDialogCancel>
+          <AlertDialogAction variant="destructive" onClick={onCancelarVenta}>
             Sí, cancelar venta
           </AlertDialogAction>
         </AlertDialogFooter>
