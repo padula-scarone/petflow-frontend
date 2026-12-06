@@ -5,10 +5,9 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="skeleton"
       aria-hidden="true"
-      // Color solido y sin transparencia (token esqueleto): el pulso anima solo la opacidad. Un color con alfa (color-mix) dentro
-      // de una capa animada se repintaba en amarillo en algunos Edge. forced-color-adjust evita que un tema de
-      // contraste de Windows le cambie el color.
-      className={cn("animate-pulso-suave rounded-mediano bg-esqueleto [forced-color-adjust:none]", className)}
+      // La franja de carga es la de toda la app (utilidad franja-carga, ver index.css): cada bloque lleva la suya, con la
+      // misma duracion. forced-color-adjust evita que un tema de contraste de Windows le cambie el color.
+      className={cn("franja-carga rounded-mediano bg-esqueleto [forced-color-adjust:none]", className)}
       {...props}
     />
   )

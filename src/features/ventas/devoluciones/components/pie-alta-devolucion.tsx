@@ -73,6 +73,7 @@ export function PieAltaDevolucion({ paso, borrador, resumenSaldo, validacion, es
           type="button"
           className="flex-1 sm:flex-none"
           disabled={!puedeContinuar || enviando}
+          enCurso={estadoEnvio.tipo === 'enviando'}
           onClick={esUltimoPaso ? acciones.onConfirmarDevolucion : acciones.onSiguientePaso}
         >
           {etiquetaPrincipal}

@@ -4,11 +4,7 @@ import type { ErroresDatosEnvio } from '@/features/ventas/types/venta'
 /** Estado del envio de la venta al back; decide que muestra y que permite la pantalla de Cobro. */
 export type EstadoEnvioVenta =
   | { fase: 'inactivo' }
-  | {
-      fase: 'enviando'
-      /** Tiempo que lleva la peticion, para la barra de progreso. */
-      segundosTranscurridos: number
-    }
+  | { fase: 'enviando' }
   /** El back respondio con un error de validacion o de regla: no se guardo nada y se puede corregir y reintentar. */
   | { fase: 'rechazado'; mensaje: string }
   /** Sin respuesta (tiempo agotado, sin red, respuesta ilegible): la venta pudo haberse guardado. No se reenvia. */

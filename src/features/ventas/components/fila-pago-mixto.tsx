@@ -4,6 +4,7 @@ import { Card } from '@/components/ui/card'
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
 import { convertirPesosACentavos } from '@/features/ventas/utils/calcular-centavos'
 import { CampoMonto } from '@/features/ventas/components/campo-monto'
+import { CIFRAS_ENTERAS_MONTO_RECIBIDO } from '@/features/ventas/config/reglas-venta'
 import { describirAjusteMedio } from '@/features/ventas/utils/describir-ajuste-medio'
 import type { LineaPagoMixto, MedioPago } from '@/features/ventas/types/cobro'
 
@@ -15,6 +16,8 @@ interface FilaPagoMixtoProps {
   faltaCubrir: number
   /** Verdadero: el campo muestra lo que paga el medio con su ajuste, y lo que se escribe tambien es ese monto. */
   mostrarMontoFinal?: boolean
+  /** true cuando lo cargado supera el total: pagar justo seria pagar un monto que no se puede cobrar. */
+  ocultarPagaJusto?: boolean
   onQuitar: (idMedioPago: number) => void
   onCambiarMonto: (idMedioPago: number, monto: number | null) => void
   onCambiarPagaCon: (idMedioPago: number, monto: number | null) => void
@@ -26,6 +29,7 @@ export function FilaPagoMixto({
   medio,
   faltaCubrir,
   mostrarMontoFinal = false,
+  ocultarPagaJusto = false,
   onQuitar,
   onCambiarMonto,
   onCambiarPagaCon,
@@ -86,9 +90,11 @@ export function FilaPagoMixto({
                 etiqueta="Paga con"
                 valor={linea.pagaCon}
                 onCambiar={(monto) => onCambiarPagaCon(medio.idMedioPago, monto)}
+                cifrasEnteras={CIFRAS_ENTERAS_MONTO_RECIBIDO}
               />
               {/* El atajo sobra cuando el campo ya tiene ese monto (recien apretado o escrito a mano); vuelve al cambiarlo o vaciarlo */}
-              {linea.montoTotal > 0 &&
+              {!ocultarPagaJusto &&
+                linea.montoTotal > 0 &&
                 (linea.pagaCon === null ||
                   convertirPesosACentavos(linea.pagaCon) !== convertirPesosACentavos(linea.montoTotal)) && (
                 <Button

@@ -244,7 +244,7 @@ export function BuscadorProductos<Identificador extends string | number>({
             <>
               <Loader2
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 animate-spin text-texto-suave motion-reduce:animate-none"
+                className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 animate-spin text-texto-suave"
               />
               <span role="status" className="sr-only">
                 Cargando productos
@@ -305,7 +305,7 @@ export function BuscadorProductos<Identificador extends string | number>({
               {/* Sin catalogo todavia no se puede decir que no hay resultados */}
               {cargandoCatalogo ? (
                 <>
-                  <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin motion-reduce:animate-none" />
+                  <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin" />
                   Cargando productos…
                 </>
               ) : (

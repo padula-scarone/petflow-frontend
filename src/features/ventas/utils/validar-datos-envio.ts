@@ -7,6 +7,7 @@ import type { DatosEnvioCargados, ErroresDatosEnvio, TipoEntrega } from '@/featu
 
 export const MENSAJE_DIRECCION_ENVIO_OBLIGATORIA = 'Ingresá la dirección de envío.'
 export const MENSAJE_DIRECCION_ENVIO_LARGA = `La dirección admite hasta ${DIRECCION_ENVIO_LONGITUD_MAXIMA} caracteres.`
+export const MENSAJE_DESTINATARIO_ENVIO_OBLIGATORIO = 'Ingresá el destinatario.'
 export const MENSAJE_DESTINATARIO_ENVIO_LARGO = `El destinatario admite hasta ${DESTINATARIO_ENVIO_LONGITUD_MAXIMA} caracteres.`
 export const MENSAJE_FECHA_ENTREGA_OBLIGATORIA = 'Elegí la fecha de entrega.'
 export const MENSAJE_FECHA_ENTREGA_PASADA = 'La fecha de entrega no puede ser anterior a hoy.'
@@ -20,12 +21,32 @@ export const CAMPOS_DATOS_ENVIO: (keyof DatosEnvioCargados)[] = [
   'horaEntregaHasta',
 ]
 
+/** Los datos del envio que el vendedor tiene que cargar siempre, en el orden en que aparecen en pantalla. */
+export type DatoEnvioObligatorio = 'direccionEnvio' | 'destinatarioEnvio' | 'fechaEntrega'
+
+/**
+ * El primer dato obligatorio del envio que todavia falta, o null si estan todos (o si la entrega no es Envio). Es lo que
+ * mantiene apagado el boton de confirmar: mientras falte uno no se puede seguir, y se dice cual. Los textos se miden
+ * sin los espacios de los extremos. El largo y la fecha pasada no cuentan aca: son errores, no datos que faltan.
+ */
+export function buscarDatoEnvioFaltante(
+  tipoEntrega: TipoEntrega | null,
+  { direccionEnvio, destinatarioEnvio, fechaEntrega }: DatosEnvioCargados,
+): DatoEnvioObligatorio | null {
+  if (tipoEntrega !== 'envio') return null
+  if (direccionEnvio.trim() === '') return 'direccionEnvio'
+  if (destinatarioEnvio.trim() === '') return 'destinatarioEnvio'
+  if (fechaEntrega === null) return 'fechaEntrega'
+  return null
+}
+
 /**
  * Valida los datos del envio con las mismas reglas del back. Con Retiro no hay nada que validar: los campos no
- * se muestran ni se envian. Con Envio son obligatorias la direccion y la fecha de entrega, que no puede ser pasada
- * (una venta que quedo a medias puede traer la de ayer). El destinatario y las horas son opcionales; el orden de las
+ * se muestran ni se envian. Con Envio son obligatorios la direccion, el destinatario y la fecha de entrega, que no
+ * puede ser pasada (una venta que quedo a medias puede traer la de ayer). Las horas son opcionales; el orden de las
  * horas no se valida aca porque la pantalla no permite elegir "hasta" antes de "desde". Los textos se miden sin los
  * espacios de los extremos, igual que el back. Los mensajes son fijos: nunca repiten lo que escribio el vendedor.
+ * El back admite un envio sin destinatario: que sea obligatorio es una regla de esta pantalla.
  * @param hoy Fecha de hoy en Argentina como AAAA-MM-DD.
  */
 export function validarDatosEnvio(
@@ -44,7 +65,11 @@ export function validarDatosEnvio(
         ? MENSAJE_DIRECCION_ENVIO_LARGA
         : undefined
   const errorDestinatario =
-    destinatario.length > DESTINATARIO_ENVIO_LONGITUD_MAXIMA ? MENSAJE_DESTINATARIO_ENVIO_LARGO : undefined
+    destinatario === ''
+      ? MENSAJE_DESTINATARIO_ENVIO_OBLIGATORIO
+      : destinatario.length > DESTINATARIO_ENVIO_LONGITUD_MAXIMA
+        ? MENSAJE_DESTINATARIO_ENVIO_LARGO
+        : undefined
   const errorFecha =
     fechaEntrega === null
       ? MENSAJE_FECHA_ENTREGA_OBLIGATORIA

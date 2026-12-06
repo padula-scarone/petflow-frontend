@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
+import { CLASES_BOTON_EN_CURSO, ContenidoEnCurso } from "@/components/ui/contenido-en-curso"
 
 const buttonVariants = cva(
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-cuerpo font-medium whitespace-nowrap transition-all outline-none focus-visible:border-foco focus-visible:ring-[3px] focus-visible:ring-foco/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-peligro aria-invalid:ring-peligro/20 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -43,10 +44,19 @@ function Button({
   variant = "default",
   size = "default",
   asChild = false,
+  enCurso = false,
+  disabled,
+  children,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
+    /**
+     * true mientras el boton espera la respuesta de algo que registra: se bloquea y muestra la franja de carga, el
+     * spinner y `children` (el texto de lo que esta pasando, por ejemplo "Registrando…"). Es igual en toda la app.
+     * No se combina con asChild: ahi lo resuelve quien envuelve al elemento (ver AlertDialogAction).
+     */
+    enCurso?: boolean
   }) {
   const Comp = asChild ? Slot.Root : "button"
 
@@ -55,9 +65,13 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, className }), enCurso && CLASES_BOTON_EN_CURSO)}
+      disabled={disabled || enCurso}
+      aria-busy={enCurso || undefined}
       {...props}
-    />
+    >
+      {enCurso ? <ContenidoEnCurso>{children}</ContenidoEnCurso> : children}
+    </Comp>
   )
 }
 

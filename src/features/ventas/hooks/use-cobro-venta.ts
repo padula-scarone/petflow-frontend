@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import {
   CLIENTE_REFERENCIA_LONGITUD_MAXIMA,
-  MONTO_RECIBIDO_MAXIMO_CENTAVOS,
   MOTIVO_DESCUENTO_LONGITUD_MAXIMA,
 } from '@/features/ventas/config/reglas-venta'
-import { MOTIVO_ELEGIR_MEDIO_PAGO, MOTIVO_INGRESAR_PAGA_CON } from '@/features/ventas/config/mensajes-error-venta'
+import {
+  MOTIVO_COMPLETAR_MEDIOS,
+  MOTIVO_ELEGIR_MEDIO_PAGO,
+  MOTIVO_INGRESAR_PAGA_CON,
+} from '@/features/ventas/config/mensajes-error-venta'
 import type { EstadoCargaRecurso } from '@/features/ventas/types/carga'
 import type {
   DatosDescuentoManual,
@@ -156,15 +159,12 @@ export function useCobroVenta({
       if (medioUnico.admiteVuelto) {
         if (pagaConCentavos === null) return MOTIVO_INGRESAR_PAGA_CON
         if (pagaConCentavos < totalCentavos) return 'El monto con el que paga no cubre el total'
-        if (pagaConCentavos > MONTO_RECIBIDO_MAXIMO_CENTAVOS) {
-          return 'El monto con el que paga es demasiado alto'
-        }
       }
     }
     if (formaPago === 'mixto') {
       // Falta cubrir y excedente no son motivos aparte: los muestra el estado de cobertura
       if (lineasCalculadas.some((linea) => linea.montoCentavos === 0)) {
-        return 'Quitá o completá los medios sin monto'
+        return MOTIVO_COMPLETAR_MEDIOS
       }
       if (lineasCalculadas.some((linea) => linea.medio.admiteVuelto && linea.entrada.pagaConCentavos === null)) {
         return MOTIVO_INGRESAR_PAGA_CON
@@ -176,13 +176,6 @@ export function useCobroVenta({
           linea.entrada.pagaConCentavos < linea.montoCentavos + linea.ajusteCentavos,
       )
       if (efectivoInsuficiente) return 'El monto con el que paga no cubre su parte'
-      const efectivoDemasiadoAlto = lineasCalculadas.some(
-        (linea) =>
-          linea.medio.admiteVuelto &&
-          linea.entrada.pagaConCentavos !== null &&
-          linea.entrada.pagaConCentavos > MONTO_RECIBIDO_MAXIMO_CENTAVOS,
-      )
-      if (efectivoDemasiadoAlto) return 'El monto con el que paga es demasiado alto'
     }
     if (formaPago === 'fiado') {
       const nombreCliente = nombreClienteFiado.trim()

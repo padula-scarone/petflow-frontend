@@ -1,4 +1,4 @@
-import { LoaderCircle, LogIn } from 'lucide-react'
+import { LogIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 /** Props del boton que envia el formulario de inicio de sesion. */
@@ -13,13 +13,10 @@ export function BotonIngresar({ enviando }: BotonIngresarProps) {
       type="submit"
       size="lg"
       className="w-full tracking-wide"
-      disabled={enviando}
+      enCurso={enviando}
     >
       {enviando ? (
-        <>
-          <LoaderCircle aria-hidden="true" className="size-5 animate-spin" />
-          INGRESANDO...
-        </>
+        'INGRESANDO…'
       ) : (
         <>
           INGRESAR

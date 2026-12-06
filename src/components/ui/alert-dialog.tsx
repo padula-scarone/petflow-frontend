@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils"
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
 
 import { Button } from "@/components/ui/button"
+import { CLASES_BOTON_EN_CURSO, ContenidoEnCurso } from "@/components/ui/contenido-en-curso"
 
 function AlertDialog({
   ...props
@@ -42,6 +43,12 @@ function AlertDialogOverlay({
   )
 }
 
+/**
+ * Aviso que pide decidir (confirmar o cancelar una accion). Todos los de la app usan este: el mismo relleno, la misma
+ * separacion y los mismos botones. El relleno es el de la separacion entre bloques (16 px en celular, 24 px en PC) y no el
+ * del borde de una tarjeta, asi el margen exterior nunca es menor que el espacio entre sus partes. Si el contenido supera
+ * la pantalla, scrollea adentro. No lleva "X": la salida es el boton de cancelar.
+ */
 function AlertDialogContent({
   className,
   size = "default",
@@ -56,7 +63,7 @@ function AlertDialogContent({
         data-slot="alert-dialog-content"
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-bloque rounded-grande border bg-fondo-tarjeta p-contorno shadow-superpuesto duration-200 data-[size=sm]:max-w-xs data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[size=default]:sm:max-w-lg",
+          "group/alert-dialog-content fixed top-[50%] left-[50%] z-50 grid max-h-[calc(100dvh-2rem)] w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-bloque overflow-y-auto rounded-grande border bg-fondo-tarjeta p-bloque shadow-superpuesto duration-200 data-[size=sm]:max-w-xs data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[size=default]:sm:max-w-lg",
           className
         )}
         {...props}
@@ -146,16 +153,23 @@ function AlertDialogAction({
   className,
   variant = "default",
   size = "default",
+  enCurso = false,
+  disabled,
+  children,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Action> &
-  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size" | "enCurso">) {
   return (
     <Button variant={variant} size={size} asChild>
       <AlertDialogPrimitive.Action
         data-slot="alert-dialog-action"
-        className={cn(className)}
+        className={cn(className, enCurso && CLASES_BOTON_EN_CURSO)}
+        disabled={disabled || enCurso}
+        aria-busy={enCurso || undefined}
         {...props}
-      />
+      >
+        {enCurso ? <ContenidoEnCurso>{children}</ContenidoEnCurso> : children}
+      </AlertDialogPrimitive.Action>
     </Button>
   )
 }
@@ -171,7 +185,8 @@ function AlertDialogCancel({
     <Button variant={variant} size={size} asChild>
       <AlertDialogPrimitive.Cancel
         data-slot="alert-dialog-cancel"
-        className={cn(className)}
+        // Sobre la tarjeta, como los demas botones de contorno de la app
+        className={cn("bg-fondo-tarjeta", className)}
         {...props}
       />
     </Button>

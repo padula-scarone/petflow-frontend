@@ -15,6 +15,8 @@ interface CampoMontoProps {
   /** null mientras el campo esta vacio. */
   valor: number | null
   onCambiar: (monto: number | null) => void
+  /** Cifras maximas antes de la coma: el campo no deja escribir mas. Sin indicar, las de siempre (12). */
+  cifrasEnteras?: number
   className?: string
 }
 
@@ -23,6 +25,7 @@ export function CampoMonto({
   etiqueta,
   valor,
   onCambiar,
+  cifrasEnteras,
   className,
 }: CampoMontoProps) {
   // Se guarda lo tipeado aparte del numero: "12," tiene que seguir viendose como "12," mientras se escribe
@@ -57,7 +60,7 @@ export function CampoMonto({
           className="bg-fondo-tarjeta pl-8 tabular-nums"
           value={texto}
           onChange={(evento) => {
-            const textoLimpio = limpiarTextoMonto(evento.target.value)
+            const textoLimpio = limpiarTextoMonto(evento.target.value, cifrasEnteras)
             const monto = parsearTextoMonto(textoLimpio)
             setTexto(textoLimpio)
             setValorPrevio(monto)

@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import { NotebookPen } from 'lucide-react'
-import { formatearMoneda } from '@/lib/formatear-moneda'
 import { BotonCancelarVenta } from '@/features/ventas/components/boton-cancelar-venta'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
 import { EstadoMediosPago } from '@/features/ventas/components/estado-medios-pago'
@@ -10,14 +8,16 @@ import { SeccionEntrega } from '@/features/ventas/components/seccion-entrega'
 import { SelectorCanalVenta } from '@/features/ventas/components/selector-canal-venta'
 import { TarjetaDescuentoManual } from '@/features/ventas/components/tarjeta-descuento-manual'
 import { TarjetaProductosVenta } from '@/features/ventas/components/tarjeta-productos-venta'
+import { AvisoConfirmarCobro } from '@/features/ventas/deudores/components/aviso-confirmar-cobro'
 import { BloqueDeuda } from '@/features/ventas/deudores/components/bloque-deuda'
 import { ContenedorDialogoDeudor } from '@/features/ventas/deudores/components/contenedor-dialogo-deudor'
 import { DialogoResumenVentaConDeuda } from '@/features/ventas/deudores/components/dialogo-resumen-venta-con-deuda'
-import { EstadoSaldoPago } from '@/features/ventas/deudores/components/estado-saldo-pago'
+import { ImportesPieCobro } from '@/features/ventas/deudores/components/importes-pie-cobro'
 import { PanelPagoAhora } from '@/features/ventas/deudores/components/panel-pago-ahora'
 import { PanelResumenPagoConDeuda } from '@/features/ventas/deudores/components/panel-resumen-pago-con-deuda'
 import { DATOS_DEUDOR_VACIOS } from '@/features/ventas/deudores/hooks/use-formulario-deudor'
 import type { PropiedadesPagoConDeuda } from '@/features/ventas/deudores/types/pago-con-deuda'
+import { describirImportesPago } from '@/features/ventas/deudores/utils/describir-importes-pago'
 import type { PropiedadesCobroRegistrarVenta } from '@/features/ventas/types/cobro'
 import type { ArticuloCarrito, PropiedadesCanal, PropiedadesEntrega } from '@/features/ventas/types/venta'
 
@@ -55,7 +55,7 @@ export function RegistrarVentaCobroConDeuda({
 }: RegistrarVentaCobroConDeudaProps) {
   const { estadoPago, estadoConfirmacion } = propiedadesPago
   const { estadoCobro, estadoEnvio } = propiedadesCobro
-  const { resumen, deuda, puedeConfirmar, motivoNoConfirmable, siguientePaso, formaPago } = estadoPago
+  const { deuda, puedeConfirmar } = estadoPago
   // Solo estado de presentacion: si el dialogo de nuevo deudor esta abierto
   const [dialogoDeudorAbierto, setDialogoDeudorAbierto] = useState(false)
 
@@ -150,55 +150,24 @@ export function RegistrarVentaCobroConDeuda({
       {/* --- FOOTER CONFIRMAR (MOBILE) --- */}
       {/* Mismo patron que la Seccion 1: pegado al borde inferior del area con scroll */}
       <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-1.5 border-t bg-fondo-tarjeta px-contorno py-2 max-lg:px-3 xl:hidden">
-        {/* Solo el excedente tiene su propia linea, porque trae el boton de ajustar. Lo que queda debiendo es una linea
-            chica bajo el monto, asi el pie casi no crece. Con el total cubierto no se muestra nada */}
-        {resumen.excedente > 0 && (
-          <EstadoSaldoPago
-            queDebe={resumen.queDebe}
-            excedente={resumen.excedente}
-            puedeAjustarAutomaticamente={formaPago === 'mixto'}
-            onAjustarAutomaticamente={propiedadesPago.onAjustarMontosAutomaticamente}
-          />
-        )}
-        {motivoNoConfirmable && !puedeConfirmar && (
-          <p role="status" className="text-auxiliar text-texto-suave tabular-nums">
-            {motivoNoConfirmable}
-          </p>
-        )}
-        {/* Sin un error que mostrar, el boton apagado dice que elegir ahora, de a un paso */}
-        {!motivoNoConfirmable && siguientePaso && (
-          <p role="status" className="text-auxiliar text-texto-suave">
-            {siguientePaso}
-          </p>
-        )}
-        {/* En 320 px el monto y "REGISTRAR VENTA" no entran lado a lado: el monto va en su fila y el boton, a todo el
-            ancho, debajo. Desde sm vuelven a ir en una fila */}
-        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
-          {/* Fila 1: "Cobrás ahora" y el monto. Fila 2, solo con deuda: lo que queda debiendo, a todo el ancho para que
-              no se parta en dos renglones junto al monto */}
-          <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-bloque">
-            <span className="text-cuerpo text-texto-suave">{formaPago === null && !estadoPago.fiarTodo ? 'Total' : 'Cobrás ahora'}</span>
-            <span className="text-campo font-bold tabular-nums sm:text-cifra-secundaria">
-              {formatearMoneda(resumen.cobradoAhora)}
-            </span>
-            {resumen.queDebe > 0 && resumen.excedente === 0 && (
-              <span
-                role="status"
-                className="col-span-2 flex items-center gap-1 text-auxiliar font-medium text-texto-suave tabular-nums"
-              >
-                <NotebookPen aria-hidden="true" className="size-3.5 shrink-0" />
-                Queda debiendo {formatearMoneda(resumen.queDebe)}
-              </span>
-            )}
-          </div>
+        {/* A todo el ancho, arriba de la fila: junto al boton un mensaje largo ocuparia mas renglones */}
+        <AvisoConfirmarCobro
+          estadoPago={estadoPago}
+          onAjustarAutomaticamente={propiedadesPago.onAjustarMontosAutomaticamente}
+        />
+        {/* Los importes y el boton en una fila, como "COBRAR" en el carrito. El boton nunca se achica por debajo de su
+            texto: si un total muy grande no le deja lugar, baja a la fila siguiente a todo el ancho */}
+        <div className="flex flex-wrap items-center justify-between gap-x-interno gap-y-1.5">
+          <ImportesPieCobro importes={describirImportesPago(estadoPago)} />
           <BotonConfirmarCobro
             avanzaDePaso
-            formaPago={deuda ? 'fiado' : 'unico'}
-            etiqueta={deuda ? undefined : 'REGISTRAR VENTA'}
+            // Morado solo en el fiado total; si algo se cobra ahora, entra plata y va en verde
+            formaPago={estadoPago.fiarTodo ? 'fiado' : 'unico'}
+            etiqueta="REGISTRAR"
             habilitado={puedeConfirmar && !enviando}
             enviando={enviando}
             onConfirmarCobro={propiedadesPago.onConfirmarPago}
-            className="w-full max-sm:h-control sm:w-auto"
+            className="min-w-fit grow max-sm:has-[>svg]:px-3 sm:grow-0"
           />
         </div>
       </footer>

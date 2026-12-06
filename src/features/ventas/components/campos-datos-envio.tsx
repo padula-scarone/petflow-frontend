@@ -66,7 +66,7 @@ function CampoTextoEnvio({ id, etiqueta, ejemplo, valor, error, deshabilitado, o
 
 /**
  * Datos del envio: a donde, para quien y cuando. Solo se muestran con la entrega en Envio: con Retiro el back no los
- * admite. La direccion y la fecha son obligatorias; el destinatario (no siempre se sabe quien recibe) y las horas, no.
+ * admite. La direccion, el destinatario y la fecha son obligatorios; las horas, no.
  */
 export function CamposDatosEnvio({ propiedades, deshabilitado }: CamposDatosEnvioProps) {
   const { erroresDatosEnvio: errores, intentosFallidos } = propiedades
@@ -102,7 +102,7 @@ export function CamposDatosEnvio({ propiedades, deshabilitado }: CamposDatosEnvi
         />
         <CampoTextoEnvio
           id={IDS_CAMPOS.destinatarioEnvio}
-          etiqueta="Destinatario (opcional)"
+          etiqueta="Destinatario"
           ejemplo="Ej.: Marta Gómez"
           valor={propiedades.destinatarioEnvio}
           error={errores.destinatarioEnvio}
