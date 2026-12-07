@@ -6,10 +6,10 @@ interface AccionesVentaHistorialProps {
   fila: FilaHistorial
   acciones: PropiedadesAccionesVenta
   /**
-   * tabla: botones de solo icono con tooltip. tarjeta: texto corto, en fila.
+   * tabla: botones de solo icono con tooltip.
    * detalle: Anular en el pie del panel (Ver no hace falta: ya se esta viendo).
    */
-  variante: 'tabla' | 'tarjeta' | 'detalle'
+  variante: 'tabla' | 'detalle'
 }
 
 /** Acciones de una venta del historial: enlaza los callbacks con los botones genericos. */

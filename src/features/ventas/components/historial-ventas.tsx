@@ -26,19 +26,24 @@ export function HistorialVentas({
   onCambiarDetalleMotivo,
 }: HistorialVentasProps) {
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-bloque">
+    // En celular y tablet va plana, como Registrar Venta: sobre blanco, las ventas como secciones y un margen de 12 px
+    <section className="pantalla-plana mx-auto flex w-full max-w-6xl flex-1 flex-col gap-bloque max-lg:[&>ul]:px-1">
       {/* Sin titulo visible: la pestana de la seccion ya dice donde estamos */}
       <h1 className="sr-only">Historial de ventas</h1>
 
       {/* --- FILTROS (FIJOS AL HACER SCROLL) --- */}
-      <ContenedorFiltrosFijos>
+      <ContenedorFiltrosFijos className="max-lg:px-3">
         <PanelFiltrosHistorial propiedades={propiedadesFiltros} />
       </ContenedorFiltrosFijos>
 
       {/* --- RESUMEN: CUANTAS VENTAS, FILTROS APLICADOS Y LIMPIAR --- */}
       <ResumenResultadosHistorial estadoLista={estadoLista} propiedadesFiltros={propiedadesFiltros} />
 
-      {aviso && <AvisoHistorial aviso={aviso} onCerrar={onCerrarAviso} />}
+      {aviso && (
+        <div className="max-lg:px-1">
+          <AvisoHistorial aviso={aviso} onCerrar={onCerrarAviso} />
+        </div>
+      )}
 
       {/* --- LISTA --- */}
       <ListaVentasHistorial

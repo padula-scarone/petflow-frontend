@@ -82,14 +82,14 @@ La forma dice qué se puede hacer con un elemento.
 - Los componentes base de `src/components/ui/` ya traen la forma: no repetirla ni pisarla en cada uso.
 
 # Pantallas en Celular (Diseño)
-Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) **no usa tarjetas**.
+Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) y la lista del Historial **no usan tarjetas**.
 
 - La pantalla lleva `pantalla-plana` y el contenedor de sus secciones, `secciones-planas` (las dos en `src/index.css`): toda la página va **sobre blanco** y las tarjetas hijas se ven como secciones de borde a borde, separadas por una línea de 1 px.
 - En esas pantallas las líneas son suaves y **el borde de lo que se toca o se escribe, más marcado**, para que los controles se distingan sin fondo. El blanco es el del contenido: no ponerlo sobre un fondo gris.
 - **La línea solo separa una cosa de otra** (un producto del siguiente). Adentro no hay líneas: las partes se agrupan con aire.
 - Hay un solo margen de 12 px: etapas, buscador y pie usan `max-lg:px-3`.
 - No separar con franjas gruesas.
-- Desde `lg` se mantienen el gris y las tarjetas, que ordenan las columnas. Las listas de cosas que se comparan (Historial, Deudores, Devoluciones) siguen con tarjetas.
+- Desde `lg` se mantienen el gris y las tarjetas, que ordenan las columnas. Las listas de Deudores y Devoluciones siguen con tarjetas.
 
 # Navegación (Diseño)
 - **Íconos de módulos:** de Phosphor (`@phosphor-icons/react`), de línea en reposo y rellenos (`weight="fill"`) en el módulo activo. El resto del sistema usa `lucide-react`.
@@ -114,6 +114,7 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 
 # Patrones de Interfaz
 - **Avanzar de paso:** el botón que lleva al paso siguiente de una venta usa la flecha `ArrowRight`.
+- **Venta en el Historial (hasta `xl`):** resumen compacto que se toca entero para abrir el detalle, marcado con `›`. No lleva botones ni etiquetas: Anular y Ver deuda están en el detalle. Lo que solo algunas ventas tienen (deudor, plazo para anular) suma un renglón cuando corresponde.
 - **Estados vacíos:** usar `EstadoVacioLista`. En celular el ícono va al costado del texto y el botón, si hay, debajo a todo el ancho. En una pantalla plana va sin marco ni líneas: no hay nada que separar.
 - **Producto en el carrito:** angosto va compacto (producto con precio y stock; debajo el subtotal a la izquierda y la cantidad a la derecha, al alcance del pulgar). La categoría no se muestra al vender: sirve para filtrar en Inventario, no para decidir. El peso a granel muestra siempre su equivalencia en kg, a la derecha bajo el campo.
 - **Selectores partidos:** mientras no hay nada elegido llevan una línea entre las opciones (lo resuelve el componente).
