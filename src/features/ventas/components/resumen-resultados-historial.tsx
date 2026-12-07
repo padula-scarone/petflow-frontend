@@ -24,6 +24,7 @@ export function ResumenResultadosHistorial({
       chipsAdicionales={construirChipsFiltrosHistorial(propiedadesFiltros, true)}
       chipsTodos={construirChipsFiltrosHistorial(propiedadesFiltros, false)}
       onLimpiarFiltros={propiedadesFiltros.onLimpiarFiltros}
+      conteoEnCelular
     />
   )
 }

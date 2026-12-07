@@ -55,7 +55,12 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
           <div
             key={fila.idVenta}
             role="row"
-            className={cn(CLASE_FILA, 'min-h-[5.25rem] py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/60')}
+            className={cn(
+              CLASE_FILA,
+              'min-h-[5.25rem] py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/60',
+              // Una anulada ya no cuenta: toda en gris y con el total tachado
+              fila.estado === 'ANULADA' && 'text-texto-suave',
+            )}
           >
             {/* --- COMPROBANTE Y, SI HAY DEUDA, DEUDOR --- */}
             <div role="cell" className="min-w-0">
@@ -73,7 +78,7 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
             <div role="cell">{describirOrigen(fila.origen)}</div>
             <div role="cell">{describirEntrega(fila.modalidadEntrega)}</div>
             <div role="cell" className="flex flex-col items-start gap-1">
-              <InsigniaEstadoVenta estado={fila.estado} />
+              <InsigniaEstadoVenta estado={fila.estado} className={cn(fila.estado === 'ANULADA' && 'text-texto-suave')} />
               <AvisoVentanaVenta fila={fila} className="max-w-40" />
             </div>
 
@@ -82,7 +87,7 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
               <span
                 className={cn(
                   'font-bold whitespace-nowrap tabular-nums',
-                  fila.estado === 'ANULADA' && 'font-normal text-texto-suave',
+                  fila.estado === 'ANULADA' && 'font-normal line-through',
                 )}
               >
                 {formatearMoneda(fila.montoTotal)}

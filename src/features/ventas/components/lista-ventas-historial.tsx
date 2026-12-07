@@ -69,6 +69,8 @@ export function ListaVentasHistorial({
           icono={FilterX}
           titulo="No encontramos ventas con estos filtros"
           descripcion="Probá con otro rango de fechas o quitá algún filtro."
+          // En PC "Limpiar filtros" ya esta arriba de la lista
+          accionSoloEnCelular
           accion={
             <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onLimpiarFiltros}>
               Limpiar filtros

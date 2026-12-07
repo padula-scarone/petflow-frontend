@@ -1,11 +1,15 @@
 import type { EstadoListaHistorial } from '@/features/ventas/types/historial'
-import { describirRangoMostrado } from '@/features/ventas/utils/describir-resultados-lista'
 
-/** Texto completo para escritorio, por ejemplo "Mostrando 1–10 de 47 ventas". */
+/**
+ * Cuantas ventas hay: "77 ventas en total" o, con filtros o busqueda, "56 ventas encontradas", para que no se crea que
+ * son todas. No dice cuales se estan viendo: eso es de la paginacion.
+ */
 export function describirResultados(estadoLista: EstadoListaHistorial) {
   if (estadoLista.tipo === 'cargando') return 'Cargando…'
-  if (estadoLista.tipo === 'sin-resultados') return '0 ventas'
+  // Sin resultados tampoco dice nada: ya lo dice el aviso que ocupa el lugar de la lista
   if (estadoLista.tipo !== 'con-ventas') return ''
-  const { filas, paginacion } = estadoLista
-  return describirRangoMostrado(paginacion, filas.length, 'venta', 'ventas')
+  const total = estadoLista.paginacion.totalRegistros
+  const sustantivo = total === 1 ? 'venta' : 'ventas'
+  if (!estadoLista.filtrada) return `${total} ${sustantivo} en total`
+  return `${total} ${sustantivo} ${total === 1 ? 'encontrada' : 'encontradas'}`
 }

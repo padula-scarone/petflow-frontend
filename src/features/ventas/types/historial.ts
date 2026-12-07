@@ -139,7 +139,13 @@ export type EstadoListaHistorial =
   | { tipo: 'sin-ventas' }
   /** Hay ventas, pero los filtros activos no devuelven ninguna. */
   | { tipo: 'sin-resultados' }
-  | { tipo: 'con-ventas'; filas: FilaHistorial[]; paginacion: PaginacionHistorial }
+  | {
+      tipo: 'con-ventas'
+      filas: FilaHistorial[]
+      paginacion: PaginacionHistorial
+      /** La consulta que trajo estas ventas tenia filtros o busqueda. */
+      filtrada: boolean
+    }
 
 // --- DETALLE (GET /api/ventas/:idVenta) ---
 

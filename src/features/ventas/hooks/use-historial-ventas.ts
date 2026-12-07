@@ -78,6 +78,7 @@ export function useHistorialVentas() {
       tipo: 'con-ventas',
       filas: consultaLista.ventas.map((venta) => crearFilaHistorial(venta, ahoraServidor)),
       paginacion: consultaLista.paginacion,
+      filtrada: lista.hayFiltrosActivosEnConsulta,
     }
   }
   const estadoLista = calcularEstadoLista()

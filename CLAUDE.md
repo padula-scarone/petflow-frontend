@@ -103,6 +103,7 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 
 # Colores, Estados y Mensajes (Diseño)
 - **Estados** (ícono y texto de su color, sin cápsula), como un semáforo: verde para completada, activa y caja abierta; amarillo (`text-yellow-700`) para pendiente de pago y deuda; rojo para anulada y caja cerrada. El texto lleva el significado; el color solo lo refuerza.
+- **Anulada en el Historial:** en la lista y en la tabla la venta va entera en gris, estado incluido, y con el total tachado: ya no cuenta y no tiene que competir con las que sí. El rojo queda para el detalle. No se ocultan.
 - **Mensajes y validaciones:** los errores van en rojo; las advertencias y lo que falta completar, en gris.
 - **El sistema no avisa que algo está bien** en mensajes ni validaciones: nada de "Total cubierto" ni tildes de campo correcto. Solo se señala lo que hay que mirar. Los estados de la lista de arriba no entran en esta regla.
 - **Lo elegido se ve igual en todo el sistema:** relleno `bg-fondo-seleccion` y borde del mismo color, sin gris alrededor. Vale para módulos, pestañas, selectores, medios de pago, filtros, calendario, casillas y filas marcadas. El interruptor y el punto del botón de opción quedan oscuros, porque en ese violeta no se distinguirían.

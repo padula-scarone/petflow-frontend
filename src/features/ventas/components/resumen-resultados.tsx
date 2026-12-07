@@ -1,6 +1,7 @@
 import { FilterX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { ChipsFiltrosActivos } from '@/features/ventas/components/chips-filtros-activos'
+import { cn } from '@/lib/utils'
 import type { ChipFiltro } from '@/features/ventas/types/compartidos'
 
 /** Props del resumen que va entre los filtros y la lista. */
@@ -13,12 +14,14 @@ interface ResumenResultadosProps {
   /** Mobile: todo lo aplicado, porque la hoja de filtros esta cerrada. */
   chipsTodos: ChipFiltro[]
   onLimpiarFiltros: () => void
+  /** true: el conteo se ve tambien en celular y tablet, arriba de la lista. */
+  conteoEnCelular?: boolean
 }
 
 /**
  * Cuantos resultados se ven y que filtros hay aplicados. No es fijo: scrollea junto con la lista.
  * Escritorio: texto, "Limpiar filtros" (solo con filtros activos) y chips de "Mas filtros".
- * Mobile: el conteo y "Limpiar" ya estan en la fila fija; aca quedan solo los chips de lo aplicado.
+ * Mobile: los chips de lo aplicado y, con `conteoEnCelular`, el conteo arriba de ellos. "Limpiar" esta en la hoja.
  */
 export function ResumenResultados({
   textoResultados,
@@ -26,19 +29,28 @@ export function ResumenResultados({
   chipsAdicionales,
   chipsTodos,
   onLimpiarFiltros,
+  conteoEnCelular = false,
 }: ResumenResultadosProps) {
   return (
     // Fragmento: cada pieza es hija directa de la seccion, asi lo que no se muestra no deja huecos
     <>
-      <div className="hidden min-h-control items-center justify-between gap-interno lg:flex">
-        <p role="status" className="text-cuerpo text-texto-suave tabular-nums">
+      <div
+        className={cn(
+          'min-h-control items-center justify-between gap-interno lg:flex',
+          // En celular va pegado a la fila de filtros y a lo que sigue, para no restarle alto a la lista
+          conteoEnCelular && textoResultados !== ''
+            ? 'flex max-lg:-mt-bloque max-lg:-mb-2 max-lg:min-h-0 max-lg:px-1'
+            : 'hidden',
+        )}
+      >
+        <p role="status" className="text-cuerpo tabular-nums">
           {textoResultados}
         </p>
         {cantidadFiltrosActivos > 0 && (
           <Button
             type="button"
             variant="ghost"
-            className="shrink-0 gap-1.5 px-3"
+            className="shrink-0 gap-1.5 px-3 max-lg:hidden"
             onClick={onLimpiarFiltros}
           >
             <FilterX />
