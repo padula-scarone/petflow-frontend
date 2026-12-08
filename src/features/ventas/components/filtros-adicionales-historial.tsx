@@ -29,7 +29,7 @@ export function FiltrosAdicionalesHistorial({
         modalidadEntrega={filtros.modalidadEntrega}
         onCambiarModalidadEntrega={(modalidadEntrega) => onCambiarFiltros({ modalidadEntrega })}
       />
-      {/* Con "Pendiente de pago" queda deshabilitado: un fiado todavia no tiene pagos que filtrar */}
+      {/* Con "Fiada" queda deshabilitado: un fiado todavia no tiene pagos que filtrar */}
       <SelectorFiltroMedioPago
         idPrefijo={idPrefijo}
         medioPago={filtros.medioPago}

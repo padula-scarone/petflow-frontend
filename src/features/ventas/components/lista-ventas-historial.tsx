@@ -13,6 +13,10 @@ import type {
   PropiedadesAccionesVenta,
 } from '@/features/ventas/types/historial'
 
+// En celular y tablet un vacio va sin marco ni lineas: no hay nada que separar
+const CLASE_VACIO_SIN_MARCO =
+  'max-lg:[&>[data-slot=card]]:border-0 max-lg:[&>[data-slot=card]]:bg-transparent max-lg:[&>[data-slot=card]]:px-1'
+
 /** Props de la lista de ventas: muestra el estado que corresponda (cargando, vacio, error o datos). */
 interface ListaVentasHistorialProps {
   estadoLista: EstadoListaHistorial
@@ -29,7 +33,9 @@ export function ListaVentasHistorial({
   onReintentar,
   onLimpiarFiltros,
 }: ListaVentasHistorialProps) {
-  if (estadoLista.tipo === 'cargando') return <EstadoCargandoLista textoAccesible="Cargando ventas" />
+  if (estadoLista.tipo === 'cargando') {
+    return <EstadoCargandoLista textoAccesible="Cargando ventas" filasCompactas />
+  }
   if (estadoLista.tipo === 'error') {
     return (
       <EstadoErrorLista
@@ -42,30 +48,36 @@ export function ListaVentasHistorial({
   // sin-ventas: todavia no hay ninguna. sin-resultados: hay ventas, pero los filtros no devuelven ninguna
   if (estadoLista.tipo === 'sin-ventas') {
     return (
-      <EstadoVacioLista
-        icono={ReceiptText}
-        titulo="Todavía no hay ventas registradas"
-        descripcion="Cuando registres una venta, la vas a ver acá."
-        accion={
-          <Button asChild>
-            <Link to={RUTAS_REGISTRAR_VENTA.carrito}>Registrar venta</Link>
-          </Button>
-        }
-      />
+      <div className={CLASE_VACIO_SIN_MARCO}>
+        <EstadoVacioLista
+          icono={ReceiptText}
+          titulo="Todavía no hay ventas registradas"
+          descripcion="Cuando registres una venta, la vas a ver acá."
+          accion={
+            <Button asChild>
+              <Link to={RUTAS_REGISTRAR_VENTA.carrito}>Registrar venta</Link>
+            </Button>
+          }
+        />
+      </div>
     )
   }
   if (estadoLista.tipo === 'sin-resultados') {
     return (
-      <EstadoVacioLista
-        icono={FilterX}
-        titulo="No encontramos ventas con estos filtros"
-        descripcion="Probá con otro rango de fechas o quitá algún filtro."
-        accion={
-          <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onLimpiarFiltros}>
-            Limpiar filtros
-          </Button>
-        }
-      />
+      <div className={CLASE_VACIO_SIN_MARCO}>
+        <EstadoVacioLista
+          icono={FilterX}
+          titulo="No encontramos ventas con estos filtros"
+          descripcion="Probá con otra fecha o quitá algún filtro."
+          // En PC "Limpiar filtros" ya esta arriba de la lista
+          accionSoloEnCelular
+          accion={
+            <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onLimpiarFiltros}>
+              Limpiar filtros
+            </Button>
+          }
+        />
+      </div>
     )
   }
 
@@ -73,11 +85,11 @@ export function ListaVentasHistorial({
 
   return (
     <div className="flex flex-col gap-bloque">
-      {/* --- TARJETAS (HASTA XL) --- */}
+      {/* --- SECCIONES (HASTA LG) Y TARJETAS (DE LG A XL) --- */}
       {/* grid-cols-1 = minmax(0, 1fr): sin esto la columna crece al ancho del contenido y la tarjeta se corta */}
-      <ul className="grid grid-cols-1 gap-interno md:grid-cols-2 xl:hidden">
+      <ul className="grid grid-cols-1 gap-interno max-lg:gap-0 lg:grid-cols-2 xl:hidden">
         {filas.map((fila) => (
-          <li key={fila.idVenta} className="min-w-0">
+          <li key={fila.idVenta} className="secciones-planas secciones-compactas min-w-0">
             <TarjetaVentaHistorial fila={fila} acciones={acciones} />
           </li>
         ))}
@@ -88,7 +100,9 @@ export function ListaVentasHistorial({
         <TablaVentasHistorial filas={filas} acciones={acciones} />
       </div>
 
-      <PaginacionLista paginacion={paginacion} onCambiarPagina={onCambiarPagina} />
+      <div className="empty:hidden max-lg:px-1">
+        <PaginacionLista paginacion={paginacion} onCambiarPagina={onCambiarPagina} />
+      </div>
     </div>
   )
 }

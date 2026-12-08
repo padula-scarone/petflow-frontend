@@ -27,7 +27,7 @@ export function TarjetaComprobante({ comprobante }: TarjetaComprobanteProps) {
             <p className="text-titulo-pagina font-bold tabular-nums">{comprobante.numeroComprobante}</p>
           </div>
           <span className={cn('text-cuerpo font-medium', cobrada ? 'text-green-700' : 'text-yellow-700')}>
-            {cobrada ? 'Completada' : 'Pendiente de pago'}
+            {cobrada ? 'Completada' : 'Fiada'}
           </span>
         </div>
 

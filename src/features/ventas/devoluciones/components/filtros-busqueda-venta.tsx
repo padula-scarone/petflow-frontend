@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { FilterX, SlidersHorizontal } from 'lucide-react'
+import { Filter, FilterX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { PropiedadesBusquedaVenta } from '@/features/ventas/devoluciones/types/devolucion'
 import { contarFiltrosBusquedaVenta } from '@/features/ventas/devoluciones/utils/estados-iniciales-devolucion'
 import { CampoFiltroComprobante } from '@/features/ventas/components/campo-filtro-comprobante'
 import { FiltroProducto } from '@/features/ventas/components/filtro-producto'
-import { FiltroRangoFechas } from '@/features/ventas/components/filtro-rango-fechas'
+import { FiltroFecha } from '@/features/ventas/components/filtro-fecha'
 import { SelectorFiltroMedioPago } from '@/features/ventas/components/selector-filtro-medio-pago'
 import { SelectorFiltroOrigen } from '@/features/ventas/components/selector-filtro-origen'
 
@@ -54,7 +54,7 @@ export function FiltrosBusquedaVenta({ propiedades }: FiltrosBusquedaVentaProps)
           aria-controls="filtros-secundarios-busqueda-venta"
           onClick={() => setDesplegado(!desplegado)}
         >
-          <SlidersHorizontal />
+          <Filter />
           Más filtros
           {cantidadSinComprobante > 0 && (
             <span className="tabular-nums">
@@ -69,7 +69,7 @@ export function FiltrosBusquedaVenta({ propiedades }: FiltrosBusquedaVentaProps)
         id="filtros-secundarios-busqueda-venta"
         className={desplegado ? 'grid gap-interno sm:grid-cols-2' : 'hidden gap-interno sm:grid sm:grid-cols-2'}
       >
-        <FiltroRangoFechas
+        <FiltroFecha
           idCampo="busqueda-venta-fecha"
           variante="hoja"
           fechaDesde={filtros.fechaDesde}

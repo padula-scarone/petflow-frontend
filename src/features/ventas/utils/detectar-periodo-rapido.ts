@@ -1,9 +1,9 @@
 import { calcularPeriodoRapido } from '@/features/ventas/utils/calcular-periodo-rapido'
 import type { PeriodoRapido } from '@/features/ventas/types/historial'
+import { PERIODOS_RAPIDOS } from '@/features/ventas/utils/describir-fechas'
 
-const PERIODOS: PeriodoRapido[] = ['HOY', 'AYER', 'ULTIMOS_7_DIAS']
 
-/** Devuelve el atajo que coincide exactamente con el rango elegido, o null si es un rango propio. */
+/** Devuelve el atajo que coincide exactamente con las fechas elegidas, o null si son otras. */
 export function detectarPeriodoRapido(
   fechaDesde: string | null,
   fechaHasta: string | null,
@@ -11,7 +11,7 @@ export function detectarPeriodoRapido(
 ): PeriodoRapido | null {
   if (fechaDesde === null || fechaHasta === null) return null
   return (
-    PERIODOS.find((periodo) => {
+    PERIODOS_RAPIDOS.map(({ periodo }) => periodo).find((periodo) => {
       const rango = calcularPeriodoRapido(periodo, ahora)
       return rango.fechaDesde === fechaDesde && rango.fechaHasta === fechaHasta
     }) ?? null

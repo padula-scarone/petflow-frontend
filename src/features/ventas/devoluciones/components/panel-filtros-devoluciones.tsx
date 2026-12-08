@@ -4,7 +4,7 @@ import { FiltroEstadoDevolucion } from '@/features/ventas/devoluciones/component
 import type { PropiedadesFiltrosDevoluciones } from '@/features/ventas/devoluciones/types/devolucion'
 import { BarraFiltros } from '@/features/ventas/components/barra-filtros'
 import { FiltroProducto } from '@/features/ventas/components/filtro-producto'
-import { FiltroRangoFechas } from '@/features/ventas/components/filtro-rango-fechas'
+import { FiltroFecha } from '@/features/ventas/components/filtro-fecha'
 import { HojaFiltros } from '@/features/ventas/components/hoja-filtros'
 import { PanelFiltros } from '@/features/ventas/components/panel-filtros'
 
@@ -66,7 +66,7 @@ export function PanelFiltrosDevoluciones({ propiedades, onCargarNuevaDevolucion 
             onBuscarProducto={onBuscarProducto}
             onSeleccionarProducto={onSeleccionarProducto}
           />
-          <FiltroRangoFechas
+          <FiltroFecha
             idCampo="barra-devoluciones-fecha"
             variante="barra"
             fechaDesde={filtros.fechaDesde}
@@ -92,7 +92,7 @@ export function PanelFiltrosDevoluciones({ propiedades, onCargarNuevaDevolucion 
           sustantivoPlural="devoluciones"
           onLimpiarFiltros={onLimpiarFiltros}
         >
-          <FiltroRangoFechas
+          <FiltroFecha
             idCampo="hoja-devoluciones-fecha"
             variante="hoja"
             fechaDesde={filtros.fechaDesde}

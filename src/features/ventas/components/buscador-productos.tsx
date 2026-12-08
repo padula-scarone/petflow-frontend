@@ -22,8 +22,9 @@ export interface ResultadoBuscadorProducto<Identificador extends string | number
   urlImagen?: string
   /** Si viene, se muestra bajo el nombre como "Unidad" o "Granel". */
   formato?: 'unidad' | 'granel'
-  precioUnitario: number
-  stockDisponible: number
+  /** Precio y stock faltan en la variante "filtro", que no los muestra. */
+  precioUnitario?: number
+  stockDisponible?: number
 }
 
 
@@ -67,6 +68,13 @@ interface BuscadorProductosProps<Identificador extends string | number> {
    * elegir un producto se cierra. En escritorio se comporta como siempre. Solo para el modo flotante.
    */
   pantallaCompletaEnCelular?: boolean
+  /**
+   * venta: cada resultado con imagen, precio y stock. filtro: para buscar ventas ya hechas, donde el precio y el stock
+   * de hoy no ayudan; solo el nombre, con la imagen a pantalla completa.
+   */
+  variante?: 'venta' | 'filtro'
+  /** Id del campo, para enlazarlo con una etiqueta de afuera. */
+  idCampo?: string
   /** Con pantalla completa: se llama cuando ya se cerro tras elegir un producto, para llevar la vista hasta el. */
   onCerradoTrasElegir?: (idProducto: Identificador) => void
 }
@@ -85,7 +93,10 @@ export function BuscadorProductos<Identificador extends string | number>({
   onReintentarCatalogo,
   pantallaCompletaEnCelular = false,
   onCerradoTrasElegir,
+  variante = 'venta',
+  idCampo,
 }: BuscadorProductosProps<Identificador>) {
+  const esFiltro = variante === 'filtro'
   // Solo estado de presentacion: si el foco esta dentro del buscador (el campo o la lista)
   const [enfocado, setEnfocado] = useState(false)
   const campoReferencia = useRef<HTMLInputElement>(null)
@@ -133,7 +144,7 @@ export function BuscadorProductos<Identificador extends string | number>({
   // --- NAVEGACION CON FLECHAS ---
   const idLista = useId()
   const sinStock =(resultado: ResultadoBuscadorProducto<Identificador>) =>
-    bloquearSinStock && resultado.stockDisponible <= 0
+    bloquearSinStock && (resultado.stockDisponible ?? 0) <= 0
   const elegirResultado = (resultado: ResultadoBuscadorProducto<Identificador>) => {
     onAgregarProducto(resultado.idProducto)
     // Elegido el producto, la lista se cierra; el campo se vuelve a abrir al enfocarlo
@@ -166,7 +177,7 @@ export function BuscadorProductos<Identificador extends string | number>({
           <span className="flex min-w-0 items-center gap-interno">
             <ImagenProducto
               urlImagen={resultado.urlImagen}
-              className="size-10"
+              className={cn('size-10', esFiltro && 'lg:hidden')}
             />
             {/* Nada se corta con puntos suspensivos: lo que no entra pasa al renglon siguiente */}
             <span className="flex min-w-0 flex-col">
@@ -175,17 +186,19 @@ export function BuscadorProductos<Identificador extends string | number>({
               </span>
             </span>
           </span>
-          <span className="flex shrink-0 flex-col items-end text-auxiliar tabular-nums sm:flex-row sm:gap-interno">
-            <span className="font-medium">
-              {formatearMoneda(resultado.precioUnitario)}
+          {resultado.precioUnitario !== undefined && resultado.stockDisponible !== undefined && (
+            <span className="flex shrink-0 flex-col items-end text-auxiliar tabular-nums sm:flex-row sm:gap-interno">
+              <span className="font-medium">
+                {formatearMoneda(resultado.precioUnitario)}
+              </span>
+              <span className={resultadoSinStock ? 'font-medium text-peligro' : 'text-texto-principal'}>
+                {/* Con el formato conocido el stock lleva su unidad ("89 u", "73,445 kg"), igual que en el carrito */}
+                {resultadoSinStock
+                  ? 'Sin stock'
+                  : `Stock: ${resultado.formato ? formatearCantidad(resultado.stockDisponible, resultado.formato) : resultado.stockDisponible}`}
+              </span>
             </span>
-            <span className={resultadoSinStock ? 'font-medium text-peligro' : 'text-texto-principal'}>
-              {/* Con el formato conocido el stock lleva su unidad ("89 u", "73,445 kg"), igual que en el carrito */}
-              {resultadoSinStock
-                ? 'Sin stock'
-                : `Stock: ${resultado.formato ? formatearCantidad(resultado.stockDisponible, resultado.formato) : resultado.stockDisponible}`}
-            </span>
-          </span>
+          )}
         </button>
       </li>
     )
@@ -252,6 +265,7 @@ export function BuscadorProductos<Identificador extends string | number>({
             </>
           )}
           <Input
+            id={idCampo}
             ref={campoReferencia}
             type="text"
             autoComplete="off"
@@ -281,7 +295,7 @@ export function BuscadorProductos<Identificador extends string | number>({
             'max-h-72 overflow-y-auto rounded-grande border bg-fondo-desplegable p-1 text-texto-desplegable shadow-flotante',
             modoResultados === 'flotante' ? 'absolute inset-x-0 top-full z-20 mt-1' : 'mt-2',
             // En escritorio la lista de este buscador llega hasta cerca del borde inferior de la ventana
-            pantallaCompletaEnCelular && 'lg:max-h-[calc(100dvh-14.5rem)]',
+            pantallaCompletaEnCelular && (esFiltro ? 'lg:max-h-60' : 'lg:max-h-[calc(100dvh-14.5rem)]'),
             // A pantalla completa la lista deja de flotar y ocupa todo el alto que queda bajo el campo
             abierta &&
               'max-lg:static max-lg:mt-0 max-lg:max-h-none max-lg:min-h-0 max-lg:flex-1 max-lg:overscroll-contain max-lg:rounded-none max-lg:border-0 max-lg:bg-fondo-tarjeta max-lg:shadow-none',

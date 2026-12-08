@@ -8,7 +8,7 @@ interface AvisoFaltanteFiadoProps {
   className?: string
 }
 
-/** "Falta $X de $Y" en un fiado que ya pago una parte. El estado sigue siendo "Pendiente de pago". */
+/** "Falta $X de $Y" en un fiado que ya pago una parte. El estado sigue siendo "Fiada". */
 export function AvisoFaltanteFiado({ fila, className }: AvisoFaltanteFiadoProps) {
   const { montoFaltante } = fila
   if (fila.estado !== 'PENDIENTE_PAGO' || montoFaltante === undefined || montoFaltante >= fila.montoTotal) return null

@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { PaginacionResultados } from '@/features/ventas/types/compartidos'
+import { subirAlComienzo } from '@/features/ventas/utils/subir-al-comienzo'
 
 /** Props de la paginacion de una lista. */
 interface PaginacionListaProps {
@@ -13,6 +14,12 @@ export function PaginacionLista({ paginacion, onCambiarPagina }: PaginacionLista
   // Con una sola pagina no hay nada que paginar
   if (totalPaginas <= 1) return null
 
+  // La pagina nueva se lee desde el comienzo, no desde donde estaban los botones
+  const irAPagina = (boton: Element, numero: number) => {
+    subirAlComienzo(boton)
+    onCambiarPagina(numero)
+  }
+
   return (
     <nav aria-label="Paginación" className="flex items-center justify-between gap-interno">
       <Button
@@ -20,7 +27,7 @@ export function PaginacionLista({ paginacion, onCambiarPagina }: PaginacionLista
         variant="outline"
         className="gap-1 bg-fondo-tarjeta"
         disabled={pagina <= 1}
-        onClick={() => onCambiarPagina(pagina - 1)}
+        onClick={(evento) => irAPagina(evento.currentTarget, pagina - 1)}
       >
         <ChevronLeft />
         Anterior
@@ -40,7 +47,7 @@ export function PaginacionLista({ paginacion, onCambiarPagina }: PaginacionLista
         variant="outline"
         className="gap-1 bg-fondo-tarjeta"
         disabled={pagina >= totalPaginas}
-        onClick={() => onCambiarPagina(pagina + 1)}
+        onClick={(evento) => irAPagina(evento.currentTarget, pagina + 1)}
       >
         Siguiente
         <ChevronRight />

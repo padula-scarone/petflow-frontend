@@ -1,7 +1,7 @@
 import { PRESENTACION_ESTADO_DEVOLUCION } from '@/features/ventas/devoluciones/config/estados-devolucion'
 import type { PropiedadesFiltrosDevoluciones } from '@/features/ventas/devoluciones/types/devolucion'
 import type { ChipFiltro } from '@/features/ventas/types/compartidos'
-import { describirRangoFechas } from '@/features/ventas/utils/construir-chips-filtros-historial'
+import { describirFechas } from '@/features/ventas/utils/describir-fechas'
 
 /**
  * Arma los chips de los filtros de la lista de devoluciones que no estan a la vista, en el mismo orden que los
@@ -22,7 +22,7 @@ export function construirChipsFiltrosDevoluciones(
     if (filtros.fechaDesde !== null || filtros.fechaHasta !== null) {
       chips.push({
         clave: 'fechas',
-        etiqueta: describirRangoFechas(filtros.fechaDesde, filtros.fechaHasta),
+        etiqueta: describirFechas(filtros.fechaDesde, filtros.fechaHasta, propiedades.periodoRapidoActivo),
         descripcion: 'las fechas',
         onQuitar: () => onCambiarFiltros({ fechaDesde: null, fechaHasta: null }),
       })

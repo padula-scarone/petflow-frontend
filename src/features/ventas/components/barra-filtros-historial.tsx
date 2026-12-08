@@ -1,9 +1,9 @@
-import { Input } from '@/components/ui/input'
 import { BarraFiltros } from '@/features/ventas/components/barra-filtros'
 import { CampoFiltroComprobante } from '@/features/ventas/components/campo-filtro-comprobante'
+import { CampoFiltroDeudor } from '@/features/ventas/components/campo-filtro-deudor'
 import { FiltroEstado } from '@/features/ventas/components/filtro-estado'
 import { FiltroProducto } from '@/features/ventas/components/filtro-producto'
-import { FiltroRangoFechas } from '@/features/ventas/components/filtro-rango-fechas'
+import { FiltroFecha } from '@/features/ventas/components/filtro-fecha'
 import { FiltrosAdicionalesHistorial } from '@/features/ventas/components/filtros-adicionales-historial'
 import type { PropiedadesFiltrosHistorial } from '@/features/ventas/types/historial'
 
@@ -13,7 +13,7 @@ interface BarraFiltrosHistorialProps {
 }
 
 /**
- * N.º de comprobante, producto, fecha y estado (los del SSOT), el deudor cuando el estado es "Pendiente de pago", y
+ * N.º de comprobante, producto, fecha y estado (los del SSOT), el deudor cuando el estado es "Fiada", y
  * "Mas filtros". Arma los controles; la fila y el popover son de BarraFiltros.
  */
 export function BarraFiltrosHistorial({ propiedades }: BarraFiltrosHistorialProps) {
@@ -30,6 +30,13 @@ export function BarraFiltrosHistorial({ propiedades }: BarraFiltrosHistorialProp
 
   return (
     <BarraFiltros
+      // Con el buscador de deudor son seis: desde xl van en una fila, con "Mas filtros" a su medida. Cada columna segun
+      // lo que mide su texto, para que ninguno se corte a 1280 px
+      className={
+        filtros.estado === 'PENDIENTE_PAGO'
+          ? 'xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.82fr)_minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.04fr)_auto]'
+          : undefined
+      }
       cantidadFiltrosAdicionales={cantidadFiltrosAdicionales}
       contenidoAdicional={
         <FiltrosAdicionalesHistorial propiedades={propiedades} idPrefijo="barra-adicionales" />
@@ -49,7 +56,7 @@ export function BarraFiltrosHistorial({ propiedades }: BarraFiltrosHistorialProp
         onBuscarProducto={onBuscarProducto}
         onSeleccionarProducto={onSeleccionarProducto}
       />
-      <FiltroRangoFechas
+      <FiltroFecha
         idCampo="barra-fecha"
         variante="barra"
         fechaDesde={filtros.fechaDesde}
@@ -65,16 +72,12 @@ export function BarraFiltrosHistorial({ propiedades }: BarraFiltrosHistorialProp
         onCambiarEstado={(estado) => onCambiarFiltros({ estado })}
       />
 
-      {/* --- DEUDOR: SOLO CON "PENDIENTE DE PAGO" --- */}
+      {/* --- DEUDOR: SOLO CON "FIADA" --- */}
       {filtros.estado === 'PENDIENTE_PAGO' && (
-        <Input
-          type="text"
-          autoComplete="off"
-          placeholder="Buscar deudor"
-          aria-label="Deudor"
-          className="rounded-full bg-fondo-tarjeta px-4"
-          value={filtros.textoCliente}
-          onChange={(evento) => onCambiarFiltros({ textoCliente: evento.target.value })}
+        <CampoFiltroDeudor
+          idCampo="barra-deudor"
+          textoCliente={filtros.textoCliente}
+          onCambiarTextoCliente={(textoCliente) => onCambiarFiltros({ textoCliente })}
         />
       )}
     </BarraFiltros>

@@ -18,8 +18,8 @@ export type ModalidadEntrega = 'RETIRO' | 'ENVIO'
 /** Unidad de venta de un producto. */
 export type FormatoVenta = 'UNIDAD' | 'GRANEL'
 
-/** Atajos para elegir un rango de fechas. */
-export type PeriodoRapido = 'HOY' | 'AYER' | 'ULTIMOS_7_DIAS'
+/** Atajos del filtro de fecha. */
+export type PeriodoRapido = 'HOY' | 'AYER' | 'ULTIMOS_7_DIAS' | 'ULTIMOS_30_DIAS'
 
 /** Motivos para anular una venta. Valores fijos del back; OTRO exige un detalle escrito. */
 export type CodigoMotivoAnulacion =
@@ -66,6 +66,17 @@ export interface VentaHistorial {
 /** Fila de GET /api/ventas con el dato que solo necesita Devoluciones: cuantas devoluciones ACTIVAS tiene la venta. */
 export interface VentaHistorialConsultada extends VentaHistorial {
   cantidadDevolucionesActivas: number
+  /** Los primeros productos, para reconocer la venta sin abrirla. */
+  productos: ProductoResumidoVenta[]
+  /** Cuantos tiene la venta en total. */
+  cantidadProductos: number
+}
+
+/** Producto de una venta tal como se muestra en la lista del Historial. */
+export interface ProductoResumidoVenta {
+  nombreProducto: string
+  cantidad: number
+  formato: FormatoArticulo
 }
 
 /** Metadatos de paginacion de la respuesta. */
@@ -79,6 +90,9 @@ export interface DeudorFilaHistorial {
 
 /** Fila lista para renderizar: el hook ya calculo el plazo contra la hora del servidor. */
 export interface FilaHistorial extends VentaHistorial {
+  /** Solo en las filas de la lista: el detalle trae sus productos completos. */
+  productos?: ProductoResumidoVenta[]
+  cantidadProductos?: number
   /** Lo que todavia falta pagar de un fiado pendiente; menor al total si ya pago una parte. */
   montoFaltante?: number
   /** AAAA-MM-DD en que se estima que se paga un fiado pendiente; null = sin fecha. */
@@ -98,6 +112,7 @@ export interface ProductoFiltro {
   nombreProducto: string
   /** Presentacion del producto; falta si el dato no la trae. */
   formato?: FormatoArticulo
+  urlImagen?: string
 }
 
 /** Medio de pago ofrecido como filtro. */
@@ -139,7 +154,13 @@ export type EstadoListaHistorial =
   | { tipo: 'sin-ventas' }
   /** Hay ventas, pero los filtros activos no devuelven ninguna. */
   | { tipo: 'sin-resultados' }
-  | { tipo: 'con-ventas'; filas: FilaHistorial[]; paginacion: PaginacionHistorial }
+  | {
+      tipo: 'con-ventas'
+      filas: FilaHistorial[]
+      paginacion: PaginacionHistorial
+      /** La consulta que trajo estas ventas tenia filtros o busqueda. */
+      filtrada: boolean
+    }
 
 // --- DETALLE (GET /api/ventas/:idVenta) ---
 

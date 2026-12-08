@@ -14,7 +14,7 @@ import { convertirCentavosAPesos, convertirPesosACentavos } from '@/features/ven
  * Arma el comprobante de una venta con deuda con el detalle que guardo el servidor mas el cobro del pago inicial, si
  * lo hubo. Lo pagado sale del cobro y no del detalle: el detalle de un fiado trae `pagos` vacio aunque ya tenga cobros.
  * Devuelve null si el detalle no se puede mostrar como comprobante de deuda: numeros ilegibles, sin comprobante, sin
- * deudor o una venta que no esta pendiente de pago.
+ * deudor o una venta que no esta fiada.
  * @param cobroInicial El cobro del pago inicial; null en una deuda total.
  * @param avisoPagoInicial Aviso para cuando el pago inicial no quedo registrado o no se pudo confirmar.
  */

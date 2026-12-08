@@ -1,17 +1,17 @@
 import type { ReactNode } from 'react'
-import { FilterX, SlidersHorizontal } from 'lucide-react'
+import { Filter, FilterX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
   SheetBody,
   SheetClose,
   SheetContent,
-  SheetDescription,
   SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
+import { useAperturaEnHistorial } from '@/features/ventas/hooks/use-apertura-en-historial'
 
 /** Props de la hoja de filtros de mobile. */
 interface HojaFiltrosProps {
@@ -38,15 +38,18 @@ export function HojaFiltros({
   sustantivoPlural,
   onLimpiarFiltros,
 }: HojaFiltrosProps) {
+  // El "atras" del telefono la cierra sin salir de la pantalla
+  const apertura = useAperturaEnHistorial<boolean>('hojaFiltrosAbierta')
+
   return (
-    <Sheet>
+    <Sheet open={apertura.valor === true} onOpenChange={(abrir) => (abrir ? apertura.abrir(true) : apertura.cerrar())}>
       <SheetTrigger asChild>
         <Button
           type="button"
           variant="outline"
           className="shrink-0 gap-2 bg-fondo-tarjeta max-sm:min-w-control max-sm:px-2"
         >
-          <SlidersHorizontal />
+          <Filter />
           {/* sr-only por debajo de sm: el icono solo no se anuncia */}
           <span className="max-sm:sr-only">Filtros</span>
           {cantidadFiltrosActivos > 0 && (
@@ -60,6 +63,8 @@ export function HojaFiltros({
 
       <SheetContent
         side="bottom"
+        // El titulo alcanza: sin esto el componente espera una descripcion y avisa en la consola
+        aria-describedby={undefined}
         // Sin esto el foco cae en el primer campo, que puede ser un buscador, y en un celular abre el teclado
         onOpenAutoFocus={(evento) => {
           evento.preventDefault()
@@ -68,7 +73,6 @@ export function HojaFiltros({
       >
         <SheetHeader>
           <SheetTitle>Filtros</SheetTitle>
-          <SheetDescription>Los resultados se actualizan al elegir cada filtro.</SheetDescription>
         </SheetHeader>
         <SheetBody>{children}</SheetBody>
         <SheetFooter>

@@ -3,15 +3,7 @@ import type { ChipFiltro } from '@/features/ventas/types/compartidos'
 import type { ProductoFiltro, PropiedadesFiltrosHistorial } from '@/features/ventas/types/historial'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
 import { describirPresentacion } from '@/features/ventas/utils/describir-presentacion'
-import { formatearFechaCalendarioLegible } from '@/features/ventas/utils/formatear-fecha-calendario-legible'
-
-/** Texto de un rango de fechas: un dia, "d – h", "Desde d" o "Hasta h". */
-export function describirRangoFechas(fechaDesde: string | null, fechaHasta: string | null) {
-  const desde = fechaDesde ? formatearFechaCalendarioLegible(fechaDesde) : null
-  const hasta = fechaHasta ? formatearFechaCalendarioLegible(fechaHasta) : null
-  if (desde && hasta) return desde === hasta ? desde : `${desde} – ${hasta}`
-  return desde ? `Desde ${desde}` : `Hasta ${hasta}`
-}
+import { describirFechas } from '@/features/ventas/utils/describir-fechas'
 
 /**
  * Arma los chips de los filtros del historial que no estan a la vista, en el mismo orden que los controles.
@@ -39,7 +31,7 @@ export function construirChipsFiltrosHistorial(
     if (filtros.fechaDesde !== null || filtros.fechaHasta !== null) {
       chips.push({
         clave: 'fechas',
-        etiqueta: describirRangoFechas(filtros.fechaDesde, filtros.fechaHasta),
+        etiqueta: describirFechas(filtros.fechaDesde, filtros.fechaHasta, propiedades.periodoRapidoActivo),
         descripcion: 'las fechas',
         onQuitar: () => onCambiarFiltros({ fechaDesde: null, fechaHasta: null }),
       })

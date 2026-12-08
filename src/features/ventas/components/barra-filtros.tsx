@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
-import { SlidersHorizontal } from 'lucide-react'
+import { Filter } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { cn } from '@/lib/utils'
 
 /** Props de la barra de filtros de escritorio. */
 interface BarraFiltrosProps {
@@ -10,6 +11,8 @@ interface BarraFiltrosProps {
   /** Contenido del popover "Mas filtros". */
   contenidoAdicional: ReactNode
   cantidadFiltrosAdicionales: number
+  /** Solo la distribucion de las columnas, cuando una lista suma controles. */
+  className?: string
 }
 
 /**
@@ -20,17 +23,19 @@ export function BarraFiltros({
   children,
   contenidoAdicional,
   cantidadFiltrosAdicionales,
+  className,
 }: BarraFiltrosProps) {
   return (
-    // auto-fit: los controles se reparten parejos y, si no entran, bajan alineados por columna
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-interno">
+    // auto-fit: los controles se reparten parejos y, si no entran, bajan alineados por columna. items-center: un control
+    // que crece (un producto elegido de dos renglones) no estira a los demas, que descolocaria sus iconos
+    <div className={cn('grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] items-center gap-interno', className)}>
       {children}
 
       {/* --- MAS FILTROS --- */}
       <Popover>
         <PopoverTrigger asChild>
           <Button type="button" variant="outline" className="w-full gap-2 bg-fondo-tarjeta">
-            <SlidersHorizontal />
+            <Filter />
             Más filtros
             {cantidadFiltrosAdicionales > 0 && (
               <span className="tabular-nums">

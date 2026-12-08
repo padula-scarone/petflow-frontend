@@ -90,6 +90,9 @@ input::-ms-clear {
      la escala numerica de Tailwind: ahi el valor no debe crecer en PC. */
   /* contorno: relleno de todo contenedor (pagina, tarjeta, barra, dialogo). */
   --spacing-contorno: 0.5rem;
+  /* ventana: relleno de lo que se abre por encima de la pagina (dialogos y hojas): encabezado, cuerpo y pie. En
+     celular es mas que contorno: sus esquinas son curvas y con 8 px el titulo y los controles quedan sobre ellas. */
+  --spacing-ventana: 0.75rem;
   /* bloque: separacion entre bloques hermanos (tarjetas, secciones de una pagina, de una tarjeta o de un dialogo). */
   --spacing-bloque: 1rem;
   /* interno: separacion entre elementos de un mismo grupo (etiqueta y control, filas de una lista, botones contiguos). */
@@ -151,6 +154,7 @@ input::-ms-clear {
 @media (min-width: 64rem) {
   :root {
     --spacing-contorno: 1.5rem;
+    --spacing-ventana: 1.5rem;
     --spacing-bloque: 1.5rem;
     --spacing-interno: 0.75rem;
     /* Con mouse no hace falta ganar altura: la cabecera vuelve a medir lo mismo que un control (40 px) */
@@ -218,6 +222,14 @@ input::-ms-clear {
       background-color: transparent;
       padding: 1.25rem 0.75rem;
     }
+  }
+}
+
+/* Filas de una lista que se recorre de un vistazo (Historial): la misma seccion plana con menos relleno arriba y abajo,
+   para que entren mas por pantalla */
+@media (width < 64rem) {
+  .secciones-compactas > [data-slot='card'] {
+    padding-block: 0.75rem;
   }
 }
 

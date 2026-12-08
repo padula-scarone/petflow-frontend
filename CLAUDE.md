@@ -31,7 +31,8 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
 
   | Rol | Celular | PC | Uso |
   |---|---|---|---|
-  | `contorno` | 8 | 24 | Relleno de todo contenedor: página, tarjeta, barra, diálogo |
+  | `contorno` | 8 | 24 | Relleno de todo contenedor: página, tarjeta, barra |
+  | `ventana` | 12 | 24 | Relleno de diálogos y hojas: encabezado, cuerpo y pie (ya viene en los componentes base) |
   | `bloque` | 16 | 24 | Separación entre bloques hermanos: tarjetas, secciones |
   | `interno` | 8 | 12 | Separación dentro de un grupo: etiqueta y control, filas, botones contiguos |
   | `control` | 40 | 40 | Alto de todo lo que se toca o se escribe: botón, pestaña, toggle, campo |
@@ -82,14 +83,14 @@ La forma dice qué se puede hacer con un elemento.
 - Los componentes base de `src/components/ui/` ya traen la forma: no repetirla ni pisarla en cada uso.
 
 # Pantallas en Celular (Diseño)
-Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) **no usa tarjetas**.
+Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) y la lista del Historial **no usan tarjetas**.
 
 - La pantalla lleva `pantalla-plana` y el contenedor de sus secciones, `secciones-planas` (las dos en `src/index.css`): toda la página va **sobre blanco** y las tarjetas hijas se ven como secciones de borde a borde, separadas por una línea de 1 px.
 - En esas pantallas las líneas son suaves y **el borde de lo que se toca o se escribe, más marcado**, para que los controles se distingan sin fondo. El blanco es el del contenido: no ponerlo sobre un fondo gris.
 - **La línea solo separa una cosa de otra** (un producto del siguiente). Adentro no hay líneas: las partes se agrupan con aire.
 - Hay un solo margen de 12 px: etapas, buscador y pie usan `max-lg:px-3`.
 - No separar con franjas gruesas.
-- Desde `lg` se mantienen el gris y las tarjetas, que ordenan las columnas. Las listas de cosas que se comparan (Historial, Deudores, Devoluciones) siguen con tarjetas.
+- Desde `lg` se mantienen el gris y las tarjetas, que ordenan las columnas. Las listas de Deudores y Devoluciones siguen con tarjetas.
 
 # Navegación (Diseño)
 - **Íconos de módulos:** de Phosphor (`@phosphor-icons/react`), de línea en reposo y rellenos (`weight="fill"`) en el módulo activo. El resto del sistema usa `lucide-react`.
@@ -102,7 +103,8 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 - **Dónde no actúa:** solo funciona en la pantalla principal de una pestaña (`/modulo/seccion`). Una pantalla intermedia (cobro, ficha de un deudor) tiene su propia ruta o se abre en un diálogo, y así queda afuera. Tampoco actúa en los bordes de la pantalla (son del "atrás" del teléfono), sobre campos o cosas que se desplazan de costado, ni con una búsqueda a pantalla completa, un diálogo o un menú abierto. Un control nuevo que use el movimiento horizontal se suma a `admiteGestoHorizontal`.
 
 # Colores, Estados y Mensajes (Diseño)
-- **Estados** (ícono y texto de su color, sin cápsula), como un semáforo: verde para completada, activa y caja abierta; amarillo (`text-yellow-700`) para pendiente de pago y deuda; rojo para anulada y caja cerrada. El texto lleva el significado; el color solo lo refuerza.
+- **Estados** (ícono y texto de su color, sin cápsula), como un semáforo: verde para completada, activa y caja abierta; amarillo (`text-yellow-700`) para fiada y deuda; rojo para anulada y caja cerrada. El texto lleva el significado; el color solo lo refuerza. Una venta en `PENDIENTE_PAGO` se llama **"Fiada"** en pantalla, la misma palabra con la que se cobra.
+- **Anulada en el Historial:** en la lista y en la tabla la venta va entera en gris, estado incluido, y con el total tachado: ya no cuenta y no tiene que competir con las que sí. El rojo queda para el detalle. No se ocultan.
 - **Mensajes y validaciones:** los errores van en rojo; las advertencias y lo que falta completar, en gris.
 - **El sistema no avisa que algo está bien** en mensajes ni validaciones: nada de "Total cubierto" ni tildes de campo correcto. Solo se señala lo que hay que mirar. Los estados de la lista de arriba no entran en esta regla.
 - **Lo elegido se ve igual en todo el sistema:** relleno `bg-fondo-seleccion` y borde del mismo color, sin gris alrededor. Vale para módulos, pestañas, selectores, medios de pago, filtros, calendario, casillas y filas marcadas. El interruptor y el punto del botón de opción quedan oscuros, porque en ese violeta no se distinguirían.
@@ -114,13 +116,18 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 
 # Patrones de Interfaz
 - **Avanzar de paso:** el botón que lleva al paso siguiente de una venta usa la flecha `ArrowRight`.
+- **Venta en el Historial:** se toca entera para abrir el detalle, marcado con `›`, igual en celular (resumen compacto, hasta `xl`) y en la tabla de PC. No lleva "Ver detalle" ni "Anular": anular es desde el detalle, viendo la venta completa. El único botón es "Ver deuda" en un fiado, porque es algo que se quiere ver rápido. El resumen no lleva etiquetas. Lo que solo algunas ventas tienen (deudor, plazo para anular) suma un renglón cuando corresponde. Muestra los dos primeros productos con su cantidad, sin precios, y "y N productos más" (`ProductosVentaResumidos`, igual en la tabla).
+- **Filtro de fecha (`FiltroFecha`):** atajos (Hoy, Ayer, Últimos 7 y 30 días) y "Elegir un día…", donde un toque lo elige. En celular los atajos son una lista desplegable como las demás y el calendario va en un cuadro centrado, como todo calendario en celular. No se eligen rangos: eran incómodos y nadie los encontraba.
+- **Ícono de filtros:** el embudo (`Filter`) abre los filtros y el embudo con × (`FilterX`) los limpia. No usar las barritas de ajustes: se leen como configuración.
 - **Estados vacíos:** usar `EstadoVacioLista`. En celular el ícono va al costado del texto y el botón, si hay, debajo a todo el ancho. En una pantalla plana va sin marco ni líneas: no hay nada que separar.
 - **Producto en el carrito:** angosto va compacto (producto con precio y stock; debajo el subtotal a la izquierda y la cantidad a la derecha, al alcance del pulgar). La categoría no se muestra al vender: sirve para filtrar en Inventario, no para decidir. El peso a granel muestra siempre su equivalencia en kg, a la derecha bajo el campo.
 - **Selectores partidos:** mientras no hay nada elegido llevan una línea entre las opciones (lo resuelve el componente).
-- **Buscadores:** cápsula con lupa. El objetivo es que en celular y tablet (antes de `lg`) ocupen toda la pantalla al tocarlos, con una flecha para volver, cerrando también con el "atrás" del teléfono y al elegir un resultado (`useBusquedaPantallaCompleta`); hoy lo hacen el de productos del carrito (`pantallaCompletaEnCelular`) y el de deudor. El texto de ayuda tiene que entrar entero a 320 px.
+- **Buscadores:** cápsula con lupa. El objetivo es que en celular y tablet (antes de `lg`) ocupen toda la pantalla al tocarlos, con una flecha para volver, cerrando también con el "atrás" del teléfono y al elegir un resultado (`useBusquedaPantallaCompleta`); hoy lo hacen el de productos del carrito (`pantallaCompletaEnCelular`), el filtro por producto de Historial y Devoluciones (`FiltroProducto`, el mismo buscador en variante `filtro`: sin precio ni stock) y el de deudor. Dentro de un diálogo, la ventana pasa a ocupar toda la pantalla mientras se busca. Los de comprobante y nombre de deudor del Historial solo filtran la lista y no abren a pantalla completa. El texto de ayuda tiene que entrar entero a 320 px.
 - **Listas desplegables:** se usa el `Select` de `src/components/ui/`, no la lista nativa del navegador, así se ven igual en celular y PC. Un toque la abre y otro la cierra; tocar afuera solo cierra, sin activar lo de abajo (`anularClicDelToque`). Un desplegable nuevo tiene que cumplir lo mismo.
 - **Teclado en los buscadores:** a pantalla completa, arrastrar los resultados oculta el teclado; la búsqueda sigue abierta y tocar el campo lo trae de vuelta (`useOcultarTecladoAlArrastrar`).
-- **"Atrás" cierra:** la búsqueda a pantalla completa y el menú "Más" guardan que están abiertos en el historial del navegador, así el "atrás" del teléfono los cierra sin salir de la pantalla.
+- **"Atrás" cierra:** la búsqueda a pantalla completa, el menú "Más", la hoja de filtros y el comprobante del Historial guardan que están abiertos en el historial del navegador (`useAperturaEnHistorial`), así el "atrás" del teléfono los cierra sin salir de la pantalla.
+- **El Historial se retoma como estaba** (filtros y página) al volver con "atrás" o desde la deuda de una venta. Entrando por el menú arranca limpio, para que un filtro olvidado no haga creer que faltan ventas.
+- **Al cambiar de página** de una lista se sube al comienzo.
 - **La venta en curso no se pierde** al cambiar de pestaña o de módulo: vive por encima del menú (`ProveedorVentaEnCurso`). Termina al registrarla, cancelarla o cerrar sesión; recargar la página la pierde. Al volver se piden de nuevo los productos y los medios de pago. Un fiado que quedó guardado, o que no se sabe si se guardó, se marca (`marcarVentaConDeudaGuardada`) para que la venta no reaparezca y se registre dos veces.
 - **Campos que se despliegan** al elegir una opción: se abren en su lugar, no en una ventana, y la vista se desplaza lo necesario para mostrarlos (`useMostrarAlAparecer` con `CLASE_MARGEN_APARICION`).
 - **Campos vacíos:** en los formularios de la venta llevan un ejemplo ("Ej.: Marta Gómez"; en los montos, "0,00"). El ejemplo no reemplaza a la etiqueta.

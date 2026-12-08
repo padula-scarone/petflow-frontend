@@ -12,11 +12,11 @@ export const PRESENTACION_ESTADO_VENTA: Record<EstadoVentaHistorial, Presentacio
     claseInsignia: 'text-green-700',
   },
   PENDIENTE_PAGO: {
-    etiqueta: 'Pendiente de pago',
+    etiqueta: 'Fiada',
     icono: Clock,
     claseInsignia: 'text-yellow-700',
   },
-  // Rojo y no gris: el gris se lee como algo neutral y una venta anulada no lo es
+  // Rojo donde se mira esa venta en particular (el detalle). En las listas va en gris, para que no compita
   ANULADA: {
     etiqueta: 'Anulada',
     icono: Ban,

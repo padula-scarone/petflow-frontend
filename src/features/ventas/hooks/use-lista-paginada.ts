@@ -46,15 +46,17 @@ function crearClaveConsulta<Filtros>(pagina: number, filtros: Filtros, numeroRei
 export function useListaPaginada<Filtros, Pagina extends PaginaConsultada>(
   opciones: OpcionesListaPaginada<Filtros, Pagina>,
   filtrosVacios: Filtros,
+  /** Filtros y pagina con los que arranca, para retomar una lista; solo se leen al montar. */
+  inicial: { filtros: Filtros; pagina: number } | null = null,
 ) {
   const { cliente } = useSesion()
   const { consultar, contarElementos, hayTextoPendiente } = opciones
 
   // --- ESTADOS ---
   // "filtros" es lo que tipea el usuario; "filtrosConsulta" es lo que se consulta (con espera en los campos de texto)
-  const [filtros, setFiltros] = useState<Filtros>(filtrosVacios)
-  const [filtrosConsulta, setFiltrosConsulta] = useState<Filtros>(filtrosVacios)
-  const [pagina, setPagina] = useState(1)
+  const [filtros, setFiltros] = useState<Filtros>(inicial?.filtros ?? filtrosVacios)
+  const [filtrosConsulta, setFiltrosConsulta] = useState<Filtros>(inicial?.filtros ?? filtrosVacios)
+  const [pagina, setPagina] = useState(inicial?.pagina ?? 1)
   const [numeroReintento, setNumeroReintento] = useState(0)
   const [numeroRefresco, setNumeroRefresco] = useState(0)
   const [carga, setCarga] = useState<CargaLista<Pagina> | null>(null)

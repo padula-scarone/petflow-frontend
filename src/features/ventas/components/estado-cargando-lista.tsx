@@ -1,5 +1,6 @@
 import { Card } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { cn } from '@/lib/utils'
 
 const CANTIDAD_ESQUELETOS = 6
 
@@ -7,27 +8,49 @@ const CANTIDAD_ESQUELETOS = 6
 interface EstadoCargandoListaProps {
   /** Lo que anuncia el lector de pantalla, por ejemplo "Cargando ventas". */
   textoAccesible: string
+  /** true: la forma de las filas del Historial (resumen compacto, y secciones planas antes de lg). */
+  filasCompactas?: boolean
 }
 
 /** Marcador de posicion mientras se consulta una lista: tarjetas hasta xl y filas desde xl. */
-export function EstadoCargandoLista({ textoAccesible }: EstadoCargandoListaProps) {
+export function EstadoCargandoLista({ textoAccesible, filasCompactas = false }: EstadoCargandoListaProps) {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-interno">
       <span className="sr-only">{textoAccesible}</span>
 
       {/* --- TARJETAS --- */}
-      <ul className="grid grid-cols-1 gap-interno md:grid-cols-2 xl:hidden">
+      <ul
+        className={cn(
+          'grid grid-cols-1 gap-interno xl:hidden',
+          filasCompactas ? 'max-lg:gap-0 lg:grid-cols-2' : 'md:grid-cols-2',
+        )}
+      >
         {Array.from({ length: CANTIDAD_ESQUELETOS }, (_, indice) => (
-          <li key={indice} className="min-w-0">
-            <Card className="gap-interno p-contorno">
-              <div className="flex justify-between gap-interno">
-                <Skeleton className="h-10 w-32" />
-                <Skeleton className="h-7 w-28 rounded-full" />
-              </div>
-              <Skeleton className="h-4 w-3/4" />
-              <Skeleton className="h-7 w-full" />
-              <Skeleton className="h-control w-full" />
-            </Card>
+          <li key={indice} className={cn('min-w-0', filasCompactas && 'secciones-planas secciones-compactas')}>
+            {filasCompactas ? (
+              <Card className="gap-2 p-contorno">
+                <div className="flex justify-between gap-interno">
+                  <Skeleton className="h-5 w-32" />
+                  <Skeleton className="h-5 w-24" />
+                </div>
+                <div className="flex justify-between gap-interno">
+                  <Skeleton className="h-4 w-28" />
+                  <Skeleton className="h-4 w-24" />
+                </div>
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-4 w-1/3" />
+              </Card>
+            ) : (
+              <Card className="gap-interno p-contorno">
+                <div className="flex justify-between gap-interno">
+                  <Skeleton className="h-10 w-32" />
+                  <Skeleton className="h-7 w-28 rounded-full" />
+                </div>
+                <Skeleton className="h-4 w-3/4" />
+                <Skeleton className="h-7 w-full" />
+                <Skeleton className="h-control w-full" />
+              </Card>
+            )}
           </li>
         ))}
       </ul>
