@@ -13,7 +13,7 @@ interface BarraFiltrosHistorialProps {
 }
 
 /**
- * N.º de comprobante, producto, fecha y estado (los del SSOT), el deudor cuando el estado es "Pendiente de pago", y
+ * N.º de comprobante, producto, fecha y estado (los del SSOT), el deudor cuando el estado es "Fiada", y
  * "Mas filtros". Arma los controles; la fila y el popover son de BarraFiltros.
  */
 export function BarraFiltrosHistorial({ propiedades }: BarraFiltrosHistorialProps) {
@@ -72,7 +72,7 @@ export function BarraFiltrosHistorial({ propiedades }: BarraFiltrosHistorialProp
         onCambiarEstado={(estado) => onCambiarFiltros({ estado })}
       />
 
-      {/* --- DEUDOR: SOLO CON "PENDIENTE DE PAGO" --- */}
+      {/* --- DEUDOR: SOLO CON "FIADA" --- */}
       {filtros.estado === 'PENDIENTE_PAGO' && (
         <CampoFiltroDeudor
           idCampo="barra-deudor"

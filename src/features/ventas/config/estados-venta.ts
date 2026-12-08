@@ -12,7 +12,7 @@ export const PRESENTACION_ESTADO_VENTA: Record<EstadoVentaHistorial, Presentacio
     claseInsignia: 'text-green-700',
   },
   PENDIENTE_PAGO: {
-    etiqueta: 'Pendiente de pago',
+    etiqueta: 'Fiada',
     icono: Clock,
     claseInsignia: 'text-yellow-700',
   },

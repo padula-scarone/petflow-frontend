@@ -12,7 +12,7 @@ export const MENSAJE_ALTA_DEVOLUCION_DATOS_NO_COINCIDEN =
 export const MENSAJE_ALTA_DEVOLUCION_SALDO_NEGATIVO = 'Solo se puede cambiar por un producto de igual o mayor valor.'
 export const MENSAJE_ALTA_DEVOLUCION_VENTA_INEXISTENTE = 'La venta vinculada ya no existe. Elegí otra.'
 export const MENSAJE_ALTA_DEVOLUCION_VENTA_NO_VINCULABLE =
-  'La venta ya no se puede vincular: se anuló o quedó pendiente de pago. Elegí otra.'
+  'La venta ya no se puede vincular: se anuló o quedó fiada. Elegí otra.'
 export const MENSAJE_ALTA_DEVOLUCION_CANTIDAD_EXCEDE_VENTA =
   'La cantidad supera lo que queda por devolver de esa venta. Corregila.'
 export const MENSAJE_ALTA_DEVOLUCION_SIN_CAJA =
@@ -51,7 +51,7 @@ export function crearMensajeDevolucionYaAnulada(nombreUsuario: string | null) {
 
 // --- AVISOS AL REPOBLAR UNA EDICION ---
 export const AVISO_VENTA_YA_NO_VINCULABLE =
-  'La venta vinculada ya no se puede vincular (se anuló o quedó pendiente de pago): la devolución queda sin venta. Revisá los datos antes de confirmar.'
+  'La venta vinculada ya no se puede vincular (se anuló o quedó fiada): la devolución queda sin venta. Revisá los datos antes de confirmar.'
 export const AVISO_VENTA_NO_DISPONIBLE =
   'No pudimos leer la venta vinculada: la devolución queda sin venta. Volvé a vincularla si corresponde.'
 

@@ -8,7 +8,7 @@ interface CampoFiltroDeudorProps {
   onCambiarTextoCliente: (textoCliente: string) => void
 }
 
-/** Como el de comprobante: filtra la lista mientras se escribe. Solo existe con el estado "pendiente de pago". */
+/** Como el de comprobante: filtra la lista mientras se escribe. Solo existe con el estado "Fiada". */
 export function CampoFiltroDeudor({ idCampo, textoCliente, onCambiarTextoCliente }: CampoFiltroDeudorProps) {
   return (
     <div className="relative min-w-0">
