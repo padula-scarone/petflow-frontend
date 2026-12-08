@@ -164,13 +164,13 @@ export function DetalleVentaHistorial({
                   </div>
                   <div className="min-w-0">
                     <dt className="text-texto-suave">Vendedor</dt>
-                    <dd className="truncate font-medium">{venta.vendedor.nombre}</dd>
+                    <dd className="font-medium">{venta.vendedor.nombre}</dd>
                   </div>
                   {/* Solo una venta con deuda tiene a quien mostrar: en contado no hay "cliente" */}
                   {obtenerNombreDeudor(venta) !== null && (
                     <div className="min-w-0">
                       <dt className="text-texto-suave">Deudor</dt>
-                      <dd className="truncate font-medium">{obtenerNombreDeudor(venta)}</dd>
+                      <dd className="font-medium">{obtenerNombreDeudor(venta)}</dd>
                     </div>
                   )}
                   {/* Solo con Envio y con valor: un dato null no deja una fila vacia */}

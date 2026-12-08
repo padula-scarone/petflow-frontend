@@ -11,6 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet'
+import { useAperturaEnHistorial } from '@/features/ventas/hooks/use-apertura-en-historial'
 
 /** Props de la hoja de filtros de mobile. */
 interface HojaFiltrosProps {
@@ -37,8 +38,11 @@ export function HojaFiltros({
   sustantivoPlural,
   onLimpiarFiltros,
 }: HojaFiltrosProps) {
+  // El "atras" del telefono la cierra sin salir de la pantalla
+  const apertura = useAperturaEnHistorial<boolean>('hojaFiltrosAbierta')
+
   return (
-    <Sheet>
+    <Sheet open={apertura.valor === true} onOpenChange={(abrir) => (abrir ? apertura.abrir(true) : apertura.cerrar())}>
       <SheetTrigger asChild>
         <Button
           type="button"

@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import { useLocation } from 'react-router'
 import { convertirDetalleApiAVentaDetalle } from '@/features/ventas/api/convertir-detalle-api-a-venta-detalle'
 import { MENSAJE_DETALLE_ILEGIBLE } from '@/features/ventas/config/mensajes-error-venta'
-import { leerIdVentaInicialHistorial } from '@/features/ventas/config/rutas-historial'
 import { useDeudaFiadoDetalle } from '@/features/ventas/deudores/hooks/use-deuda-fiado-detalle'
 import { useCatalogoProductos } from '@/features/ventas/hooks/use-catalogo-productos'
 import { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
@@ -45,9 +43,7 @@ export function useHistorialVentas() {
 
   // --- LISTA Y DETALLE ---
   const lista = useListaHistorial()
-  // "Ver venta" de la ficha de un deudor entra con el detalle de esa venta ya abierto
-  const { state: estadoUbicacion } = useLocation()
-  const detalle = useDetalleVenta(leerIdVentaInicialHistorial(estadoUbicacion))
+  const detalle = useDetalleVenta()
   const [textoBusquedaProducto, setTextoBusquedaProducto] = useState('')
 
   // --- RELOJ DEL PLAZO ---
@@ -129,6 +125,15 @@ export function useHistorialVentas() {
       if (detalle.idVentaAbierta !== null) detalle.recargar()
     },
   })
+
+  // "Atras" cierra el comprobante: una confirmacion de anular abierta sobre el no puede quedar suelta
+  const [ventaAbiertaAntes, setVentaAbiertaAntes] = useState(detalle.idVentaAbierta)
+  if (ventaAbiertaAntes !== detalle.idVentaAbierta) {
+    setVentaAbiertaAntes(detalle.idVentaAbierta)
+    if (detalle.idVentaAbierta === null && anulacion.confirmacion && !anulacion.confirmacion.enviando) {
+      anulacion.cancelarConfirmacion()
+    }
+  }
 
   // --- ACCIONES ---
   const seleccionarProducto = (producto: ProductoFiltro | null) => {

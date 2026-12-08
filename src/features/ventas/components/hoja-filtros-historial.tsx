@@ -1,5 +1,5 @@
-import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { CampoFiltroDeudor } from '@/features/ventas/components/campo-filtro-deudor'
 import { FiltroEstado } from '@/features/ventas/components/filtro-estado'
 import { FiltroProducto } from '@/features/ventas/components/filtro-producto'
 import { FiltroRangoFechas } from '@/features/ventas/components/filtro-rango-fechas'
@@ -67,14 +67,10 @@ export function HojaFiltrosHistorial({ propiedades }: HojaFiltrosHistorialProps)
           <Label htmlFor="hoja-deudor" className="text-cuerpo font-medium">
             Deudor
           </Label>
-          <Input
-            id="hoja-deudor"
-            type="text"
-            autoComplete="off"
-            placeholder="Buscar por nombre"
-            className="rounded-full bg-fondo-tarjeta px-4"
-            value={filtros.textoCliente}
-            onChange={(evento) => onCambiarFiltros({ textoCliente: evento.target.value })}
+          <CampoFiltroDeudor
+            idCampo="hoja-deudor"
+            textoCliente={filtros.textoCliente}
+            onCambiarTextoCliente={(textoCliente) => onCambiarFiltros({ textoCliente })}
           />
         </div>
       )}

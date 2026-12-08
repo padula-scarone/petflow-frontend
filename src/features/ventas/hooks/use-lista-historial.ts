@@ -1,8 +1,12 @@
+import { useContext, useEffect, useState } from 'react'
+import { useLocation, useNavigationType } from 'react-router'
 import {
   consultarHistorialApi,
   type PaginaHistorialConsultada,
 } from '@/features/ventas/api/consultar-historial-api'
 import { CANTIDAD_POR_PAGINA_HISTORIAL } from '@/features/ventas/config/reglas-venta'
+import type { EstadoVolverAlHistorial } from '@/features/ventas/config/rutas-historial'
+import { ContextoMemoriaHistorial } from '@/features/ventas/context/contexto-memoria-historial'
 import { useListaPaginada, type OpcionesListaPaginada } from '@/features/ventas/hooks/use-lista-paginada'
 import type {
   FiltrosHistorial,
@@ -41,7 +45,21 @@ const OPCIONES_LISTA_HISTORIAL: OpcionesListaPaginada<FiltrosHistorial, PaginaHi
  * de respuestas viejas, refresco) vive en `useListaPaginada`; aca solo estan las reglas propias de los filtros.
  */
 export function useListaHistorial() {
-  const lista = useListaPaginada(OPCIONES_LISTA_HISTORIAL, FILTROS_HISTORIAL_VACIOS)
+  // --- MEMORIA ---
+  // Se retoma como estaba al volver con "atras" o desde la deuda; entrando por el menu arranca limpio, para que un
+  // filtro olvidado no haga creer que faltan ventas
+  const memoria = useContext(ContextoMemoriaHistorial)
+  const tipoNavegacion = useNavigationType()
+  const { state } = useLocation()
+  const [inicial] = useState(() =>
+    tipoNavegacion === 'POP' || (state as EstadoVolverAlHistorial | null)?.conservarFiltros
+      ? (memoria?.leer() ?? null)
+      : null,
+  )
+  const lista = useListaPaginada(OPCIONES_LISTA_HISTORIAL, FILTROS_HISTORIAL_VACIOS, inicial)
+  useEffect(() => {
+    memoria?.guardar({ filtros: lista.filtros, pagina: lista.pagina })
+  }, [memoria, lista.filtros, lista.pagina])
 
   // --- CALCULOS ---
   const calcularConsulta = (): ConsultaLista => {

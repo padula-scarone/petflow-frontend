@@ -2,7 +2,7 @@ import { Info } from 'lucide-react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
-import { RUTA_HISTORIAL } from '@/features/ventas/config/rutas-historial'
+import { RUTA_HISTORIAL, type EstadoVolverAlHistorial } from '@/features/ventas/config/rutas-historial'
 import { ContenedorDialogoDeudor } from '@/features/ventas/deudores/components/contenedor-dialogo-deudor'
 import { FichaDeudor } from '@/features/ventas/deudores/components/ficha-deudor'
 import { construirRutaCobroDeudor, RUTA_DEUDORES } from '@/features/ventas/deudores/config/rutas-deudores'
@@ -37,7 +37,11 @@ export function PaginaFichaDeudor() {
         filasFiados={seleccion.filas}
         resumenSeleccion={seleccion.resumen}
         origen={origen}
-        onVolver={() => void navegar(origen === 'historial' ? RUTA_HISTORIAL : RUTA_DEUDORES)}
+        onVolver={() => {
+          if (origen !== 'historial') return void navegar(RUTA_DEUDORES)
+          // El Historial se retoma con los filtros que tenia
+          void navegar(RUTA_HISTORIAL, { state: { conservarFiltros: true } satisfies EstadoVolverAlHistorial })
+        }}
         onReintentar={ficha.reintentar}
         onEditarDeudor={() => setEdicionAbierta(true)}
         onAlternarFiado={seleccion.alternarFiado}
