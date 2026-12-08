@@ -1,4 +1,4 @@
-import { Ban, TriangleAlert } from 'lucide-react'
+import { TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
@@ -57,30 +57,30 @@ export function DetalleVentaHistorial({
     <Dialog open={detalle !== null} onOpenChange={(abierto) => !abierto && onCerrar()}>
       <DialogContent className="sm:max-w-2xl">
         {detalle?.tipo === 'cargando' && (
-          <>
-            <DialogHeader>
-              <DialogTitle>Detalle de la venta</DialogTitle>
-              <DialogDescription>Cargando los datos…</DialogDescription>
-            </DialogHeader>
-            <DialogBody role="status" aria-busy="true">
-              <Skeleton className="h-10 w-48" />
-              <Skeleton className="h-24 w-full" />
-              <Skeleton className="h-40 w-full" />
-              <Skeleton className="h-24 w-full" />
-            </DialogBody>
-          </>
+          // El mismo encabezado que ya cargado, con el numero y el estado por llegar: al llegar no cambia de nombre
+          <DialogBody role="status" aria-busy="true">
+            <div className="flex flex-col gap-1 pr-14">
+              <DialogDescription>Comprobante</DialogDescription>
+              <DialogTitle className="sr-only">Cargando el comprobante</DialogTitle>
+              <Skeleton className="h-7 w-44" />
+              <Skeleton className="mt-1 h-5 w-28" />
+            </div>
+            <Skeleton className="h-24 w-full" />
+            <Skeleton className="h-40 w-full" />
+            <Skeleton className="h-24 w-full" />
+          </DialogBody>
         )}
 
         {detalle?.tipo === 'error' && (
           <>
             <DialogHeader>
-              <DialogTitle>Detalle de la venta</DialogTitle>
+              <DialogTitle>Comprobante</DialogTitle>
               <DialogDescription>No se pudo mostrar la venta.</DialogDescription>
             </DialogHeader>
             <DialogBody>
               <Alert variant="destructive" className="items-center">
                 <TriangleAlert aria-hidden="true" />
-                <AlertTitle>No se pudo cargar el detalle</AlertTitle>
+                <AlertTitle>No se pudo cargar el comprobante</AlertTitle>
                 <AlertDescription>
                   <p>{detalle.mensaje}</p>
                   <Button
@@ -116,15 +116,11 @@ export function DetalleVentaHistorial({
                   </div>
                 </div>
 
+                {/* Sin titulo: que esta anulada ya lo dice el estado, justo arriba. Aca va lo que paso con ella */}
                 {anulada && (
-                  <Alert role="status" className="text-red-700">
-                    <Ban aria-hidden="true" />
-                    <AlertTitle>Venta anulada</AlertTitle>
+                  <Alert role="status">
                     <AlertDescription>
-                      <p>
-                        Se repuso el stock{anuladaSinPagos ? '.' : ' y se revirtió la caja.'} La venta queda
-                        en el historial solo para consulta.
-                      </p>
+                      <p>Se repuso el stock{anuladaSinPagos ? '.' : ' y se revirtió la caja.'}</p>
                       {venta.anulacion && (
                         <dl className="mt-1 grid gap-1.5 text-cuerpo text-texto-principal">
                           <div>
