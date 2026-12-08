@@ -31,7 +31,8 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
 
   | Rol | Celular | PC | Uso |
   |---|---|---|---|
-  | `contorno` | 8 | 24 | Relleno de todo contenedor: página, tarjeta, barra, diálogo |
+  | `contorno` | 8 | 24 | Relleno de todo contenedor: página, tarjeta, barra |
+  | `ventana` | 12 | 24 | Relleno de diálogos y hojas: encabezado, cuerpo y pie (ya viene en los componentes base) |
   | `bloque` | 16 | 24 | Separación entre bloques hermanos: tarjetas, secciones |
   | `interno` | 8 | 12 | Separación dentro de un grupo: etiqueta y control, filas, botones contiguos |
   | `control` | 40 | 40 | Alto de todo lo que se toca o se escribe: botón, pestaña, toggle, campo |
@@ -116,6 +117,7 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 # Patrones de Interfaz
 - **Avanzar de paso:** el botón que lleva al paso siguiente de una venta usa la flecha `ArrowRight`.
 - **Venta en el Historial:** se toca entera para abrir el detalle, marcado con `›`, igual en celular (resumen compacto, hasta `xl`) y en la tabla de PC. No lleva "Ver detalle" ni "Anular": anular es desde el detalle, viendo la venta completa. El único botón es "Ver deuda" en un fiado, porque es algo que se quiere ver rápido. El resumen no lleva etiquetas. Lo que solo algunas ventas tienen (deudor, plazo para anular) suma un renglón cuando corresponde. Muestra los dos primeros productos con su cantidad, sin precios, y "y N productos más" (`ProductosVentaResumidos`, igual en la tabla).
+- **Ícono de filtros:** el embudo (`Filter`) abre los filtros y el embudo con × (`FilterX`) los limpia. No usar las barritas de ajustes: se leen como configuración.
 - **Estados vacíos:** usar `EstadoVacioLista`. En celular el ícono va al costado del texto y el botón, si hay, debajo a todo el ancho. En una pantalla plana va sin marco ni líneas: no hay nada que separar.
 - **Producto en el carrito:** angosto va compacto (producto con precio y stock; debajo el subtotal a la izquierda y la cantidad a la derecha, al alcance del pulgar). La categoría no se muestra al vender: sirve para filtrar en Inventario, no para decidir. El peso a granel muestra siempre su equivalencia en kg, a la derecha bajo el campo.
 - **Selectores partidos:** mientras no hay nada elegido llevan una línea entre las opciones (lo resuelve el componente).

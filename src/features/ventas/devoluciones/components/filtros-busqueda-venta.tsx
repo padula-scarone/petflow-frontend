@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FilterX, SlidersHorizontal } from 'lucide-react'
+import { Filter, FilterX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { PropiedadesBusquedaVenta } from '@/features/ventas/devoluciones/types/devolucion'
 import { contarFiltrosBusquedaVenta } from '@/features/ventas/devoluciones/utils/estados-iniciales-devolucion'
@@ -54,7 +54,7 @@ export function FiltrosBusquedaVenta({ propiedades }: FiltrosBusquedaVentaProps)
           aria-controls="filtros-secundarios-busqueda-venta"
           onClick={() => setDesplegado(!desplegado)}
         >
-          <SlidersHorizontal />
+          <Filter />
           Más filtros
           {cantidadSinComprobante > 0 && (
             <span className="tabular-nums">

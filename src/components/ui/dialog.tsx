@@ -69,7 +69,7 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-header"
-      className={cn("flex flex-col gap-1 border-b p-contorno pr-14 text-left", className)}
+      className={cn("flex flex-col gap-1 border-b p-ventana pr-14 text-left", className)}
       {...props}
     />
   )
@@ -79,7 +79,7 @@ function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-body"
-      className={cn("flex min-h-0 flex-1 flex-col gap-bloque overflow-y-auto p-contorno", className)}
+      className={cn("flex min-h-0 flex-1 flex-col gap-bloque overflow-y-auto p-ventana", className)}
       {...props}
     />
   )
@@ -90,7 +90,7 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="dialog-footer"
       className={cn(
-        "flex flex-col-reverse gap-interno border-t bg-fondo-tarjeta p-contorno sm:flex-row sm:justify-end",
+        "flex flex-col-reverse gap-interno border-t bg-fondo-tarjeta p-ventana sm:flex-row sm:justify-end",
         className
       )}
       {...props}

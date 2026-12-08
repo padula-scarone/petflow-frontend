@@ -59,7 +59,8 @@ function SheetContent({
         <SheetPrimitive.Close
           data-slot="sheet-close-icon"
           aria-label="Cerrar"
-          className="absolute top-interno right-interno flex size-control items-center justify-center rounded-full text-texto-suave outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50"
+          // top-1: queda centrada con el titulo, que es el unico renglon del encabezado
+          className="absolute top-1 right-interno flex size-control items-center justify-center rounded-full text-texto-suave outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50"
         >
           <XIcon aria-hidden="true" className="size-5" />
         </SheetPrimitive.Close>
@@ -72,7 +73,7 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex flex-col gap-1 border-b p-contorno pr-14", className)}
+      className={cn("flex flex-col gap-1 border-b p-ventana pr-14", className)}
       {...props}
     />
   )
@@ -82,7 +83,7 @@ function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-body"
-      className={cn("flex min-h-0 flex-1 flex-col gap-bloque overflow-y-auto p-contorno", className)}
+      className={cn("flex min-h-0 flex-1 flex-col gap-bloque overflow-y-auto p-ventana", className)}
       {...props}
     />
   )
@@ -92,7 +93,7 @@ function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-footer"
-      className={cn("flex flex-col gap-interno border-t bg-fondo-tarjeta p-contorno", className)}
+      className={cn("flex flex-col gap-interno border-t bg-fondo-tarjeta p-ventana", className)}
       {...props}
     />
   )

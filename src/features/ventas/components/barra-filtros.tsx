@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { SlidersHorizontal } from 'lucide-react'
+import { Filter } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 
@@ -31,7 +31,7 @@ export function BarraFiltros({
       <Popover>
         <PopoverTrigger asChild>
           <Button type="button" variant="outline" className="w-full gap-2 bg-fondo-tarjeta">
-            <SlidersHorizontal />
+            <Filter />
             Más filtros
             {cantidadFiltrosAdicionales > 0 && (
               <span className="tabular-nums">
