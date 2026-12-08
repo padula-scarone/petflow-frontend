@@ -14,8 +14,10 @@ import { usePantallaChica } from '@/features/ventas/hooks/use-pantalla-chica'
 interface CalendarioEmergenteProps {
   /** Titulo del cuadro en pantallas chicas; tambien es su nombre accesible. */
   titulo: string
-  /** El boton que lo abre. */
-  disparador: ReactNode
+  /** El boton que lo abre; se omite si lo abre otra cosa, con `abierto` y `onCambiarAbierto`. */
+  disparador?: ReactNode
+  abierto?: boolean
+  onCambiarAbierto?: (abierto: boolean) => void
   /** El calendario (y lo que lo acompane). Recibe una funcion para cerrar el cuadro. */
   children: (cerrar: () => void) => ReactNode
 }
@@ -25,16 +27,24 @@ interface CalendarioEmergenteProps {
  * centrado en la pantalla, con fondo oscuro y titulo. Un desplegable no siempre tiene espacio en un celular y
  * quedaba cortado; el cuadro centrado siempre se ve entero y es mas comodo de tocar.
  */
-export function CalendarioEmergente({ titulo, disparador, children }: CalendarioEmergenteProps) {
-  // Solo estado de presentacion: si el calendario esta abierto
-  const [abierto, setAbierto] = useState(false)
+export function CalendarioEmergente({
+  titulo,
+  disparador,
+  abierto: abiertoDeAfuera,
+  onCambiarAbierto,
+  children,
+}: CalendarioEmergenteProps) {
+  // Solo estado de presentacion: si el calendario esta abierto, salvo que lo maneje quien lo usa
+  const [abiertoPropio, setAbiertoPropio] = useState(false)
+  const abierto = abiertoDeAfuera ?? abiertoPropio
+  const setAbierto = onCambiarAbierto ?? setAbiertoPropio
   const pantallaChica = usePantallaChica()
   const cerrar = () => setAbierto(false)
 
   if (pantallaChica) {
     return (
       <Dialog open={abierto} onOpenChange={setAbierto}>
-        <DialogTrigger asChild>{disparador}</DialogTrigger>
+        {disparador && <DialogTrigger asChild>{disparador}</DialogTrigger>}
         <DialogContent
           aria-describedby={undefined}
           // El dialogo ocupa toda la pantalla por defecto: aca se achica y se centra. z-60: queda por encima de la
@@ -52,7 +62,7 @@ export function CalendarioEmergente({ titulo, disparador, children }: Calendario
 
   return (
     <Popover open={abierto} onOpenChange={setAbierto}>
-      <PopoverTrigger asChild>{disparador}</PopoverTrigger>
+      {disparador && <PopoverTrigger asChild>{disparador}</PopoverTrigger>}
       <PopoverContent className="w-auto p-2">{children(cerrar)}</PopoverContent>
     </Popover>
   )

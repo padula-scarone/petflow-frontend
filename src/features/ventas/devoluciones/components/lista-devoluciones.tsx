@@ -61,7 +61,7 @@ export function ListaDevoluciones({
       <EstadoVacioLista
         icono={FilterX}
         titulo="No encontramos devoluciones con estos filtros"
-        descripcion="Probá con otro rango de fechas o quitá algún filtro."
+        descripcion="Probá con otra fecha o quitá algún filtro."
         accion={
           <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onLimpiarFiltros}>
             Limpiar filtros

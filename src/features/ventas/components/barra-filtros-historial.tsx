@@ -3,7 +3,7 @@ import { CampoFiltroComprobante } from '@/features/ventas/components/campo-filtr
 import { CampoFiltroDeudor } from '@/features/ventas/components/campo-filtro-deudor'
 import { FiltroEstado } from '@/features/ventas/components/filtro-estado'
 import { FiltroProducto } from '@/features/ventas/components/filtro-producto'
-import { FiltroRangoFechas } from '@/features/ventas/components/filtro-rango-fechas'
+import { FiltroFecha } from '@/features/ventas/components/filtro-fecha'
 import { FiltrosAdicionalesHistorial } from '@/features/ventas/components/filtros-adicionales-historial'
 import type { PropiedadesFiltrosHistorial } from '@/features/ventas/types/historial'
 
@@ -56,7 +56,7 @@ export function BarraFiltrosHistorial({ propiedades }: BarraFiltrosHistorialProp
         onBuscarProducto={onBuscarProducto}
         onSeleccionarProducto={onSeleccionarProducto}
       />
-      <FiltroRangoFechas
+      <FiltroFecha
         idCampo="barra-fecha"
         variante="barra"
         fechaDesde={filtros.fechaDesde}

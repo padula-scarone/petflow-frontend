@@ -20,9 +20,10 @@ export function parsearFechaCalendario(fecha: string) {
 export function calcularPeriodoRapido(periodo: PeriodoRapido, ahora: Date) {
   const hoy = formatearFechaCalendario(ahora)
   const ayer = formatearFechaCalendario(new Date(ahora.getTime() - MILISEGUNDOS_POR_DIA))
-  const haceSeisDias = formatearFechaCalendario(new Date(ahora.getTime() - 6 * MILISEGUNDOS_POR_DIA))
+  // Hoy cuenta como uno de los dias: por eso 6 y 29
+  const hace = (dias: number) => formatearFechaCalendario(new Date(ahora.getTime() - dias * MILISEGUNDOS_POR_DIA))
 
   if (periodo === 'HOY') return { fechaDesde: hoy, fechaHasta: hoy }
   if (periodo === 'AYER') return { fechaDesde: ayer, fechaHasta: ayer }
-  return { fechaDesde: haceSeisDias, fechaHasta: hoy }
+  return { fechaDesde: hace(periodo === 'ULTIMOS_7_DIAS' ? 6 : 29), fechaHasta: hoy }
 }

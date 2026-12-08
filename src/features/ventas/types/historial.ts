@@ -18,8 +18,8 @@ export type ModalidadEntrega = 'RETIRO' | 'ENVIO'
 /** Unidad de venta de un producto. */
 export type FormatoVenta = 'UNIDAD' | 'GRANEL'
 
-/** Atajos para elegir un rango de fechas. */
-export type PeriodoRapido = 'HOY' | 'AYER' | 'ULTIMOS_7_DIAS'
+/** Atajos del filtro de fecha. */
+export type PeriodoRapido = 'HOY' | 'AYER' | 'ULTIMOS_7_DIAS' | 'ULTIMOS_30_DIAS'
 
 /** Motivos para anular una venta. Valores fijos del back; OTRO exige un detalle escrito. */
 export type CodigoMotivoAnulacion =
