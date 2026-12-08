@@ -98,6 +98,7 @@ export interface ProductoFiltro {
   nombreProducto: string
   /** Presentacion del producto; falta si el dato no la trae. */
   formato?: FormatoArticulo
+  urlImagen?: string
 }
 
 /** Medio de pago ofrecido como filtro. */

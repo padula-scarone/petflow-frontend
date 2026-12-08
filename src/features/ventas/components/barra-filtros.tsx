@@ -22,8 +22,9 @@ export function BarraFiltros({
   cantidadFiltrosAdicionales,
 }: BarraFiltrosProps) {
   return (
-    // auto-fit: los controles se reparten parejos y, si no entran, bajan alineados por columna
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-interno">
+    // auto-fit: los controles se reparten parejos y, si no entran, bajan alineados por columna. items-center: un control
+    // que crece (un producto elegido de dos renglones) no estira a los demas, que descolocaria sus iconos
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] items-center gap-interno">
       {children}
 
       {/* --- MAS FILTROS --- */}

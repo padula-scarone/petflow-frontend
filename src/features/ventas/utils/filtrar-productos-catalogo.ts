@@ -17,5 +17,6 @@ export function filtrarProductosCatalogo(catalogo: ProductoCatalogo[], textoBusq
       idProducto: Number(producto.idProducto),
       nombreProducto: producto.nombreProducto,
       formato: producto.formato,
+      urlImagen: producto.urlImagen,
     }))
 }
