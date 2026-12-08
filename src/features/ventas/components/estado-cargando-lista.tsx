@@ -37,6 +37,7 @@ export function EstadoCargandoLista({ textoAccesible, filasCompactas = false }: 
                   <Skeleton className="h-4 w-28" />
                   <Skeleton className="h-4 w-24" />
                 </div>
+                <Skeleton className="h-4 w-3/4" />
                 <Skeleton className="h-4 w-1/3" />
               </Card>
             ) : (

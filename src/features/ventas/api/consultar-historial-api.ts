@@ -2,9 +2,11 @@ import { esObjeto } from '@/lib/es-objeto'
 import type { ClienteHttp, ResultadoApi } from '@/lib/cliente-http.types'
 import { crearFalloRespuestaInvalida } from '@/features/ventas/api/crear-fallo-respuesta-invalida'
 import { descartarSiHayNulos } from '@/features/ventas/api/descartar-si-hay-nulos'
-import { convertirTextoACentavos } from '@/features/ventas/api/conversores-numericos'
+import { convertirTextoACentavos, convertirTextoAMilesimas } from '@/features/ventas/api/conversores-numericos'
 import {
+  convertirFormatoApiAFormato,
   esEstadoVentaApi,
+  esFormatoVentaApi,
   esModalidadEntregaApi,
   esOrigenApi,
 } from '@/features/ventas/api/conversores-enums'
@@ -16,16 +18,19 @@ import {
 import type {
   ConsultaHistorialApi,
   ConsultarHistorialResponse,
+  ProductoDeVentaHistorialApi,
   VentaHistorialApi,
 } from '@/features/ventas/types/api-ventas'
 import type {
   FiltrosHistorial,
   PaginacionHistorial,
+  ProductoResumidoVenta,
   VentaHistorialConsultada,
 } from '@/features/ventas/types/historial'
 import { convertirCentavosAPesos } from '@/features/ventas/utils/calcular-centavos'
 
 const RUTA_HISTORIAL_API = '/api/ventas'
+const MILESIMAS_POR_UNIDAD = 1000
 
 /** Una pagina del historial ya traducida, con el desfase entre el reloj del servidor y el del dispositivo. */
 export interface PaginaHistorialConsultada {
@@ -79,6 +84,15 @@ function esDeudorResumidoApi(valor: unknown) {
   return esObjeto(valor) && typeof valor.idDeudor === 'number' && typeof valor.nombreCompleto === 'string'
 }
 
+function esProductoDeVentaApi(valor: unknown) {
+  return (
+    esObjeto(valor) &&
+    typeof valor.nombreProducto === 'string' &&
+    typeof valor.cantidad === 'string' &&
+    esFormatoVentaApi(valor.formatoVenta)
+  )
+}
+
 function esVentaHistorialApi(valor: unknown): valor is VentaHistorialApi {
   return (
     esObjeto(valor) &&
@@ -92,7 +106,9 @@ function esVentaHistorialApi(valor: unknown): valor is VentaHistorialApi {
     (valor.clienteReferencia === null || typeof valor.clienteReferencia === 'string') &&
     esOrigenApi(valor.origen) &&
     esModalidadEntregaApi(valor.modalidadEntrega) &&
-    esEnteroNoNegativo(valor.cantidadCambiosActivos)
+    esEnteroNoNegativo(valor.cantidadCambiosActivos) &&
+    (valor.productos === undefined || (Array.isArray(valor.productos) && valor.productos.every(esProductoDeVentaApi))) &&
+    (valor.cantidadProductos === undefined || esEnteroNoNegativo(valor.cantidadProductos))
   )
 }
 
@@ -111,9 +127,21 @@ function esConsultarHistorialResponse(valor: unknown): valor is ConsultarHistori
   )
 }
 
+function convertirProductoDeVentaApi(producto: ProductoDeVentaHistorialApi): ProductoResumidoVenta | null {
+  const cantidadMilesimas = convertirTextoAMilesimas(producto.cantidad)
+  if (cantidadMilesimas === null) return null
+  return {
+    nombreProducto: producto.nombreProducto,
+    cantidad: cantidadMilesimas / MILESIMAS_POR_UNIDAD,
+    formato: convertirFormatoApiAFormato(producto.formatoVenta),
+  }
+}
+
 function convertirVentaHistorialApi(venta: VentaHistorialApi): VentaHistorialConsultada | null {
   const montoTotalCentavos = convertirTextoACentavos(venta.montoTotal)
   if (montoTotalCentavos === null) return null
+  const productos = descartarSiHayNulos((venta.productos ?? []).map(convertirProductoDeVentaApi))
+  if (productos === null) return null
   return {
     idVenta: venta.idVenta,
     numeroComprobante: venta.numeroComprobante ?? NUMERO_COMPROBANTE_AUSENTE,
@@ -127,6 +155,8 @@ function convertirVentaHistorialApi(venta: VentaHistorialApi): VentaHistorialCon
     modalidadEntrega: venta.modalidadEntrega,
     fechaHoraLimiteModificacion: venta.fechaHoraLimiteModificacion,
     cantidadDevolucionesActivas: venta.cantidadCambiosActivos,
+    productos,
+    cantidadProductos: venta.cantidadProductos ?? productos.length,
   }
 }
 

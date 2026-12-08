@@ -248,7 +248,7 @@ export function DetalleVentaHistorial({
                   <AvisoVentanaVenta fila={fila} />
                   <div className="flex gap-2 sm:ml-auto">
                     <AccionDeudaFiado fila={fila} className="min-w-0 shrink flex-1 px-2 sm:flex-none sm:px-4" />
-                    <AccionesVentaHistorial fila={fila} acciones={acciones} variante="detalle" />
+                    <AccionesVentaHistorial fila={fila} acciones={acciones} />
                   </div>
                 </DialogFooter>
               )}

@@ -265,6 +265,19 @@ export interface VentaHistorialApi {
   modalidadEntrega: ModalidadEntregaApi
   /** Devoluciones activas vinculadas a la venta. Es para Devoluciones. */
   cantidadCambiosActivos: number
+  /** Hasta 2 renglones de la venta; con filtro por producto, ese va primero. Falta en un back sin actualizar. */
+  productos?: ProductoDeVentaHistorialApi[]
+  /** Cuantos renglones tiene la venta en total. */
+  cantidadProductos?: number
+}
+
+/** Renglon resumido de una venta del historial. */
+export interface ProductoDeVentaHistorialApi {
+  idProducto: number
+  nombreProducto: string
+  /** Texto con 3 decimales. */
+  cantidad: string
+  formatoVenta: FormatoVentaApi
 }
 
 /** Metadatos de paginacion del historial. */

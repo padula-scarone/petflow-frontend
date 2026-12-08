@@ -5,6 +5,8 @@ import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
+import { ProductosVentaResumidos } from '@/features/ventas/components/productos-venta-resumidos'
+import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-deuda-fiado'
 import { AvisoFaltanteFiado } from '@/features/ventas/deudores/components/aviso-faltante-fiado'
 import type { FilaHistorial, PropiedadesAccionesVenta } from '@/features/ventas/types/historial'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
@@ -19,7 +21,7 @@ interface TarjetaVentaHistorialProps {
 /**
  * Resumen compacto de una venta, en tres bloques: identificacion (comprobante, total, fecha y estado), productos y
  * contexto (origen, entrega y lo que solo algunas ventas tienen). Se toca entero para abrir el detalle, que es donde
- * estan Anular y Ver deuda.
+ * esta Anular. La unica accion propia es "Ver deuda", en un fiado: es algo que se quiere ver rapido.
  */
 export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialProps) {
   const nombreDeudor = obtenerNombreDeudor(fila)
@@ -61,16 +63,20 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
       </div>
 
       {/* --- PRODUCTOS --- */}
-      {/* Aca van los primeros productos de la venta cuando el listado del back los mande */}
+      <ProductosVentaResumidos productos={fila.productos ?? []} cantidadProductos={fila.cantidadProductos ?? 0} />
 
-      {/* --- CONTEXTO --- */}
-      <div className="flex flex-col">
-        <p className="text-texto-suave">
-          {describirOrigen(fila.origen)} · {describirEntrega(fila.modalidadEntrega)}
-        </p>
-        {nombreDeudor !== null && <p>Deudor: {nombreDeudor}</p>}
-        <AvisoFaltanteFiado fila={fila} />
-        <AvisoVentanaVenta fila={fila} />
+      {/* --- CONTEXTO, Y AL LADO "VER DEUDA" SOLO EN UN FIADO --- */}
+      <div className="flex items-end justify-between gap-interno">
+        <div className="flex min-w-0 flex-col">
+          <p className="text-texto-suave">
+            {describirOrigen(fila.origen)} · {describirEntrega(fila.modalidadEntrega)}
+          </p>
+          {nombreDeudor !== null && <p>Deudor: {nombreDeudor}</p>}
+          <AvisoFaltanteFiado fila={fila} />
+          <AvisoVentanaVenta fila={fila} />
+        </div>
+        {/* z-10: por encima del area de toque de la tarjeta */}
+        <AccionDeudaFiado fila={fila} className="relative z-10 shrink-0" />
       </div>
     </Card>
   )

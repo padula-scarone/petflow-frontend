@@ -1,19 +1,16 @@
 import { AccionesRegistroModificable } from '@/features/ventas/components/acciones-registro-modificable'
 import type { FilaHistorial, PropiedadesAccionesVenta } from '@/features/ventas/types/historial'
 
-/** Props de los botones Ver y Anular de una venta. */
+/** Props de Anular en el pie del detalle de una venta. */
 interface AccionesVentaHistorialProps {
   fila: FilaHistorial
   acciones: PropiedadesAccionesVenta
-  /**
-   * tabla: botones de solo icono con tooltip.
-   * detalle: Anular en el pie del panel (Ver no hace falta: ya se esta viendo).
-   */
-  variante: 'tabla' | 'detalle'
 }
 
-/** Acciones de una venta del historial: enlaza los callbacks con los botones genericos. */
-export function AccionesVentaHistorial({ fila, acciones, variante }: AccionesVentaHistorialProps) {
+/**
+ * Anular una venta, desde su detalle: en la lista y en la tabla no esta, para que se decida viendo la venta entera.
+ */
+export function AccionesVentaHistorial({ fila, acciones }: AccionesVentaHistorialProps) {
   const { idVenta, numeroComprobante, ventanaVigente } = fila
 
   return (
@@ -21,7 +18,7 @@ export function AccionesVentaHistorial({ fila, acciones, variante }: AccionesVen
       nombreRegistro={`comprobante ${numeroComprobante}`}
       sustantivo="venta"
       ventanaVigente={ventanaVigente}
-      variante={variante}
+      variante="detalle"
       onVerDetalle={() => acciones.onVerDetalle(idVenta)}
       onAnular={() => acciones.onSolicitarAnulacion(idVenta)}
     />
