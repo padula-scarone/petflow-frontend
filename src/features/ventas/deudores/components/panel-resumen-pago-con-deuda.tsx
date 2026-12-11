@@ -102,6 +102,7 @@ export function PanelResumenPagoConDeuda({
         <BotonConfirmarCobro
           avanzaDePaso
           formaPago={estadoPago.fiarTodo ? 'fiado' : 'unico'}
+          dejaDeuda={estadoPago.deuda !== null}
           etiqueta="REGISTRAR"
           habilitado={puedeConfirmar && !enviando}
           enviando={enviando}

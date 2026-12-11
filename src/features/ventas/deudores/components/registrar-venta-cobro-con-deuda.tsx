@@ -161,8 +161,9 @@ export function RegistrarVentaCobroConDeuda({
           <ImportesPieCobro importes={describirImportesPago(estadoPago)} />
           <BotonConfirmarCobro
             avanzaDePaso
-            // Morado solo en el fiado total; si algo se cobra ahora, entra plata y va en verde
             formaPago={estadoPago.fiarTodo ? 'fiado' : 'unico'}
+            // El bloque Deuda aparece recien cuando ya se eligio como paga: antes no se sabe si queda algo debiendo
+            dejaDeuda={estadoPago.deuda !== null}
             etiqueta="REGISTRAR"
             habilitado={puedeConfirmar && !enviando}
             enviando={enviando}

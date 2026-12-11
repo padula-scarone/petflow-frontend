@@ -9,6 +9,8 @@ interface BotonConfirmarCobroProps {
   /** Reemplaza el texto de siempre: "CONFIRMAR" en un cobro y "REGISTRAR FIADO" en un fiado. */
   etiqueta?: string
   habilitado: boolean
+  /** true si la venta deja algo sin pagar, sea una parte o todo. */
+  dejaDeuda?: boolean
   /** true mientras la venta viaja al back: el boton queda ocupado, con la franja de carga. */
   enviando?: boolean
   onConfirmarCobro: () => void
@@ -21,6 +23,7 @@ export function BotonConfirmarCobro({
   formaPago,
   etiqueta,
   habilitado,
+  dejaDeuda = false,
   enviando = false,
   onConfirmarCobro,
   avanzaDePaso = false,
@@ -29,10 +32,10 @@ export function BotonConfirmarCobro({
   const esFiado = formaPago === 'fiado'
 
   return (
-    // Verde cuando entra dinero; morado en el fiado, que no impacta la caja
+    // Verde si la venta se paga entera; morado siempre que quede deuda
     <Button
       type="button"
-      variant={esFiado ? 'default' : 'exito'}
+      variant={esFiado || dejaDeuda ? 'default' : 'exito'}
       size="lg"
       className={cn('min-w-0 px-4 tracking-wide', className)}
       disabled={!habilitado}
