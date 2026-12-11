@@ -14,7 +14,7 @@ export const PRESENTACION_ESTADO_VENTA: Record<EstadoVentaHistorial, Presentacio
   PENDIENTE_PAGO: {
     etiqueta: 'Fiada',
     icono: Clock,
-    claseInsignia: 'bg-fiado/20',
+    claseInsignia: 'bg-amber-100',
   },
   // Rojo donde se mira esa venta en particular (el detalle). En las listas va en gris, para que no compita
   ANULADA: {
