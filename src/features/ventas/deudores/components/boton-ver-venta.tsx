@@ -17,7 +17,8 @@ interface BotonVerVentaProps {
  */
 export function BotonVerVenta({ idVenta, numeroComprobante, className }: BotonVerVentaProps) {
   return (
-    <Button asChild variant="ghost" className={cn('px-3', className)}>
+    // Como "Ver deuda" en el Historial: el camino de ida y el de vuelta se ven igual
+    <Button asChild variant="outline" className={cn('bg-fondo-tarjeta', className)}>
       <Link
         to={RUTA_HISTORIAL}
         state={{ idVentaAbierta: idVenta } satisfies EstadoAbrirVentaHistorial}

@@ -13,7 +13,7 @@ export function BarraCobroFiados({ resumen, onCobrarFiados }: BarraCobroFiadosPr
   const { totalACobrar, hayErrores, puedeCobrar } = resumen
 
   return (
-    <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-interno border-t bg-fondo-tarjeta p-contorno xl:hidden">
+    <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-interno border-t bg-fondo-tarjeta p-contorno max-lg:px-3 xl:hidden">
       {hayErrores && (
         <p role="status" className="text-auxiliar text-peligro">
           Revisá los montos marcados

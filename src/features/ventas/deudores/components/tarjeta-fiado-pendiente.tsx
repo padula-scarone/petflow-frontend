@@ -36,8 +36,8 @@ export function TarjetaFiadoPendiente({ fila, onAlternarFiado, onCambiarMontoFia
       ref={referencia}
       className={cn(
         'h-full min-w-0 gap-interno p-contorno',
-        fila.seleccionado && 'border-fondo-seleccion bg-fondo-seleccion',
-        fila.resaltado && 'bg-fondo-seleccion',
+        // "!": en celular la seccion plana deja el fondo transparente y esto tiene que ganarle
+        fila.seleccionado && 'bg-fondo-hover!',
       )}
     >
       {/* --- CASILLA, COMPROBANTE Y FECHA --- */}
@@ -59,9 +59,9 @@ export function TarjetaFiadoPendiente({ fila, onAlternarFiado, onCambiarMontoFia
       </label>
 
       {/* --- IMPORTES Y FECHA ESTIMADA --- */}
-      <dl className="grid grid-cols-2 gap-x-bloque gap-y-interno border-t pt-interno text-cuerpo">
+      <dl className="grid grid-cols-2 gap-x-bloque gap-y-interno text-cuerpo">
         <div>
-          <dt className="text-auxiliar text-texto-suave">Adeudado</dt>
+          <dt className="text-auxiliar text-texto-suave">Total</dt>
           <dd className="font-medium tabular-nums">{formatearMoneda(fiado.importeAdeudado)}</dd>
         </div>
         <div>
@@ -90,7 +90,7 @@ export function TarjetaFiadoPendiente({ fila, onAlternarFiado, onCambiarMontoFia
           </div>
         )}
         <div className="col-span-2">
-          <dt className="text-auxiliar text-texto-suave">Fecha estimada de pago</dt>
+          <dt className="text-auxiliar text-texto-suave">Vence</dt>
           <dd className="font-medium">
             <EstadoProximoPago
               fecha={fiado.fechaEstimadaPago}
@@ -103,27 +103,24 @@ export function TarjetaFiadoPendiente({ fila, onAlternarFiado, onCambiarMontoFia
       </dl>
 
       {/* --- VER VENTA --- */}
-      {/* Fuera de la lista de datos (un <dl> solo admite pares termino/valor). -ml-3: el boton trae su propio aire,
-          asi el icono queda alineado con el resto del contenido */}
-      <BotonVerVenta
-        idVenta={fiado.idVenta}
-        numeroComprobante={fiado.numeroComprobante}
-        className="-ml-3 -mt-2 self-start"
-      />
+      {/* Fuera de la lista de datos: un <dl> solo admite pares termino/valor */}
+      <BotonVerVenta idVenta={fiado.idVenta} numeroComprobante={fiado.numeroComprobante} className="self-start" />
 
-      {/* --- MONTO A COBRAR --- */}
-      <div className="flex items-start justify-between gap-interno border-t pt-interno">
-        <span className="pt-2 text-cuerpo font-medium">A cobrar</span>
-        <CampoMontoFiado
-          idCampo={`monto-fiado-tarjeta-${fiado.idVenta}`}
-          etiquetaAccesible={`Monto a cobrar del fiado ${fiado.numeroComprobante}`}
-          valor={fila.montoACobrar}
-          deshabilitado={!fila.seleccionado}
-          error={fila.errorMonto}
-          onCambiar={(monto) => onCambiarMontoFiado(fiado.idVenta, monto)}
-          className="w-44"
-        />
-      </div>
+      {/* --- MONTO A COBRAR: SOLO EN UN FIADO ELEGIDO --- */}
+      {fila.seleccionado && (
+        <div className="flex items-start justify-between gap-interno">
+          <span className="pt-2 text-cuerpo font-medium">A cobrar</span>
+          <CampoMontoFiado
+            idCampo={`monto-fiado-tarjeta-${fiado.idVenta}`}
+            etiquetaAccesible={`Monto a cobrar del fiado ${fiado.numeroComprobante}`}
+            valor={fila.montoACobrar}
+            deshabilitado={false}
+            error={fila.errorMonto}
+            onCambiar={(monto) => onCambiarMontoFiado(fiado.idVenta, monto)}
+            className="w-44"
+          />
+        </div>
+      )}
     </Card>
   )
 }

@@ -1,17 +1,15 @@
-import { ArrowLeft, CircleCheck, Pencil, UserRoundX } from 'lucide-react'
+import { ArrowLeft, CircleCheck, UserRoundX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { cn } from '@/lib/utils'
-import { formatearMoneda } from '@/lib/formatear-moneda'
 import { EstadoErrorLista } from '@/features/ventas/components/estado-error-lista'
 import { EstadoVacioLista } from '@/features/ventas/components/estado-vacio-lista'
+import { CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
 import type { OrigenFicha } from '@/features/ventas/deudores/config/rutas-deudores'
-import { DatosContactoDeudor } from '@/features/ventas/deudores/components/datos-contacto-deudor'
 import { BarraCobroFiados } from '@/features/ventas/deudores/components/barra-cobro-fiados'
-import { PanelCobroFiados } from '@/features/ventas/deudores/components/panel-cobro-fiados'
+import { EncabezadoFichaDeudor } from '@/features/ventas/deudores/components/encabezado-ficha-deudor'
+import { PieCobroFiados } from '@/features/ventas/deudores/components/pie-cobro-fiados'
 import { TablaFiadosPendientes } from '@/features/ventas/deudores/components/tabla-fiados-pendientes'
 import { TarjetaFiadoPendiente } from '@/features/ventas/deudores/components/tarjeta-fiado-pendiente'
 import type { FichaDeudorProps } from '@/features/ventas/deudores/types/cobro-deudor'
@@ -25,7 +23,7 @@ const DESTINO_VOLVER: Record<OrigenFicha, string> = {
 /** Boton para volver a la pantalla de la que se llego a la ficha: la lista de Deudores o el Historial. */
 function BotonVolver({ origen, onVolver }: { origen: OrigenFicha; onVolver: () => void }) {
   return (
-    <Button type="button" variant="ghost" className="-ml-3 self-start" onClick={onVolver}>
+    <Button type="button" variant="ghost" className="-ml-3 self-start max-lg:-ml-2" onClick={onVolver}>
       <ArrowLeft aria-hidden="true" />
       {DESTINO_VOLVER[origen]}
     </Button>
@@ -37,22 +35,16 @@ function EstadoCargandoFicha() {
   return (
     <div role="status" aria-busy="true" className="flex flex-col gap-bloque">
       <span className="sr-only">Cargando el deudor</span>
-      <div className="flex flex-col gap-2">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-5 w-80" />
-      </div>
-      <div className="grid gap-bloque xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <Skeleton className="h-56 w-full" />
-        <Skeleton className="h-48 w-full" />
-      </div>
+      <Skeleton className="h-28 w-full" />
+      <Skeleton className="h-56 w-full" />
     </div>
   )
 }
 
 /**
- * Ficha de un deudor. Arriba su nombre y contacto; abajo sus fiados pendientes con el saldo total, y al costado (en
- * mobile, abajo) lo que se va a cobrar. Se tildan los fiados y se elige cuanto de cada uno: un fiado a medias sigue
- * pendiente. Tabla desde xl y tarjetas en pantallas menores.
+ * Ficha de un deudor. Arriba quien es y cuanto debe; abajo sus fiados pendientes y, al pie, lo que se va a cobrar. Se
+ * tildan los fiados y se elige cuanto de cada uno: un fiado a medias sigue pendiente. Tabla desde xl; antes, tarjetas
+ * (secciones planas en celular y tablet, como las listas).
  */
 export function FichaDeudor({
   estadoFicha,
@@ -100,108 +92,72 @@ export function FichaDeudor({
   const hayFiados = filasFiados.length > 0
 
   return (
-    <section className="flex min-h-full flex-col gap-bloque">
-      {/* --- ENCABEZADO: QUIEN ES --- */}
-      {/* El nombre va una sola vez, como titulo; debajo solo lo que no esta en el titulo */}
-      <header className="flex flex-col gap-interno">
-        <BotonVolver origen={origen} onVolver={onVolver} />
-        <div className="flex min-w-0 flex-col gap-1">
-          {/* El lapiz va junto al nombre, como el "+" de Descuento en Registrar Venta: chico y lejos de los datos */}
-          <div className="flex items-center gap-interno">
-            <h1 className="min-w-0 text-titulo-pagina font-bold wrap-break-word">{deudor.nombreCompleto}</h1>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  aria-label={`Editar los datos de ${deudor.nombreCompleto}`}
-                  className="size-control shrink-0 rounded-full bg-fondo-tarjeta"
-                  onClick={onEditarDeudor}
-                >
-                  <Pencil aria-hidden="true" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>Editar datos</TooltipContent>
-            </Tooltip>
-          </div>
-          <DatosContactoDeudor dni={deudor.dni} telefono={deudor.telefono} className="text-cuerpo text-texto-suave" />
-        </div>
-      </header>
+    <section className="pantalla-plana flex min-h-full flex-col gap-bloque">
+      <BotonVolver origen={origen} onVolver={onVolver} />
 
-      <div className="grid gap-bloque xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
-        {/* --- FIADOS PENDIENTES, CON CUANTOS SON Y EL SALDO TOTAL --- */}
-        <section aria-labelledby="titulo-fiados" className="flex min-w-0 flex-col gap-interno">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-bloque gap-y-1">
-            <h2 id="titulo-fiados" className="text-titulo-seccion font-bold">
-              Fiados pendientes <span className="font-normal text-texto-suave tabular-nums">({filasFiados.length})</span>
-            </h2>
-            <p className="flex items-baseline gap-2">
-              <span className="text-cuerpo text-texto-suave">Saldo total</span>
-              <span
-                className={cn(
-                  'text-cifra-secundaria font-bold tabular-nums',
-                  saldo === 0 && 'font-normal text-texto-suave',
-                )}
-              >
-                {formatearMoneda(saldo)}
-              </span>
-            </p>
-          </div>
+      {/* --- QUIEN ES Y CUANTO DEBE --- */}
+      <div className="secciones-planas secciones-compactas">
+        <EncabezadoFichaDeudor deudor={deudor} saldo={saldo} onEditarDeudor={onEditarDeudor} />
+      </div>
 
-          {!hayFiados ? (
+      {/* --- FIADOS PENDIENTES --- */}
+      <section aria-labelledby="titulo-fiados" className="flex min-w-0 flex-col gap-interno">
+        <h2 id="titulo-fiados" className="text-titulo-seccion font-bold max-lg:px-1">
+          Fiados pendientes <span className="font-normal text-texto-suave tabular-nums">({filasFiados.length})</span>
+        </h2>
+
+        {!hayFiados ? (
+          <div className={CLASE_VACIO_SIN_MARCO}>
             <Card className="items-center gap-interno px-contorno py-10 text-center">
               <CircleCheck aria-hidden="true" className="size-8 text-green-700" />
               <p className="font-medium">No tiene fiados pendientes</p>
             </Card>
-          ) : (
-            <>
-              {/* --- TARJETAS (HASTA XL) --- */}
-              <div className="flex flex-col gap-interno xl:hidden">
-                <label className="flex min-h-11 w-fit cursor-pointer items-center gap-interno text-cuerpo font-medium">
-                  <Checkbox checked={resumenSeleccion.todosSeleccionados} onCheckedChange={onSeleccionarTodos} />
-                  Seleccionar todo
-                </label>
-                {/* grid-cols-1 = minmax(0, 1fr): sin esto la columna crece al ancho del contenido y la tarjeta se corta */}
-                <ul className="grid grid-cols-1 gap-interno md:grid-cols-2">
-                  {filasFiados.map((fila) => (
-                    <li key={fila.fiado.idVenta} className="min-w-0">
-                      <TarjetaFiadoPendiente
-                        fila={fila}
-                        onAlternarFiado={onAlternarFiado}
-                        onCambiarMontoFiado={onCambiarMontoFiado}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          </div>
+        ) : (
+          <>
+            {/* Con su texto y fuera de la tabla: una casilla sola en el encabezado no decia para que era. En PC queda
+                alineada con las casillas de las filas */}
+            <label className="flex min-h-11 w-fit cursor-pointer items-center gap-interno text-cuerpo font-medium max-lg:px-1 xl:pl-contorno">
+              <Checkbox checked={resumenSeleccion.todosSeleccionados} onCheckedChange={onSeleccionarTodos} />
+              Seleccionar todo
+            </label>
 
-              {/* --- TABLA (DESDE XL) --- */}
-              <div className="hidden xl:block">
-                <TablaFiadosPendientes
-                  filas={filasFiados}
-                  resumen={resumenSeleccion}
-                  onAlternarFiado={onAlternarFiado}
-                  onCambiarMontoFiado={onCambiarMontoFiado}
-                  onSeleccionarTodos={onSeleccionarTodos}
-                />
-              </div>
-            </>
-          )}
-        </section>
+            {/* --- TARJETAS (HASTA XL) --- */}
+            <div className="xl:hidden">
+              {/* grid-cols-1 = minmax(0, 1fr): sin esto la columna crece al ancho del contenido y la tarjeta se corta */}
+              <ul className="grid grid-cols-1 gap-interno max-lg:gap-0 lg:grid-cols-2">
+                {filasFiados.map((fila) => (
+                  <li key={fila.fiado.idVenta} className="secciones-planas secciones-compactas min-w-0">
+                    <TarjetaFiadoPendiente
+                      fila={fila}
+                      onAlternarFiado={onAlternarFiado}
+                      onCambiarMontoFiado={onCambiarMontoFiado}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-        {/* --- LO QUE SE COBRA (ESCRITORIO) --- */}
-        {hayFiados && (
-          <PanelCobroFiados
-            resumen={resumenSeleccion}
-            cantidadFiados={filasFiados.length}
-            onCobrarFiados={onCobrarFiados}
-            className="hidden xl:flex"
-          />
+            {/* --- TABLA (DESDE XL) --- */}
+            <div className="hidden xl:block">
+              <TablaFiadosPendientes
+                filas={filasFiados}
+                onAlternarFiado={onAlternarFiado}
+                onCambiarMontoFiado={onCambiarMontoFiado}
+                pie={
+                  <PieCobroFiados
+                    resumen={resumenSeleccion}
+                    cantidadFiados={filasFiados.length}
+                    onCobrarFiados={onCobrarFiados}
+                  />
+                }
+              />
+            </div>
+          </>
         )}
-      </div>
+      </section>
 
-      {/* --- LO QUE SE COBRA (MOBILE) --- */}
+      {/* --- LO QUE SE COBRA (HASTA XL) --- */}
       {hayFiados && <BarraCobroFiados resumen={resumenSeleccion} onCobrarFiados={onCobrarFiados} />}
     </section>
   )
