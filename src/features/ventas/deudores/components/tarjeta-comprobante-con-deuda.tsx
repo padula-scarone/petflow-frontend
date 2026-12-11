@@ -83,7 +83,7 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
           {/* El pago inicial es un cobro del fiado: tiene su propio recibo, distinto del comprobante de la venta */}
           {comprobante.numeroReciboPagoInicial !== null && (
             <p className="flex items-baseline justify-between gap-interno text-cuerpo">
-              <span className="text-texto-suave">Recibo del pago</span>
+              <span className="text-texto-suave">Comprobante del pago</span>
               <span className="font-medium tabular-nums">{comprobante.numeroReciboPagoInicial}</span>
             </p>
           )}

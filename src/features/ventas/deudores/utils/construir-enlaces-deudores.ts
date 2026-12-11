@@ -32,7 +32,7 @@ export function construirTextoComprobanteConDeuda(comprobante: ComprobanteConDeu
       ? [
           'Pagó ahora:',
           ...comprobante.pagos.map((pago) => `- ${pago.nombreMedioPago}: ${formatearMoneda(pago.montoFinal)}`),
-          ...(comprobante.numeroReciboPagoInicial === null ? [] : [`Recibo del pago: ${comprobante.numeroReciboPagoInicial}`]),
+          ...(comprobante.numeroReciboPagoInicial === null ? [] : [`Comprobante del pago: ${comprobante.numeroReciboPagoInicial}`]),
         ]
       : []
 
@@ -67,7 +67,7 @@ export function construirTextoReciboCobro(recibo: Omit<ReciboCobroDeudor, 'enlac
   const lineasPagos = recibo.pagos.map((pago) => `- ${pago.nombreMedioPago}: ${formatearMoneda(pago.montoFinal)}`)
 
   return [
-    `PetFlow - Recibo ${recibo.numeroRecibo}`,
+    `PetFlow - Comprobante ${recibo.numeroRecibo}`,
     formatearFechaHora(recibo.fechaHora),
     `Deudor: ${recibo.deudor.nombreCompleto}`,
     '',

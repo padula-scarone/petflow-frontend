@@ -38,7 +38,7 @@ export function armarReciboCobroDeudor(
   return {
     ...datosRecibo,
     enlaceWhatsApp: construirEnlaceWhatsAppConTexto(texto),
-    enlaceMail: construirEnlaceMailConTexto(`PetFlow - Recibo ${datosRecibo.numeroRecibo}`, texto),
+    enlaceMail: construirEnlaceMailConTexto(`PetFlow - Comprobante ${datosRecibo.numeroRecibo}`, texto),
   }
 }
 

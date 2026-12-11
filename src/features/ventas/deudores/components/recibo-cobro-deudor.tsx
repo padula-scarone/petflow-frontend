@@ -2,6 +2,7 @@ import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
+import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import type { ReciboCobroDeudor } from '@/features/ventas/deudores/types/cobro-deudor'
 
 /** Props de la tarjeta del recibo consolidado de un cobro. */
@@ -20,7 +21,7 @@ export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorPro
     <Card className="gap-bloque p-contorno">
       {/* --- ENCABEZADO DEL RECIBO --- */}
       <div className="min-w-0">
-        <p className="text-cuerpo text-texto-suave">Recibo</p>
+        <p className="text-cuerpo text-texto-suave">Comprobante</p>
         <p className="text-titulo-pagina font-bold tabular-nums">{recibo.numeroRecibo}</p>
       </div>
       <dl className="grid grid-cols-2 gap-x-bloque gap-y-interno text-cuerpo">
@@ -53,11 +54,7 @@ export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorPro
                 <span className="font-bold tabular-nums">{formatearMoneda(fiado.montoAbonado)}</span>
               </p>
               <p className="flex items-center justify-between gap-interno text-cuerpo text-texto-suave">
-                {fiado.estadoResultante === 'COMPLETADA' ? (
-                  <span className="font-medium text-green-700">Completado</span>
-                ) : (
-                  <span className="font-medium text-texto-principal">Sigue pendiente</span>
-                )}
+                <InsigniaEstadoVenta estado={fiado.estadoResultante} />
                 {fiado.estadoResultante === 'PENDIENTE_PAGO' && (
                   <span className="tabular-nums">Falta {formatearMoneda(fiado.montoFaltanteResultante)}</span>
                 )}
