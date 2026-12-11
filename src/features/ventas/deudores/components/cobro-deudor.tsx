@@ -2,14 +2,17 @@ import { ArrowLeft, TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { formatearFecha } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
 import { EstadoCobertura } from '@/features/ventas/components/estado-cobertura'
 import { EstadoMediosPago } from '@/features/ventas/components/estado-medios-pago'
 import { PanelFormaPago } from '@/features/ventas/components/panel-forma-pago'
+import { ContenedorProductosFiado } from '@/features/ventas/deudores/components/contenedor-productos-fiado'
 import { PanelResumenCobroDeudor } from '@/features/ventas/deudores/components/panel-resumen-cobro-deudor'
 import type { ErrorCobroDeudor, FilaFiadoSeleccionable } from '@/features/ventas/deudores/types/cobro-deudor'
 import type { Deudor } from '@/features/ventas/deudores/types/deudor'
+import { calcularRestoFiado } from '@/features/ventas/deudores/utils/calcular-resto-fiado'
 import type { PropiedadesCobroRegistrarVenta } from '@/features/ventas/types/cobro'
 
 /** Props de la pantalla de cobro de los fiados tildados. */
@@ -83,11 +86,28 @@ export function CobroDeudor({
             <h2 className="text-titulo-seccion font-bold">Fiados a cobrar</h2>
             <ul className="flex flex-col gap-interno text-cuerpo">
               {filasACobrar.map((fila) => (
-                <li key={fila.fiado.idVenta} className="flex justify-between gap-interno">
-                  <span className="tabular-nums">{fila.fiado.numeroComprobante}</span>
-                  <span className="font-medium whitespace-nowrap tabular-nums">
-                    {formatearMoneda(fila.montoACobrar ?? 0)}
-                  </span>
+                <li
+                  key={fila.fiado.idVenta}
+                  className="flex items-start justify-between gap-interno border-t pt-interno first:border-t-0 first:pt-0"
+                >
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <p className="tabular-nums">
+                      <span className="font-bold">{fila.fiado.numeroComprobante}</span>{' '}
+                      <span className="whitespace-nowrap text-texto-suave">· {formatearFecha(fila.fiado.fechaHora)}</span>
+                    </p>
+                    <ContenedorProductosFiado
+                      idVenta={fila.fiado.idVenta}
+                      numeroComprobante={fila.fiado.numeroComprobante}
+                    />
+                  </div>
+                  {/* Lo que se cobra y, solo si el fiado sigue abierto, cuanto queda: el total de la venta al lado se leia
+                      como si fuera lo que debe */}
+                  <p className="flex shrink-0 flex-col items-end whitespace-nowrap tabular-nums">
+                    <span className="font-bold">{formatearMoneda(fila.montoACobrar ?? 0)}</span>
+                    {calcularRestoFiado(fila) > 0 && (
+                      <span className="text-auxiliar">Quedan {formatearMoneda(calcularRestoFiado(fila))}</span>
+                    )}
+                  </p>
                 </li>
               ))}
             </ul>
