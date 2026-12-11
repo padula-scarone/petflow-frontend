@@ -64,7 +64,7 @@ export function useListaDeudores() {
     }
     const { deudores, paginacion } = consulta.pagina
     if (deudores.length === 0) return { tipo: hayFiltrosEnConsulta ? 'sin-resultados' : 'sin-deudores' }
-    return { tipo: 'con-deudores', filas: deudores, paginacion }
+    return { tipo: 'con-deudores', filas: deudores, paginacion, filtrada: hayFiltrosEnConsulta }
   }
 
   // --- ACCIONES ---

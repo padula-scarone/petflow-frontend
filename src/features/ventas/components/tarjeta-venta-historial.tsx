@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
+import { CLASE_TARJETA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { ProductosVentaResumidos } from '@/features/ventas/components/productos-venta-resumidos'
 import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-deuda-fiado'
@@ -31,10 +32,7 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
   return (
     // relative: el boton del comprobante estira su area de toque a toda la tarjeta, que es la que marca el toque y el foco
     <Card
-      className={cn(
-        'relative h-full min-w-0 gap-1 p-contorno has-[button:active]:bg-fondo-hover has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-foco/50 has-[button:focus-visible]:ring-inset [@media(hover:hover)]:has-[button:hover]:bg-fondo-hover',
-        anulada && 'text-texto-suave',
-      )}
+      className={cn(CLASE_TARJETA_TOCABLE, anulada && 'text-texto-suave')}
     >
       {/* --- IDENTIFICACION --- */}
       {/* flex-wrap: en 320 px el total o el estado bajan a su propio renglon en vez de cortarse */}

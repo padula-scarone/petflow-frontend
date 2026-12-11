@@ -61,7 +61,8 @@ export type EstadoListaDeudores =
   | { tipo: 'sin-deudores' }
   /** Hay deudores, pero la busqueda o los filtros no devuelven ninguno. */
   | { tipo: 'sin-resultados' }
-  | { tipo: 'con-deudores'; filas: FilaDeudor[]; paginacion: PaginacionResultados }
+  /** filtrada: la consulta llevaba busqueda o filtro, asi que no son todos los que deben. */
+  | { tipo: 'con-deudores'; filas: FilaDeudor[]; paginacion: PaginacionResultados; filtrada: boolean }
 
 /** Un pago que recibio un fiado. El monto esta en pesos. */
 export interface PagoFiado {

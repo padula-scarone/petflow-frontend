@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 import { formatearFecha, formatearHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
+import { CLASE_FILA_TABLA, CLASE_FILA_TABLA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { ProductosVentaResumidos } from '@/features/ventas/components/productos-venta-resumidos'
 import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-deuda-fiado'
@@ -19,16 +20,7 @@ interface TablaVentasHistorialProps {
   acciones: PropiedadesAccionesVenta
 }
 
-// --- DISTRIBUCION ---
-// Grilla y no <table>: cada columna mide lo que su contenido y el espacio sobrante se reparte en
-// separaciones iguales (justify-between). Una <table> a todo el ancho mete ese sobrante dentro de las
-// columnas y deja huecos desparejos, sobre todo entre una columna alineada a la izquierda y otra a la derecha.
-// Si no entra todo, los nombres de productos y del deudor bajan de renglon (gap-x-4 es la separacion minima).
-// Las filas usan subgrid para compartir las mismas columnas.
-// pl-contorno / pr-interno: la flecha ya trae aire propio dentro de su boton, asi queda a un contorno del borde,
-// igual que el numero de comprobante del otro lado.
-const CLASE_FILA = 'col-span-full grid grid-cols-subgrid items-center border-b pr-interno pl-contorno'
-
+// Si no entra todo, los nombres de productos y del deudor bajan de renglon (gap-x-4 es la separacion minima)
 export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialProps) {
   // Toda la fila abre el detalle, como en celular. No abre si se toco "Ver deuda" ni si se esta seleccionando texto
   // para copiarlo (detail es 0 cuando el clic viene del teclado)
@@ -46,7 +38,7 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
         className="grid grid-cols-[repeat(8,auto)] justify-between gap-x-4 text-cuerpo"
       >
         {/* --- ENCABEZADO --- */}
-        <div role="row" className={cn(CLASE_FILA, 'min-h-control font-medium text-texto-suave')}>
+        <div role="row" className={cn(CLASE_FILA_TABLA, 'min-h-control font-medium text-texto-suave')}>
           <span role="columnheader">N.º de comprobante</span>
           <span role="columnheader">Fecha y hora</span>
           <span role="columnheader">Productos</span>
@@ -69,8 +61,8 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
             role="row"
             onClick={(evento) => abrirDetalle(evento, fila.idVenta)}
             className={cn(
-              CLASE_FILA,
-              'min-h-[5.25rem] cursor-pointer py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/60 has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-foco/50 has-[button:focus-visible]:ring-inset',
+              CLASE_FILA_TABLA,
+              CLASE_FILA_TABLA_TOCABLE,
               // Una anulada ya no cuenta: toda en gris y con el total tachado
               fila.estado === 'ANULADA' && 'text-texto-suave',
             )}

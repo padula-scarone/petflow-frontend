@@ -1,87 +1,69 @@
-import { FileText } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { ChevronRight } from 'lucide-react'
 import { Card } from '@/components/ui/card'
-import { cn } from '@/lib/utils'
 import { formatearFecha } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { InsigniaEstado } from '@/features/ventas/components/insignia-estado'
+import { CLASE_TARJETA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
 import { DatosContactoDeudor } from '@/features/ventas/deudores/components/datos-contacto-deudor'
-import { EstadoProximoPago } from '@/features/ventas/deudores/components/estado-proximo-pago'
+import { PRESENTACION_ESTADO_DEUDOR } from '@/features/ventas/deudores/config/estados-deudor'
 import type { FilaDeudor } from '@/features/ventas/deudores/types/cuenta-corriente'
+import { describirFechaEstimada } from '@/features/ventas/deudores/utils/fechas-estimadas'
 
-/** Props de la tarjeta de un deudor (mobile y pantallas medianas). */
+/** Props del resumen de un deudor (hasta xl, donde empieza la tabla). */
 interface TarjetaDeudorProps {
   fila: FilaDeudor
   onAbrirFicha: (idDeudor: number) => void
 }
 
 /**
- * Tarjeta de un deudor, con la misma estructura que las del Historial y Devoluciones: cabecera con el nombre en
- * negrita, datos con etiqueta, el importe a la derecha bajo una linea y un boton de ancho completo. La ficha se
- * abre con el boton "Ver ficha".
+ * Resumen compacto de un deudor, como el de una venta en el Historial: nombre y saldo, DNI y estado, y para cuando es
+ * la deuda. Se toca entero para abrir la ficha. Quien no debe nada se queda en los dos primeros renglones.
  */
 export function TarjetaDeudor({ fila, onAbrirFicha }: TarjetaDeudorProps) {
   const tieneSaldo = fila.saldo > 0
 
   return (
-    // h-full + mt-auto en el saldo: las tarjetas de una misma fila de la grilla igualan alto
-    <Card className="h-full min-w-0 gap-interno p-contorno">
-      {/* --- NOMBRE Y DNI --- */}
-      <div className="min-w-0">
-        <p className="font-bold wrap-break-word">{fila.nombreCompleto}</p>
-        <DatosContactoDeudor dni={fila.dni} className="text-cuerpo text-texto-suave" />
-      </div>
-
-      {/* --- FIADOS, FECHA DE FIADO Y PROXIMO PAGO --- */}
-      <dl className="grid grid-cols-2 gap-x-bloque gap-y-interno text-cuerpo">
-        <div>
-          <dt className="text-auxiliar text-texto-suave">Fiados pendientes</dt>
-          <dd className="font-medium tabular-nums">{fila.cantidadFiadosPendientes}</dd>
-        </div>
-        <div>
-          <dt className="text-auxiliar text-texto-suave">Fecha de fiado</dt>
-          <dd className="font-medium tabular-nums">
-            {fila.fiadoDesde === null ? <span className="text-texto-suave">—</span> : formatearFecha(fila.fiadoDesde)}
-          </dd>
-        </div>
-        <div className="col-span-2">
-          <dt className="text-auxiliar text-texto-suave">Próximo pago</dt>
-          <dd className="font-medium">
-            <EstadoProximoPago
-              fecha={fila.proximaFechaEstimadaPago}
-              vencido={fila.proximoPagoVencido}
-              tieneSaldo={tieneSaldo}
-              disposicion="en-linea"
-            />
-          </dd>
-        </div>
-      </dl>
-
-      {/* --- SALDO, A LA DERECHA --- */}
-      <div className="mt-auto flex justify-end border-t pt-interno">
-        <p className="flex flex-col items-end">
-          <span className="text-auxiliar text-texto-suave">Saldo</span>
-          <span
-            className={cn(
-              'text-cifra-secundaria font-bold tabular-nums',
-              !tieneSaldo && 'font-normal text-texto-suave',
-            )}
+    <Card className={CLASE_TARJETA_TOCABLE}>
+      {/* --- IDENTIFICACION --- */}
+      {/* flex-wrap: en 320 px el saldo o el estado bajan a su propio renglon en vez de cortarse */}
+      <div className="flex flex-col">
+        <div className="flex flex-wrap items-center justify-between gap-x-2">
+          <button
+            type="button"
+            aria-label={`Ver la ficha de ${fila.nombreCompleto}`}
+            className="min-w-0 text-left font-bold wrap-break-word outline-none after:absolute after:inset-0"
+            onClick={() => onAbrirFicha(fila.idDeudor)}
           >
-            {formatearMoneda(fila.saldo)}
-          </span>
-        </p>
+            {fila.nombreCompleto}
+          </button>
+          <p className="ml-auto flex items-center gap-1">
+            <span className="text-cifra-secundaria font-bold tabular-nums">
+              <span className="sr-only">Saldo: </span>
+              {formatearMoneda(fila.saldo)}
+            </span>
+            <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-texto-suave" />
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-x-2">
+          <DatosContactoDeudor dni={fila.dni} />
+          {!tieneSaldo && <InsigniaEstado presentacion={PRESENTACION_ESTADO_DEUDOR.SIN_DEUDA} className="ml-auto" />}
+          {tieneSaldo && fila.proximoPagoVencido && (
+            <InsigniaEstado presentacion={PRESENTACION_ESTADO_DEUDOR.ATRASADO} className="ml-auto" />
+          )}
+        </div>
       </div>
 
-      {/* --- ACCION --- */}
-      <Button
-        type="button"
-        variant="outline"
-        aria-label={`Ver la ficha de ${fila.nombreCompleto}`}
-        className="w-full gap-1.5 bg-fondo-tarjeta px-2"
-        onClick={() => onAbrirFicha(fila.idDeudor)}
-      >
-        <FileText />
-        Ver ficha
-      </Button>
+      {/* --- LA DEUDA: PARA CUANDO, CUANTOS FIADOS Y DESDE CUANDO --- */}
+      {tieneSaldo && (
+        <div className="flex flex-col">
+          <p className="tabular-nums">Próximo pago: {describirFechaEstimada(fila.proximaFechaEstimadaPago)}</p>
+          <p className="text-texto-suave tabular-nums">
+            {fila.cantidadFiadosPendientes}{' '}
+            {fila.cantidadFiadosPendientes === 1 ? 'fiado pendiente' : 'fiados pendientes'}
+            {fila.fiadoDesde !== null && ` · desde ${formatearFecha(fila.fiadoDesde)}`}
+          </p>
+        </div>
+      )}
     </Card>
   )
 }

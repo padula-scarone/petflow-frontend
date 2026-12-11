@@ -83,14 +83,14 @@ La forma dice qué se puede hacer con un elemento.
 - Los componentes base de `src/components/ui/` ya traen la forma: no repetirla ni pisarla en cada uso.
 
 # Pantallas en Celular (Diseño)
-Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) y la lista del Historial **no usan tarjetas**.
+Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) y las listas del Historial y de Deudores **no usan tarjetas**.
 
 - La pantalla lleva `pantalla-plana` y el contenedor de sus secciones, `secciones-planas` (las dos en `src/index.css`): toda la página va **sobre blanco** y las tarjetas hijas se ven como secciones de borde a borde, separadas por una línea de 1 px.
 - En esas pantallas las líneas son suaves y **el borde de lo que se toca o se escribe, más marcado**, para que los controles se distingan sin fondo. El blanco es el del contenido: no ponerlo sobre un fondo gris.
 - **La línea solo separa una cosa de otra** (un producto del siguiente). Adentro no hay líneas: las partes se agrupan con aire.
 - Hay un solo margen de 12 px: etapas, buscador y pie usan `max-lg:px-3`.
 - No separar con franjas gruesas.
-- Desde `lg` se mantienen el gris y las tarjetas, que ordenan las columnas. Las listas de Deudores y Devoluciones siguen con tarjetas.
+- Desde `lg` se mantienen el gris y las tarjetas, que ordenan las columnas. La lista de Devoluciones sigue con tarjetas.
 
 # Navegación (Diseño)
 - **Íconos de módulos:** de Phosphor (`@phosphor-icons/react`), de línea en reposo y rellenos (`weight="fill"`) en el módulo activo. El resto del sistema usa `lucide-react`.
@@ -117,6 +117,8 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 # Patrones de Interfaz
 - **Avanzar de paso:** el botón que lleva al paso siguiente de una venta usa la flecha `ArrowRight`.
 - **Venta en el Historial:** se toca entera para abrir el detalle, marcado con `›`, igual en celular (resumen compacto, hasta `xl`) y en la tabla de PC. No lleva "Ver detalle" ni "Anular": anular es desde el detalle, viendo la venta completa. El único botón es "Ver deuda" en un fiado, porque es algo que se quiere ver rápido. El resumen no lleva etiquetas. Lo que solo algunas ventas tienen (deudor, plazo para anular) suma un renglón cuando corresponde. Muestra los dos primeros productos con su cantidad, sin precios, y "y N productos más" (`ProductosVentaResumidos`, igual en la tabla).
+- **Deudor en la lista:** igual que una venta en el Historial: se toca entero para abrir la ficha, marcado con `›`, sin botón "Ver ficha". Solo se destaca "Atrasado" (rojo) y "Sin deuda" (verde); quien no debe aparece únicamente al buscarlo, y no va en gris porque se le puede volver a fiar.
+- **Cuántos hay:** "12 deudores en total" o, con búsqueda o filtros, "3 deudores encontrados" (igual con las ventas), visible también en celular.
 - **Filtro de fecha (`FiltroFecha`):** atajos (Hoy, Ayer, Últimos 7 y 30 días) y "Elegir un día…", donde un toque lo elige. En celular los atajos son una lista desplegable como las demás y el calendario va en un cuadro centrado, como todo calendario en celular. No se eligen rangos: eran incómodos y nadie los encontraba.
 - **Ícono de filtros:** el embudo (`Filter`) abre los filtros y el embudo con × (`FilterX`) los limpia. No usar las barritas de ajustes: se leen como configuración.
 - **Estados vacíos:** usar `EstadoVacioLista`. En celular el ícono va al costado del texto y el botón, si hay, debajo a todo el ancho. En una pantalla plana va sin marco ni líneas: no hay nada que separar.

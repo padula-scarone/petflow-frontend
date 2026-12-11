@@ -25,12 +25,13 @@ export function Deudores({
   onReintentar,
 }: ListaDeudoresProps) {
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-bloque">
+    // En celular y tablet va plana, como el Historial: sobre blanco, los deudores como secciones y un margen de 12 px
+    <section className="pantalla-plana mx-auto flex w-full max-w-6xl flex-1 flex-col gap-bloque max-lg:[&>ul]:px-1">
       {/* Sin titulo visible: la pestana de la seccion ya dice donde estamos */}
       <h1 className="sr-only">Deudores</h1>
 
       {/* --- FILTROS (FIJOS AL HACER SCROLL) --- */}
-      <ContenedorFiltrosFijos>
+      <ContenedorFiltrosFijos className="max-lg:px-3">
         <PanelFiltrosDeudores
           filtros={filtros}
           totalResultados={contarResultados(estadoLista)}

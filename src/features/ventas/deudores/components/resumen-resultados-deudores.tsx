@@ -9,7 +9,7 @@ type ResumenResultadosDeudoresProps = Pick<
   'filtros' | 'estadoLista' | 'onCambiarProximoPago' | 'onLimpiarFiltros'
 >
 
-/** Resumen de deudores: "Mostrando 1–10 de N deudores", "Limpiar filtros" y los chips, como en Historial y Devoluciones. */
+/** Resumen de deudores: cuantos hay, "Limpiar filtros" y los chips, como en el Historial. */
 export function ResumenResultadosDeudores({
   filtros,
   estadoLista,
@@ -26,6 +26,7 @@ export function ResumenResultadosDeudores({
       chipsAdicionales={[]}
       chipsTodos={construirChipsFiltrosDeudores(filtros, onCambiarProximoPago)}
       onLimpiarFiltros={onLimpiarFiltros}
+      conteoEnCelular
     />
   )
 }

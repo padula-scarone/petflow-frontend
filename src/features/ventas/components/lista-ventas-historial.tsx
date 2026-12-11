@@ -7,15 +7,12 @@ import { EstadoVacioLista } from '@/features/ventas/components/estado-vacio-list
 import { PaginacionLista } from '@/features/ventas/components/paginacion-lista'
 import { TablaVentasHistorial } from '@/features/ventas/components/tabla-ventas-historial'
 import { TarjetaVentaHistorial } from '@/features/ventas/components/tarjeta-venta-historial'
+import { CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
 import { RUTAS_REGISTRAR_VENTA } from '@/features/ventas/config/rutas-registrar-venta'
 import type {
   EstadoListaHistorial,
   PropiedadesAccionesVenta,
 } from '@/features/ventas/types/historial'
-
-// En celular y tablet un vacio va sin marco ni lineas: no hay nada que separar
-const CLASE_VACIO_SIN_MARCO =
-  'max-lg:[&>[data-slot=card]]:border-0 max-lg:[&>[data-slot=card]]:bg-transparent max-lg:[&>[data-slot=card]]:px-1'
 
 /** Props de la lista de ventas: muestra el estado que corresponda (cargando, vacio, error o datos). */
 interface ListaVentasHistorialProps {
