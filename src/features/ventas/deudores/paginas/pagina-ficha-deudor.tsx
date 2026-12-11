@@ -5,7 +5,11 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { RUTA_HISTORIAL, type EstadoVolverAlHistorial } from '@/features/ventas/config/rutas-historial'
 import { ContenedorDialogoDeudor } from '@/features/ventas/deudores/components/contenedor-dialogo-deudor'
 import { FichaDeudor } from '@/features/ventas/deudores/components/ficha-deudor'
-import { construirRutaCobroDeudor, RUTA_DEUDORES } from '@/features/ventas/deudores/config/rutas-deudores'
+import {
+  construirRutaCobroDeudor,
+  RUTA_DEUDORES,
+  type EstadoVolverADeudores,
+} from '@/features/ventas/deudores/config/rutas-deudores'
 import { useContextoFichaDeudor } from '@/features/ventas/deudores/hooks/use-contexto-ficha-deudor'
 import { useGuardarDeudor } from '@/features/ventas/deudores/hooks/use-guardar-deudor'
 import { obtenerTelefonoLocal } from '@/features/ventas/deudores/utils/validar-datos-deudor'
@@ -38,8 +42,10 @@ export function PaginaFichaDeudor() {
         resumenSeleccion={seleccion.resumen}
         origen={origen}
         onVolver={() => {
-          if (origen !== 'historial') return void navegar(RUTA_DEUDORES)
-          // El Historial se retoma con los filtros que tenia
+          // La lista de la que se llego se retoma con los filtros que tenia
+          if (origen !== 'historial') {
+            return void navegar(RUTA_DEUDORES, { state: { conservarFiltros: true } satisfies EstadoVolverADeudores })
+          }
           void navegar(RUTA_HISTORIAL, { state: { conservarFiltros: true } satisfies EstadoVolverAlHistorial })
         }}
         onReintentar={ficha.reintentar}

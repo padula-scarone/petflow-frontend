@@ -1,7 +1,11 @@
+import { useContext, useEffect, useState } from 'react'
+import { useLocation, useNavigationType } from 'react-router'
 import {
   consultarCuentasCorrientesApi,
   type PaginaDeudoresConsultada,
 } from '@/features/ventas/deudores/api/cuentas-corrientes-api'
+import type { EstadoVolverADeudores } from '@/features/ventas/deudores/config/rutas-deudores'
+import { ContextoMemoriaDeudores } from '@/features/ventas/deudores/context/contexto-memoria-deudores'
 import { DEUDORES_POR_PAGINA } from '@/features/ventas/deudores/config/reglas-deudores'
 import type {
   CriterioOrdenDeudores,
@@ -47,7 +51,20 @@ const OPCIONES_LISTA_DEUDORES: OpcionesListaPaginada<FiltrosDeudores, PaginaDeud
  * tipear, descarte de respuestas viejas, vuelta a la pagina 1 al cambiar filtros, refresco) vive en `useListaPaginada`.
  */
 export function useListaDeudores() {
-  const lista = useListaPaginada(OPCIONES_LISTA_DEUDORES, FILTROS_DEUDORES_VACIOS)
+  // --- MEMORIA ---
+  // Como el Historial: se retoma al volver de una ficha o con "atras"; entrando por el menu arranca limpia
+  const memoria = useContext(ContextoMemoriaDeudores)
+  const tipoNavegacion = useNavigationType()
+  const { state } = useLocation()
+  const [inicial] = useState(() =>
+    tipoNavegacion === 'POP' || (state as EstadoVolverADeudores | null)?.conservarFiltros
+      ? (memoria?.leer() ?? null)
+      : null,
+  )
+  const lista = useListaPaginada(OPCIONES_LISTA_DEUDORES, FILTROS_DEUDORES_VACIOS, inicial)
+  useEffect(() => {
+    memoria?.guardar({ filtros: lista.filtros, pagina: lista.pagina })
+  }, [memoria, lista.filtros, lista.pagina])
 
   // --- CALCULOS ---
   const hayFiltrosEnConsulta =

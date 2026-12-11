@@ -6,6 +6,11 @@ export const ID_SECCION_DEUDORES = 'deudores'
 /** Ruta absoluta de la lista de Deudores. */
 export const RUTA_DEUDORES = `/${ID_MODULO_VENTAS}/${ID_SECCION_DEUDORES}`
 
+/** `location.state` con el que se vuelve a la lista de Deudores para retomarla como estaba. */
+export interface EstadoVolverADeudores {
+  conservarFiltros: boolean
+}
+
 /** Nombre del parametro de la ficha que trae el fiado ya tildado ("Ver deuda" del Historial). */
 export const PARAMETRO_FIADO_RESALTADO = 'fiado'
 
