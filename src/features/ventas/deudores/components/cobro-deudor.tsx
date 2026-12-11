@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { ArrowLeft, TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -9,10 +10,13 @@ import { EstadoCobertura } from '@/features/ventas/components/estado-cobertura'
 import { EstadoMediosPago } from '@/features/ventas/components/estado-medios-pago'
 import { PanelFormaPago } from '@/features/ventas/components/panel-forma-pago'
 import { ContenedorProductosFiado } from '@/features/ventas/deudores/components/contenedor-productos-fiado'
+import { DialogoConfirmarCobroDeudor } from '@/features/ventas/deudores/components/dialogo-confirmar-cobro-deudor'
+import { IndicadorEtapasCobro } from '@/features/ventas/deudores/components/indicador-etapas-cobro'
 import { PanelResumenCobroDeudor } from '@/features/ventas/deudores/components/panel-resumen-cobro-deudor'
 import type { ErrorCobroDeudor, FilaFiadoSeleccionable } from '@/features/ventas/deudores/types/cobro-deudor'
 import type { Deudor } from '@/features/ventas/deudores/types/deudor'
 import { calcularRestoFiado } from '@/features/ventas/deudores/utils/calcular-resto-fiado'
+import { construirPagosCobroDeudor } from '@/features/ventas/deudores/utils/construir-pagos-cobro-deudor'
 import type { PropiedadesCobroRegistrarVenta } from '@/features/ventas/types/cobro'
 
 /** Props de la pantalla de cobro de los fiados tildados. */
@@ -25,7 +29,8 @@ interface CobroDeudorProps {
   propiedadesCobro: PropiedadesCobroRegistrarVenta
   enviando: boolean
   error: ErrorCobroDeudor | null
-  onConfirmarCobro: () => void
+  /** Registra el cobro; la promesa termina cuando se sabe como salio. */
+  onConfirmarCobro: () => Promise<void>
   onVolverALaFicha: () => void
 }
 
@@ -65,11 +70,21 @@ export function CobroDeudor({
 }: CobroDeudorProps) {
   const { estadoCobro } = propiedadesCobro
   const { resumen, formaPago, puedeConfirmar } = estadoCobro
+  // Solo estado de presentacion: si la ventana de confirmacion esta abierta
+  const [confirmacionAbierta, setConfirmacionAbierta] = useState(false)
+  const abrirConfirmacion = () => setConfirmacionAbierta(true)
+  const confirmar = async () => {
+    await onConfirmarCobro()
+    // Si salio bien, el comprobante reemplaza a esta pantalla; si no, el motivo queda a la vista en ella
+    setConfirmacionAbierta(false)
+  }
   // Si un fiado cambio o el monto ya no entra, no hay nada que reintentar: se vuelve a la ficha
   const puedeReintentar = error === null || error.reintentable
 
   return (
     <section className="flex min-h-full flex-col gap-bloque">
+      <IndicadorEtapasCobro etapaActual="cobro" />
+
       {/* --- ENCABEZADO --- */}
       <header className="flex flex-col gap-interno">
         <Button type="button" variant="ghost" className="-ml-3 self-start" disabled={enviando} onClick={onVolverALaFicha}>
@@ -151,7 +166,7 @@ export function CobroDeudor({
           totalACobrar={totalACobrar}
           enviando={enviando}
           puedeReintentar={puedeReintentar}
-          onConfirmarCobro={onConfirmarCobro}
+          onConfirmarCobro={abrirConfirmacion}
           onVolverALaFicha={onVolverALaFicha}
           onAjustarMontosAutomaticamente={propiedadesCobro.onAjustarMontosAutomaticamente}
         />
@@ -187,14 +202,28 @@ export function CobroDeudor({
               <span className="text-cifra-secundaria font-bold tabular-nums">{formatearMoneda(resumen.total)}</span>
             </p>
             <BotonConfirmarCobro
+              avanzaDePaso
+              etiqueta="REGISTRAR"
               formaPago={formaPago ?? 'unico'}
               habilitado={puedeConfirmar && !enviando}
               enviando={enviando}
-              onConfirmarCobro={onConfirmarCobro}
+              onConfirmarCobro={abrirConfirmacion}
               className="flex-1 sm:flex-none"
             />
           </div>
         </footer>
+      )}
+
+      {confirmacionAbierta && (
+        <DialogoConfirmarCobroDeudor
+          nombreDeudor={deudor.nombreCompleto}
+          filasACobrar={filasACobrar}
+          pagos={construirPagosCobroDeudor(estadoCobro, totalACobrar)}
+          total={resumen.total}
+          enviando={enviando}
+          onCerrar={() => setConfirmacionAbierta(false)}
+          onConfirmar={() => void confirmar()}
+        />
       )}
     </section>
   )

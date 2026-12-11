@@ -2,8 +2,11 @@ import { ArrowLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
+import { cn } from '@/lib/utils'
+import { CLASE_TOP_BAJO_ETAPAS } from '@/features/ventas/components/indicador-etapas-venta'
 import { BotonesEnvioComprobante } from '@/features/ventas/components/botones-envio-comprobante'
 import { EncabezadoExitoVenta } from '@/features/ventas/components/encabezado-exito-venta'
+import { IndicadorEtapasCobro } from '@/features/ventas/deudores/components/indicador-etapas-cobro'
 import { TarjetaReciboCobroDeudor } from '@/features/ventas/deudores/components/recibo-cobro-deudor'
 import type { ReciboCobroDeudor } from '@/features/ventas/deudores/types/cobro-deudor'
 
@@ -30,6 +33,8 @@ function BotonVolverALaFicha({ onVolverALaFicha }: Pick<ComprobanteCobroDeudorPr
 export function ComprobanteCobroDeudor({ recibo, onVolverALaFicha }: ComprobanteCobroDeudorProps) {
   return (
     <section className="flex min-h-full flex-col gap-bloque">
+      <IndicadorEtapasCobro etapaActual="comprobante" />
+
       {/* --- ENCABEZADO DE EXITO --- */}
       <EncabezadoExitoVenta estado="completada" titulo="Cobro registrado" />
 
@@ -44,7 +49,7 @@ export function ComprobanteCobroDeudor({ recibo, onVolverALaFicha }: Comprobante
         <TarjetaReciboCobroDeudor recibo={recibo} />
 
         {/* --- ACCIONES (ESCRITORIO) --- */}
-        <Card className="hidden gap-bloque p-contorno xl:sticky xl:top-0 xl:flex">
+        <Card className={cn('hidden gap-bloque p-contorno xl:sticky xl:flex', CLASE_TOP_BAJO_ETAPAS)}>
           <div className="flex flex-col gap-interno">
             <BotonesEnvioComprobante enlaceWhatsApp={recibo.enlaceWhatsApp} enlaceMail={recibo.enlaceMail} variante="completa" />
           </div>

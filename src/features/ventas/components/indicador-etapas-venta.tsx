@@ -31,28 +31,38 @@ export const CLASE_TOP_BAJO_ETAPAS = 'xl:top-[calc(1.75rem+var(--spacing-bloque)
 export const CLASE_BUSCADOR_FIJO =
   'sticky z-20 -mt-3 pt-3 top-[max(calc(var(--spacing-contorno)*-1),calc(var(--alto-cabecera,0px)-var(--spacing-contorno)*2))] lg:mt-0 lg:pt-0 lg:top-[calc(1.75rem+var(--spacing-bloque))]'
 
-/** Props del indicador de etapas. */
-interface IndicadorEtapasVentaProps {
-  etapaActual: EtapaVenta
+/** Una etapa de un proceso de varios pasos. */
+export interface Etapa {
+  id: string
+  etiqueta: string
+}
+
+/** Props de la barra de etapas. */
+interface IndicadorEtapasProps {
+  /** En el orden en que se recorren. */
+  etapas: Etapa[]
+  etapaActual: string
+  /** Nombre de la barra para el lector de pantalla. */
+  etiquetaAccesible: string
   /** Ubicacion en la grilla de la pantalla que lo usa. */
   className?: string
 }
 
 /**
- * Las tres etapas de la venta en una sola fila: los nombres unidos por lineas finas. La actual va en negrita; las
- * completadas, en texto oscuro y con su linea marcada; las que faltan, apagadas. Sin fondos ni el color de las opciones
- * elegidas, para que no parezcan botones: es solo informativa, no se navega desde aca, porque volver atras tiene sus
- * propios controles y desde el comprobante la venta ya esta registrada. Ocupa todo el ancho del contenido, con la letra
- * mas grande desde sm. Desde lg queda fija arriba al hacer scroll.
+ * Las etapas en una sola fila: los nombres unidos por lineas finas. La actual va en negrita; las completadas, en texto
+ * oscuro y con su linea marcada; las que faltan, apagadas. Sin fondos ni el color de las opciones elegidas, para que no
+ * parezcan botones: es solo informativa, no se navega desde aca, porque volver atras tiene sus propios controles y desde
+ * el comprobante la operacion ya esta registrada. Ocupa todo el ancho del contenido, con la letra mas grande desde sm.
+ * Desde lg queda fija arriba al hacer scroll.
  */
-export function IndicadorEtapasVenta({ etapaActual, className }: IndicadorEtapasVentaProps) {
-  const indiceActual = ETAPAS.findIndex((etapa) => etapa.id === etapaActual)
+export function IndicadorEtapas({ etapas, etapaActual, etiquetaAccesible, className }: IndicadorEtapasProps) {
+  const indiceActual = etapas.findIndex((etapa) => etapa.id === etapaActual)
 
   return (
     <ContenedorFiltrosFijos className={cn(CLASE_FRANJA_ETAPAS, className)}>
-      <nav aria-label="Etapas de la venta">
+      <nav aria-label={etiquetaAccesible}>
         <ol className="flex w-full items-center">
-          {ETAPAS.map((etapa, indice) => {
+          {etapas.map((etapa, indice) => {
             const completada = indice < indiceActual
             const actual = indice === indiceActual
 
@@ -84,5 +94,24 @@ export function IndicadorEtapasVenta({ etapaActual, className }: IndicadorEtapas
         </ol>
       </nav>
     </ContenedorFiltrosFijos>
+  )
+}
+
+/** Props de las etapas de Registrar Venta. */
+interface IndicadorEtapasVentaProps {
+  etapaActual: EtapaVenta
+  /** Ubicacion en la grilla de la pantalla que lo usa. */
+  className?: string
+}
+
+/** Las tres etapas de la venta. */
+export function IndicadorEtapasVenta({ etapaActual, className }: IndicadorEtapasVentaProps) {
+  return (
+    <IndicadorEtapas
+      etapas={ETAPAS}
+      etapaActual={etapaActual}
+      etiquetaAccesible="Etapas de la venta"
+      className={className}
+    />
   )
 }

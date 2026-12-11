@@ -1,6 +1,8 @@
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
+import { cn } from '@/lib/utils'
+import { CLASE_TOP_BAJO_ETAPAS } from '@/features/ventas/components/indicador-etapas-venta'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
 import { EstadoCobertura } from '@/features/ventas/components/estado-cobertura'
 import type { EstadoCobro } from '@/features/ventas/types/cobro'
@@ -31,7 +33,7 @@ export function PanelResumenCobroDeudor({
   const { resumen, formaPago, puedeConfirmar } = estadoCobro
 
   return (
-    <Card className="gap-bloque p-contorno xl:sticky xl:top-0">
+    <Card className={cn('gap-bloque p-contorno xl:sticky', CLASE_TOP_BAJO_ETAPAS)}>
       {/* --- DESGLOSE --- */}
       <dl className="flex flex-col gap-interno text-cuerpo">
         <div className="flex justify-between gap-interno">
@@ -67,6 +69,8 @@ export function PanelResumenCobroDeudor({
       <div className="hidden flex-col gap-interno border-t pt-bloque xl:flex">
         {puedeReintentar && (
           <BotonConfirmarCobro
+            avanzaDePaso
+            etiqueta="REGISTRAR"
             formaPago={formaPago ?? 'unico'}
             habilitado={puedeConfirmar && !enviando}
             enviando={enviando}

@@ -78,7 +78,7 @@ function ContenidoCobroDeudor({ deudor, filasACobrar, alCobrar, alCambiarLaCuent
       propiedadesCobro={cobro.propiedadesCobro}
       enviando={cobro.enviando}
       error={cobro.error}
-      onConfirmarCobro={() => void cobro.confirmarCobro()}
+      onConfirmarCobro={cobro.confirmarCobro}
       onVolverALaFicha={volverALaFicha}
     />
   )

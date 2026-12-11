@@ -9,6 +9,7 @@ import { CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-pla
 import type { OrigenFicha } from '@/features/ventas/deudores/config/rutas-deudores'
 import { BarraCobroFiados } from '@/features/ventas/deudores/components/barra-cobro-fiados'
 import { EncabezadoFichaDeudor } from '@/features/ventas/deudores/components/encabezado-ficha-deudor'
+import { IndicadorEtapasCobro } from '@/features/ventas/deudores/components/indicador-etapas-cobro'
 import { PieCobroFiados } from '@/features/ventas/deudores/components/pie-cobro-fiados'
 import { TablaFiadosPendientes } from '@/features/ventas/deudores/components/tabla-fiados-pendientes'
 import { TarjetaFiadoPendiente } from '@/features/ventas/deudores/components/tarjeta-fiado-pendiente'
@@ -93,6 +94,9 @@ export function FichaDeudor({
 
   return (
     <section className="pantalla-plana flex min-h-full flex-col gap-bloque">
+      {/* Elegir los fiados es el primer paso del cobro. Sin nada pendiente no hay cobro que recorrer */}
+      {hayFiados && <IndicadorEtapasCobro etapaActual="fiados" className="max-lg:px-3" />}
+
       <BotonVolver origen={origen} onVolver={onVolver} />
 
       {/* --- QUIEN ES Y CUANTO DEBE --- */}
