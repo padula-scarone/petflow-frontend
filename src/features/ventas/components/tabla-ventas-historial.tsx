@@ -86,7 +86,7 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
             <div role="cell">{describirOrigen(fila.origen)}</div>
             <div role="cell">{describirEntrega(fila.modalidadEntrega)}</div>
             <div role="cell" className="flex flex-col items-start gap-1">
-              <InsigniaEstadoVenta estado={fila.estado} className={cn(fila.estado === 'ANULADA' && 'text-texto-suave')} />
+              <InsigniaEstadoVenta estado={fila.estado} className={cn(fila.estado === 'ANULADA' && 'bg-slate-200 text-texto-suave')} />
               <AvisoVentanaVenta fila={fila} className="max-w-40" />
             </div>
 

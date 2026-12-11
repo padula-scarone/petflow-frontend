@@ -56,7 +56,7 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-2">
           <p className="tabular-nums">{formatearFechaHora(fila.fechaHora)}</p>
-          <InsigniaEstadoVenta estado={fila.estado} className={cn('ml-auto', anulada && 'text-texto-suave')} />
+          <InsigniaEstadoVenta estado={fila.estado} className={cn('ml-auto', anulada && 'bg-slate-200 text-texto-suave')} />
         </div>
       </div>
 

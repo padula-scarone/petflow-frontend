@@ -6,11 +6,11 @@ export const PRESENTACION_ESTADO_DEUDOR: Record<'ATRASADO' | 'SIN_DEUDA', Presen
   ATRASADO: {
     etiqueta: 'Atrasado',
     icono: CalendarX,
-    claseInsignia: 'text-peligro',
+    claseInsignia: 'bg-red-100',
   },
   SIN_DEUDA: {
     etiqueta: 'Sin deuda',
     icono: CircleCheck,
-    claseInsignia: 'text-green-700',
+    claseInsignia: 'bg-green-100',
   },
 }

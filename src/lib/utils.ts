@@ -25,6 +25,7 @@ const combinarClasesTailwind = extendTailwindMerge({
         'exito',
         'exito-hover',
         'texto-sobre-exito',
+        'fiado',
         'foco',
         'borde',
         'borde-campo',

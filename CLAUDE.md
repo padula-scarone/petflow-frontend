@@ -71,13 +71,13 @@ La forma dice qué se puede hacer con un elemento.
 |---|---|---|
 | **Se toca o se escribe** | Redondeado | Botones, filtros, selectores, buscadores, todos los campos, pasos de cantidad, motivos, medios de pago, días del calendario |
 | **Agrupa cosas** | Rectangular con esquinas suaves | Tarjetas (`rounded-extragrande`), diálogos, listas desplegables, avisos (`rounded-grande`) |
-| **Solo informa** | Sin forma: texto, con ícono si ayuda | Estados, estado de la caja, contadores, avisos de una línea |
+| **Solo informa** | Sin forma: texto, con ícono si ayuda. Los estados son la excepción: fondo suave y esquinas casi rectas | Estado de la caja, contadores, avisos de una línea |
 
 - Lo de un renglón usa `rounded-full`. Lo que puede ocupar dos o más (motivos, medios de pago, textarea) usa `rounded-alto`: en un renglón se ve como cápsula y en dos no se deforma.
 - **Excepciones:**
   - Las casillas quedan cuadradas, porque la forma es lo que las distingue de un botón de opción.
   - Las opciones dentro de una ventana flotante (menús, desplegables, listas de resultados) usan `rounded-chico`: la selección y el resaltado acompañan las esquinas de la ventana (8 px, con 4 px de separación). Igual en la búsqueda a pantalla completa.
-- Nada que solo informe lleva borde ni fondo en forma de cápsula: se confunde con un botón. Los contadores van entre paréntesis ("Artículos agregados (3)").
+- Nada que solo informe lleva borde ni fondo en forma de cápsula: se confunde con un botón. Los estados (`InsigniaEstado`) llevan fondo con `rounded-chico`, sin borde. Los contadores van entre paréntesis ("Artículos agregados (3)").
 - En un campo redondeado, el ícono o el prefijo va a `left-4` para no quedar sobre la curva.
 - **Ningún texto se corta:** ni con puntos suspensivos ni partiendo palabras. En una grilla con nombres que vienen del back, como los medios de pago, ninguna columna es más angosta que su palabra más larga (`minmax(min-content,1fr)`).
 - Los componentes base de `src/components/ui/` ya traen la forma: no repetirla ni pisarla en cada uso.
@@ -103,9 +103,9 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 - **Dónde no actúa:** solo funciona en la pantalla principal de una pestaña (`/modulo/seccion`). Una pantalla intermedia (cobro, ficha de un deudor) tiene su propia ruta o se abre en un diálogo, y así queda afuera. Tampoco actúa en los bordes de la pantalla (son del "atrás" del teléfono), sobre campos o cosas que se desplazan de costado, ni con una búsqueda a pantalla completa, un diálogo o un menú abierto. Un control nuevo que use el movimiento horizontal se suma a `admiteGestoHorizontal`.
 
 # Colores, Estados y Mensajes (Diseño)
-- **Estados** (ícono y texto de su color, sin cápsula), como un semáforo: verde para completada, activa y caja abierta; amarillo (`text-yellow-700`) para fiada y deuda; rojo para anulada y caja cerrada. El texto lleva el significado; el color solo lo refuerza. Una venta en `PENDIENTE_PAGO` se llama **"Fiada"** en pantalla, la misma palabra con la que se cobra.
+- **Estados** (ícono y texto oscuro sobre un fondo suave, `InsigniaEstado`), como un semáforo: verde (`bg-green-100`) para completada, activa y sin deuda; naranja (`bg-fiado/20`) solo para "Fiada"; rojo (`bg-red-100`) para anulada y atrasado. Los montos de deuda no llevan color. El texto lleva el significado; el color solo lo refuerza. Una venta en `PENDIENTE_PAGO` se llama **"Fiada"** en pantalla, la misma palabra con la que se cobra.
 - **Registrar una venta:** el botón es verde (`exito`) si se paga entera y violeta siempre que quede deuda, sea una parte o todo. Cobrar una deuda va en verde, porque entra plata.
-- **Anulada en el Historial:** en la lista y en la tabla la venta va entera en gris, estado incluido, y con el total tachado: ya no cuenta y no tiene que competir con las que sí. El rojo queda para el detalle. No se ocultan.
+- **Anulada en el Historial:** en la lista y en la tabla la venta va entera en gris, estado y su fondo incluidos, y con el total tachado: ya no cuenta y no tiene que competir con las que sí. El rojo queda para el detalle. No se ocultan.
 - **Mensajes y validaciones:** los errores van en rojo; las advertencias y lo que falta completar, en gris.
 - **El sistema no avisa que algo está bien** en mensajes ni validaciones: nada de "Total cubierto" ni tildes de campo correcto. Solo se señala lo que hay que mirar. Los estados de la lista de arriba no entran en esta regla.
 - **Lo elegido se ve igual en todo el sistema:** relleno `bg-fondo-seleccion` y borde del mismo color, sin gris alrededor. Vale para módulos, pestañas, selectores, medios de pago, filtros, calendario, casillas y filas marcadas. El interruptor y el punto del botón de opción quedan oscuros, porque en ese violeta no se distinguirían.
@@ -118,7 +118,7 @@ Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cob
 # Patrones de Interfaz
 - **Avanzar de paso:** el botón que lleva al paso siguiente de una venta usa la flecha `ArrowRight`.
 - **Venta en el Historial:** se toca entera para abrir el detalle, marcado con `›`, igual en celular (resumen compacto, hasta `xl`) y en la tabla de PC. No lleva "Ver detalle" ni "Anular": anular es desde el detalle, viendo la venta completa. El único botón es "Ver deuda" en un fiado, porque es algo que se quiere ver rápido. El resumen no lleva etiquetas. Lo que solo algunas ventas tienen (deudor, plazo para anular) suma un renglón cuando corresponde. Muestra los dos primeros productos con su cantidad, sin precios, y "y N productos más" (`ProductosVentaResumidos`, igual en la tabla).
-- **Deudor en la lista:** igual que una venta en el Historial: se toca entero para abrir la ficha, marcado con `›`, sin botón "Ver ficha". Solo se destaca "Atrasado" (rojo) y "Sin deuda" (verde); quien no debe aparece únicamente al buscarlo, y no va en gris porque se le puede volver a fiar.
+- **Deudor en la lista:** igual que una venta en el Historial: se toca entero para abrir la ficha, marcado con `›`, sin botón "Ver ficha". Solo se destaca "Atrasado" (rojo) y "Sin deuda" (verde), con la etiqueta de los estados; quien no debe aparece únicamente al buscarlo, y no va en gris porque se le puede volver a fiar.
 - **Cuántos hay:** "12 deudores en total" o, con búsqueda o filtros, "3 deudores encontrados" (igual con las ventas), visible también en celular.
 - **Filtro de fecha (`FiltroFecha`):** atajos (Hoy, Ayer, Últimos 7 y 30 días) y "Elegir un día…", donde un toque lo elige. En celular los atajos son una lista desplegable como las demás y el calendario va en un cuadro centrado, como todo calendario en celular. No se eligen rangos: eran incómodos y nadie los encontraba.
 - **Ícono de filtros:** el embudo (`Filter`) abre los filtros y el embudo con × (`FilterX`) los limpia. No usar las barritas de ajustes: se leen como configuración.

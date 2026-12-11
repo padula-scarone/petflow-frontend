@@ -9,17 +9,17 @@ export const PRESENTACION_ESTADO_VENTA: Record<EstadoVentaHistorial, Presentacio
   COMPLETADA: {
     etiqueta: 'Completada',
     icono: CircleCheck,
-    claseInsignia: 'text-green-700',
+    claseInsignia: 'bg-green-100',
   },
   PENDIENTE_PAGO: {
     etiqueta: 'Fiada',
     icono: Clock,
-    claseInsignia: 'text-yellow-700',
+    claseInsignia: 'bg-fiado/20',
   },
   // Rojo donde se mira esa venta en particular (el detalle). En las listas va en gris, para que no compita
   ANULADA: {
     etiqueta: 'Anulada',
     icono: Ban,
-    claseInsignia: 'text-red-700',
+    claseInsignia: 'bg-red-100',
   },
 }

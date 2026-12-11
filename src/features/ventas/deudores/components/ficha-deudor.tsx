@@ -141,7 +141,7 @@ export function FichaDeudor({
               <span
                 className={cn(
                   'text-cifra-secundaria font-bold tabular-nums',
-                  saldo > 0 ? 'text-yellow-700' : 'font-normal text-texto-suave',
+                  saldo === 0 && 'font-normal text-texto-suave',
                 )}
               >
                 {formatearMoneda(saldo)}

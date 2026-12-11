@@ -54,6 +54,8 @@ input::-ms-clear {
   --color-exito: #5ad8a6;
   --color-exito-hover: #3fc08e;
   --color-texto-sobre-exito: var(--color-slate-900);
+  /* Naranja del estado "Fiada" (de fondo suave), y de nada mas: los montos y los botones no lo usan */
+  --color-fiado: #ea7100;
   --color-foco: var(--color-primario);
 
   /* Lineas */

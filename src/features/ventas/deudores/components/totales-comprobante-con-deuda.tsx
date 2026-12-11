@@ -85,7 +85,7 @@ export function TotalesComprobanteConDeuda({ comprobante }: TotalesComprobanteCo
 
       <p className="flex items-baseline justify-between gap-interno border-t pt-interno">
         <span className="text-titulo-seccion font-bold">Queda debiendo</span>
-        <span className="shrink-0 text-cifra-principal font-bold text-yellow-700 tabular-nums">
+        <span className="shrink-0 text-cifra-principal font-bold tabular-nums">
           {formatearMoneda(montoAdeudado)}
         </span>
       </p>

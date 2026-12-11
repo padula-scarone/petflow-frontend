@@ -1,7 +1,7 @@
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import { cn } from '@/lib/utils'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
+import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { DetalleProductosComprobante } from '@/features/ventas/components/detalle-productos-comprobante'
 import { FilasDatosEnvio } from '@/features/ventas/components/filas-datos-envio'
 import { PagosComprobante } from '@/features/ventas/components/pagos-comprobante'
@@ -26,9 +26,7 @@ export function TarjetaComprobante({ comprobante }: TarjetaComprobanteProps) {
             <p className="text-cuerpo text-texto-suave">Comprobante</p>
             <p className="text-titulo-pagina font-bold tabular-nums">{comprobante.numeroComprobante}</p>
           </div>
-          <span className={cn('text-cuerpo font-medium', cobrada ? 'text-green-700' : 'text-yellow-700')}>
-            {cobrada ? 'Completada' : 'Fiada'}
-          </span>
+          <InsigniaEstadoVenta estado={cobrada ? 'COMPLETADA' : 'PENDIENTE_PAGO'} />
         </div>
 
         {/* Dos columnas, una por lado de la venta, igual que en el detalle del Historial: a la izquierda lo de quien

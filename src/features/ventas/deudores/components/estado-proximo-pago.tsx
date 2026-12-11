@@ -1,4 +1,3 @@
-import { CalendarX } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { InsigniaEstado } from '@/features/ventas/components/insignia-estado'
 import { PRESENTACION_ESTADO_DEUDOR } from '@/features/ventas/deudores/config/estados-deudor'
@@ -20,7 +19,7 @@ interface EstadoProximoPagoProps {
   className?: string
 }
 
-/** La fecha del proximo pago. Una fecha que ya paso se destaca como "Atrasado". */
+/** La fecha del proximo pago. Una fecha que ya paso lleva al lado, o debajo, el estado "Atrasado". */
 export function EstadoProximoPago({
   fecha,
   vencido,
@@ -37,11 +36,9 @@ export function EstadoProximoPago({
 
   if (disposicion === 'en-linea') {
     return (
-      <span className={cn('inline-flex flex-wrap items-center gap-x-1 font-medium text-peligro tabular-nums', className)}>
-        <CalendarX aria-hidden="true" className="size-4 shrink-0" />
-        <span className="sr-only">Atrasado: </span>
+      <span className={cn('inline-flex flex-wrap items-center gap-x-2 tabular-nums', className)}>
         {describirFechaEstimada(fecha)}
-        <span aria-hidden="true">· Atrasado</span>
+        <InsigniaEstado presentacion={PRESENTACION_ESTADO_DEUDOR.ATRASADO} />
       </span>
     )
   }

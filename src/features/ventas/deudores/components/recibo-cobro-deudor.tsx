@@ -56,7 +56,7 @@ export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorPro
                 {fiado.estadoResultante === 'COMPLETADA' ? (
                   <span className="font-medium text-green-700">Completado</span>
                 ) : (
-                  <span className="font-medium text-yellow-700">Sigue pendiente</span>
+                  <span className="font-medium text-texto-principal">Sigue pendiente</span>
                 )}
                 {fiado.estadoResultante === 'PENDIENTE_PAGO' && (
                   <span className="tabular-nums">Falta {formatearMoneda(fiado.montoFaltanteResultante)}</span>

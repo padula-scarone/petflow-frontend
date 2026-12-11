@@ -30,7 +30,7 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
             <p className="text-cuerpo text-texto-suave">Comprobante</p>
             <p className="text-titulo-pagina font-bold tabular-nums">{comprobante.numeroComprobante}</p>
           </div>
-          <span className="text-cuerpo font-medium text-yellow-700">
+          <span className="text-cuerpo font-medium">
             {comprobante.tipoDeuda === 'TOTAL' ? 'Deuda total' : 'Pago parcial'}
           </span>
         </div>

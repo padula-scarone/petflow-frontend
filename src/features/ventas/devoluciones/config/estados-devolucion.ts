@@ -7,12 +7,12 @@ export const PRESENTACION_ESTADO_DEVOLUCION: Record<EstadoDevolucion, Presentaci
   ACTIVO: {
     etiqueta: 'Activa',
     icono: CircleCheck,
-    claseInsignia: 'text-green-700',
+    claseInsignia: 'bg-green-100',
   },
   // Rojo y no gris: el gris se lee como algo neutral y una devolución anulada no lo es
   ANULADO: {
     etiqueta: 'Anulada',
     icono: Ban,
-    claseInsignia: 'text-red-700',
+    claseInsignia: 'bg-red-100',
   },
 }
