@@ -41,7 +41,10 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
           <button
             type="button"
             aria-label={`Ver detalle del comprobante ${fila.numeroComprobante}`}
-            className="text-left font-bold tabular-nums outline-none after:absolute after:inset-0"
+            className={cn(
+              'text-left font-bold tabular-nums outline-none after:absolute after:inset-0',
+              anulada && 'font-normal',
+            )}
             onClick={() => acciones.onVerDetalle(fila.idVenta)}
           >
             {fila.numeroComprobante}

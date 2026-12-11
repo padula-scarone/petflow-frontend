@@ -69,7 +69,9 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
           >
             {/* --- COMPROBANTE Y, SI HAY DEUDA, DEUDOR --- */}
             <div role="cell">
-              <p className="font-bold whitespace-nowrap tabular-nums">{fila.numeroComprobante}</p>
+              <p className={cn('font-bold whitespace-nowrap tabular-nums', fila.estado === 'ANULADA' && 'font-normal')}>
+                {fila.numeroComprobante}
+              </p>
               {obtenerNombreDeudor(fila) !== null && (
                 <p className="max-w-56 text-auxiliar text-texto-suave">
                   Deudor: {obtenerNombreDeudor(fila)}
