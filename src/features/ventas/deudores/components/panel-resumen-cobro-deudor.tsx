@@ -17,6 +17,8 @@ interface PanelResumenCobroDeudorProps {
   puedeReintentar: boolean
   onConfirmarCobro: () => void
   onVolverALaFicha: () => void
+  /** Abandona el cobro y deja la ficha sin nada elegido. */
+  onCancelarCobro: () => void
   onAjustarMontosAutomaticamente: () => void
 }
 
@@ -28,6 +30,7 @@ export function PanelResumenCobroDeudor({
   puedeReintentar,
   onConfirmarCobro,
   onVolverALaFicha,
+  onCancelarCobro,
   onAjustarMontosAutomaticamente,
 }: PanelResumenCobroDeudorProps) {
   const { resumen, formaPago, puedeConfirmar } = estadoCobro
@@ -83,7 +86,7 @@ export function PanelResumenCobroDeudor({
           variant="outline"
           className="w-full bg-fondo-tarjeta"
           disabled={enviando}
-          onClick={onVolverALaFicha}
+          onClick={puedeReintentar ? onCancelarCobro : onVolverALaFicha}
         >
           {puedeReintentar ? 'Cancelar' : 'Volver a la ficha'}
         </Button>

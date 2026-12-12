@@ -40,6 +40,7 @@ export function PaginaCobroDeudor() {
         ficha.refrescar()
       }}
       alCambiarLaCuenta={ficha.refrescar}
+      alCancelar={seleccion.limpiar}
     />
   )
 }
@@ -50,10 +51,18 @@ interface ContenidoCobroDeudorProps {
   filasACobrar: FilaFiadoSeleccionable[]
   alCobrar: () => void
   alCambiarLaCuenta: () => void
+  /** Descarta lo elegido en la ficha. */
+  alCancelar: () => void
 }
 
 /** Conecta el cobro con los medios de pago y con el cobro por deudor del back. */
-function ContenidoCobroDeudor({ deudor, filasACobrar, alCobrar, alCambiarLaCuenta }: ContenidoCobroDeudorProps) {
+function ContenidoCobroDeudor({
+  deudor,
+  filasACobrar,
+  alCobrar,
+  alCambiarLaCuenta,
+  alCancelar,
+}: ContenidoCobroDeudorProps) {
   const navegar = useNavigate()
   const mediosPago = useMediosPago()
   const cobro = useCobroDeudor({
@@ -80,6 +89,10 @@ function ContenidoCobroDeudor({ deudor, filasACobrar, alCobrar, alCambiarLaCuent
       error={cobro.error}
       onConfirmarCobro={cobro.confirmarCobro}
       onVolverALaFicha={volverALaFicha}
+      onCancelarCobro={() => {
+        alCancelar()
+        volverALaFicha()
+      }}
     />
   )
 }

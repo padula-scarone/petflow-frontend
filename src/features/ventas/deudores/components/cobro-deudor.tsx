@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, TriangleAlert } from 'lucide-react'
+import { Pencil, TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -31,7 +31,10 @@ interface CobroDeudorProps {
   error: ErrorCobroDeudor | null
   /** Registra el cobro; la promesa termina cuando se sabe como salio. */
   onConfirmarCobro: () => Promise<void>
+  /** Vuelve a la ficha con lo elegido, para cambiarlo. */
   onVolverALaFicha: () => void
+  /** Abandona el cobro: vuelve a la ficha sin ningun fiado elegido. */
+  onCancelarCobro: () => void
 }
 
 /** Titulo del aviso de rechazo, segun por que el servidor no cobro. */
@@ -67,6 +70,7 @@ export function CobroDeudor({
   error,
   onConfirmarCobro,
   onVolverALaFicha,
+  onCancelarCobro,
 }: CobroDeudorProps) {
   const { estadoCobro } = propiedadesCobro
   const { resumen, formaPago, puedeConfirmar } = estadoCobro
@@ -85,20 +89,29 @@ export function CobroDeudor({
     <section className="flex min-h-full flex-col gap-bloque">
       <IndicadorEtapasCobro etapaActual="cobro" />
 
-      {/* --- ENCABEZADO --- */}
-      <header className="flex flex-col gap-interno">
-        <Button type="button" variant="ghost" className="-ml-3 self-start" disabled={enviando} onClick={onVolverALaFicha}>
-          <ArrowLeft aria-hidden="true" />
-          Volver a la ficha
-        </Button>
-        <h1 className="text-titulo-pagina font-bold wrap-break-word">Cobrar a {deudor.nombreCompleto}</h1>
-      </header>
+      <h1 className="text-titulo-pagina font-bold wrap-break-word">Cobrar a {deudor.nombreCompleto}</h1>
 
       <div className="grid gap-bloque xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
         {/* --- QUE SE COBRA Y CON QUE --- */}
         <div className="flex min-w-0 flex-col gap-bloque">
           <Card className="gap-interno p-contorno">
-            <h2 className="text-titulo-seccion font-bold">Fiados a cobrar</h2>
+            <div className="flex items-center justify-between gap-interno">
+              <h2 className="min-w-0 text-titulo-seccion font-bold">Fiados a cobrar</h2>
+              {/* Como "Editar" en los productos de Registrar Venta. Si un fiado cambio, la salida es "Volver a la ficha" */}
+              {puedeReintentar && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  aria-label="Editar los fiados a cobrar"
+                  className="shrink-0 bg-fondo-tarjeta"
+                  disabled={enviando}
+                  onClick={onVolverALaFicha}
+                >
+                  <Pencil aria-hidden="true" />
+                  Editar
+                </Button>
+              )}
+            </div>
             <ul className="flex flex-col gap-interno text-cuerpo">
               {filasACobrar.map((fila) => (
                 <li
@@ -168,6 +181,7 @@ export function CobroDeudor({
           puedeReintentar={puedeReintentar}
           onConfirmarCobro={abrirConfirmacion}
           onVolverALaFicha={onVolverALaFicha}
+          onCancelarCobro={onCancelarCobro}
           onAjustarMontosAutomaticamente={propiedadesCobro.onAjustarMontosAutomaticamente}
         />
       </div>
@@ -180,7 +194,7 @@ export function CobroDeudor({
           variant="outline"
           className="w-full bg-fondo-tarjeta"
           disabled={enviando}
-          onClick={onVolverALaFicha}
+          onClick={puedeReintentar ? onCancelarCobro : onVolverALaFicha}
         >
           {puedeReintentar ? 'Cancelar' : 'Volver a la ficha'}
         </Button>
