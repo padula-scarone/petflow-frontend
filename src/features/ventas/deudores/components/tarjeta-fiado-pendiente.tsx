@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Card } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { cn } from '@/lib/utils'
@@ -8,7 +8,6 @@ import { BotonPagosFiado } from '@/features/ventas/deudores/components/boton-pag
 import { BotonVerVenta } from '@/features/ventas/deudores/components/boton-ver-venta'
 import { CampoMontoFiado } from '@/features/ventas/deudores/components/campo-monto-fiado'
 import { EstadoProximoPago } from '@/features/ventas/deudores/components/estado-proximo-pago'
-import { ListaPagosFiado } from '@/features/ventas/deudores/components/lista-pagos-fiado'
 import type { FilaFiadoSeleccionable } from '@/features/ventas/deudores/types/cobro-deudor'
 
 /** Props de la tarjeta de un fiado pendiente (mobile y pantallas medianas). */
@@ -17,6 +16,7 @@ interface TarjetaFiadoPendienteProps {
   onAlternarFiado: (idVenta: number) => void
   onCambiarMontoFiado: (idVenta: number, monto: number | null) => void
   onVerVenta: (idVenta: number) => void
+  onVerPagos: (idVenta: number) => void
 }
 
 /** Tarjeta de un fiado: tildarlo lo elige para cobrar, y aparece el monto a cobrar para poder bajarlo. */
@@ -25,12 +25,10 @@ export function TarjetaFiadoPendiente({
   onAlternarFiado,
   onCambiarMontoFiado,
   onVerVenta,
+  onVerPagos,
 }: TarjetaFiadoPendienteProps) {
   const { fiado } = fila
   const referencia = useRef<HTMLDivElement>(null)
-  // Solo estado de presentacion: si los pagos estan desplegados
-  const [pagosAbiertos, setPagosAbiertos] = useState(false)
-  const idListaPagos = `pagos-fiado-tarjeta-${fiado.idVenta}`
 
   // El fiado que llego desde "Ver deuda" se lleva a la vista
   useEffect(() => {
@@ -75,26 +73,14 @@ export function TarjetaFiadoPendiente({
           <dd className="font-medium">
             {/* -ml-3: el boton trae su propio aire; asi el monto queda alineado con el de al lado */}
             <BotonPagosFiado
-              idLista={idListaPagos}
               numeroComprobante={fiado.numeroComprobante}
               montoPagado={fiado.montoPagado}
               cantidadPagos={fiado.pagos.length}
-              abierto={pagosAbiertos}
-              onAlternar={() => setPagosAbiertos(!pagosAbiertos)}
+              onVerPagos={() => onVerPagos(fiado.idVenta)}
               className="-my-2 -ml-3 font-medium"
             />
           </dd>
         </div>
-        {pagosAbiertos && (
-          <div className="col-span-2 rounded-grande bg-fondo-suave p-interno">
-            <ListaPagosFiado
-              idLista={idListaPagos}
-              numeroComprobante={fiado.numeroComprobante}
-              pagos={fiado.pagos}
-              variante="tarjeta"
-            />
-          </div>
-        )}
         <div className="col-span-2">
           <dt className="text-auxiliar text-texto-suave">Vence</dt>
           <dd className="font-medium">

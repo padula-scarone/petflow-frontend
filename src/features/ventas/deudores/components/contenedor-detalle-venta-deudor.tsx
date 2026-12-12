@@ -12,7 +12,13 @@ const SIN_MEDIOS: MedioPago[] = []
  * El comprobante de un fiado, encima de la ficha y solo para ver y enviar: anular es desde el Historial. Al no salir de
  * la pantalla, lo que estaba elegido para cobrar se conserva.
  */
-export function ContenedorDetalleVentaDeudor({ detalle }: { detalle: ReturnType<typeof useDetalleVenta> }) {
+interface ContenedorDetalleVentaDeudorProps {
+  detalle: ReturnType<typeof useDetalleVenta>
+  /** Abre el comprobante de un cobro de los que pagaron el fiado. */
+  onVerCobro: (idCobroDeudor: number) => void
+}
+
+export function ContenedorDetalleVentaDeudor({ detalle, onVerCobro }: ContenedorDetalleVentaDeudorProps) {
   const mediosPago = useMediosPago()
   const consultado = detalle.estadoConsulta?.fase === 'listo' ? detalle.estadoConsulta.detalle : null
   const ahoraServidor = usePlazoModificacionVenta(
@@ -31,6 +37,7 @@ export function ContenedorDetalleVentaDeudor({ detalle }: { detalle: ReturnType<
       onCerrar={detalle.cerrar}
       onReintentar={detalle.recargar}
       onReintentarDeudaFiado={reintentarDeudaFiado}
+      onVerCobro={onVerCobro}
     />
   )
 }

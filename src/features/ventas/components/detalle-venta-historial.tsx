@@ -49,6 +49,8 @@ interface DetalleVentaHistorialProps {
   onCerrar: () => void
   onReintentar: () => void
   onReintentarDeudaFiado: () => void
+  /** Con esto cada pago de un fiado abre el comprobante de su cobro. */
+  onVerCobro?: (idCobroDeudor: number) => void
 }
 
 export function DetalleVentaHistorial({
@@ -57,6 +59,7 @@ export function DetalleVentaHistorial({
   onCerrar,
   onReintentar,
   onReintentarDeudaFiado,
+  onVerCobro,
 }: DetalleVentaHistorialProps) {
   return (
     <Dialog open={detalle !== null} onOpenChange={(abierto) => !abierto && onCerrar()}>
@@ -177,6 +180,7 @@ export function DetalleVentaHistorial({
                       fechaEstimadaPago={venta.fechaEstimadaPago}
                       deudaFiado={deudaFiado}
                       onReintentar={onReintentarDeudaFiado}
+                      onVerCobro={onVerCobro}
                     />
                   ) : (
                     <p className="text-texto-suave">Todavía no se registró ningún pago.</p>

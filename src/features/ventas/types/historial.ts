@@ -347,6 +347,8 @@ export interface HistorialVentasProps {
   onReintentarDetalle: () => void
   /** Vuelve a pedir lo que falta pagar de un fiado, en el detalle abierto. */
   onReintentarDeudaFiado: () => void
+  /** Abre el comprobante de un cobro de los que pagaron un fiado. */
+  onVerCobro: (idCobroDeudor: number) => void
   /** Confirma la anulacion (baja logica). */
   onAnularVenta: (idVenta: number) => void
   onCancelarConfirmacion: () => void

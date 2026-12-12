@@ -4,7 +4,9 @@ import { useNavigate } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { RUTA_HISTORIAL, type EstadoVolverAlHistorial } from '@/features/ventas/config/rutas-historial'
 import { ContenedorDetalleVentaDeudor } from '@/features/ventas/deudores/components/contenedor-detalle-venta-deudor'
+import { ContenedorComprobanteCobro } from '@/features/ventas/deudores/components/contenedor-comprobante-cobro'
 import { ContenedorDialogoDeudor } from '@/features/ventas/deudores/components/contenedor-dialogo-deudor'
+import { DialogoPagosFiado } from '@/features/ventas/deudores/components/dialogo-pagos-fiado'
 import { FichaDeudor } from '@/features/ventas/deudores/components/ficha-deudor'
 import {
   construirRutaCobroDeudor,
@@ -13,6 +15,7 @@ import {
 } from '@/features/ventas/deudores/config/rutas-deudores'
 import { useContextoFichaDeudor } from '@/features/ventas/deudores/hooks/use-contexto-ficha-deudor'
 import { useGuardarDeudor } from '@/features/ventas/deudores/hooks/use-guardar-deudor'
+import { usePagosDeFiado } from '@/features/ventas/deudores/hooks/use-pagos-de-fiado'
 import { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
 import { obtenerTelefonoLocal } from '@/features/ventas/deudores/utils/validar-datos-deudor'
 
@@ -25,6 +28,7 @@ export function PaginaFichaDeudor() {
   // Solo estado de presentacion: si el dialogo de edicion esta abierto
   const [edicionAbierta, setEdicionAbierta] = useState(false)
   const { estadoFicha } = ficha
+  const pagosDeFiado = usePagosDeFiado(estadoFicha.tipo === 'listo' ? estadoFicha.fiados : [])
   // "Ver deuda" llego con un fiado que ya no esta pendiente (se cobro por completo): se avisa sin bloquear la ficha
   const fiadoInicialYaNoPendiente =
     idFiadoInicial !== null &&
@@ -58,8 +62,16 @@ export function PaginaFichaDeudor() {
         onSeleccionarTodos={seleccion.seleccionarTodos}
         onCobrarFiados={() => void navegar(construirRutaCobroDeudor(idDeudor))}
         onVerVenta={detalleVenta.abrir}
+        onVerPagos={pagosDeFiado.verPagos}
       />
-      <ContenedorDetalleVentaDeudor detalle={detalleVenta} />
+      <ContenedorDetalleVentaDeudor detalle={detalleVenta} onVerCobro={pagosDeFiado.comprobanteCobro.abrir} />
+      <DialogoPagosFiado
+        fiado={pagosDeFiado.fiadoConLista}
+        onVerCobro={pagosDeFiado.comprobanteCobro.abrir}
+        onCerrar={pagosDeFiado.cerrarLista}
+      />
+      {/* Despues de las demas ventanas: la que se abre ultima queda encima */}
+      <ContenedorComprobanteCobro cobro={pagosDeFiado.comprobanteCobro} />
       {edicionAbierta && estadoFicha.tipo === 'listo' && (
         <ContenedorDialogoDeudor
           modo="edicion"

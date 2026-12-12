@@ -205,6 +205,8 @@ function esConsultarCobroResponse(valor: unknown): valor is ConsultarCobroRespon
     typeof valor.cobro.fechaHora === 'string' &&
     esObjeto(valor.usuario) &&
     typeof valor.usuario.nombre === 'string' &&
+    esObjeto(valor.deudor) &&
+    typeof valor.deudor.nombreCompleto === 'string' &&
     Array.isArray(valor.fiados) &&
     valor.fiados.every(esFiadoDeReciboApi) &&
     Array.isArray(valor.pagos) &&
@@ -302,7 +304,7 @@ export async function consultarCobroApi(
 
   if (!esConsultarCobroResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
 
-  const { cobro, usuario, fiados: fiadosApi, pagos: pagosApi, totalCobrado } = resultado.datos
+  const { cobro, deudor, usuario, fiados: fiadosApi, pagos: pagosApi, totalCobrado } = resultado.datos
   const cobradoCentavos = convertirTextoACentavos(totalCobrado)
   const pagos = descartarSiHayNulos(pagosApi.map((pago) => convertirPagoApiAComprobante(pago, medios)))
   const fiados = descartarSiHayNulos(
@@ -326,6 +328,7 @@ export async function consultarCobroApi(
       numeroRecibo: cobro.numeroRecibo,
       fechaHora: cobro.fechaHora,
       nombreVendedor: usuario.nombre,
+      nombreDeudor: deudor.nombreCompleto,
       fiados,
       pagos,
       montoTotalCobrado: convertirCentavosAPesos(cobradoCentavos),

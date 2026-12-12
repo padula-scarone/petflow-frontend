@@ -82,6 +82,7 @@ export interface CobroConsultado {
   fechaHora: string
   /** Quien lo registro: el usuario de la sesion de ese momento. */
   nombreVendedor: string
+  nombreDeudor: string
   fiados: { idVenta: number; numeroComprobante: string; montoAbonado: number }[]
   pagos: PagoComprobante[]
   montoTotalCobrado: number
@@ -124,6 +125,45 @@ export interface ReciboCobroDeudor {
   enlaceMail: string
 }
 
+/** Un fiado dentro de un comprobante de cobro. Como quedo el fiado solo se sabe al registrar el cobro, no al consultarlo. */
+export interface FiadoAbonadoMostrable {
+  idVenta: number
+  numeroComprobante: string
+  montoAbonado: number
+  montoFaltanteResultante?: number
+  estadoResultante?: 'PENDIENTE_PAGO' | 'COMPLETADA'
+}
+
+/** Lo que muestra el comprobante de un cobro: lo comun al recien registrado y al ya guardado. */
+export interface ReciboCobroMostrable {
+  numeroRecibo: string
+  /** Fecha y hora del cobro en formato ISO 8601. */
+  fechaHora: string
+  deudor: Pick<Deudor, 'nombreCompleto'>
+  nombreVendedor: string
+  fiadosAbonados: FiadoAbonadoMostrable[]
+  pagos: PagoComprobante[]
+  /** Lo que se abona a los fiados: suma de las porciones base. */
+  montoAbonado: number
+  /** Lo efectivamente cobrado, con los ajustes de los medios. */
+  montoTotalCobrado: number
+  /** Solo se conoce al registrar el cobro: el back no lo devuelve al consultarlo. */
+  saldoRestanteDeudor?: number
+}
+
+/** El comprobante de un cobro ya guardado, con los enlaces para enviarlo. */
+export interface ReciboCobroGuardado extends ReciboCobroMostrable {
+  idCobro: number
+  enlaceWhatsApp: string
+  enlaceMail: string
+}
+
+/** Estado de la ventana con el comprobante de un cobro ya guardado. */
+export type EstadoComprobanteCobro =
+  | { tipo: 'cargando' }
+  | { tipo: 'error'; mensaje: string }
+  | { tipo: 'listo'; recibo: ReciboCobroGuardado }
+
 /** Props de la ficha de un deudor: su cuenta y la seleccion de fiados a cobrar. */
 export interface FichaDeudorProps {
   estadoFicha: EstadoFichaDeudor
@@ -142,4 +182,6 @@ export interface FichaDeudorProps {
   onCobrarFiados: () => void
   /** Abre el comprobante de la venta de un fiado, sin salir de la ficha. */
   onVerVenta: (idVenta: number) => void
+  /** Muestra la lista de pagos de un fiado, solo los de esa venta. */
+  onVerPagos: (idVenta: number) => void
 }

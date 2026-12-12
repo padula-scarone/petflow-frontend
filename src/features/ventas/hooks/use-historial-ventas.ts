@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useComprobanteCobro } from '@/features/ventas/deudores/hooks/use-comprobante-cobro'
 import { useCatalogoProductos } from '@/features/ventas/hooks/use-catalogo-productos'
 import { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
 import { useEstadoDetalleVenta } from '@/features/ventas/hooks/use-estado-detalle-venta'
@@ -74,6 +75,9 @@ export function useHistorialVentas() {
     }
   }
   const estadoLista = calcularEstadoLista()
+
+  // --- COMPROBANTE DE UN COBRO: SE ABRE DESDE LOS PAGOS DE UN FIADO ---
+  const comprobanteCobro = useComprobanteCobro()
 
   // --- CALCULOS: DETALLE ---
   const { estadoDetalle, reintentarDeudaFiado } = useEstadoDetalleVenta(detalle, medios, ahoraServidor)
@@ -157,11 +161,12 @@ export function useHistorialVentas() {
     onCerrarDetalle: detalle.cerrar,
     onReintentarDetalle: detalle.recargar,
     onReintentarDeudaFiado: reintentarDeudaFiado,
+    onVerCobro: comprobanteCobro.abrir,
     onAnularVenta: () => void anulacion.confirmarAnulacion(),
     onCancelarConfirmacion: anulacion.cancelarConfirmacion,
     onSeleccionarMotivo: anulacion.seleccionarMotivo,
     onCambiarDetalleMotivo: anulacion.cambiarDetalleMotivo,
   }
 
-  return { propiedadesHistorial }
+  return { propiedadesHistorial, comprobanteCobro }
 }

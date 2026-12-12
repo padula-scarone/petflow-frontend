@@ -1,6 +1,6 @@
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
-import type { ReciboCobroDeudor } from '@/features/ventas/deudores/types/cobro-deudor'
+import type { ReciboCobroMostrable } from '@/features/ventas/deudores/types/cobro-deudor'
 import type { ComprobanteConDeuda } from '@/features/ventas/deudores/types/comprobante-con-deuda'
 import { describirFechaEstimada } from '@/features/ventas/deudores/utils/fechas-estimadas'
 import { formatearCantidad } from '@/features/ventas/utils/formatear-cantidad'
@@ -56,13 +56,16 @@ export function construirTextoComprobanteConDeuda(comprobante: ComprobanteConDeu
 }
 
 /** Texto del recibo consolidado de un cobro de fiados. */
-export function construirTextoReciboCobro(recibo: Omit<ReciboCobroDeudor, 'enlaceWhatsApp' | 'enlaceMail'>) {
+export function construirTextoReciboCobro(recibo: ReciboCobroMostrable) {
   const lineasFiados = recibo.fiadosAbonados.map((fiado) => {
+    const abonado = `- ${fiado.numeroComprobante}: abonó ${formatearMoneda(fiado.montoAbonado)}`
+    // Un cobro ya guardado no dice como quedo el fiado
+    if (fiado.estadoResultante === undefined) return abonado
     const restante =
       fiado.estadoResultante === 'COMPLETADA'
         ? 'completado'
-        : `falta ${formatearMoneda(fiado.montoFaltanteResultante)}`
-    return `- ${fiado.numeroComprobante}: abonó ${formatearMoneda(fiado.montoAbonado)} (${restante})`
+        : `falta ${formatearMoneda(fiado.montoFaltanteResultante ?? 0)}`
+    return `${abonado} (${restante})`
   })
   const lineasPagos = recibo.pagos.map((pago) => `- ${pago.nombreMedioPago}: ${formatearMoneda(pago.montoFinal)}`)
 
@@ -78,7 +81,7 @@ export function construirTextoReciboCobro(recibo: Omit<ReciboCobroDeudor, 'enlac
     ...lineasPagos,
     '',
     `TOTAL COBRADO: ${formatearMoneda(recibo.montoTotalCobrado)}`,
-    `Saldo restante: ${formatearMoneda(recibo.saldoRestanteDeudor)}`,
+    ...(recibo.saldoRestanteDeudor === undefined ? [] : [`Saldo restante: ${formatearMoneda(recibo.saldoRestanteDeudor)}`]),
   ].join('\n')
 }
 

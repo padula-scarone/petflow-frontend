@@ -14,13 +14,14 @@ interface PagosFiadoDetalleProps {
   /** Lo pagado, lo que falta y cada pago salen de la ficha del deudor: ni la lista ni el detalle de la venta lo traen. */
   deudaFiado: EstadoDeudaFiadoDetalle | null
   onReintentar: () => void
+  onVerCobro?: (idCobroDeudor: number) => void
 }
 
 /**
  * Lo que va dentro de la seccion "Pagos" de un fiado pendiente con deudor: cuanto se pago, cuanto falta, para cuando se
  * estima el pago y la tabla con cada pago, con su carga y su error.
  */
-export function PagosFiadoDetalle({ fechaEstimadaPago, deudaFiado, onReintentar }: PagosFiadoDetalleProps) {
+export function PagosFiadoDetalle({ fechaEstimadaPago, deudaFiado, onReintentar, onVerCobro }: PagosFiadoDetalleProps) {
   return (
     <>
       <DatosComprobante>
@@ -36,7 +37,9 @@ export function PagosFiadoDetalle({ fechaEstimadaPago, deudaFiado, onReintentar 
           {describirFechaEstimada(fechaEstimadaPago)}
         </DatoComprobante>
       </DatosComprobante>
-      {deudaFiado?.tipo === 'listo' && deudaFiado.pagos.length > 0 && <TablaPagosFiadoComprobante pagos={deudaFiado.pagos} />}
+      {deudaFiado?.tipo === 'listo' && deudaFiado.pagos.length > 0 && (
+        <TablaPagosFiadoComprobante pagos={deudaFiado.pagos} onVerCobro={onVerCobro} />
+      )}
       {deudaFiado?.tipo === 'cargando' && (
         <div role="status" aria-busy="true" className="flex flex-col gap-interno">
           <span className="sr-only">Cargando lo que falta pagar</span>

@@ -25,3 +25,21 @@ export function RenglonesTablaComprobante({ children }: { children: ReactNode })
 export function RenglonTablaComprobante({ className, ...propiedades }: ComponentProps<'div'>) {
   return <div className={cn('relative px-3 py-interno', LINEA_ENTRE_RENGLONES, className)} {...propiedades} />
 }
+
+/**
+ * Un renglon que se toca entero (por ejemplo, un pago que abre su comprobante). Se ve igual que los demas y, al pasar el
+ * cursor, se marca; lo que lo hace tocable lo pone el contenido (la flecha `›`).
+ */
+export function RenglonTocableTablaComprobante({ className, ...propiedades }: ComponentProps<'button'>) {
+  return (
+    <button
+      type="button"
+      className={cn(
+        'relative w-full cursor-pointer rounded-chico px-3 py-interno text-left outline-none hover:bg-fondo-hover/60 focus-visible:ring-[3px] focus-visible:ring-foco/50',
+        LINEA_ENTRE_RENGLONES,
+        className,
+      )}
+      {...propiedades}
+    />
+  )
+}

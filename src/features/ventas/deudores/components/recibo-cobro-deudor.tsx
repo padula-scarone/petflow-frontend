@@ -13,16 +13,25 @@ import {
   RenglonTablaComprobante,
 } from '@/features/ventas/components/tabla-comprobante'
 import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-medios-pago-comprobante'
-import type { ReciboCobroDeudor } from '@/features/ventas/deudores/types/cobro-deudor'
+import type { ReciboCobroMostrable } from '@/features/ventas/deudores/types/cobro-deudor'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
+
+/** Props del contenido del comprobante consolidado de un cobro. */
+interface ContenidoReciboCobroProps {
+  recibo: ReciboCobroMostrable
+  /** true: dentro de una ventana, donde el numero es su titulo. */
+  enVentana?: boolean
+}
 
 /** Props de la tarjeta del comprobante consolidado de un cobro. */
 interface TarjetaReciboCobroDeudorProps {
-  recibo: ReciboCobroDeudor
+  recibo: ReciboCobroMostrable
 }
 
 /** Columnas de los fiados abonados: desde sm, tres; en celular, el comprobante y el monto arriba y el estado debajo. */
-const COLUMNAS = 'grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_11rem_8rem]'
+const COLUMNAS_CON_ESTADO = 'grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_11rem_8rem]'
+/** Un cobro ya guardado no dice como quedo cada fiado: sin columna de estado. */
+const COLUMNAS_SIN_ESTADO = 'grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_8rem]'
 
 /** Describe un porcentaje con signo, por ejemplo "−10 %" o "+15 %". */
 function describirPorcentaje(porcentaje: number) {
@@ -33,7 +42,9 @@ function describirPorcentaje(porcentaje: number) {
  * Comprobante consolidado de un cobro: un solo comprobante para todos los fiados que se cobraron, con su propio numero.
  * Mismas secciones que los demas: datos, los fiados abonados con su total, y los pagos con lo que queda debiendo la persona.
  */
-export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorProps) {
+export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoReciboCobroProps) {
+  const conEstado = recibo.fiadosAbonados.every((fiado) => fiado.estadoResultante !== undefined)
+  const columnas = conEstado ? COLUMNAS_CON_ESTADO : COLUMNAS_SIN_ESTADO
   // El total cobrado incluye el recargo o descuento de cada medio: si lo hay, se muestra antes del total
   const ajustesMedios = recibo.pagos.filter((pago) => pago.montoAjuste !== 0)
   const filasPie: FilaPieTotales[] =
@@ -49,8 +60,8 @@ export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorPro
         ]
 
   return (
-    <Card className="gap-bloque p-contorno">
-      <EncabezadoComprobante numeroComprobante={recibo.numeroRecibo} />
+    <>
+      <EncabezadoComprobante enVentana={enVentana} numeroComprobante={recibo.numeroRecibo} />
 
       <DatosComprobante>
         <DatoComprobante etiqueta="Fecha" ancho>
@@ -65,23 +76,25 @@ export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorPro
       {/* --- FIADOS ABONADOS, CON LO COBRADO COMO PIE --- */}
       <SeccionComprobante idTitulo="titulo-fiados-abonados" titulo="Fiados abonados">
         <div className="flex flex-col">
-          <CabeceraTablaComprobante aria-hidden="true" className={cn(COLUMNAS, 'hidden gap-x-interno sm:grid')}>
+          <CabeceraTablaComprobante aria-hidden="true" className={cn(columnas, 'hidden gap-x-interno sm:grid')}>
             <span>Comprobante</span>
-            <span>Estado</span>
+            {conEstado && <span>Estado</span>}
             <span className="text-right">Abonado</span>
           </CabeceraTablaComprobante>
           <RenglonesTablaComprobante>
             {recibo.fiadosAbonados.map((fiado) => (
-              <RenglonTablaComprobante key={fiado.idVenta} className={cn(COLUMNAS, 'items-baseline gap-x-interno gap-y-1')}>
+              <RenglonTablaComprobante key={fiado.idVenta} className={cn(columnas, 'items-baseline gap-x-interno gap-y-1')}>
                 <span className="font-medium tabular-nums">{fiado.numeroComprobante}</span>
-                <span className="order-last col-span-2 flex flex-wrap items-baseline gap-x-interno sm:order-none sm:col-span-1">
-                  <InsigniaEstadoVenta estado={fiado.estadoResultante} />
-                  {fiado.estadoResultante === 'PENDIENTE_PAGO' && (
-                    <span className="text-auxiliar text-texto-suave tabular-nums">
-                      Falta {formatearMoneda(fiado.montoFaltanteResultante)}
-                    </span>
-                  )}
-                </span>
+                {fiado.estadoResultante !== undefined && (
+                  <span className="order-last col-span-2 flex flex-wrap items-baseline gap-x-interno sm:order-none sm:col-span-1">
+                    <InsigniaEstadoVenta estado={fiado.estadoResultante} />
+                    {fiado.estadoResultante === 'PENDIENTE_PAGO' && (
+                      <span className="text-auxiliar text-texto-suave tabular-nums">
+                        Falta {formatearMoneda(fiado.montoFaltanteResultante ?? 0)}
+                      </span>
+                    )}
+                  </span>
+                )}
                 <span className="text-right font-bold whitespace-nowrap tabular-nums">{formatearMoneda(fiado.montoAbonado)}</span>
               </RenglonTablaComprobante>
             ))}
@@ -95,12 +108,23 @@ export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorPro
       {/* --- PAGOS: CON QUE SE COBRO Y QUE QUEDA DEBIENDO LA PERSONA --- */}
       <SeccionComprobante idTitulo="titulo-pagos" titulo="Pagos">
         <TablaMediosPagoComprobante pagos={recibo.pagos} />
-        <DatosComprobante>
-          <DatoComprobante etiqueta="Saldo restante del deudor" ancho destacado>
-            {formatearMoneda(recibo.saldoRestanteDeudor)}
-          </DatoComprobante>
-        </DatosComprobante>
+        {recibo.saldoRestanteDeudor !== undefined && (
+          <DatosComprobante>
+            <DatoComprobante etiqueta="Saldo restante del deudor" ancho destacado>
+              {formatearMoneda(recibo.saldoRestanteDeudor)}
+            </DatoComprobante>
+          </DatosComprobante>
+        )}
       </SeccionComprobante>
+    </>
+  )
+}
+
+/** El comprobante de un cobro dentro de una tarjeta, para la pantalla que sigue a un cobro registrado. */
+export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorProps) {
+  return (
+    <Card className="gap-bloque p-contorno">
+      <ContenidoReciboCobro recibo={recibo} />
     </Card>
   )
 }

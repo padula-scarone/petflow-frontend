@@ -1,33 +1,26 @@
-import { ChevronDown } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 
-/** Props del boton que muestra u oculta los pagos de un fiado. */
+/** Props del boton que muestra los pagos de un fiado. */
 interface BotonPagosFiadoProps {
-  idLista: string
   numeroComprobante: string
   montoPagado: number
   cantidadPagos: number
-  /** Texto antes del monto, por ejemplo "Pagado ". */
-  prefijo?: string
-  abierto: boolean
-  onAlternar: () => void
+  onVerPagos: () => void
   className?: string
 }
 
 /**
- * Lo ya pagado de un fiado. Si tiene pagos, el monto es un boton que despliega cada pago con su fecha; sin pagos es
- * solo el monto (cero).
+ * Lo ya pagado de un fiado. Si tiene pagos, el monto es un boton (marcado con `›`) que abre la lista de sus pagos; sin
+ * pagos es solo el monto (cero).
  */
 export function BotonPagosFiado({
-  idLista,
   numeroComprobante,
   montoPagado,
   cantidadPagos,
-  prefijo = '',
-  abierto,
-  onAlternar,
+  onVerPagos,
   className,
 }: BotonPagosFiadoProps) {
   if (cantidadPagos === 0) {
@@ -38,18 +31,12 @@ export function BotonPagosFiado({
     <Button
       type="button"
       variant="ghost"
-      aria-expanded={abierto}
-      aria-controls={idLista}
-      aria-label={`${formatearMoneda(montoPagado)} pagado en ${cantidadPagos} ${cantidadPagos === 1 ? 'pago' : 'pagos'}. ${abierto ? 'Ocultar' : 'Ver'} los pagos del fiado ${numeroComprobante}`}
+      aria-label={`${formatearMoneda(montoPagado)} pagado en ${cantidadPagos} ${cantidadPagos === 1 ? 'pago' : 'pagos'}. Ver ${cantidadPagos === 1 ? 'el pago' : 'los pagos'} del fiado ${numeroComprobante}`}
       className={cn('gap-1 px-3 font-normal tabular-nums', className)}
-      onClick={onAlternar}
+      onClick={onVerPagos}
     >
-      {prefijo}
       {formatearMoneda(montoPagado)}
-      <ChevronDown
-        aria-hidden="true"
-        className={cn('size-4 transition-transform motion-reduce:transition-none', abierto && 'rotate-180')}
-      />
+      <ChevronRight aria-hidden="true" className="size-4 text-texto-suave" />
     </Button>
   )
 }

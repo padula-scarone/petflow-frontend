@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { Card } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { cn } from '@/lib/utils'
@@ -8,7 +8,6 @@ import { BotonPagosFiado } from '@/features/ventas/deudores/components/boton-pag
 import { BotonVerVenta } from '@/features/ventas/deudores/components/boton-ver-venta'
 import { CampoMontoFiado } from '@/features/ventas/deudores/components/campo-monto-fiado'
 import { EstadoProximoPago } from '@/features/ventas/deudores/components/estado-proximo-pago'
-import { ListaPagosFiado } from '@/features/ventas/deudores/components/lista-pagos-fiado'
 import type { FilaFiadoSeleccionable } from '@/features/ventas/deudores/types/cobro-deudor'
 
 /** Props de la tabla de fiados pendientes (desde xl). */
@@ -17,6 +16,7 @@ interface TablaFiadosPendientesProps {
   onAlternarFiado: (idVenta: number) => void
   onCambiarMontoFiado: (idVenta: number, monto: number | null) => void
   onVerVenta: (idVenta: number) => void
+  onVerPagos: (idVenta: number) => void
   /** Lo que se va a cobrar, al pie de la misma tarjeta. */
   pie: ReactNode
 }
@@ -30,33 +30,30 @@ interface FilaTablaFiadoProps {
   onAlternarFiado: (idVenta: number) => void
   onCambiarMontoFiado: (idVenta: number, monto: number | null) => void
   onVerVenta: (idVenta: number) => void
+  onVerPagos: (idVenta: number) => void
 }
 
 /**
- * Una fila de la tabla y, debajo, sus pagos cuando se despliegan. El fiado que llego desde "Ver deuda" viene tildado
- * y se lleva a la vista; el color es solo el de la casilla, asi destildarlo lo quita.
+ * Una fila de la tabla. El fiado que llego desde "Ver deuda" viene tildado y se lleva a la vista; el color es solo el
+ * de la casilla, asi destildarlo lo quita.
  */
-function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta }: FilaTablaFiadoProps) {
+function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta, onVerPagos }: FilaTablaFiadoProps) {
   const { fiado } = fila
   const referencia = useRef<HTMLDivElement>(null)
-  // Solo estado de presentacion: si los pagos estan desplegados
-  const [pagosAbiertos, setPagosAbiertos] = useState(false)
-  const idListaPagos = `pagos-fiado-${fiado.idVenta}`
 
   useEffect(() => {
     if (fila.resaltado) referencia.current?.scrollIntoView({ block: 'center' })
   }, [fila.resaltado])
 
   return (
-    <>
-      <div
+    <div
         ref={referencia}
         role="row"
         aria-selected={fila.seleccionado}
         className={cn(
           CLASE_FILA,
           'min-h-[5.25rem] py-2 transition-colors hover:bg-fondo-hover/60',
-          pagosAbiertos ? 'border-b-0' : 'last:border-b-0',
+          'last:border-b-0',
           // Relleno muy claro: la fila tiene varios datos y controles, y la casilla marcada tiene que seguir viendose
           fila.seleccionado && 'bg-fondo-hover hover:bg-fondo-hover',
         )}
@@ -87,12 +84,10 @@ function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta
         </div>
         <div role="cell" className="justify-self-end">
           <BotonPagosFiado
-            idLista={idListaPagos}
             numeroComprobante={fiado.numeroComprobante}
             montoPagado={fiado.montoPagado}
             cantidadPagos={fiado.pagos.length}
-            abierto={pagosAbiertos}
-            onAlternar={() => setPagosAbiertos(!pagosAbiertos)}
+            onVerPagos={() => onVerPagos(fiado.idVenta)}
             // El boton trae su propio aire: se corre a la derecha para alinear el monto con su columna
             className={fiado.pagos.length > 0 ? '-mr-3' : undefined}
           />
@@ -122,26 +117,6 @@ function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta
           <BotonVerVenta idVenta={fiado.idVenta} numeroComprobante={fiado.numeroComprobante} onVerVenta={onVerVenta} />
         </div>
       </div>
-
-      {/* --- PAGOS DEL FIADO --- */}
-      {/* Mini tabla con sus propios encabezados, de la columna Comprobante a la columna Pagado: asi los montos quedan
-          bajo "Pagado" y las fechas no se leen como el vencimiento del fiado */}
-      {pagosAbiertos && (
-        <div
-          role="row"
-          className="col-span-full grid grid-cols-subgrid border-b bg-fondo-suave px-contorno py-interno last:border-b-0"
-        >
-          <div role="cell" className="col-span-4 col-start-2 min-w-0">
-            <ListaPagosFiado
-              idLista={idListaPagos}
-              numeroComprobante={fiado.numeroComprobante}
-              pagos={fiado.pagos}
-              variante="tabla"
-            />
-          </div>
-        </div>
-      )}
-    </>
   )
 }
 
@@ -151,6 +126,7 @@ export function TablaFiadosPendientes({
   onAlternarFiado,
   onCambiarMontoFiado,
   onVerVenta,
+  onVerPagos,
   pie,
 }: TablaFiadosPendientesProps) {
   return (
@@ -194,6 +170,7 @@ export function TablaFiadosPendientes({
             onAlternarFiado={onAlternarFiado}
             onCambiarMontoFiado={onCambiarMontoFiado}
             onVerVenta={onVerVenta}
+            onVerPagos={onVerPagos}
           />
         ))}
       </div>
