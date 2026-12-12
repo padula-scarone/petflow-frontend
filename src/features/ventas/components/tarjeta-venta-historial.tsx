@@ -3,7 +3,9 @@ import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
+import { LineaClienteVenta } from '@/features/ventas/components/linea-cliente-venta'
 import { CLASE_TARJETA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { ProductosVentaResumidos } from '@/features/ventas/components/productos-venta-resumidos'
@@ -11,7 +13,6 @@ import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-d
 import { AvisoFaltanteFiado } from '@/features/ventas/deudores/components/aviso-faltante-fiado'
 import type { FilaHistorial, PropiedadesAccionesVenta } from '@/features/ventas/types/historial'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
-import { obtenerNombreDeudor } from '@/features/ventas/utils/obtener-nombre-deudor'
 
 /** Props del resumen de una venta (hasta xl, donde empieza la tabla). */
 interface TarjetaVentaHistorialProps {
@@ -25,7 +26,6 @@ interface TarjetaVentaHistorialProps {
  * esta Anular. La unica accion propia es "Ver deuda", en un fiado: es algo que se quiere ver rapido.
  */
 export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialProps) {
-  const nombreDeudor = obtenerNombreDeudor(fila)
   // Una anulada ya no cuenta: toda en gris y con el total tachado, para que no compita con las demas
   const anulada = fila.estado === 'ANULADA'
 
@@ -59,7 +59,10 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-2">
           <p className="tabular-nums">{formatearFechaHora(fila.fechaHora)}</p>
-          <InsigniaEstadoVenta estado={fila.estado} className={cn('ml-auto', anulada && 'bg-slate-200 text-texto-suave')} />
+          <div className="ml-auto flex flex-col items-end">
+            <InsigniaEstadoVenta estado={fila.estado} className={cn(anulada && 'bg-slate-200 text-texto-suave')} />
+            <AvisoFiadoSaldado venta={fila} />
+          </div>
         </div>
       </div>
 
@@ -72,7 +75,7 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
           <p className="text-texto-suave">
             {describirOrigen(fila.origen)} · {describirEntrega(fila.modalidadEntrega)}
           </p>
-          {nombreDeudor !== null && <p>Deudor: {nombreDeudor}</p>}
+          <LineaClienteVenta venta={fila} />
           <AvisoFaltanteFiado fila={fila} />
           <AvisoVentanaVenta fila={fila} />
         </div>

@@ -7,7 +7,7 @@ export type PresentacionEstadoVenta = PresentacionEstado
 
 export const PRESENTACION_ESTADO_VENTA: Record<EstadoVentaHistorial, PresentacionEstadoVenta> = {
   COMPLETADA: {
-    etiqueta: 'Completada',
+    etiqueta: 'Pagada',
     icono: CircleCheck,
     claseInsignia: 'bg-green-100',
   },

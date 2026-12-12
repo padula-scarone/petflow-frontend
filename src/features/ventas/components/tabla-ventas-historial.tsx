@@ -4,6 +4,8 @@ import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { formatearFecha, formatearHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
+import { LineaClienteVenta } from '@/features/ventas/components/linea-cliente-venta'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
 import { CLASE_FILA_TABLA, CLASE_FILA_TABLA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
@@ -12,7 +14,6 @@ import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-d
 import { AvisoFaltanteFiado } from '@/features/ventas/deudores/components/aviso-faltante-fiado'
 import type { FilaHistorial, PropiedadesAccionesVenta } from '@/features/ventas/types/historial'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
-import { obtenerNombreDeudor } from '@/features/ventas/utils/obtener-nombre-deudor'
 
 /** Props de la tabla de ventas (desde xl). */
 interface TablaVentasHistorialProps {
@@ -72,11 +73,7 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
               <p className={cn('font-bold whitespace-nowrap tabular-nums', fila.estado === 'ANULADA' && 'font-normal')}>
                 {fila.numeroComprobante}
               </p>
-              {obtenerNombreDeudor(fila) !== null && (
-                <p className="max-w-56 text-auxiliar text-texto-suave">
-                  Deudor: {obtenerNombreDeudor(fila)}
-                </p>
-              )}
+              <LineaClienteVenta venta={fila} className="max-w-56 text-auxiliar text-texto-suave" />
             </div>
             <div role="cell" className="whitespace-nowrap tabular-nums">
               <p>{formatearFecha(fila.fechaHora)}</p>
@@ -89,6 +86,7 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
             <div role="cell">{describirEntrega(fila.modalidadEntrega)}</div>
             <div role="cell" className="flex flex-col items-start gap-1">
               <InsigniaEstadoVenta estado={fila.estado} className={cn(fila.estado === 'ANULADA' && 'bg-slate-200 text-texto-suave')} />
+              <AvisoFiadoSaldado venta={fila} />
               <AvisoVentanaVenta fila={fila} className="max-w-40" />
             </div>
 
