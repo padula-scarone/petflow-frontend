@@ -1,3 +1,4 @@
+import type { PagoFiado } from '@/features/ventas/deudores/types/cuenta-corriente'
 import type { EstadoCargaRecurso } from '@/features/ventas/types/carga'
 import type { PropiedadesCobro } from '@/features/ventas/types/cobro'
 import type { Comprobante } from '@/features/ventas/types/comprobante'
@@ -228,13 +229,13 @@ export interface VentaDetalle extends VentaHistorial, DatosEnvioGuardados {
 }
 
 /**
- * Lo pagado y lo que falta de un fiado pendiente con deudor. Sale de la ficha del deudor, porque ni la lista ni el
- * detalle de la venta lo traen.
+ * Lo pagado, lo que falta y cada pago de un fiado pendiente con deudor. Sale de la ficha del deudor, porque ni la lista
+ * ni el detalle de la venta lo traen.
  */
 export type EstadoDeudaFiadoDetalle =
   | { tipo: 'cargando' }
   | { tipo: 'error'; mensaje: string }
-  | { tipo: 'listo'; montoPagado: number; montoFaltante: number }
+  | { tipo: 'listo'; montoPagado: number; montoFaltante: number; pagos: PagoFiado[] }
   /** El fiado ya no figura entre los pendientes del deudor: otra persona lo cobro por completo. */
   | { tipo: 'fuera-de-la-cuenta' }
 

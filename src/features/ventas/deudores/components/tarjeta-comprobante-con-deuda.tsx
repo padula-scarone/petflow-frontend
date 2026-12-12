@@ -2,13 +2,19 @@ import { TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
-import { DetalleProductosComprobante } from '@/features/ventas/components/detalle-productos-comprobante'
-import { FilasDatosEnvio } from '@/features/ventas/components/filas-datos-envio'
-import { PagosComprobante } from '@/features/ventas/components/pagos-comprobante'
-import { BloqueDeudorComprobante } from '@/features/ventas/deudores/components/bloque-deudor-comprobante'
-import { TotalesComprobanteConDeuda } from '@/features/ventas/deudores/components/totales-comprobante-con-deuda'
+import { formatearMoneda } from '@/lib/formatear-moneda'
+import { DatoComprobante, DatosComprobante } from '@/features/ventas/components/datos-comprobante'
+import { DatosVentaComprobante } from '@/features/ventas/components/datos-venta-comprobante'
+import { EncabezadoComprobante } from '@/features/ventas/components/encabezado-comprobante'
+import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
+import { PieTotalesComprobante } from '@/features/ventas/components/pie-totales-comprobante'
+import { SeccionComprobante } from '@/features/ventas/components/seccion-comprobante'
+import { SeccionProductosComprobante } from '@/features/ventas/components/seccion-productos-comprobante'
+import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-medios-pago-comprobante'
 import type { ComprobanteConDeuda } from '@/features/ventas/deudores/types/comprobante-con-deuda'
+import { describirFechaEstimada } from '@/features/ventas/deudores/utils/fechas-estimadas'
+import { formatearTelefonoDeudor } from '@/features/ventas/deudores/utils/validar-datos-deudor'
+import { construirFilasDescuentoManual } from '@/features/ventas/utils/construir-pie-totales-comprobante'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
 
 /** Props de la tarjeta con todo el desglose de una venta con deuda. */
@@ -17,45 +23,30 @@ interface TarjetaComprobanteConDeudaProps {
 }
 
 /**
- * Comprobante de una venta con deuda. Una deuda total no tiene medios de pago (no pago nada); una parcial muestra
- * con que pago la parte inicial.
+ * Comprobante de una venta con deuda, con las mismas secciones que cualquier otro. Una deuda total no tiene medios de
+ * pago (no pago nada); una parcial muestra con que pago la parte inicial.
  */
 export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteConDeudaProps) {
+  const { deudor, tipoDeuda } = comprobante
+  const subtotalProductos = comprobante.detalles.reduce((acumulado, detalle) => acumulado + detalle.subtotal, 0)
+
   return (
     <Card className="gap-bloque p-contorno">
-      {/* --- ENCABEZADO --- */}
-      <div className="flex flex-col gap-bloque">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0">
-            <p className="text-cuerpo text-texto-suave">Comprobante</p>
-            <p className="text-titulo-pagina font-bold tabular-nums">{comprobante.numeroComprobante}</p>
-          </div>
-          <span className="text-cuerpo font-medium">
-            {comprobante.tipoDeuda === 'TOTAL' ? 'Deuda total' : 'Pago parcial'}
-          </span>
-        </div>
+      <EncabezadoComprobante numeroComprobante={comprobante.numeroComprobante}>
+        <InsigniaEstadoVenta estado="PENDIENTE_PAGO" />
+      </EncabezadoComprobante>
 
-        <dl className="grid grid-cols-2 gap-x-bloque gap-y-interno text-cuerpo">
-          <div className="col-span-2">
-            <dt className="text-texto-suave">Fecha de la venta</dt>
-            <dd className="font-medium tabular-nums">{formatearFechaHora(comprobante.fechaHora)}</dd>
-          </div>
-          <div>
-            <dt className="text-texto-suave">Canal</dt>
-            <dd className="font-medium">{comprobante.canalVenta === 'mostrador' ? 'Mostrador' : 'Digital'}</dd>
-          </div>
-          <div>
-            <dt className="text-texto-suave">Entrega</dt>
-            <dd className="font-medium">{comprobante.tipoEntrega === 'retiro' ? 'Retiro' : 'Envío'}</dd>
-          </div>
-          <div>
-            <dt className="text-texto-suave">Vendedor</dt>
-            <dd className="font-medium">{comprobante.nombreVendedor}</dd>
-          </div>
-          {/* Solo con Envio y con valor: un dato null no deja una fila vacia */}
-          <FilasDatosEnvio datos={listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante)} />
-        </dl>
-      </div>
+      <DatosVentaComprobante
+        fechaVenta={comprobante.fechaHora}
+        origen={comprobante.canalVenta === 'mostrador' ? 'Mostrador' : 'Digital'}
+        entrega={comprobante.tipoEntrega === 'retiro' ? 'Retiro' : 'Envío'}
+        vendedor={comprobante.nombreVendedor}
+        cliente={{ etiqueta: 'Deudor', nombre: deudor.nombreCompleto }}
+        datosEnvio={listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante)}
+      >
+        <DatoComprobante etiqueta="DNI">{deudor.dni}</DatoComprobante>
+        <DatoComprobante etiqueta="Teléfono">{formatearTelefonoDeudor(deudor.telefono)}</DatoComprobante>
+      </DatosVentaComprobante>
 
       {/* --- AVISO: EL PAGO INICIAL NO QUEDO REGISTRADO (O NO SE PUDO CONFIRMAR) --- */}
       {comprobante.avisoPagoInicial !== null && (
@@ -67,33 +58,42 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
 
       <Separator />
 
-      {/* --- DETALLE DE PRODUCTOS --- */}
-      <DetalleProductosComprobante detalles={comprobante.detalles} />
+      <SeccionProductosComprobante
+        detalles={comprobante.detalles}
+        pie={
+          <PieTotalesComprobante
+            filas={construirFilasDescuentoManual(subtotalProductos, comprobante.descuentoManual)}
+            total={formatearMoneda(comprobante.importeVenta)}
+          />
+        }
+      />
 
       <Separator />
 
-      {/* --- RESUMEN: IMPORTE, LO PAGADO AHORA Y LO QUE QUEDA DEBIENDO --- */}
-      <TotalesComprobanteConDeuda comprobante={comprobante} />
-
-      {/* --- MEDIOS DE PAGO: SOLO SI PAGO UNA PARTE --- */}
-      {comprobante.pagos.length > 0 && (
-        <>
-          <Separator />
-          <PagosComprobante comprobante={comprobante} />
-          {/* El pago inicial es un cobro del fiado: tiene su propio recibo, distinto del comprobante de la venta */}
-          {comprobante.numeroReciboPagoInicial !== null && (
-            <p className="flex items-baseline justify-between gap-interno text-cuerpo">
-              <span className="text-texto-suave">Comprobante del pago</span>
-              <span className="font-medium tabular-nums">{comprobante.numeroReciboPagoInicial}</span>
-            </p>
+      {/* --- PAGOS: LO PAGADO AHORA, LO QUE QUEDA DEBIENDO Y CON QUE SE PAGO --- */}
+      {/* No se muestra "pagado + debe = total": con recargos o descuentos de los medios esa suma no cierra, porque el
+          ajuste solo alcanza a lo que se pago ahora */}
+      <SeccionComprobante idTitulo="titulo-pagos" titulo="Pagos">
+        <DatosComprobante>
+          {tipoDeuda === 'PARCIAL' && (
+            <DatoComprobante etiqueta="Pagó ahora">{formatearMoneda(comprobante.montoPagadoAhora)}</DatoComprobante>
           )}
-        </>
-      )}
-
-      <Separator />
-
-      {/* --- DEUDOR Y FECHA ESTIMADA --- */}
-      <BloqueDeudorComprobante deudor={comprobante.deudor} fechaEstimadaPago={comprobante.fechaEstimadaPago} />
+          <DatoComprobante etiqueta="Queda debiendo" destacado>
+            {formatearMoneda(comprobante.montoAdeudado)}
+          </DatoComprobante>
+          <DatoComprobante etiqueta="Fecha estimada de pago">{describirFechaEstimada(comprobante.fechaEstimadaPago)}</DatoComprobante>
+          {/* El pago inicial es un cobro del fiado: tiene su propio comprobante, distinto del de la venta */}
+          {comprobante.numeroReciboPagoInicial !== null && (
+            <DatoComprobante etiqueta="Comprobante del pago">{comprobante.numeroReciboPagoInicial}</DatoComprobante>
+          )}
+        </DatosComprobante>
+        {comprobante.pagos.length > 0 && <TablaMediosPagoComprobante pagos={comprobante.pagos} explicarAjuste />}
+        <p className="text-auxiliar text-texto-suave">
+          {tipoDeuda === 'TOTAL'
+            ? 'No ingresó a la caja: queda pendiente hasta que el cliente la pague.'
+            : 'Lo pagado ahora ingresó a la caja. El resto queda pendiente hasta que el cliente lo pague.'}
+        </p>
+      </SeccionComprobante>
     </Card>
   )
 }

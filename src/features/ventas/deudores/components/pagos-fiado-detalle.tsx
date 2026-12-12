@@ -2,43 +2,41 @@ import { TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { DatoComprobante, DatosComprobante } from '@/features/ventas/components/datos-comprobante'
+import { TablaPagosFiadoComprobante } from '@/features/ventas/deudores/components/tabla-pagos-fiado-comprobante'
 import { describirFechaEstimada } from '@/features/ventas/deudores/utils/fechas-estimadas'
 import type { EstadoDeudaFiadoDetalle } from '@/features/ventas/types/historial'
 
-/** Props del bloque con la deuda de un fiado pendiente, dentro del detalle de la venta. */
-interface DeudaFiadoDetalleProps {
+/** Props del contenido de "Pagos" de un fiado pendiente, dentro del detalle de la venta. */
+interface PagosFiadoDetalleProps {
   /** AAAA-MM-DD; null = "Sin fecha". */
   fechaEstimadaPago: string | null
-  /** Lo pagado y lo que falta salen de la ficha del deudor: ni la lista ni el detalle de la venta lo traen. */
+  /** Lo pagado, lo que falta y cada pago salen de la ficha del deudor: ni la lista ni el detalle de la venta lo traen. */
   deudaFiado: EstadoDeudaFiadoDetalle | null
   onReintentar: () => void
 }
 
-/** La deuda de un fiado pendiente con deudor: para cuando se estima el pago y cuanto falta, con su carga y su error. */
-export function DeudaFiadoDetalle({ fechaEstimadaPago, deudaFiado, onReintentar }: DeudaFiadoDetalleProps) {
+/**
+ * Lo que va dentro de la seccion "Pagos" de un fiado pendiente con deudor: cuanto se pago, cuanto falta, para cuando se
+ * estima el pago y la tabla con cada pago, con su carga y su error.
+ */
+export function PagosFiadoDetalle({ fechaEstimadaPago, deudaFiado, onReintentar }: PagosFiadoDetalleProps) {
   return (
-    <section aria-labelledby="titulo-deuda-fiado" className="flex flex-col gap-interno">
-      <h2 id="titulo-deuda-fiado" className="text-titulo-seccion font-bold">
-        Estado de la deuda
-      </h2>
-      <dl className="grid grid-cols-2 gap-x-bloque gap-y-interno text-cuerpo">
-        <div className="col-span-2">
-          <dt className="text-texto-suave">Fecha estimada de pago</dt>
-          <dd className="font-medium tabular-nums">{describirFechaEstimada(fechaEstimadaPago)}</dd>
-        </div>
+    <>
+      <DatosComprobante>
         {deudaFiado?.tipo === 'listo' && (
           <>
-            <div>
-              <dt className="text-texto-suave">Ya pagado</dt>
-              <dd className="font-medium tabular-nums">{formatearMoneda(deudaFiado.montoPagado)}</dd>
-            </div>
-            <div>
-              <dt className="text-texto-suave">Falta</dt>
-              <dd className="font-bold tabular-nums">{formatearMoneda(deudaFiado.montoFaltante)}</dd>
-            </div>
+            <DatoComprobante etiqueta="Pagado">{formatearMoneda(deudaFiado.montoPagado)}</DatoComprobante>
+            <DatoComprobante etiqueta="Falta" destacado>
+              {formatearMoneda(deudaFiado.montoFaltante)}
+            </DatoComprobante>
           </>
         )}
-      </dl>
+        <DatoComprobante etiqueta="Fecha estimada de pago" ancho>
+          {describirFechaEstimada(fechaEstimadaPago)}
+        </DatoComprobante>
+      </DatosComprobante>
+      {deudaFiado?.tipo === 'listo' && deudaFiado.pagos.length > 0 && <TablaPagosFiadoComprobante pagos={deudaFiado.pagos} />}
       {deudaFiado?.tipo === 'cargando' && (
         <div role="status" aria-busy="true" className="flex flex-col gap-interno">
           <span className="sr-only">Cargando lo que falta pagar</span>
@@ -61,6 +59,6 @@ export function DeudaFiadoDetalle({ fechaEstimadaPago, deudaFiado, onReintentar 
           Este fiado ya no figura entre los pendientes del deudor: se cobró por completo.
         </p>
       )}
-    </section>
+    </>
   )
 }

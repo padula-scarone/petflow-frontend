@@ -13,7 +13,7 @@ interface CargaDeuda {
 }
 
 /**
- * Lo pagado y lo que falta de un fiado pendiente con deudor, para el detalle del Historial. Ni la lista ni el detalle
+ * Lo pagado, lo que falta y cada pago de un fiado pendiente con deudor, para el detalle de la venta. Ni la lista ni el detalle
  * de la venta lo traen (el detalle de un fiado muestra `pagos` vacio aunque ya tenga cobros): sale de la ficha del
  * deudor (GET /api/cuentas-corrientes/:idDeudor). Devuelve null cuando la venta no es un fiado pendiente con deudor.
  */
@@ -54,7 +54,7 @@ export function useDeudaFiadoDetalle(venta: VentaDetalle | null) {
     // Un fiado pendiente siempre figura en la ficha; si no esta, otra persona lo acaba de cobrar por completo
     return fiado === undefined
       ? { tipo: 'fuera-de-la-cuenta' }
-      : { tipo: 'listo', montoPagado: fiado.montoPagado, montoFaltante: fiado.montoFaltante }
+      : { tipo: 'listo', montoPagado: fiado.montoPagado, montoFaltante: fiado.montoFaltante, pagos: fiado.pagos }
   }
 
   return {

@@ -32,7 +32,7 @@ export function ListaPagosFiado({ idLista, numeroComprobante, pagos, variante, c
       >
         <div
           role="row"
-          className="col-span-full grid grid-cols-subgrid border-b pb-1 text-auxiliar font-medium text-texto-suave"
+          className="col-span-full grid grid-cols-subgrid text-cuerpo text-texto-suave"
         >
           <span role="columnheader">Fecha de pago</span>
           <span role="columnheader">Detalle</span>

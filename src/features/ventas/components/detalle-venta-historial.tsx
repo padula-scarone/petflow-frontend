@@ -11,18 +11,22 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { Skeleton } from '@/components/ui/skeleton'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
+import { Skeleton } from '@/components/ui/skeleton'
 import { AccionesVentaHistorial } from '@/features/ventas/components/acciones-venta-historial'
 import { BotonesEnvioComprobante } from '@/features/ventas/components/botones-envio-comprobante'
-import { DetalleProductosComprobante } from '@/features/ventas/components/detalle-productos-comprobante'
-import { FilasDatosEnvio } from '@/features/ventas/components/filas-datos-envio'
+import { DatosVentaComprobante } from '@/features/ventas/components/datos-venta-comprobante'
+import { EncabezadoComprobante } from '@/features/ventas/components/encabezado-comprobante'
+import { PieTotalesComprobante } from '@/features/ventas/components/pie-totales-comprobante'
+import { SeccionComprobante } from '@/features/ventas/components/seccion-comprobante'
+import { SeccionProductosComprobante } from '@/features/ventas/components/seccion-productos-comprobante'
+import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-medios-pago-comprobante'
+import { PagosFiadoDetalle } from '@/features/ventas/deudores/components/pagos-fiado-detalle'
+import { construirPieTotales } from '@/features/ventas/utils/construir-pie-totales-comprobante'
+import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
 import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-deuda-fiado'
-import { DeudaFiadoDetalle } from '@/features/ventas/deudores/components/deuda-fiado-detalle'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
-import { PagosComprobante } from '@/features/ventas/components/pagos-comprobante'
-import { TotalesComprobante } from '@/features/ventas/components/totales-comprobante'
 import type {
   EstadoDetalleVenta,
   PropiedadesAccionesVenta,
@@ -34,7 +38,7 @@ import {
 import { convertirVentaAComprobante } from '@/features/ventas/utils/convertir-venta-a-comprobante'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
-import { obtenerNombreDeudor } from '@/features/ventas/utils/obtener-nombre-deudor'
+import { describirClienteVenta } from '@/features/ventas/utils/describir-cliente-fiado'
 
 /** Props de la ventana con el detalle de una venta. */
 interface DetalleVentaHistorialProps {
@@ -102,20 +106,19 @@ export function DetalleVentaHistorial({
           const { venta, fila, deudaFiado } = detalle
           const comprobante = convertirVentaAComprobante(venta)
           const anulada = venta.estado === 'ANULADA'
+          const cliente = describirClienteVenta(venta)
           const anuladaSinPagos = anulada && venta.pagos.length === 0
+          const pie = construirPieTotales(comprobante)
 
           return (
             <>
               <DialogBody>
                 {/* --- ENCABEZADO: VA DENTRO DEL SCROLL --- */}
-                {/* Se mueve con el contenido en lugar de quedar fijo y ocupar espacio. pr-14: no pisa la X, que si es fija */}
-                <div className="flex flex-col gap-1 pr-14">
-                  <DialogDescription>Comprobante</DialogDescription>
-                  <DialogTitle className="text-titulo-pagina tabular-nums">{venta.numeroComprobante}</DialogTitle>
-                  <div className="pt-1">
-                    <InsigniaEstadoVenta estado={venta.estado} />
-                  </div>
-                </div>
+                {/* Se mueve con el contenido en lugar de quedar fijo y ocupar espacio */}
+                <EncabezadoComprobante enVentana numeroComprobante={venta.numeroComprobante}>
+                  <InsigniaEstadoVenta estado={venta.estado} />
+                  <AvisoFiadoSaldado venta={venta} />
+                </EncabezadoComprobante>
 
                 {/* Sin titulo: que esta anulada ya lo dice el estado, justo arriba. Aca va lo que paso con ella */}
                 {anulada && (
@@ -140,91 +143,51 @@ export function DetalleVentaHistorial({
                   </Alert>
                 )}
 
-                {/* --- DATOS GENERALES --- */}
-                {/* Dos columnas fijas, una por lado de la venta: a la izquierda lo de quien vende (fecha, origen, vendedor) y a
-                    la derecha lo del cliente (pago, entrega, cliente). Con tres columnas esa lectura se perderia */}
-                <dl className="grid grid-cols-2 gap-x-bloque gap-y-interno text-cuerpo">
-                  <div>
-                    <dt className="text-texto-suave">Fecha de la venta</dt>
-                    <dd className="font-medium tabular-nums">{formatearFechaHora(venta.fechaHora)}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-texto-suave">Fecha del pago</dt>
-                    <dd className="font-medium tabular-nums">
-                      {/* Sin pago (fiado o anulada) alcanza un guion: el estado ya esta en la insignia */}
-                      {venta.fechaHoraPago ? formatearFechaHora(venta.fechaHoraPago) : '—'}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-texto-suave">Origen</dt>
-                    <dd className="font-medium">{describirOrigen(venta.origen)}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-texto-suave">Entrega</dt>
-                    <dd className="font-medium">{describirEntrega(venta.modalidadEntrega)}</dd>
-                  </div>
-                  <div className="min-w-0">
-                    <dt className="text-texto-suave">Vendedor</dt>
-                    <dd className="font-medium">{venta.vendedor.nombre}</dd>
-                  </div>
-                  {/* Solo una venta con deuda tiene a quien mostrar: en contado no hay "cliente" */}
-                  {obtenerNombreDeudor(venta) !== null && (
-                    <div className="min-w-0">
-                      <dt className="text-texto-suave">Deudor</dt>
-                      <dd className="font-medium">{obtenerNombreDeudor(venta)}</dd>
-                    </div>
-                  )}
-                  {/* Solo con Envio y con valor: un dato null no deja una fila vacia */}
-                  <FilasDatosEnvio datos={listarDatosEnvio(venta.modalidadEntrega === 'ENVIO', venta)} />
-                </dl>
+                {/* --- DATOS DE LA VENTA --- */}
+                <DatosVentaComprobante
+                  fechaVenta={venta.fechaHora}
+                  fechaPago={venta.fechaHoraPago}
+                  origen={describirOrigen(venta.origen)}
+                  entrega={describirEntrega(venta.modalidadEntrega)}
+                  vendedor={venta.vendedor.nombre}
+                  cliente={cliente}
+                  datosEnvio={listarDatosEnvio(venta.modalidadEntrega === 'ENVIO', venta)}
+                />
 
-                {/* --- DEUDA: SOLO UN FIADO PENDIENTE CON DEUDOR --- */}
-                {venta.estado === 'PENDIENTE_PAGO' && venta.deudor !== null && (
-                  <>
-                    <Separator />
-                    <DeudaFiadoDetalle
+                <Separator />
+
+                {/* --- PRODUCTOS, CON SU TOTAL --- */}
+                <SeccionProductosComprobante
+                  detalles={comprobante.detalles}
+                  pie={<PieTotalesComprobante filas={pie.filas} total={pie.total} />}
+                />
+
+                <Separator />
+
+                {/* --- PAGOS: LO QUE SE PAGO, Y EN UN FIADO TAMBIEN LO QUE FALTA --- */}
+                <SeccionComprobante idTitulo="titulo-pagos" titulo="Pagos">
+                  {anuladaSinPagos ? (
+                    <p className="text-texto-suave">Se anuló antes de cobrarse: no pasó por la caja.</p>
+                  ) : comprobante.estado === 'completada' ? (
+                    <TablaMediosPagoComprobante pagos={comprobante.pagos} />
+                  ) : comprobante.estado === 'fiado-saldado' ? (
+                    <p className="text-texto-suave">Se pagó con cobros de la deuda.</p>
+                  ) : venta.estado === 'PENDIENTE_PAGO' && venta.deudor !== null ? (
+                    <PagosFiadoDetalle
                       fechaEstimadaPago={venta.fechaEstimadaPago}
                       deudaFiado={deudaFiado}
                       onReintentar={onReintentarDeudaFiado}
                     />
-                  </>
-                )}
-
-                <Separator />
-                <DetalleProductosComprobante detalles={comprobante.detalles} />
-                <Separator />
-                <TotalesComprobante comprobante={comprobante} anulada={anulada} />
-
-                {/* --- PAGOS: UN FIADO PENDIENTE NO TIENE; SU DEUDA YA ESTA EN EL RESUMEN --- */}
-                {anuladaSinPagos ? (
-                  <>
-                    <Separator />
-                    <section aria-labelledby="titulo-pagos-anulada" className="flex flex-col gap-2">
-                      <h2 id="titulo-pagos-anulada" className="text-titulo-seccion font-bold">
-                        Medios de pago
-                      </h2>
-                      <p className="text-texto-suave">
-                        Se anuló antes de cobrarse: no pasó por la caja.
-                      </p>
-                    </section>
-                  </>
-                ) : (
-                  comprobante.estado === 'completada' && (
-                    <>
-                      <Separator />
-                      <PagosComprobante comprobante={comprobante} />
-                    </>
-                  )
-                )}
+                  ) : (
+                    <p className="text-texto-suave">Todavía no se registró ningún pago.</p>
+                  )}
+                </SeccionComprobante>
 
                 {/* --- ENVIO DEL COMPROBANTE --- */}
                 {!anulada && (
                   <>
                     <Separator />
-                    <section aria-labelledby="titulo-envio" className="flex flex-col gap-interno">
-                      <h2 id="titulo-envio" className="text-titulo-seccion font-bold">
-                        Enviar comprobante
-                      </h2>
+                    <SeccionComprobante idTitulo="titulo-envio" titulo="Enviar comprobante">
                       <div className="flex gap-2">
                         <BotonesEnvioComprobante
                           enlaceWhatsApp={construirEnlaceWhatsApp(comprobante)}
@@ -232,7 +195,7 @@ export function DetalleVentaHistorial({
                           variante="compacta"
                         />
                       </div>
-                    </section>
+                    </SeccionComprobante>
                   </>
                 )}
               </DialogBody>

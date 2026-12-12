@@ -1,102 +1,106 @@
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
+import { cn } from '@/lib/utils'
+import { DatoComprobante, DatosComprobante } from '@/features/ventas/components/datos-comprobante'
+import { EncabezadoComprobante } from '@/features/ventas/components/encabezado-comprobante'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
+import { PieTotalesComprobante, type FilaPieTotales } from '@/features/ventas/components/pie-totales-comprobante'
+import { SeccionComprobante } from '@/features/ventas/components/seccion-comprobante'
+import {
+  CabeceraTablaComprobante,
+  RenglonesTablaComprobante,
+  RenglonTablaComprobante,
+} from '@/features/ventas/components/tabla-comprobante'
+import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-medios-pago-comprobante'
 import type { ReciboCobroDeudor } from '@/features/ventas/deudores/types/cobro-deudor'
+import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 
-/** Props de la tarjeta del recibo consolidado de un cobro. */
+/** Props de la tarjeta del comprobante consolidado de un cobro. */
 interface TarjetaReciboCobroDeudorProps {
   recibo: ReciboCobroDeudor
 }
 
+/** Columnas de los fiados abonados: desde sm, tres; en celular, el comprobante y el monto arriba y el estado debajo. */
+const COLUMNAS = 'grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_11rem_8rem]'
+
+/** Describe un porcentaje con signo, por ejemplo "−10 %" o "+15 %". */
+function describirPorcentaje(porcentaje: number) {
+  return `${porcentaje < 0 ? '−' : '+'}${Math.abs(porcentaje)} %`
+}
+
 /**
- * Recibo consolidado: un solo comprobante para todos los fiados que se cobraron, con su propio numero. Dice cuanto
- * se abono a cada uno y si quedo completado o cuanto le falta todavia, y cuanto queda debiendo la persona.
+ * Comprobante consolidado de un cobro: un solo comprobante para todos los fiados que se cobraron, con su propio numero.
+ * Mismas secciones que los demas: datos, los fiados abonados con su total, y los pagos con lo que queda debiendo la persona.
  */
 export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorProps) {
+  // El total cobrado incluye el recargo o descuento de cada medio: si lo hay, se muestra antes del total
   const ajustesMedios = recibo.pagos.filter((pago) => pago.montoAjuste !== 0)
+  const filasPie: FilaPieTotales[] =
+    ajustesMedios.length === 0
+      ? []
+      : [
+          { etiqueta: 'Abonado a los fiados', importe: formatearMoneda(recibo.montoAbonado) },
+          ...ajustesMedios.map((pago) => ({
+            etiqueta: `${pago.montoAjuste < 0 ? 'Descuento' : 'Recargo'} ${pago.nombreMedioPago}`,
+            nota: describirPorcentaje(pago.porcentajeAjuste),
+            importe: formatearMonedaConSigno(pago.montoAjuste),
+          })),
+        ]
 
   return (
     <Card className="gap-bloque p-contorno">
-      {/* --- ENCABEZADO DEL RECIBO --- */}
-      <div className="min-w-0">
-        <p className="text-cuerpo text-texto-suave">Comprobante</p>
-        <p className="text-titulo-pagina font-bold tabular-nums">{recibo.numeroRecibo}</p>
-      </div>
-      <dl className="grid grid-cols-2 gap-x-bloque gap-y-interno text-cuerpo">
-        <div className="col-span-2">
-          <dt className="text-texto-suave">Fecha</dt>
-          <dd className="font-medium tabular-nums">{formatearFechaHora(recibo.fechaHora)}</dd>
-        </div>
-        <div className="min-w-0">
-          <dt className="text-texto-suave">Deudor</dt>
-          <dd className="truncate font-medium">{recibo.deudor.nombreCompleto}</dd>
-        </div>
-        <div>
-          <dt className="text-texto-suave">Vendedor</dt>
-          <dd className="font-medium">{recibo.nombreVendedor}</dd>
-        </div>
-      </dl>
+      <EncabezadoComprobante numeroComprobante={recibo.numeroRecibo} />
+
+      <DatosComprobante>
+        <DatoComprobante etiqueta="Fecha" ancho>
+          {formatearFechaHora(recibo.fechaHora)}
+        </DatoComprobante>
+        <DatoComprobante etiqueta="Deudor">{recibo.deudor.nombreCompleto}</DatoComprobante>
+        <DatoComprobante etiqueta="Vendedor">{recibo.nombreVendedor}</DatoComprobante>
+      </DatosComprobante>
 
       <Separator />
 
-      {/* --- FIADOS ABONADOS --- */}
-      <section aria-labelledby="titulo-fiados-abonados" className="flex flex-col gap-interno">
-        <h2 id="titulo-fiados-abonados" className="text-titulo-seccion font-bold">
-          Fiados abonados
-        </h2>
-        <ul className="flex flex-col gap-interno">
-          {recibo.fiadosAbonados.map((fiado) => (
-            <li key={fiado.idVenta} className="flex flex-col gap-1 rounded-grande border p-contorno">
-              <p className="flex items-baseline justify-between gap-interno">
+      {/* --- FIADOS ABONADOS, CON LO COBRADO COMO PIE --- */}
+      <SeccionComprobante idTitulo="titulo-fiados-abonados" titulo="Fiados abonados">
+        <div className="flex flex-col">
+          <CabeceraTablaComprobante aria-hidden="true" className={cn(COLUMNAS, 'hidden gap-x-interno sm:grid')}>
+            <span>Comprobante</span>
+            <span>Estado</span>
+            <span className="text-right">Abonado</span>
+          </CabeceraTablaComprobante>
+          <RenglonesTablaComprobante>
+            {recibo.fiadosAbonados.map((fiado) => (
+              <RenglonTablaComprobante key={fiado.idVenta} className={cn(COLUMNAS, 'items-baseline gap-x-interno gap-y-1')}>
                 <span className="font-medium tabular-nums">{fiado.numeroComprobante}</span>
-                <span className="font-bold tabular-nums">{formatearMoneda(fiado.montoAbonado)}</span>
-              </p>
-              <p className="flex items-center justify-between gap-interno text-cuerpo text-texto-suave">
-                <InsigniaEstadoVenta estado={fiado.estadoResultante} />
-                {fiado.estadoResultante === 'PENDIENTE_PAGO' && (
-                  <span className="tabular-nums">Falta {formatearMoneda(fiado.montoFaltanteResultante)}</span>
-                )}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </section>
+                <span className="order-last col-span-2 flex flex-wrap items-baseline gap-x-interno sm:order-none sm:col-span-1">
+                  <InsigniaEstadoVenta estado={fiado.estadoResultante} />
+                  {fiado.estadoResultante === 'PENDIENTE_PAGO' && (
+                    <span className="text-auxiliar text-texto-suave tabular-nums">
+                      Falta {formatearMoneda(fiado.montoFaltanteResultante)}
+                    </span>
+                  )}
+                </span>
+                <span className="text-right font-bold whitespace-nowrap tabular-nums">{formatearMoneda(fiado.montoAbonado)}</span>
+              </RenglonTablaComprobante>
+            ))}
+          </RenglonesTablaComprobante>
+        </div>
+        <PieTotalesComprobante filas={filasPie} etiquetaTotal="Total cobrado" total={formatearMoneda(recibo.montoTotalCobrado)} />
+      </SeccionComprobante>
 
       <Separator />
 
-      {/* --- MEDIOS DE PAGO Y TOTAL --- */}
-      <dl className="flex flex-col gap-interno text-cuerpo">
-        {recibo.pagos.map((pago) => (
-          <div key={pago.idMedioPago} className="flex justify-between gap-interno">
-            <dt className="text-texto-suave">{pago.nombreMedioPago}</dt>
-            <dd className="font-medium tabular-nums">{formatearMoneda(pago.montoFinal)}</dd>
-          </div>
-        ))}
-        {ajustesMedios.map((pago) => (
-          <div key={`ajuste-${pago.idMedioPago}`} className="flex justify-between gap-interno">
-            <dt className="text-texto-suave">
-              {pago.montoAjuste < 0 ? 'Descuento' : 'Recargo'} {pago.nombreMedioPago}
-            </dt>
-            <dd className="font-medium whitespace-nowrap tabular-nums">{formatearMonedaConSigno(pago.montoAjuste)}</dd>
-          </div>
-        ))}
-        {recibo.vuelto !== null && (
-          <div className="flex justify-between gap-interno">
-            <dt className="text-texto-suave">Vuelto</dt>
-            <dd className="font-medium tabular-nums">{formatearMoneda(recibo.vuelto)}</dd>
-          </div>
-        )}
-        <div className="flex items-baseline justify-between gap-interno border-t pt-interno">
-          <dt className="text-titulo-seccion font-bold">Total cobrado</dt>
-          <dd className="text-cifra-principal font-bold tabular-nums">{formatearMoneda(recibo.montoTotalCobrado)}</dd>
-        </div>
-        <div className="flex justify-between gap-interno">
-          <dt className="text-texto-suave">Saldo restante del deudor</dt>
-          <dd className="font-bold tabular-nums">{formatearMoneda(recibo.saldoRestanteDeudor)}</dd>
-        </div>
-      </dl>
+      {/* --- PAGOS: CON QUE SE COBRO Y QUE QUEDA DEBIENDO LA PERSONA --- */}
+      <SeccionComprobante idTitulo="titulo-pagos" titulo="Pagos">
+        <TablaMediosPagoComprobante pagos={recibo.pagos} />
+        <DatosComprobante>
+          <DatoComprobante etiqueta="Saldo restante del deudor" ancho destacado>
+            {formatearMoneda(recibo.saldoRestanteDeudor)}
+          </DatoComprobante>
+        </DatosComprobante>
+      </SeccionComprobante>
     </Card>
   )
 }
