@@ -10,7 +10,7 @@ interface EncabezadoExitoVentaProps {
 }
 
 export function EncabezadoExitoVenta({ estado, titulo }: EncabezadoExitoVentaProps) {
-  const cobrada = estado === 'completada'
+  const cobrada = estado !== 'pendiente-pago'
   const Icono = cobrada ? CircleCheck : NotebookPen
 
   return (

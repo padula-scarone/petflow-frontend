@@ -19,7 +19,9 @@ function convertirPago(pago: PagoVentaDetalle): PagoComprobante {
 
 /**
  * Adapta una venta del back al Comprobante de Registrar Venta, para reutilizar sus componentes
- * y sus enlaces de envio. La forma sale de los pagos: con pagos es cobrada; sin pagos, fiado.
+ * y sus enlaces de envio. Con pagos es cobrada. Sin pagos hay dos casos y los distingue el estado de la venta: una
+ * pendiente (o anulada) es un fiado; una completada es un fiado ya saldado con cobros de la deuda, que se guardan aparte
+ * y por eso la venta no tiene pagos propios. Mirar solo los pagos hacia pasar un fiado saldado por una deuda.
  * El comprobante no tiene estado anulada: la vista de detalle muestra ese caso por su cuenta.
  */
 export function convertirVentaAComprobante(venta: VentaDetalle): Comprobante {
@@ -56,11 +58,16 @@ export function convertirVentaAComprobante(venta: VentaDetalle): Comprobante {
 
   const [primerPago, ...otrosPagos] = venta.pagos.map(convertirPago)
   if (!primerPago) {
+    // Quien pago es la persona del fiado; si el back no la manda queda el texto de respaldo de siempre
+    const clienteDelFiado = venta.clienteReferencia ?? venta.deudor?.nombreCompleto ?? 'Sin cliente'
+    if (venta.estado === 'COMPLETADA') {
+      return { ...datosComunes, estado: 'fiado-saldado', clienteReferencia: clienteDelFiado, fechaHoraPago: venta.fechaHoraPago }
+    }
     return {
       ...datosComunes,
       estado: 'pendiente-pago',
       // Un fiado nuevo no tiene cliente como texto: el que debe es el deudor
-      clienteReferencia: venta.clienteReferencia ?? venta.deudor?.nombreCompleto ?? 'Sin cliente',
+      clienteReferencia: clienteDelFiado,
     }
   }
   return {

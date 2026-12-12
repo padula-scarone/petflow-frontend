@@ -1,5 +1,5 @@
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
-import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
+import { formatearFecha, formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearCantidad } from '@/features/ventas/utils/formatear-cantidad'
 import type { Comprobante } from '@/features/ventas/types/comprobante'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
@@ -33,7 +33,11 @@ export function construirTextoComprobante(comprobante: Comprobante) {
             (pago) => `- ${pago.nombreMedioPago}: ${formatearMoneda(pago.montoFinal)}`,
           ),
         ]
-      : [`Deuda a nombre de ${comprobante.clienteReferencia}: ${formatearMoneda(comprobante.montoTotal)}`]
+      : comprobante.estado === 'fiado-saldado'
+        ? [
+            `Fiado a nombre de ${comprobante.clienteReferencia}: saldado${comprobante.fechaHoraPago === null ? '' : ` el ${formatearFecha(comprobante.fechaHoraPago)}`}`,
+          ]
+        : [`Deuda a nombre de ${comprobante.clienteReferencia}: ${formatearMoneda(comprobante.montoTotal)}`]
 
   // El comprobante va al propio cliente: lleva a donde se envia, quien recibe y cuando
   const lineasEnvio = listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante).map((dato) => `${dato.etiqueta}: ${dato.valor}`)

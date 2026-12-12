@@ -81,8 +81,19 @@ export interface ComprobanteFiado extends ComprobanteBase {
   clienteReferencia: string
 }
 
+/**
+ * Fiado que ya se pago por completo con cobros de la deuda. Es una venta cobrada, pero sin pagos propios: lo pagado vive
+ * en esos cobros, no en la venta. No es una deuda y todavia no se puede listar de que cobros salio.
+ */
+export interface ComprobanteFiadoSaldado extends ComprobanteBase {
+  estado: 'fiado-saldado'
+  clienteReferencia: string
+  /** Cuando se termino de pagar; null si el servidor no lo informo. */
+  fechaHoraPago: string | null
+}
+
 /** Comprobante de una venta registrada. */
-export type Comprobante = ComprobanteCobrado | ComprobanteFiado
+export type Comprobante = ComprobanteCobrado | ComprobanteFiado | ComprobanteFiadoSaldado
 
 /** Estado del comprobante de la venta recien registrada; la venta ya existe en las tres fases. */
 export type EstadoComprobanteVenta =
