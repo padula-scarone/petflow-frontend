@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { RUTA_HISTORIAL, type EstadoVolverAlHistorial } from '@/features/ventas/config/rutas-historial'
+import { ContenedorDetalleVentaDeudor } from '@/features/ventas/deudores/components/contenedor-detalle-venta-deudor'
 import { ContenedorDialogoDeudor } from '@/features/ventas/deudores/components/contenedor-dialogo-deudor'
 import { FichaDeudor } from '@/features/ventas/deudores/components/ficha-deudor'
 import {
@@ -12,6 +13,7 @@ import {
 } from '@/features/ventas/deudores/config/rutas-deudores'
 import { useContextoFichaDeudor } from '@/features/ventas/deudores/hooks/use-contexto-ficha-deudor'
 import { useGuardarDeudor } from '@/features/ventas/deudores/hooks/use-guardar-deudor'
+import { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
 import { obtenerTelefonoLocal } from '@/features/ventas/deudores/utils/validar-datos-deudor'
 
 /** Ruta de Ventas > Deudores > un deudor: conecta la cuenta y la seleccion con la ficha. */
@@ -19,6 +21,7 @@ export function PaginaFichaDeudor() {
   const { idDeudor, idFiadoInicial, origen, ficha, seleccion } = useContextoFichaDeudor()
   const navegar = useNavigate()
   const { editar } = useGuardarDeudor()
+  const detalleVenta = useDetalleVenta()
   // Solo estado de presentacion: si el dialogo de edicion esta abierto
   const [edicionAbierta, setEdicionAbierta] = useState(false)
   const { estadoFicha } = ficha
@@ -54,7 +57,9 @@ export function PaginaFichaDeudor() {
         onCambiarMontoFiado={seleccion.cambiarMontoFiado}
         onSeleccionarTodos={seleccion.seleccionarTodos}
         onCobrarFiados={() => void navegar(construirRutaCobroDeudor(idDeudor))}
+        onVerVenta={detalleVenta.abrir}
       />
+      <ContenedorDetalleVentaDeudor detalle={detalleVenta} />
       {edicionAbierta && estadoFicha.tipo === 'listo' && (
         <ContenedorDialogoDeudor
           modo="edicion"

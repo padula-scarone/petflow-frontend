@@ -140,4 +140,6 @@ export interface FichaDeudorProps {
   /** Tilda todos los fiados; si ya estaban todos tildados, los destilda. */
   onSeleccionarTodos: () => void
   onCobrarFiados: () => void
+  /** Abre el comprobante de la venta de un fiado, sin salir de la ficha. */
+  onVerVenta: (idVenta: number) => void
 }

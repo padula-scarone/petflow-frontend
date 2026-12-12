@@ -16,6 +16,7 @@ interface TablaFiadosPendientesProps {
   filas: FilaFiadoSeleccionable[]
   onAlternarFiado: (idVenta: number) => void
   onCambiarMontoFiado: (idVenta: number, monto: number | null) => void
+  onVerVenta: (idVenta: number) => void
   /** Lo que se va a cobrar, al pie de la misma tarjeta. */
   pie: ReactNode
 }
@@ -28,13 +29,14 @@ interface FilaTablaFiadoProps {
   fila: FilaFiadoSeleccionable
   onAlternarFiado: (idVenta: number) => void
   onCambiarMontoFiado: (idVenta: number, monto: number | null) => void
+  onVerVenta: (idVenta: number) => void
 }
 
 /**
  * Una fila de la tabla y, debajo, sus pagos cuando se despliegan. El fiado que llego desde "Ver deuda" viene tildado
  * y se lleva a la vista; el color es solo el de la casilla, asi destildarlo lo quita.
  */
-function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado }: FilaTablaFiadoProps) {
+function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta }: FilaTablaFiadoProps) {
   const { fiado } = fila
   const referencia = useRef<HTMLDivElement>(null)
   // Solo estado de presentacion: si los pagos estan desplegados
@@ -117,7 +119,7 @@ function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado }: FilaTabl
           )}
         </div>
         <div role="cell">
-          <BotonVerVenta idVenta={fiado.idVenta} numeroComprobante={fiado.numeroComprobante} />
+          <BotonVerVenta idVenta={fiado.idVenta} numeroComprobante={fiado.numeroComprobante} onVerVenta={onVerVenta} />
         </div>
       </div>
 
@@ -148,6 +150,7 @@ export function TablaFiadosPendientes({
   filas,
   onAlternarFiado,
   onCambiarMontoFiado,
+  onVerVenta,
   pie,
 }: TablaFiadosPendientesProps) {
   return (
@@ -190,6 +193,7 @@ export function TablaFiadosPendientes({
             fila={fila}
             onAlternarFiado={onAlternarFiado}
             onCambiarMontoFiado={onCambiarMontoFiado}
+            onVerVenta={onVerVenta}
           />
         ))}
       </div>

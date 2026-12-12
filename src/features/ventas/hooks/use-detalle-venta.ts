@@ -4,8 +4,8 @@ import { useAperturaEnHistorial } from '@/features/ventas/hooks/use-apertura-en-
 import { useConsultaVenta } from '@/features/ventas/hooks/use-consulta-venta'
 
 /**
- * Comprobante abierto en el Historial: cual es (se guarda en el historial del navegador, asi "atras" lo cierra; otra
- * pantalla puede mandar al Historial con uno ya abierto) y su consulta al back.
+ * Comprobante abierto (en el Historial o en la ficha de un deudor): cual es (se guarda en el historial del navegador,
+ * asi "atras" lo cierra) y su consulta al back.
  */
 export function useDetalleVenta() {
   const { state } = useLocation()

@@ -40,7 +40,8 @@ import { obtenerNombreDeudor } from '@/features/ventas/utils/obtener-nombre-deud
 interface DetalleVentaHistorialProps {
   /** null mientras el ventana esta cerrada. */
   detalle: EstadoDetalleVenta | null
-  acciones: PropiedadesAccionesVenta
+  /** Sin ellas la ventana es solo para ver y enviar (la ficha de un deudor): no lleva pie. */
+  acciones?: PropiedadesAccionesVenta
   onCerrar: () => void
   onReintentar: () => void
   onReintentarDeudaFiado: () => void
@@ -238,7 +239,7 @@ export function DetalleVentaHistorial({
 
               {/* --- ACCIONES --- */}
               {/* Sin nada que hacer (plazo vencido y no es un fiado), el pie no se muestra */}
-              {(fila.ventanaVigente || (fila.estado === 'PENDIENTE_PAGO' && fila.deudor !== null)) && (
+              {acciones && (fila.ventanaVigente || (fila.estado === 'PENDIENTE_PAGO' && fila.deudor !== null)) && (
                 // Mobile: el aviso arriba y todos los botones en una sola fila. Desde sm: aviso a la izquierda y botones a la derecha
                 <DialogFooter className="flex-col sm:flex-row sm:items-center sm:justify-between">
                   <AvisoVentanaVenta fila={fila} />

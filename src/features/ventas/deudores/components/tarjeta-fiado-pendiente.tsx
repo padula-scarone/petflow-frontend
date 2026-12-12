@@ -16,10 +16,16 @@ interface TarjetaFiadoPendienteProps {
   fila: FilaFiadoSeleccionable
   onAlternarFiado: (idVenta: number) => void
   onCambiarMontoFiado: (idVenta: number, monto: number | null) => void
+  onVerVenta: (idVenta: number) => void
 }
 
 /** Tarjeta de un fiado: tildarlo lo elige para cobrar, y aparece el monto a cobrar para poder bajarlo. */
-export function TarjetaFiadoPendiente({ fila, onAlternarFiado, onCambiarMontoFiado }: TarjetaFiadoPendienteProps) {
+export function TarjetaFiadoPendiente({
+  fila,
+  onAlternarFiado,
+  onCambiarMontoFiado,
+  onVerVenta,
+}: TarjetaFiadoPendienteProps) {
   const { fiado } = fila
   const referencia = useRef<HTMLDivElement>(null)
   // Solo estado de presentacion: si los pagos estan desplegados
@@ -104,7 +110,12 @@ export function TarjetaFiadoPendiente({ fila, onAlternarFiado, onCambiarMontoFia
 
       {/* --- VER VENTA --- */}
       {/* Fuera de la lista de datos: un <dl> solo admite pares termino/valor */}
-      <BotonVerVenta idVenta={fiado.idVenta} numeroComprobante={fiado.numeroComprobante} className="self-start" />
+      <BotonVerVenta
+        idVenta={fiado.idVenta}
+        numeroComprobante={fiado.numeroComprobante}
+        onVerVenta={onVerVenta}
+        className="self-start"
+      />
 
       {/* --- MONTO A COBRAR: SOLO EN UN FIADO ELEGIDO --- */}
       {fila.seleccionado && (

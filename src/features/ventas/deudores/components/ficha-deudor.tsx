@@ -59,6 +59,7 @@ export function FichaDeudor({
   onCambiarMontoFiado,
   onSeleccionarTodos,
   onCobrarFiados,
+  onVerVenta,
 }: FichaDeudorProps) {
   if (estadoFicha.tipo !== 'listo') {
     return (
@@ -136,6 +137,7 @@ export function FichaDeudor({
                       fila={fila}
                       onAlternarFiado={onAlternarFiado}
                       onCambiarMontoFiado={onCambiarMontoFiado}
+                      onVerVenta={onVerVenta}
                     />
                   </li>
                 ))}
@@ -148,6 +150,7 @@ export function FichaDeudor({
                 filas={filasFiados}
                 onAlternarFiado={onAlternarFiado}
                 onCambiarMontoFiado={onCambiarMontoFiado}
+                onVerVenta={onVerVenta}
                 pie={
                   <PieCobroFiados
                     resumen={resumenSeleccion}
