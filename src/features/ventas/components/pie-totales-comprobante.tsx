@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { cn } from '@/lib/utils'
 
 /** Una fila del desglose: lo que suma o resta antes del total. */
 export interface FilaPieTotales {
@@ -14,6 +15,8 @@ interface PieTotalesComprobanteProps {
   filas: FilaPieTotales[]
   /** Ya formateado. */
   total: string
+  /** true: arriba no hay una tabla a la que alinearse, asi que va sin su sangria. */
+  sinTabla?: boolean
 }
 
 /**
@@ -21,9 +24,9 @@ interface PieTotalesComprobanteProps {
  * la etiqueta a la izquierda y el importe a la derecha sin partirse nunca, asi nada baja de renglon ni se desalinea.
  * El total es la cifra mas grande del comprobante, una sola vez.
  */
-export function PieTotalesComprobante({ filas, total }: PieTotalesComprobanteProps) {
+export function PieTotalesComprobante({ filas, total, sinTabla = false }: PieTotalesComprobanteProps) {
   return (
-    <dl className="flex flex-col gap-interno px-3 pt-interno text-cuerpo">
+    <dl className={cn('flex flex-col gap-interno pt-interno text-cuerpo', !sinTabla && 'px-3')}>
       {filas.map((fila) => (
         <div key={fila.etiqueta} className="flex items-baseline justify-between gap-bloque">
           <dt className="min-w-0 text-texto-suave">

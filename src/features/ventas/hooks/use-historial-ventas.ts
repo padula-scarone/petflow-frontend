@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useComprobanteCobro } from '@/features/ventas/deudores/hooks/use-comprobante-cobro'
 import { useCatalogoProductos } from '@/features/ventas/hooks/use-catalogo-productos'
 import { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
-import { useEstadoDetalleVenta } from '@/features/ventas/hooks/use-estado-detalle-venta'
 import { useListaHistorial } from '@/features/ventas/hooks/use-lista-historial'
 import { useMediosPago } from '@/features/ventas/hooks/use-medios-pago'
 import { useAnularVenta } from '@/features/ventas/hooks/use-anular-venta'
@@ -21,6 +20,7 @@ import {
   contarFiltrosAdicionales,
   contarFiltrosEnHoja,
 } from '@/features/ventas/utils/contar-filtros-activos'
+import { calcularEstadoDetalleVenta } from '@/features/ventas/utils/calcular-estado-detalle-venta'
 import { detectarPeriodoRapido } from '@/features/ventas/utils/detectar-periodo-rapido'
 import { filtrarProductosCatalogo } from '@/features/ventas/utils/filtrar-productos-catalogo'
 
@@ -80,7 +80,7 @@ export function useHistorialVentas() {
   const comprobanteCobro = useComprobanteCobro()
 
   // --- CALCULOS: DETALLE ---
-  const { estadoDetalle, reintentarDeudaFiado } = useEstadoDetalleVenta(detalle, medios, ahoraServidor)
+  const estadoDetalle = calcularEstadoDetalleVenta(detalle, medios, ahoraServidor)
 
   /** Busca la fila en el detalle abierto y, si no esta, en la lista. */
   const buscarFila = (idVenta: number): FilaHistorial | undefined => {
@@ -161,7 +161,6 @@ export function useHistorialVentas() {
     onCerrarDetalle: detalle.cerrar,
     onCerrarDetalleConCobro: detalle.cerrarConCobro,
     onReintentarDetalle: detalle.recargar,
-    onReintentarDeudaFiado: reintentarDeudaFiado,
     comprobanteCobro,
     onAnularVenta: () => void anulacion.confirmarAnulacion(),
     onCancelarConfirmacion: anulacion.cancelarConfirmacion,

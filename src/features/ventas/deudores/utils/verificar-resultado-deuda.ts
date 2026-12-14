@@ -47,7 +47,7 @@ export function verificarCobroEnFicha(
         Date.parse(pago.fechaHora) >= enviadoEnMilisegundos - MARGEN_VERIFICACION_MILISEGUNDOS &&
         convertirPesosACentavos(pago.monto) === convertirPesosACentavos(enviado.monto),
     )
-    if (pagoNuevo === undefined) fiadosSinPagoNuevo += 1
+    if (pagoNuevo === undefined || pagoNuevo.idCobroDeudor === null) fiadosSinPagoNuevo += 1
     else idsDeCobrosNuevos.push(pagoNuevo.idCobroDeudor)
   }
 

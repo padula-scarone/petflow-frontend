@@ -1,10 +1,10 @@
 import { DetalleVentaHistorial } from '@/features/ventas/components/detalle-venta-historial'
 import { useComprobanteCobro } from '@/features/ventas/deudores/hooks/use-comprobante-cobro'
 import type { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
-import { useEstadoDetalleVenta } from '@/features/ventas/hooks/use-estado-detalle-venta'
 import { useMediosPago } from '@/features/ventas/hooks/use-medios-pago'
 import { usePlazoModificacionVenta } from '@/features/ventas/hooks/use-plazo-modificacion-venta'
 import type { MedioPago } from '@/features/ventas/types/cobro'
+import { calcularEstadoDetalleVenta } from '@/features/ventas/utils/calcular-estado-detalle-venta'
 
 // Lista vacia estable: un recurso todavia sin cargar no cambia de identidad en cada render
 const SIN_MEDIOS: MedioPago[] = []
@@ -21,11 +21,7 @@ export function ContenedorDetalleVentaDeudor({ detalle }: { detalle: ReturnType<
     [consultado?.venta.fechaHoraLimiteModificacion ?? null],
     consultado?.desfaseServidorMilisegundos ?? 0,
   )
-  const { estadoDetalle, reintentarDeudaFiado } = useEstadoDetalleVenta(
-    detalle,
-    mediosPago.datos ?? SIN_MEDIOS,
-    ahoraServidor,
-  )
+  const estadoDetalle = calcularEstadoDetalleVenta(detalle, mediosPago.datos ?? SIN_MEDIOS, ahoraServidor)
 
   return (
     <DetalleVentaHistorial
@@ -33,7 +29,6 @@ export function ContenedorDetalleVentaDeudor({ detalle }: { detalle: ReturnType<
       onCerrar={detalle.cerrar}
       onCerrarConCobro={detalle.cerrarConCobro}
       onReintentar={detalle.recargar}
-      onReintentarDeudaFiado={reintentarDeudaFiado}
       cobro={comprobanteCobro}
     />
   )

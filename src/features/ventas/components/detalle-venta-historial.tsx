@@ -54,7 +54,6 @@ interface DetalleVentaHistorialProps {
   /** Cierra todo cuando se esta viendo el comprobante de un cobro. */
   onCerrarConCobro: () => void
   onReintentar: () => void
-  onReintentarDeudaFiado: () => void
   /** El comprobante de cobro que se abre desde los pagos de un fiado, en esta misma ventana. */
   cobro: PropiedadesComprobanteCobro
 }
@@ -65,7 +64,6 @@ export function DetalleVentaHistorial({
   onCerrar,
   onCerrarConCobro,
   onReintentar,
-  onReintentarDeudaFiado,
   cobro,
 }: DetalleVentaHistorialProps) {
   // Solo de presentacion: hasta donde se habia bajado en la venta, para volver al mismo lugar desde un cobro
@@ -141,11 +139,16 @@ export function DetalleVentaHistorial({
         )}
 
         {detalle?.tipo === 'listo' && cobro.estado === null && (() => {
-          const { venta, fila, deudaFiado } = detalle
+          const { venta, fila } = detalle
           const comprobante = convertirVentaAComprobante(venta)
           const anulada = venta.estado === 'ANULADA'
           const cliente = describirClienteVenta(venta)
-          const anuladaSinPagos = anulada && venta.pagos.length === 0 && venta.cobrosAnulados.length === 0
+          const anuladaSinPagos = anulada && venta.pagos.length === 0 && venta.pagosFiado.length === 0
+          // Un fiado, deba o ya este saldado (por cobros o con Liquidar Fiado): sus pagos son siempre la misma lista
+          const fiadoConCobros =
+            comprobante.estado === 'fiado-saldado' ||
+            venta.pagosFiado.length > 0 ||
+            (venta.estado === 'PENDIENTE_PAGO' && venta.deudor !== null)
           const anulados = {
             abierto: ventaConAnuladosAbiertos === venta.idVenta,
             onAlternar: () => setVentaConAnuladosAbiertos((actual) => (actual === venta.idVenta ? null : venta.idVenta)),
@@ -215,23 +218,19 @@ export function DetalleVentaHistorial({
                 <SeccionComprobante idTitulo="titulo-pagos" titulo="Pagos">
                   {anuladaSinPagos ? (
                     <p className="text-texto-suave">Se anuló antes de cobrarse: no pasó por la caja.</p>
-                  ) : anulada && venta.cobrosAnulados.length > 0 ? (
+                  ) : anulada && venta.pagosFiado.length > 0 ? (
                     <>
-                      <p className="text-texto-suave">Al anular la venta se revirtieron sus cobros.</p>
-                      <PagosAnuladosFiado pagos={venta.cobrosAnulados} despliegue={anulados} onVerCobro={cobro.abrir} />
+                      <p className="text-texto-suave">Al anular la venta se revirtieron sus pagos.</p>
+                      <PagosAnuladosFiado
+                        pagos={venta.pagosFiado.map((pago) => ({ ...pago, anulado: true }))}
+                        despliegue={anulados}
+                        onVerCobro={cobro.abrir}
+                      />
                     </>
+                  ) : fiadoConCobros ? (
+                    <PagosFiadoDetalle venta={venta} anulados={anulados} onVerCobro={cobro.abrir} />
                   ) : comprobante.estado === 'completada' ? (
-                    <TablaMediosPagoComprobante pagos={comprobante.pagos} />
-                  ) : comprobante.estado === 'fiado-saldado' ? (
-                    <p className="text-texto-suave">Se pagó con cobros de la deuda.</p>
-                  ) : venta.estado === 'PENDIENTE_PAGO' && venta.deudor !== null ? (
-                    <PagosFiadoDetalle
-                      fechaEstimadaPago={venta.fechaEstimadaPago}
-                      deudaFiado={deudaFiado}
-                      onReintentar={onReintentarDeudaFiado}
-                      onVerCobro={cobro.abrir}
-                      anulados={anulados}
-                    />
+                    <TablaMediosPagoComprobante pagos={comprobante.pagos} montoYaVisible />
                   ) : (
                     <p className="text-texto-suave">Todavía no se registró ningún pago.</p>
                   )}

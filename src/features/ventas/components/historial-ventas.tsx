@@ -20,7 +20,6 @@ export function HistorialVentas({
   onCerrarDetalle,
   onCerrarDetalleConCobro,
   onReintentarDetalle,
-  onReintentarDeudaFiado,
   comprobanteCobro,
   onAnularVenta,
   onCancelarConfirmacion,
@@ -63,7 +62,6 @@ export function HistorialVentas({
         onCerrar={onCerrarDetalle}
         onCerrarConCobro={onCerrarDetalleConCobro}
         onReintentar={onReintentarDetalle}
-        onReintentarDeudaFiado={onReintentarDeudaFiado}
         cobro={comprobanteCobro}
       />
       <DialogoConfirmarAccionVenta

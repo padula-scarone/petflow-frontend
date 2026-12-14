@@ -87,7 +87,7 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
             <DatoComprobante etiqueta="Comprobante del pago">{comprobante.numeroReciboPagoInicial}</DatoComprobante>
           )}
         </DatosComprobante>
-        {comprobante.pagos.length > 0 && <TablaMediosPagoComprobante pagos={comprobante.pagos} explicarAjuste />}
+        {comprobante.pagos.length > 0 && <TablaMediosPagoComprobante pagos={comprobante.pagos} explicarAjuste montoYaVisible />}
         <p className="text-auxiliar text-texto-suave">
           {tipoDeuda === 'TOTAL'
             ? 'No ingresó a la caja: queda pendiente hasta que el cliente la pague.'

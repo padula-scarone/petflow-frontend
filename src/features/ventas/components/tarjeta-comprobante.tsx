@@ -46,7 +46,7 @@ export function TarjetaComprobante({ comprobante }: TarjetaComprobanteProps) {
         <>
           <Separator />
           <SeccionComprobante idTitulo="titulo-pagos" titulo="Pagos">
-            <TablaMediosPagoComprobante pagos={comprobante.pagos} />
+            <TablaMediosPagoComprobante pagos={comprobante.pagos} montoYaVisible />
           </SeccionComprobante>
         </>
       )}

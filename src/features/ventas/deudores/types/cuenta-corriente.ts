@@ -74,8 +74,13 @@ export interface AnulacionCobro {
 
 /** Un pago que recibio un fiado. El monto esta en pesos. */
 export interface PagoFiado {
-  /** Cobro que lo registro: el pago inicial de un fiado tambien es un cobro. */
-  idCobroDeudor: number
+  /**
+   * Cobro que lo registro (el pago inicial de un fiado tambien es un cobro); null si se saldo con Liquidar Fiado, que no
+   * genera comprobante de cobro.
+   */
+  idCobroDeudor: number | null
+  /** Con que se pago: solo se muestra en un pago sin comprobante, donde no hay otro lugar para verlo. */
+  mediosPago: string[]
   /** Fecha y hora del pago en formato ISO 8601. */
   fechaHora: string
   /** Porcion base que se abono a ESTE fiado (no el total del cobro, que puede cubrir varios). */

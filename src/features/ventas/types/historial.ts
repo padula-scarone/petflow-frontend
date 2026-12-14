@@ -63,6 +63,9 @@ export interface VentaHistorial {
    * o desde la venta en el resto. null si la venta esta anulada. Lo calcula el back.
    */
   fechaHoraLimiteModificacion: string | null
+  /** Lo pagado y lo que falta de un fiado; no estan en contado ni en una anulada. */
+  montoPagado?: number
+  montoFaltante?: number
 }
 
 /** Fila de GET /api/ventas con el dato que solo necesita Devoluciones: cuantas devoluciones ACTIVAS tiene la venta. */
@@ -72,9 +75,6 @@ export interface VentaHistorialConsultada extends VentaHistorial {
   productos: ProductoResumidoVenta[]
   /** Cuantos tiene la venta en total. */
   cantidadProductos: number
-  /** Lo pagado y lo que falta de un fiado; no estan en contado ni en una anulada. */
-  montoPagado?: number
-  montoFaltante?: number
 }
 
 /** Producto de una venta tal como se muestra en la lista del Historial. */
@@ -98,9 +98,6 @@ export interface FilaHistorial extends VentaHistorial {
   /** Solo en las filas de la lista: el detalle trae sus productos completos. */
   productos?: ProductoResumidoVenta[]
   cantidadProductos?: number
-  /** Lo pagado y lo que falta de un fiado; no estan en contado ni en una anulada. */
-  montoPagado?: number
-  montoFaltante?: number
   /** AAAA-MM-DD en que se estima que se paga un fiado pendiente; null = sin fecha. */
   fechaEstimadaPago?: string | null
   /**
@@ -231,20 +228,9 @@ export interface VentaDetalle extends VentaHistorial, DatosEnvioGuardados {
   items: ItemVentaDetalle[]
   /** Vacio en un fiado pendiente o en una venta anulada que era un fiado. */
   pagos: PagoVentaDetalle[]
-  /** Los cobros de un fiado que se anularon: los de una venta anulada ya no salen en la ficha del deudor. */
-  cobrosAnulados: PagoFiado[]
+  /** Todos los cobros de un fiado, del mas viejo al mas nuevo, validos y anulados; vacio en contado. */
+  pagosFiado: PagoFiado[]
 }
-
-/**
- * Lo pagado, lo que falta y cada pago de un fiado pendiente con deudor. Sale de la ficha del deudor, porque ni la lista
- * ni el detalle de la venta lo traen.
- */
-export type EstadoDeudaFiadoDetalle =
-  | { tipo: 'cargando' }
-  | { tipo: 'error'; mensaje: string }
-  | { tipo: 'listo'; montoPagado: number; montoFaltante: number; pagos: PagoFiado[] }
-  /** El fiado ya no figura entre los pendientes del deudor: otra persona lo cobro por completo. */
-  | { tipo: 'fuera-de-la-cuenta' }
 
 /** Estado del panel de detalle. null (fuera de este tipo) significa panel cerrado. */
 export type EstadoDetalleVenta =
@@ -254,8 +240,6 @@ export type EstadoDetalleVenta =
       tipo: 'listo'
       venta: VentaDetalle
       fila: FilaHistorial
-      /** null si la venta no es un fiado pendiente con deudor. */
-      deudaFiado: EstadoDeudaFiadoDetalle | null
     }
 
 // --- ACCIONES ---
@@ -355,7 +339,6 @@ export interface HistorialVentasProps {
   onCerrarDetalleConCobro: () => void
   onReintentarDetalle: () => void
   /** Vuelve a pedir lo que falta pagar de un fiado, en el detalle abierto. */
-  onReintentarDeudaFiado: () => void
   /** El comprobante de un cobro de los que pagaron un fiado, dentro de la misma ventana. */
   comprobanteCobro: PropiedadesComprobanteCobro
   /** Confirma la anulacion (baja logica). */

@@ -217,6 +217,9 @@ export interface VentaDetalleApi extends DatosEnvioApi {
   pagos: PagoDetalleApi[]
   /** Los cobros de un fiado, validos y anulados. Falta en un back sin actualizar. */
   pagosFiado?: unknown[]
+  /** Lo cobrado y lo que falta de un fiado, texto con 2 decimales; null en contado y anulada. */
+  montoPagado?: string | null
+  montoFaltante?: string | null
   /** null si la venta no esta anulada (o se anulo antes de que se registrara la auditoria). */
   anulacion: AnulacionApi | null
 }

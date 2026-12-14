@@ -75,6 +75,9 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
           { etiqueta: 'Revertido por venta anulada', importe: formatearMonedaConSigno(-revertido) },
         ]
 
+  // Con un solo fiado y sin nada revertido, lo abonado es lo que dice el total (o el desglose): no se repite
+  const unSoloImporte = recibo.fiadosAbonados.length === 1 && !recibo.fiadosAbonados[0].anulado && revertido === 0
+
   return (
     <>
       <EncabezadoComprobante enVentana={enVentana} numeroComprobante={recibo.numeroRecibo}>
@@ -114,49 +117,66 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
       <Separator />
 
       {/* --- FIADOS ABONADOS, CON LO COBRADO COMO PIE --- */}
-      <SeccionComprobante idTitulo="titulo-fiados-abonados" titulo="Fiados abonados">
-        <div className="flex flex-col">
-          <CabeceraTablaComprobante aria-hidden="true" className={cn(columnas, 'gap-x-interno')}>
-            <span>Comprobante</span>
-            {conEstado && <span className="hidden sm:block">Estado</span>}
-            <span className="text-right">Abonado</span>
-          </CabeceraTablaComprobante>
-          <RenglonesTablaComprobante>
-            {recibo.fiadosAbonados.map((fiado) => (
-              <RenglonTablaComprobante key={fiado.idVenta} className={cn(columnas, 'items-baseline gap-x-interno gap-y-1')}>
-                <span className="font-medium tabular-nums">
-                  {fiado.numeroComprobante}
-                  {anulacion === null && fiado.anulado && (
-                    <span className="block text-auxiliar font-normal text-texto-suave">Venta anulada</span>
-                  )}
-                </span>
-                {fiado.estadoResultante !== undefined && (
-                  <span className="order-last col-span-2 flex flex-wrap items-baseline gap-x-interno sm:order-none sm:col-span-1">
-                    <InsigniaEstadoVenta estado={fiado.estadoResultante} />
-                    {fiado.estadoResultante === 'PENDIENTE_PAGO' && (
-                      <span className="text-auxiliar text-texto-suave tabular-nums">
-                        Falta {formatearMoneda(fiado.montoFaltanteResultante ?? 0)}
-                      </span>
-                    )}
+      <SeccionComprobante idTitulo="titulo-fiados-abonados" titulo={unSoloImporte ? 'Fiado abonado' : 'Fiados abonados'}>
+        {/* Con un solo fiado no hay tabla: basta con decir cual, y el importe es el Total */}
+        {unSoloImporte ? (
+          <DatosComprobante>
+            <DatoComprobante etiqueta="Comprobante">{recibo.fiadosAbonados[0].numeroComprobante}</DatoComprobante>
+            {recibo.fiadosAbonados[0].estadoResultante !== undefined && (
+              <DatoComprobante etiqueta="Estado">
+                <InsigniaEstadoVenta estado={recibo.fiadosAbonados[0].estadoResultante} />
+                {recibo.fiadosAbonados[0].estadoResultante === 'PENDIENTE_PAGO' && (
+                  <span className="block text-auxiliar font-normal text-texto-suave tabular-nums">
+                    Falta {formatearMoneda(recibo.fiadosAbonados[0].montoFaltanteResultante ?? 0)}
                   </span>
                 )}
-                <span
-                  className={cn('text-right font-bold whitespace-nowrap tabular-nums', fiado.anulado && 'font-normal line-through')}
-                >
-                  {formatearMoneda(fiado.montoAbonado)}
-                </span>
-              </RenglonTablaComprobante>
-            ))}
-          </RenglonesTablaComprobante>
-        </div>
-        <PieTotalesComprobante filas={filasPie} total={formatearMoneda(recibo.montoTotalCobrado - revertido)} />
+              </DatoComprobante>
+            )}
+          </DatosComprobante>
+        ) : (
+          <div className="flex flex-col">
+            <CabeceraTablaComprobante aria-hidden="true" className={cn(columnas, 'gap-x-interno')}>
+              <span>Comprobante</span>
+              {conEstado && <span className="hidden sm:block">Estado</span>}
+              <span className="text-right">Abonado</span>
+            </CabeceraTablaComprobante>
+            <RenglonesTablaComprobante>
+              {recibo.fiadosAbonados.map((fiado) => (
+                <RenglonTablaComprobante key={fiado.idVenta} className={cn(columnas, 'items-baseline gap-x-interno gap-y-1')}>
+                  <span className="font-medium tabular-nums">
+                    {fiado.numeroComprobante}
+                    {anulacion === null && fiado.anulado && (
+                      <span className="block text-auxiliar font-normal text-texto-suave">Venta anulada</span>
+                    )}
+                  </span>
+                  {fiado.estadoResultante !== undefined && (
+                    <span className="order-last col-span-2 flex flex-wrap items-baseline gap-x-interno sm:order-none sm:col-span-1">
+                      <InsigniaEstadoVenta estado={fiado.estadoResultante} />
+                      {fiado.estadoResultante === 'PENDIENTE_PAGO' && (
+                        <span className="text-auxiliar text-texto-suave tabular-nums">
+                          Falta {formatearMoneda(fiado.montoFaltanteResultante ?? 0)}
+                        </span>
+                      )}
+                    </span>
+                  )}
+                  <span
+                    className={cn('text-right font-bold whitespace-nowrap tabular-nums', fiado.anulado && 'font-normal line-through')}
+                  >
+                    {formatearMoneda(fiado.montoAbonado)}
+                  </span>
+                </RenglonTablaComprobante>
+              ))}
+            </RenglonesTablaComprobante>
+          </div>
+        )}
+        <PieTotalesComprobante filas={filasPie} total={formatearMoneda(recibo.montoTotalCobrado - revertido)} sinTabla={unSoloImporte} />
       </SeccionComprobante>
 
       <Separator />
 
       {/* --- PAGOS: CON QUE SE COBRO Y QUE QUEDA DEBIENDO LA PERSONA --- */}
       <SeccionComprobante idTitulo="titulo-pagos" titulo="Pagos">
-        <TablaMediosPagoComprobante pagos={recibo.pagos} />
+        <TablaMediosPagoComprobante pagos={recibo.pagos} montoYaVisible />
         {recibo.saldoRestanteDeudor !== undefined && (
           <DatosComprobante>
             <DatoComprobante etiqueta="Saldo restante del deudor" ancho destacado>

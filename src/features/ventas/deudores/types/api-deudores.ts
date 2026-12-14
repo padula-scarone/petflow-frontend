@@ -107,7 +107,9 @@ export interface AnulacionCobroApi {
 export interface PagoDeFiadoApi {
   /** Faltan en un back sin actualizar: sin estado, el pago vale. */
   estado?: 'ACTIVO' | 'ANULADO'
-  idCobroDeudor: number
+  /** null en la linea de un fiado saldado con Liquidar Fiado. */
+  idCobroDeudor: number | null
+  mediosPago?: { nombreMedioPago: string }[]
   /** REC- y 8 digitos. La columna es nullable en el back. */
   numeroRecibo: string | null
   fechaHora: string

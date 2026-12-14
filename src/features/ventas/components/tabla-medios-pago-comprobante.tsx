@@ -1,4 +1,5 @@
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
+import { DatoComprobante, DatosComprobante } from '@/features/ventas/components/datos-comprobante'
 import {
   CabeceraTablaComprobante,
   RenglonesTablaComprobante,
@@ -14,6 +15,11 @@ interface TablaMediosPagoComprobanteProps {
    * parcial); en una venta cobrada el ajuste ya esta en el desglose del total y no se repite.
    */
   explicarAjuste?: boolean
+  /**
+   * true: lo que suman los medios ya esta a la vista arriba (el total, o "Pagó ahora"). Con un solo medio sin ajuste no
+   * hay tabla: solo se dice con que se pago, sin repetir el importe.
+   */
+  montoYaVisible?: boolean
 }
 
 /** Describe un porcentaje con signo, por ejemplo "−10 %" o "+15 %". */
@@ -22,7 +28,31 @@ function describirPorcentaje(porcentaje: number) {
 }
 
 /** Un renglon por medio de pago, con su monto; debajo, en nota, lo que lo aclara: la parte del total, lo recibido y el vuelto. */
-export function TablaMediosPagoComprobante({ pagos, explicarAjuste = false }: TablaMediosPagoComprobanteProps) {
+export function TablaMediosPagoComprobante({
+  pagos,
+  explicarAjuste = false,
+  montoYaVisible = false,
+}: TablaMediosPagoComprobanteProps) {
+  const sinMonto =
+    montoYaVisible && pagos.length === 1 && pagos[0].montoAjuste === 0 && pagos[0].montoRevertido === undefined
+
+  if (sinMonto) {
+    const [pago] = pagos
+    return (
+      <DatosComprobante>
+        <DatoComprobante etiqueta="Medio de pago" ancho>
+          {pago.nombreMedioPago}
+          {/* Sin vuelto, "Recibido" repetiria el mismo importe */}
+          {pago.admiteVuelto && pago.montoRecibido !== null && pago.vuelto !== null && pago.vuelto !== 0 && (
+            <span className="block text-auxiliar font-normal text-texto-suave tabular-nums">
+              Recibido {formatearMoneda(pago.montoRecibido)} · Vuelto {formatearMoneda(pago.vuelto)}
+            </span>
+          )}
+        </DatoComprobante>
+      </DatosComprobante>
+    )
+  }
+
   return (
     <div className="flex flex-col">
       <CabeceraTablaComprobante className="flex justify-between gap-interno" aria-hidden="true">

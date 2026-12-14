@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 import {
   CabeceraTablaComprobante,
   RenglonesTablaComprobante,
+  RenglonTablaComprobante,
   RenglonTocableTablaComprobante,
 } from '@/features/ventas/components/tabla-comprobante'
 import type { PagoFiado } from '@/features/ventas/deudores/types/cuenta-corriente'
@@ -12,7 +13,7 @@ import type { PagoFiado } from '@/features/ventas/deudores/types/cuenta-corrient
 /** Props de la tabla con los pagos de un fiado. */
 interface TablaPagosFiadoComprobanteProps {
   pagos: PagoFiado[]
-  /** Cada pago se toca y abre el comprobante de su cobro. */
+  /** Un pago con comprobante de cobro se toca y lo abre. */
   onVerCobro: (idCobroDeudor: number) => void
 }
 
@@ -34,31 +35,45 @@ export function TablaPagosFiadoComprobante({ pagos, onVerCobro }: TablaPagosFiad
       </CabeceraTablaComprobante>
       <RenglonesTablaComprobante>
         {pagos.map((pago) => {
-          const numero = pago.numeroRecibo ?? '—'
+          const { idCobroDeudor } = pago
+          // Saldado con Liquidar Fiado: no hay comprobante que abrir, asi que se dice con que se pago
+          const sinCobro = idCobroDeudor === null
+          const numero = sinCobro ? 'Sin comprobante' : (pago.numeroRecibo ?? '—')
+          const medios = sinCobro ? pago.mediosPago.join(' y ') : ''
           const celdas = (
             <>
               <div className="flex flex-col gap-0.5">
                 <span className="tabular-nums">{formatearFecha(pago.fechaHora)}</span>
                 <span className="flex items-center gap-1 text-auxiliar whitespace-nowrap text-texto-suave tabular-nums sm:hidden">
                   {numero}
-                  <ChevronRight aria-hidden="true" className="size-3.5" />
+                  {!sinCobro && <ChevronRight aria-hidden="true" className="size-3.5" />}
                 </span>
+                {medios !== '' && <span className="text-auxiliar text-texto-suave sm:hidden">{medios}</span>}
               </div>
               <span className="hidden items-center gap-1 whitespace-nowrap tabular-nums sm:flex">
                 {numero}
-                <ChevronRight aria-hidden="true" className="size-4 text-texto-suave" />
+                {!sinCobro && <ChevronRight aria-hidden="true" className="size-4 text-texto-suave" />}
+                {medios !== '' && <span className="text-texto-suave">· {medios}</span>}
               </span>
               <span className={cn('text-right font-bold whitespace-nowrap tabular-nums', pago.anulado && 'font-normal line-through')}>
                 {formatearMoneda(pago.monto)}
               </span>
             </>
           )
+          const clave = `${idCobroDeudor}-${pago.fechaHora}`
+          if (idCobroDeudor === null) {
+            return (
+              <RenglonTablaComprobante key={clave} className={`${COLUMNAS} items-baseline`}>
+                {celdas}
+              </RenglonTablaComprobante>
+            )
+          }
           return (
             <RenglonTocableTablaComprobante
-              key={`${pago.idCobroDeudor}-${pago.fechaHora}`}
+              key={clave}
               aria-label={`Ver el comprobante ${numero} del pago ${pago.anulado ? 'anulado ' : ''}del ${formatearFecha(pago.fechaHora)}, ${formatearMoneda(pago.monto)}`}
               className={`${COLUMNAS} items-baseline`}
-              onClick={() => onVerCobro(pago.idCobroDeudor)}
+              onClick={() => onVerCobro(idCobroDeudor)}
             >
               {celdas}
             </RenglonTocableTablaComprobante>

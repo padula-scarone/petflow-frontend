@@ -121,7 +121,7 @@ export function convertirAnulacionCobroApi(anulacion: AnulacionCobroApi | null |
 export function esPagoDeFiadoApi(valor: unknown): valor is PagoDeFiadoApi {
   return (
     esObjeto(valor) &&
-    typeof valor.idCobroDeudor === 'number' &&
+    (typeof valor.idCobroDeudor === 'number' || valor.idCobroDeudor === null) &&
     esTextoONulo(valor.numeroRecibo) &&
     typeof valor.fechaHora === 'string' &&
     typeof valor.monto === 'string'
@@ -160,6 +160,7 @@ export function convertirPagoDeFiadoApi(pago: PagoDeFiadoApi): PagoFiado | null 
   if (montoCentavos === null) return null
   return {
     idCobroDeudor: pago.idCobroDeudor,
+    mediosPago: (pago.mediosPago ?? []).map((medio) => medio.nombreMedioPago),
     fechaHora: pago.fechaHora,
     monto: convertirCentavosAPesos(montoCentavos),
     numeroRecibo: pago.numeroRecibo,

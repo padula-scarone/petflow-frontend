@@ -89,12 +89,13 @@ export function convertirDetalleApiAVentaDetalle(
   const items = descartarSiHayNulos(venta.items.map(convertirItem))
   const pagos = descartarSiHayNulos(venta.pagos.map((pago) => convertirPago(pago, medios)))
   if (items === null || pagos === null) return null
-  // La linea sin cobro de un fiado liquidado no tiene comprobante: no es un pago de la lista
-  const cobrosAnulados = (venta.pagosFiado ?? [])
+  const pagosFiado = (venta.pagosFiado ?? [])
     .filter(esPagoDeFiadoApi)
     .map(convertirPagoDeFiadoApi)
-    .filter((pago) => pago !== null && pago.anulado)
     .filter((pago): pago is PagoFiado => pago !== null)
+  const montoPagadoCentavos = convertirTextoACentavos(venta.montoPagado ?? '0')
+  const montoFaltanteCentavos = convertirTextoACentavos(venta.montoFaltante ?? '0')
+  if (montoPagadoCentavos === null || montoFaltanteCentavos === null) return null
 
   return {
     idVenta: venta.idVenta,
@@ -129,6 +130,13 @@ export function convertirDetalleApiAVentaDetalle(
     motivoDescuento: venta.motivoDescuento,
     items,
     pagos,
-    cobrosAnulados,
+    pagosFiado,
+    // Solo un fiado sin anular trae los dos
+    ...(typeof venta.montoPagado === 'string' && typeof venta.montoFaltante === 'string'
+      ? {
+          montoPagado: convertirCentavosAPesos(montoPagadoCentavos),
+          montoFaltante: convertirCentavosAPesos(montoFaltanteCentavos),
+        }
+      : {}),
   }
 }
