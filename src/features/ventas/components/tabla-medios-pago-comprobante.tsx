@@ -49,6 +49,11 @@ export function TablaMediosPagoComprobante({ pagos, explicarAjuste = false }: Ta
                 Recibido {formatearMoneda(pago.montoRecibido)} · Vuelto {formatearMoneda(pago.vuelto)}
               </p>
             )}
+            {pago.montoRevertido !== undefined && (
+              <p className="text-auxiliar text-texto-suave tabular-nums">
+                Se revirtieron {formatearMoneda(pago.montoRevertido)}
+              </p>
+            )}
           </RenglonTablaComprobante>
         ))}
       </RenglonesTablaComprobante>

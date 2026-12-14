@@ -59,6 +59,7 @@ export function construirTextoComprobanteConDeuda(comprobante: ComprobanteConDeu
 export function construirTextoReciboCobro(recibo: ReciboCobroMostrable) {
   const lineasFiados = recibo.fiadosAbonados.map((fiado) => {
     const abonado = `- ${fiado.numeroComprobante}: abonó ${formatearMoneda(fiado.montoAbonado)}`
+    if (fiado.anulado) return `${abonado} (venta anulada)`
     // Un cobro ya guardado no dice como quedo el fiado
     if (fiado.estadoResultante === undefined) return abonado
     const restante =
@@ -80,7 +81,8 @@ export function construirTextoReciboCobro(recibo: ReciboCobroMostrable) {
     'Medios de pago:',
     ...lineasPagos,
     '',
-    `TOTAL COBRADO: ${formatearMoneda(recibo.montoTotalCobrado)}`,
+    ...(recibo.montoRevertido ? [`Revertido: ${formatearMoneda(recibo.montoRevertido)}`] : []),
+    `TOTAL COBRADO: ${formatearMoneda(recibo.montoTotalCobrado - (recibo.montoRevertido ?? 0))}`,
     ...(recibo.saldoRestanteDeudor === undefined ? [] : [`Saldo restante: ${formatearMoneda(recibo.saldoRestanteDeudor)}`]),
   ].join('\n')
 }

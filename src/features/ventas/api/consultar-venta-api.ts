@@ -92,6 +92,7 @@ function esVentaDetalleApi(valor: unknown): valor is VentaDetalleApi {
     valor.items.every(esItemDetalleApi) &&
     Array.isArray(valor.pagos) &&
     valor.pagos.every(esPagoDetalleApi) &&
+    (valor.pagosFiado === undefined || Array.isArray(valor.pagosFiado)) &&
     (valor.anulacion === null || esAnulacionApi(valor.anulacion))
   )
 }

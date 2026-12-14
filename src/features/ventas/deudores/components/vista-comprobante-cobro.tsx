@@ -68,16 +68,21 @@ export function VistaComprobanteCobro({
       {estado.tipo === 'listo' && (
         <>
           <ContenidoReciboCobro enVentana recibo={estado.recibo} />
-          <Separator />
-          <SeccionComprobante idTitulo="titulo-envio-cobro" titulo="Enviar comprobante">
-            <div className="flex gap-2">
-              <BotonesEnvioComprobante
-                enlaceWhatsApp={estado.recibo.enlaceWhatsApp}
-                enlaceMail={estado.recibo.enlaceMail}
-                variante="compacta"
-              />
-            </div>
-          </SeccionComprobante>
+          {/* Como en una venta anulada, un cobro anulado no se envia */}
+          {!estado.recibo.anulacion && (
+            <>
+              <Separator />
+              <SeccionComprobante idTitulo="titulo-envio-cobro" titulo="Enviar comprobante">
+                <div className="flex gap-2">
+                  <BotonesEnvioComprobante
+                    enlaceWhatsApp={estado.recibo.enlaceWhatsApp}
+                    enlaceMail={estado.recibo.enlaceMail}
+                    variante="compacta"
+                  />
+                </div>
+              </SeccionComprobante>
+            </>
+          )}
         </>
       )}
     </DialogBody>

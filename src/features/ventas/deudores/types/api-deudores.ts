@@ -98,7 +98,15 @@ export interface ConsultarCuentasCorrientesResponse {
 // --- GET /api/cuentas-corrientes/:idDeudor ---
 
 /** Un pago que recibio un fiado: lo aplicado a ESE fiado, no el total del cobro. */
+export interface AnulacionCobroApi {
+  fechaHora: string
+  motivo: string
+  usuario: { idUsuario: number; nombre: string }
+}
+
 export interface PagoDeFiadoApi {
+  /** Faltan en un back sin actualizar: sin estado, el pago vale. */
+  estado?: 'ACTIVO' | 'ANULADO'
   idCobroDeudor: number
   /** REC- y 8 digitos. La columna es nullable en el back. */
   numeroRecibo: string | null
@@ -187,10 +195,17 @@ export type CodigoErrorCobroApi =
 
 /** Respuesta 200 del recibo de un cobro ya guardado: sin saldo, sin faltas, sin DNI ni telefono. */
 export interface ConsultarCobroResponse {
-  cobro: { idCobroDeudor: number; numeroRecibo: string | null; fechaHora: string }
+  cobro: {
+    idCobroDeudor: number
+    numeroRecibo: string | null
+    fechaHora: string
+    estado?: 'ACTIVO' | 'ANULADO'
+    anulacion?: AnulacionCobroApi | null
+  }
   deudor: { idDeudor: number; nombreCompleto: string }
   usuario: { idUsuario: number; nombre: string }
-  fiados: { idVenta: number; numeroComprobante: string | null; montoAbonado: string }[]
-  pagos: PagoDeCobroApi[]
+  fiados: { idVenta: number; numeroComprobante: string | null; montoAbonado: string; estado?: 'ACTIVO' | 'ANULADO' }[]
+  /** montoFinalRevertido: lo que se devolvio de ese medio al anular ventas o el cobro. */
+  pagos: (PagoDeCobroApi & { montoFinalRevertido?: string })[]
   totalCobrado: string
 }

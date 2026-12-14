@@ -32,6 +32,8 @@ interface PagoComprobanteBase {
   montoAjuste: number
   /** Lo que efectivamente se cobro con este medio. */
   montoFinal: number
+  /** Lo devuelto despues de este medio al anular una venta que ese cobro habia pagado; sin nada devuelto no esta. */
+  montoRevertido?: number
 }
 
 /** Pago con un medio que admite vuelto (efectivo). Sin "Paga con" el back no registra recibido ni vuelto. */

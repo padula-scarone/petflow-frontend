@@ -231,6 +231,8 @@ export interface VentaDetalle extends VentaHistorial, DatosEnvioGuardados {
   items: ItemVentaDetalle[]
   /** Vacio en un fiado pendiente o en una venta anulada que era un fiado. */
   pagos: PagoVentaDetalle[]
+  /** Los cobros de un fiado que se anularon: los de una venta anulada ya no salen en la ficha del deudor. */
+  cobrosAnulados: PagoFiado[]
 }
 
 /**

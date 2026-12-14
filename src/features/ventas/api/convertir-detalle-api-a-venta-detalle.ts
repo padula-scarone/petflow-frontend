@@ -1,3 +1,5 @@
+import { convertirPagoDeFiadoApi, esPagoDeFiadoApi } from '@/features/ventas/deudores/api/conversores-deudores'
+import type { PagoFiado } from '@/features/ventas/deudores/types/cuenta-corriente'
 import { descartarSiHayNulos } from '@/features/ventas/api/descartar-si-hay-nulos'
 import { convertirDatosEnvioApi } from '@/features/ventas/api/datos-envio-api'
 import {
@@ -87,6 +89,12 @@ export function convertirDetalleApiAVentaDetalle(
   const items = descartarSiHayNulos(venta.items.map(convertirItem))
   const pagos = descartarSiHayNulos(venta.pagos.map((pago) => convertirPago(pago, medios)))
   if (items === null || pagos === null) return null
+  // La linea sin cobro de un fiado liquidado no tiene comprobante: no es un pago de la lista
+  const cobrosAnulados = (venta.pagosFiado ?? [])
+    .filter(esPagoDeFiadoApi)
+    .map(convertirPagoDeFiadoApi)
+    .filter((pago) => pago !== null && pago.anulado)
+    .filter((pago): pago is PagoFiado => pago !== null)
 
   return {
     idVenta: venta.idVenta,
@@ -121,5 +129,6 @@ export function convertirDetalleApiAVentaDetalle(
     motivoDescuento: venta.motivoDescuento,
     items,
     pagos,
+    cobrosAnulados,
   }
 }

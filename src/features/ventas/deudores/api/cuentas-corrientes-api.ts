@@ -15,6 +15,8 @@ import {
   esEstadoCuentaResponse,
   esFilaCuentaCorrienteApi,
   esPaginacionApi,
+  convertirAnulacionCobroApi,
+  esAnulacionCobroApi,
 } from '@/features/ventas/deudores/api/conversores-deudores'
 import type {
   ConsultaCuentasCorrientesApi,
@@ -203,6 +205,7 @@ function esConsultarCobroResponse(valor: unknown): valor is ConsultarCobroRespon
     typeof valor.cobro.idCobroDeudor === 'number' &&
     (valor.cobro.numeroRecibo === null || typeof valor.cobro.numeroRecibo === 'string') &&
     typeof valor.cobro.fechaHora === 'string' &&
+    (valor.cobro.anulacion === undefined || valor.cobro.anulacion === null || esAnulacionCobroApi(valor.cobro.anulacion)) &&
     esObjeto(valor.usuario) &&
     typeof valor.usuario.nombre === 'string' &&
     esObjeto(valor.deudor) &&
@@ -305,8 +308,22 @@ export async function consultarCobroApi(
   if (!esConsultarCobroResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
 
   const { cobro, deudor, usuario, fiados: fiadosApi, pagos: pagosApi, totalCobrado } = resultado.datos
+  const revertidoCentavos = pagosApi.reduce<number | null>((suma, pago) => {
+    const centavos = convertirTextoACentavos(pago.montoFinalRevertido ?? '0')
+    return suma === null || centavos === null ? null : suma + centavos
+  }, 0)
   const cobradoCentavos = convertirTextoACentavos(totalCobrado)
-  const pagos = descartarSiHayNulos(pagosApi.map((pago) => convertirPagoApiAComprobante(pago, medios)))
+  const pagos = descartarSiHayNulos(
+    pagosApi.map((pagoApi) => {
+      const pago = convertirPagoApiAComprobante(pagoApi, medios)
+      const devueltoCentavos = convertirTextoACentavos(pagoApi.montoFinalRevertido ?? '0')
+      if (pago === null || devueltoCentavos === null) return null
+      // Con el cobro entero anulado se devolvio todo y ya lo dice el comprobante arriba: no se repite en cada medio
+      return devueltoCentavos === 0 || cobro.estado === 'ANULADO'
+        ? pago
+        : { ...pago, montoRevertido: convertirCentavosAPesos(devueltoCentavos) }
+    }),
+  )
   const fiados = descartarSiHayNulos(
     fiadosApi.map((fiado) => {
       const abonadoCentavos = convertirTextoACentavos(fiado.montoAbonado)
@@ -316,10 +333,13 @@ export async function consultarCobroApi(
             idVenta: fiado.idVenta,
             numeroComprobante: fiado.numeroComprobante ?? NUMERO_COMPROBANTE_AUSENTE,
             montoAbonado: convertirCentavosAPesos(abonadoCentavos),
+            anulado: fiado.estado === 'ANULADO',
           }
     }),
   )
-  if (cobradoCentavos === null || pagos === null || fiados === null) return crearFalloRespuestaInvalida(200)
+  if (cobradoCentavos === null || revertidoCentavos === null || pagos === null || fiados === null) {
+    return crearFalloRespuestaInvalida(200)
+  }
 
   return {
     exitoso: true,
@@ -329,6 +349,8 @@ export async function consultarCobroApi(
       fechaHora: cobro.fechaHora,
       nombreVendedor: usuario.nombre,
       nombreDeudor: deudor.nombreCompleto,
+      anulacion: convertirAnulacionCobroApi(cobro.anulacion),
+      montoRevertido: convertirCentavosAPesos(revertidoCentavos),
       fiados,
       pagos,
       montoTotalCobrado: convertirCentavosAPesos(cobradoCentavos),

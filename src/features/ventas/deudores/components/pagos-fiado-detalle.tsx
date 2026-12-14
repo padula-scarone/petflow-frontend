@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { DatoComprobante, DatosComprobante } from '@/features/ventas/components/datos-comprobante'
+import { PagosAnuladosFiado, type DespliegueAnulados } from '@/features/ventas/deudores/components/pagos-anulados-fiado'
 import { TablaPagosFiadoComprobante } from '@/features/ventas/deudores/components/tabla-pagos-fiado-comprobante'
 import { describirFechaEstimada } from '@/features/ventas/deudores/utils/fechas-estimadas'
 import type { EstadoDeudaFiadoDetalle } from '@/features/ventas/types/historial'
@@ -15,13 +16,23 @@ interface PagosFiadoDetalleProps {
   deudaFiado: EstadoDeudaFiadoDetalle | null
   onReintentar: () => void
   onVerCobro: (idCobroDeudor: number) => void
+  anulados: DespliegueAnulados
 }
 
 /**
  * Lo que va dentro de la seccion "Pagos" de un fiado pendiente con deudor: cuanto se pago, cuanto falta, para cuando se
  * estima el pago y la tabla con cada pago, con su carga y su error.
  */
-export function PagosFiadoDetalle({ fechaEstimadaPago, deudaFiado, onReintentar, onVerCobro }: PagosFiadoDetalleProps) {
+export function PagosFiadoDetalle({
+  fechaEstimadaPago,
+  deudaFiado,
+  onReintentar,
+  onVerCobro,
+  anulados,
+}: PagosFiadoDetalleProps) {
+  const pagos = deudaFiado?.tipo === 'listo' ? deudaFiado.pagos : []
+  const pagosValidos = pagos.filter((pago) => !pago.anulado)
+
   return (
     <>
       <DatosComprobante>
@@ -37,9 +48,11 @@ export function PagosFiadoDetalle({ fechaEstimadaPago, deudaFiado, onReintentar,
           {describirFechaEstimada(fechaEstimadaPago)}
         </DatoComprobante>
       </DatosComprobante>
-      {deudaFiado?.tipo === 'listo' && deudaFiado.pagos.length > 0 && (
-        <TablaPagosFiadoComprobante pagos={deudaFiado.pagos} onVerCobro={onVerCobro} />
+      {pagosValidos.length > 0 && <TablaPagosFiadoComprobante pagos={pagosValidos} onVerCobro={onVerCobro} />}
+      {deudaFiado?.tipo === 'listo' && pagosValidos.length === 0 && (
+        <p className="text-texto-suave">Todavía no se registró ningún pago.</p>
       )}
+      <PagosAnuladosFiado pagos={pagos.filter((pago) => pago.anulado)} despliegue={anulados} onVerCobro={onVerCobro} />
       {deudaFiado?.tipo === 'cargando' && (
         <div role="status" aria-busy="true" className="flex flex-col gap-interno">
           <span className="sr-only">Cargando lo que falta pagar</span>

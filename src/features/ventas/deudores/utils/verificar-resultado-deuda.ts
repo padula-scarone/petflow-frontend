@@ -42,6 +42,8 @@ export function verificarCobroEnFicha(
 
     const pagoNuevo = fiado.pagos.find(
       (pago) =>
+        // Un pago anulado no prueba que el cobro se haya guardado
+        !pago.anulado &&
         Date.parse(pago.fechaHora) >= enviadoEnMilisegundos - MARGEN_VERIFICACION_MILISEGUNDOS &&
         convertirPesosACentavos(pago.monto) === convertirPesosACentavos(enviado.monto),
     )

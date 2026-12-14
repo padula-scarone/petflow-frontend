@@ -64,6 +64,14 @@ export type EstadoListaDeudores =
   /** filtrada: la consulta llevaba busqueda o filtro, asi que no son todos los que deben. */
   | { tipo: 'con-deudores'; filas: FilaDeudor[]; paginacion: PaginacionResultados; filtrada: boolean }
 
+/** Quien, cuando y por que se anulo un cobro (o la parte de un cobro aplicada a una venta). */
+export interface AnulacionCobro {
+  /** ISO 8601. */
+  fechaHora: string
+  motivo: string
+  nombreUsuario: string
+}
+
 /** Un pago que recibio un fiado. El monto esta en pesos. */
 export interface PagoFiado {
   /** Cobro que lo registro: el pago inicial de un fiado tambien es un cobro. */
@@ -74,6 +82,11 @@ export interface PagoFiado {
   monto: number
   /** Numero del recibo del cobro (REC-...); null si el back no lo asigno todavia. */
   numeroRecibo: string | null
+  /**
+   * Un pago anulado no cuenta: no suma a lo pagado. Se sigue mostrando, aparte, porque nada se borra; quien, cuando y por
+   * que se ve en el comprobante de su cobro.
+   */
+  anulado: boolean
 }
 
 /** Un fiado pendiente de un deudor. Los importes estan en pesos. */

@@ -1,6 +1,7 @@
 import { ChevronRight } from 'lucide-react'
 import { formatearFecha } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { cn } from '@/lib/utils'
 import {
   CabeceraTablaComprobante,
   RenglonesTablaComprobante,
@@ -47,13 +48,15 @@ export function TablaPagosFiadoComprobante({ pagos, onVerCobro }: TablaPagosFiad
                 {numero}
                 <ChevronRight aria-hidden="true" className="size-4 text-texto-suave" />
               </span>
-              <span className="text-right font-bold whitespace-nowrap tabular-nums">{formatearMoneda(pago.monto)}</span>
+              <span className={cn('text-right font-bold whitespace-nowrap tabular-nums', pago.anulado && 'font-normal line-through')}>
+                {formatearMoneda(pago.monto)}
+              </span>
             </>
           )
           return (
             <RenglonTocableTablaComprobante
               key={`${pago.idCobroDeudor}-${pago.fechaHora}`}
-              aria-label={`Ver el comprobante ${numero} del pago del ${formatearFecha(pago.fechaHora)}, ${formatearMoneda(pago.monto)}`}
+              aria-label={`Ver el comprobante ${numero} del pago ${pago.anulado ? 'anulado ' : ''}del ${formatearFecha(pago.fechaHora)}, ${formatearMoneda(pago.monto)}`}
               className={`${COLUMNAS} items-baseline`}
               onClick={() => onVerCobro(pago.idCobroDeudor)}
             >

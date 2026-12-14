@@ -1,3 +1,4 @@
+import type { AnulacionCobro } from '@/features/ventas/deudores/types/cuenta-corriente'
 import type { OrigenFicha } from '@/features/ventas/deudores/config/rutas-deudores'
 import type { Deudor } from '@/features/ventas/deudores/types/deudor'
 import type { EstadoFichaDeudor, FiadoPendiente } from '@/features/ventas/deudores/types/cuenta-corriente'
@@ -83,7 +84,12 @@ export interface CobroConsultado {
   /** Quien lo registro: el usuario de la sesion de ese momento. */
   nombreVendedor: string
   nombreDeudor: string
-  fiados: { idVenta: number; numeroComprobante: string; montoAbonado: number }[]
+  /** null si el cobro sigue valido. */
+  anulacion: AnulacionCobro | null
+  /** Lo devuelto de los medios de pago (con sus ajustes): 0 si no se anulo nada. */
+  montoRevertido: number
+  /** anulado: esa parte del cobro ya no vale, porque se anulo el cobro o la venta. */
+  fiados: { idVenta: number; numeroComprobante: string; montoAbonado: number; anulado: boolean }[]
   pagos: PagoComprobante[]
   montoTotalCobrado: number
   vuelto: number | null
@@ -132,6 +138,7 @@ export interface FiadoAbonadoMostrable {
   montoAbonado: number
   montoFaltanteResultante?: number
   estadoResultante?: 'PENDIENTE_PAGO' | 'COMPLETADA'
+  anulado?: boolean
 }
 
 /** Lo que muestra el comprobante de un cobro: lo comun al recien registrado y al ya guardado. */
@@ -149,6 +156,10 @@ export interface ReciboCobroMostrable {
   montoTotalCobrado: number
   /** Solo se conoce al registrar el cobro: el back no lo devuelve al consultarlo. */
   saldoRestanteDeudor?: number
+  /** El cobro completo anulado; un cobro recien registrado no lo trae. */
+  anulacion?: AnulacionCobro | null
+  /** Lo devuelto por ventas anuladas o por anular el cobro. */
+  montoRevertido?: number
 }
 
 /** El comprobante de un cobro ya guardado, con los enlaces para enviarlo. */

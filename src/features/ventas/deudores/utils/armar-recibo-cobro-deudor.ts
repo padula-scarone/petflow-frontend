@@ -92,6 +92,8 @@ export function armarReciboCobroGuardado(consultado: CobroConsultado): ReciboCob
     pagos: consultado.pagos,
     montoAbonado: convertirCentavosAPesos(montoAbonadoCentavos),
     montoTotalCobrado: consultado.montoTotalCobrado,
+    anulacion: consultado.anulacion,
+    montoRevertido: consultado.montoRevertido,
   }
   const texto = construirTextoReciboCobro(datosRecibo)
   return {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -24,6 +24,7 @@ import { SeccionProductosComprobante } from '@/features/ventas/components/seccio
 import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-medios-pago-comprobante'
 import { VistaComprobanteCobro } from '@/features/ventas/deudores/components/vista-comprobante-cobro'
 import type { PropiedadesComprobanteCobro } from '@/features/ventas/deudores/types/cobro-deudor'
+import { PagosAnuladosFiado } from '@/features/ventas/deudores/components/pagos-anulados-fiado'
 import { PagosFiadoDetalle } from '@/features/ventas/deudores/components/pagos-fiado-detalle'
 import { construirPieTotales } from '@/features/ventas/utils/construir-pie-totales-comprobante'
 import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
@@ -68,6 +69,8 @@ export function DetalleVentaHistorial({
   cobro,
 }: DetalleVentaHistorialProps) {
   // Solo de presentacion: hasta donde se habia bajado en la venta, para volver al mismo lugar desde un cobro
+  // En que venta se desplegaron los pagos anulados: al volver de un comprobante siguen desplegados
+  const [ventaConAnuladosAbiertos, setVentaConAnuladosAbiertos] = useState<number | null>(null)
   const posicionVenta = useRef(0)
   const volverALaPosicion = useCallback((cuerpo: HTMLDivElement | null) => {
     if (cuerpo !== null) cuerpo.scrollTop = posicionVenta.current
@@ -142,7 +145,11 @@ export function DetalleVentaHistorial({
           const comprobante = convertirVentaAComprobante(venta)
           const anulada = venta.estado === 'ANULADA'
           const cliente = describirClienteVenta(venta)
-          const anuladaSinPagos = anulada && venta.pagos.length === 0
+          const anuladaSinPagos = anulada && venta.pagos.length === 0 && venta.cobrosAnulados.length === 0
+          const anulados = {
+            abierto: ventaConAnuladosAbiertos === venta.idVenta,
+            onAlternar: () => setVentaConAnuladosAbiertos((actual) => (actual === venta.idVenta ? null : venta.idVenta)),
+          }
           const pie = construirPieTotales(comprobante)
 
           return (
@@ -208,6 +215,11 @@ export function DetalleVentaHistorial({
                 <SeccionComprobante idTitulo="titulo-pagos" titulo="Pagos">
                   {anuladaSinPagos ? (
                     <p className="text-texto-suave">Se anuló antes de cobrarse: no pasó por la caja.</p>
+                  ) : anulada && venta.cobrosAnulados.length > 0 ? (
+                    <>
+                      <p className="text-texto-suave">Al anular la venta se revirtieron sus cobros.</p>
+                      <PagosAnuladosFiado pagos={venta.cobrosAnulados} despliegue={anulados} onVerCobro={cobro.abrir} />
+                    </>
                   ) : comprobante.estado === 'completada' ? (
                     <TablaMediosPagoComprobante pagos={comprobante.pagos} />
                   ) : comprobante.estado === 'fiado-saldado' ? (
@@ -218,6 +230,7 @@ export function DetalleVentaHistorial({
                       deudaFiado={deudaFiado}
                       onReintentar={onReintentarDeudaFiado}
                       onVerCobro={cobro.abrir}
+                      anulados={anulados}
                     />
                   ) : (
                     <p className="text-texto-suave">Todavía no se registró ningún pago.</p>

@@ -1,9 +1,12 @@
+import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
 import { cn } from '@/lib/utils'
 import { DatoComprobante, DatosComprobante } from '@/features/ventas/components/datos-comprobante'
 import { EncabezadoComprobante } from '@/features/ventas/components/encabezado-comprobante'
+import { InsigniaEstado } from '@/features/ventas/components/insignia-estado'
+import { PRESENTACION_ESTADO_VENTA } from '@/features/ventas/config/estados-venta'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { PieTotalesComprobante, type FilaPieTotales } from '@/features/ventas/components/pie-totales-comprobante'
 import { SeccionComprobante } from '@/features/ventas/components/seccion-comprobante'
@@ -47,7 +50,7 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
   const columnas = conEstado ? COLUMNAS_CON_ESTADO : COLUMNAS_SIN_ESTADO
   // El total cobrado incluye el recargo o descuento de cada medio: si lo hay, se muestra antes del total
   const ajustesMedios = recibo.pagos.filter((pago) => pago.montoAjuste !== 0)
-  const filasPie: FilaPieTotales[] =
+  const filasAjustes: FilaPieTotales[] =
     ajustesMedios.length === 0
       ? []
       : [
@@ -59,9 +62,46 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
           })),
         ]
 
+  const anulacion = recibo.anulacion ?? null
+  // Una venta anulada despues devuelve su parte: se resta del total. Un cobro anulado entero muestra lo que fue
+  const revertido = anulacion === null ? (recibo.montoRevertido ?? 0) : 0
+  const filasPie: FilaPieTotales[] =
+    revertido === 0
+      ? filasAjustes
+      : [
+          ...(filasAjustes.length > 0
+            ? filasAjustes
+            : [{ etiqueta: 'Cobrado', importe: formatearMoneda(recibo.montoTotalCobrado) }]),
+          { etiqueta: 'Revertido por venta anulada', importe: formatearMonedaConSigno(-revertido) },
+        ]
+
   return (
     <>
-      <EncabezadoComprobante enVentana={enVentana} numeroComprobante={recibo.numeroRecibo} />
+      <EncabezadoComprobante enVentana={enVentana} numeroComprobante={recibo.numeroRecibo}>
+        {anulacion !== null && (
+          <InsigniaEstado presentacion={{ ...PRESENTACION_ESTADO_VENTA.ANULADA, etiqueta: 'Anulado' }} />
+        )}
+      </EncabezadoComprobante>
+
+      {anulacion !== null && (
+        <Alert role="status">
+          <AlertDescription>
+            <p>Este cobro no cuenta: se revirtió la caja.</p>
+            <dl className="mt-1 grid gap-1.5 text-cuerpo text-texto-principal">
+              <div>
+                <dt className="text-texto-suave">Motivo</dt>
+                <dd className="font-medium wrap-break-word">{anulacion.motivo}</dd>
+              </div>
+              <div>
+                <dt className="text-texto-suave">Anulado por</dt>
+                <dd className="font-medium tabular-nums">
+                  {anulacion.nombreUsuario} · {formatearFechaHora(anulacion.fechaHora)}
+                </dd>
+              </div>
+            </dl>
+          </AlertDescription>
+        </Alert>
+      )}
 
       <DatosComprobante>
         <DatoComprobante etiqueta="Fecha" ancho>
@@ -84,7 +124,12 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
           <RenglonesTablaComprobante>
             {recibo.fiadosAbonados.map((fiado) => (
               <RenglonTablaComprobante key={fiado.idVenta} className={cn(columnas, 'items-baseline gap-x-interno gap-y-1')}>
-                <span className="font-medium tabular-nums">{fiado.numeroComprobante}</span>
+                <span className="font-medium tabular-nums">
+                  {fiado.numeroComprobante}
+                  {anulacion === null && fiado.anulado && (
+                    <span className="block text-auxiliar font-normal text-texto-suave">Venta anulada</span>
+                  )}
+                </span>
                 {fiado.estadoResultante !== undefined && (
                   <span className="order-last col-span-2 flex flex-wrap items-baseline gap-x-interno sm:order-none sm:col-span-1">
                     <InsigniaEstadoVenta estado={fiado.estadoResultante} />
@@ -95,12 +140,16 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
                     )}
                   </span>
                 )}
-                <span className="text-right font-bold whitespace-nowrap tabular-nums">{formatearMoneda(fiado.montoAbonado)}</span>
+                <span
+                  className={cn('text-right font-bold whitespace-nowrap tabular-nums', fiado.anulado && 'font-normal line-through')}
+                >
+                  {formatearMoneda(fiado.montoAbonado)}
+                </span>
               </RenglonTablaComprobante>
             ))}
           </RenglonesTablaComprobante>
         </div>
-        <PieTotalesComprobante filas={filasPie} total={formatearMoneda(recibo.montoTotalCobrado)} />
+        <PieTotalesComprobante filas={filasPie} total={formatearMoneda(recibo.montoTotalCobrado - revertido)} />
       </SeccionComprobante>
 
       <Separator />
