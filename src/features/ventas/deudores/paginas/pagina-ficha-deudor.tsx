@@ -4,16 +4,18 @@ import { useNavigate } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { RUTA_HISTORIAL, type EstadoVolverAlHistorial } from '@/features/ventas/config/rutas-historial'
 import { ContenedorDetalleVentaDeudor } from '@/features/ventas/deudores/components/contenedor-detalle-venta-deudor'
-import { ContenedorFiadosSaldados } from '@/features/ventas/deudores/components/contenedor-fiados-saldados'
 import { ContenedorDialogoDeudor } from '@/features/ventas/deudores/components/contenedor-dialogo-deudor'
 import { FichaDeudor } from '@/features/ventas/deudores/components/ficha-deudor'
+import { ListaFiadosSaldados } from '@/features/ventas/deudores/components/lista-fiados-saldados'
 import {
   construirRutaCobroDeudor,
   RUTA_DEUDORES,
   type EstadoVolverADeudores,
 } from '@/features/ventas/deudores/config/rutas-deudores'
 import { useContextoFichaDeudor } from '@/features/ventas/deudores/hooks/use-contexto-ficha-deudor'
+import { useFiadosSaldados } from '@/features/ventas/deudores/hooks/use-fiados-saldados'
 import { useGuardarDeudor } from '@/features/ventas/deudores/hooks/use-guardar-deudor'
+import type { PestanaFicha } from '@/features/ventas/deudores/types/cobro-deudor'
 import { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
 import { obtenerTelefonoLocal } from '@/features/ventas/deudores/utils/validar-datos-deudor'
 
@@ -25,7 +27,10 @@ export function PaginaFichaDeudor() {
   const detalleVenta = useDetalleVenta()
   // Solo estado de presentacion: si el dialogo de edicion esta abierto
   const [edicionAbierta, setEdicionAbierta] = useState(false)
+  const [pestana, setPestana] = useState<PestanaFicha>('pendientes')
   const { estadoFicha } = ficha
+  const cantidadSaldados = estadoFicha.tipo === 'listo' ? estadoFicha.cantidadFiadosSaldados : 0
+  const saldados = useFiadosSaldados(idDeudor, cantidadSaldados, pestana === 'saldados')
   // "Ver deuda" llego con un fiado que ya no esta pendiente (se cobro por completo): se avisa sin bloquear la ficha
   const fiadoInicialYaNoPendiente =
     idFiadoInicial !== null &&
@@ -59,17 +64,9 @@ export function PaginaFichaDeudor() {
         onSeleccionarTodos={seleccion.seleccionarTodos}
         onCobrarFiados={() => void navegar(construirRutaCobroDeudor(idDeudor))}
         onVerVenta={detalleVenta.abrir}
-        seccionSaldados={
-          estadoFicha.tipo === 'listo' && estadoFicha.cantidadFiadosSaldados > 0 ? (
-            // key: otro deudor arranca plegado y desde la primera pagina
-            <ContenedorFiadosSaldados
-              key={idDeudor}
-              idDeudor={idDeudor}
-              cantidad={estadoFicha.cantidadFiadosSaldados}
-              onVerVenta={detalleVenta.abrir}
-            />
-          ) : null
-        }
+        pestana={pestana}
+        onCambiarPestana={setPestana}
+        listaSaldados={<ListaFiadosSaldados {...saldados} cantidad={cantidadSaldados} onVerVenta={detalleVenta.abrir} />}
       />
       <ContenedorDetalleVentaDeudor detalle={detalleVenta} />
       {edicionAbierta && estadoFicha.tipo === 'listo' && (

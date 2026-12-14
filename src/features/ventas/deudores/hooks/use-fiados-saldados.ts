@@ -16,20 +16,27 @@ interface CargaSaldados {
 }
 
 /**
- * Los fiados ya saldados de un deudor. Van plegados y se piden recien al desplegarlos. Al cambiar de pagina se sigue
- * viendo la anterior hasta que llega la nueva.
+ * Los fiados ya saldados de un deudor. Se piden recien al mirar su pestana; al volver a ella se ve lo anterior mientras
+ * llega lo nuevo, igual que al cambiar de pagina.
  * @param cantidad Cuantos tiene segun la ficha: si cambia (otro cobro), se vuelven a pedir.
+ * @param activo true mientras se esta mirando su pestana.
  */
-export function useFiadosSaldados(idDeudor: number, cantidad: number) {
+export function useFiadosSaldados(idDeudor: number, cantidad: number, activo: boolean) {
   const { cliente } = useSesion()
-  const [abierto, setAbierto] = useState(false)
   const [pagina, setPagina] = useState(1)
+  const [idDeudorPrevio, setIdDeudorPrevio] = useState(idDeudor)
   const [numeroReintento, setNumeroReintento] = useState(0)
   const [carga, setCarga] = useState<CargaSaldados | null>(null)
   const pedido = `${idDeudor}|${pagina}|${cantidad}|${numeroReintento}`
 
+  // Otro deudor empieza en la primera pagina
+  if (idDeudor !== idDeudorPrevio) {
+    setIdDeudorPrevio(idDeudor)
+    setPagina(1)
+  }
+
   useEffect(() => {
-    if (!abierto) return
+    if (!activo || cantidad === 0) return
     let vigente = true
     void consultarFiadosSaldadosApi(cliente, idDeudor, pagina, CANTIDAD_POR_PAGINA).then((resultado) => {
       if (vigente) setCarga({ idDeudor, pedido, resultado })
@@ -37,8 +44,7 @@ export function useFiadosSaldados(idDeudor: number, cantidad: number) {
     return () => {
       vigente = false
     }
-  }, [abierto, cliente, idDeudor, pagina, pedido])
-
+  }, [activo, cantidad, cliente, idDeudor, pagina, pedido])
   const calcularEstado = (): EstadoFiadosSaldados => {
     if (carga === null || carga.idDeudor !== idDeudor) return { tipo: 'cargando' }
     // Un error de un pedido anterior no se muestra mientras llega el nuevo
@@ -54,9 +60,7 @@ export function useFiadosSaldados(idDeudor: number, cantidad: number) {
   }
 
   return {
-    abierto,
     estado: calcularEstado(),
-    onAlternar: () => setAbierto((actual) => !actual),
     onCambiarPagina: setPagina,
     onReintentar: () => setNumeroReintento((actual) => actual + 1),
   }

@@ -186,6 +186,9 @@ export interface PropiedadesComprobanteCobro {
   reintentar: () => void
 }
 
+/** Las listas de la ficha de un deudor; se ve una por vez. */
+export type PestanaFicha = 'pendientes' | 'saldados'
+
 /** Props de la ficha de un deudor: su cuenta y la seleccion de fiados a cobrar. */
 export interface FichaDeudorProps {
   estadoFicha: EstadoFichaDeudor
@@ -204,6 +207,9 @@ export interface FichaDeudorProps {
   onCobrarFiados: () => void
   /** Abre el comprobante de la venta de un fiado, sin salir de la ficha. */
   onVerVenta: (idVenta: number) => void
-  /** Los fiados ya saldados, debajo de los pendientes; null si no tiene ninguno. */
-  seccionSaldados: ReactNode
+  /** Que lista se esta mirando. */
+  pestana: PestanaFicha
+  onCambiarPestana: (pestana: PestanaFicha) => void
+  /** El contenido de la pestana "Saldados". */
+  listaSaldados: ReactNode
 }

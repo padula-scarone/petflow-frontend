@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { EstadoErrorLista } from '@/features/ventas/components/estado-error-lista'
 import { EstadoVacioLista } from '@/features/ventas/components/estado-vacio-lista'
 import { CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
@@ -13,7 +14,7 @@ import { IndicadorEtapasCobro } from '@/features/ventas/deudores/components/indi
 import { PieCobroFiados } from '@/features/ventas/deudores/components/pie-cobro-fiados'
 import { TablaFiadosPendientes } from '@/features/ventas/deudores/components/tabla-fiados-pendientes'
 import { TarjetaFiadoPendiente } from '@/features/ventas/deudores/components/tarjeta-fiado-pendiente'
-import type { FichaDeudorProps } from '@/features/ventas/deudores/types/cobro-deudor'
+import type { FichaDeudorProps, PestanaFicha } from '@/features/ventas/deudores/types/cobro-deudor'
 
 /** Texto del boton que vuelve a la pantalla de la que se llego. */
 const DESTINO_VOLVER: Record<OrigenFicha, string> = {
@@ -43,8 +44,8 @@ function EstadoCargandoFicha() {
 }
 
 /**
- * Ficha de un deudor. Arriba quien es y cuanto debe; abajo sus fiados pendientes y, al pie, lo que se va a cobrar. Se
- * tildan los fiados y se elige cuanto de cada uno: un fiado a medias sigue pendiente. Tabla desde xl; antes, tarjetas
+ * Ficha de un deudor. Arriba quien es y cuanto debe; abajo, en pestanas, sus fiados pendientes (con lo que se va a
+ * cobrar al pie) y los saldados. Se tildan los fiados y se elige cuanto de cada uno: un fiado a medias sigue pendiente. Tabla desde xl; antes, tarjetas
  * (secciones planas en celular y tablet, como las listas).
  */
 export function FichaDeudor({
@@ -60,7 +61,9 @@ export function FichaDeudor({
   onSeleccionarTodos,
   onCobrarFiados,
   onVerVenta,
-  seccionSaldados,
+  pestana,
+  onCambiarPestana,
+  listaSaldados,
 }: FichaDeudorProps) {
   if (estadoFicha.tipo !== 'listo') {
     return (
@@ -106,70 +109,72 @@ export function FichaDeudor({
         <EncabezadoFichaDeudor deudor={deudor} saldo={saldo} onEditarDeudor={onEditarDeudor} />
       </div>
 
-      {/* --- FIADOS PENDIENTES --- */}
-      <section aria-labelledby="titulo-fiados" className="flex min-w-0 flex-col gap-interno">
-        <h2 id="titulo-fiados" className="text-titulo-seccion font-bold max-lg:px-1">
-          Fiados pendientes <span className="font-normal text-texto-suave tabular-nums">({filasFiados.length})</span>
-        </h2>
+      {/* --- FIADOS: UNA LISTA POR VEZ, PARA NO APILARLAS --- */}
+      <Tabs value={pestana} onValueChange={(valor) => onCambiarPestana(valor as PestanaFicha)}>
+        <TabsList aria-label="Fiados del deudor" className="max-lg:mx-1 max-lg:w-auto">
+          <TabsTrigger value="pendientes">Pendientes ({filasFiados.length})</TabsTrigger>
+          <TabsTrigger value="saldados">Saldados ({estadoFicha.cantidadFiadosSaldados})</TabsTrigger>
+        </TabsList>
 
-        {!hayFiados ? (
-          <div className={CLASE_VACIO_SIN_MARCO}>
-            <Card className="items-center gap-interno px-contorno py-10 text-center">
-              <CircleCheck aria-hidden="true" className="size-8 text-green-700" />
-              <p className="font-medium">No tiene fiados pendientes</p>
-            </Card>
-          </div>
-        ) : (
-          <>
-            {/* Con su texto y fuera de la tabla: una casilla sola en el encabezado no decia para que era. En PC queda
-                alineada con las casillas de las filas */}
-            <label className="flex min-h-11 w-fit cursor-pointer items-center gap-interno text-cuerpo font-medium max-lg:px-1 xl:pl-contorno">
-              <Checkbox checked={resumenSeleccion.todosSeleccionados} onCheckedChange={onSeleccionarTodos} />
-              Seleccionar todo
-            </label>
+        <TabsContent value="pendientes">
+          {!hayFiados ? (
+            <div className={CLASE_VACIO_SIN_MARCO}>
+              <Card className="items-center gap-interno px-contorno py-10 text-center">
+                <CircleCheck aria-hidden="true" className="size-8 text-green-700" />
+                <p className="font-medium">No tiene fiados pendientes</p>
+              </Card>
+            </div>
+          ) : (
+            <>
+              {/* Con su texto y fuera de la tabla: una casilla sola en el encabezado no decia para que era. En PC queda
+                  alineada con las casillas de las filas */}
+              <label className="flex min-h-11 w-fit cursor-pointer items-center gap-interno text-cuerpo font-medium max-lg:px-1 xl:pl-contorno">
+                <Checkbox checked={resumenSeleccion.todosSeleccionados} onCheckedChange={onSeleccionarTodos} />
+                Seleccionar todo
+              </label>
 
-            {/* --- TARJETAS (HASTA XL) --- */}
-            <div className="xl:hidden">
-              {/* grid-cols-1 = minmax(0, 1fr): sin esto la columna crece al ancho del contenido y la tarjeta se corta */}
-              <ul className="grid grid-cols-1 gap-interno max-lg:gap-0 lg:grid-cols-2">
-                {filasFiados.map((fila) => (
-                  <li key={fila.fiado.idVenta} className="secciones-planas secciones-compactas min-w-0">
-                    <TarjetaFiadoPendiente
-                      fila={fila}
-                      onAlternarFiado={onAlternarFiado}
-                      onCambiarMontoFiado={onCambiarMontoFiado}
-                      onVerVenta={onVerVenta}
+              {/* --- TARJETAS (HASTA XL) --- */}
+              <div className="xl:hidden">
+                {/* grid-cols-1 = minmax(0, 1fr): sin esto la columna crece al ancho del contenido y la tarjeta se corta */}
+                <ul className="grid grid-cols-1 gap-interno max-lg:gap-0 lg:grid-cols-2">
+                  {filasFiados.map((fila) => (
+                    <li key={fila.fiado.idVenta} className="secciones-planas secciones-compactas min-w-0">
+                      <TarjetaFiadoPendiente
+                        fila={fila}
+                        onAlternarFiado={onAlternarFiado}
+                        onCambiarMontoFiado={onCambiarMontoFiado}
+                        onVerVenta={onVerVenta}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* --- TABLA (DESDE XL) --- */}
+              <div className="hidden xl:block">
+                <TablaFiadosPendientes
+                  filas={filasFiados}
+                  onAlternarFiado={onAlternarFiado}
+                  onCambiarMontoFiado={onCambiarMontoFiado}
+                  onVerVenta={onVerVenta}
+                  pie={
+                    <PieCobroFiados
+                      resumen={resumenSeleccion}
+                      cantidadFiados={filasFiados.length}
+                      onCobrarFiados={onCobrarFiados}
                     />
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  }
+                />
+              </div>
+            </>
+          )}
+        </TabsContent>
 
-            {/* --- TABLA (DESDE XL) --- */}
-            <div className="hidden xl:block">
-              <TablaFiadosPendientes
-                filas={filasFiados}
-                onAlternarFiado={onAlternarFiado}
-                onCambiarMontoFiado={onCambiarMontoFiado}
-                onVerVenta={onVerVenta}
-                pie={
-                  <PieCobroFiados
-                    resumen={resumenSeleccion}
-                    cantidadFiados={filasFiados.length}
-                    onCobrarFiados={onCobrarFiados}
-                  />
-                }
-              />
-            </div>
-          </>
-        )}
-      </section>
-
-      {/* --- FIADOS YA SALDADOS --- */}
-      {seccionSaldados}
+        <TabsContent value="saldados">{listaSaldados}</TabsContent>
+      </Tabs>
 
       {/* --- LO QUE SE COBRA (HASTA XL) --- */}
-      {hayFiados && <BarraCobroFiados resumen={resumenSeleccion} onCobrarFiados={onCobrarFiados} />}
+      {hayFiados && pestana === 'pendientes' && <BarraCobroFiados resumen={resumenSeleccion} onCobrarFiados={onCobrarFiados} />}
     </section>
   )
 }
