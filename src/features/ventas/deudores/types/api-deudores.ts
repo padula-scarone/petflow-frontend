@@ -135,6 +135,24 @@ export interface EstadoCuentaResponse {
   deudor: DeudorApi
   saldo: string
   fiados: FiadoDeEstadoCuentaApi[]
+  /** Cuantos fiados ya saldo. Falta en un back sin actualizar. */
+  cantidadFiadosSaldados?: number
+}
+
+// --- GET /api/cuentas-corrientes/:idDeudor/fiados-saldados ---
+
+/** Un fiado ya saldado. Los pagos vienen tambien, pero se ven en el comprobante de la venta. */
+export interface FiadoSaldadoApi {
+  idVenta: number
+  numeroComprobante: string | null
+  fechaHora: string
+  fechaHoraPago: string | null
+  importeAdeudado: string
+}
+
+export interface ConsultarFiadosSaldadosResponse {
+  fiados: FiadoSaldadoApi[]
+  paginacion: { pagina: number; cantidadPorPagina: number; totalRegistros: number; totalPaginas: number }
 }
 
 // --- POST /api/cuentas-corrientes/:idDeudor/cobros ---

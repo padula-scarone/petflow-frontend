@@ -1,3 +1,4 @@
+import type { FiadoSaldado } from '@/features/ventas/deudores/types/cuenta-corriente'
 import { esObjeto } from '@/lib/es-objeto'
 import type { ClienteHttp, ResultadoApi } from '@/lib/cliente-http.types'
 import { crearFalloRespuestaInvalida } from '@/features/ventas/api/crear-fallo-respuesta-invalida'
@@ -21,6 +22,8 @@ import {
 import type {
   ConsultaCuentasCorrientesApi,
   ConsultarCobroResponse,
+  ConsultarFiadosSaldadosResponse,
+  FiadoSaldadoApi,
   FiadoCobradoApi,
   OrdenarPorApi,
   PagoDeCobroApi,
@@ -133,14 +136,76 @@ export async function consultarEstadoCuentaApi(
   if (!resultado.exitoso) return resultado
   if (!esEstadoCuentaResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
 
-  const { deudor, saldo, fiados } = resultado.datos
+  const { deudor, saldo, fiados, cantidadFiadosSaldados = 0 } = resultado.datos
   const saldoCentavos = convertirTextoACentavos(saldo)
   const fiadosConvertidos = descartarSiHayNulos(fiados.map(convertirFiadoDeEstadoCuentaApi))
   if (saldoCentavos === null || fiadosConvertidos === null) return crearFalloRespuestaInvalida(200)
   return {
     exitoso: true,
-    datos: { deudor: convertirDeudorApi(deudor), saldo: convertirCentavosAPesos(saldoCentavos), fiados: fiadosConvertidos },
+    datos: {
+      deudor: convertirDeudorApi(deudor),
+      saldo: convertirCentavosAPesos(saldoCentavos),
+      fiados: fiadosConvertidos,
+      cantidadFiadosSaldados,
+    },
   }
+}
+
+// --- FIADOS SALDADOS ---
+
+function esFiadoSaldadoApi(valor: unknown): valor is FiadoSaldadoApi {
+  return (
+    esObjeto(valor) &&
+    typeof valor.idVenta === 'number' &&
+    (valor.numeroComprobante === null || typeof valor.numeroComprobante === 'string') &&
+    typeof valor.fechaHora === 'string' &&
+    (valor.fechaHoraPago === null || typeof valor.fechaHoraPago === 'string') &&
+    typeof valor.importeAdeudado === 'string'
+  )
+}
+
+function esConsultarFiadosSaldadosResponse(valor: unknown): valor is ConsultarFiadosSaldadosResponse {
+  return (
+    esObjeto(valor) &&
+    Array.isArray(valor.fiados) &&
+    valor.fiados.every(esFiadoSaldadoApi) &&
+    esObjeto(valor.paginacion) &&
+    typeof valor.paginacion.pagina === 'number' &&
+    typeof valor.paginacion.cantidadPorPagina === 'number' &&
+    typeof valor.paginacion.totalRegistros === 'number' &&
+    typeof valor.paginacion.totalPaginas === 'number'
+  )
+}
+
+/** GET /api/cuentas-corrientes/:idDeudor/fiados-saldados: una pagina, del saldado mas reciente al mas viejo. */
+export async function consultarFiadosSaldadosApi(
+  cliente: ClienteHttp,
+  idDeudor: number,
+  pagina: number,
+  cantidadPorPagina: number,
+): Promise<ResultadoApi<{ fiados: FiadoSaldado[]; paginacion: PaginacionResultados }>> {
+  const resultado = await cliente.solicitar<unknown>(`${RUTA_CUENTAS_CORRIENTES_API}/${idDeudor}/fiados-saldados`, {
+    parametros: { pagina: String(pagina), cantidadPorPagina: String(cantidadPorPagina) },
+  })
+  if (!resultado.exitoso) return resultado
+  if (!esConsultarFiadosSaldadosResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
+
+  const fiados = descartarSiHayNulos(
+    resultado.datos.fiados.map((fiado) => {
+      const totalCentavos = convertirTextoACentavos(fiado.importeAdeudado)
+      return totalCentavos === null
+        ? null
+        : {
+            idVenta: fiado.idVenta,
+            numeroComprobante: fiado.numeroComprobante ?? NUMERO_COMPROBANTE_AUSENTE,
+            fechaHora: fiado.fechaHora,
+            fechaHoraPago: fiado.fechaHoraPago,
+            total: convertirCentavosAPesos(totalCentavos),
+          }
+    }),
+  )
+  if (fiados === null) return crearFalloRespuestaInvalida(200)
+  return { exitoso: true, datos: { fiados, paginacion: resultado.datos.paginacion } }
 }
 
 // --- COBRO: PAGOS Y FIADOS DE LA RESPUESTA ---

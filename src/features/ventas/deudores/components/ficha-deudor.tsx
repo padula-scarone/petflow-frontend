@@ -60,6 +60,7 @@ export function FichaDeudor({
   onSeleccionarTodos,
   onCobrarFiados,
   onVerVenta,
+  seccionSaldados,
 }: FichaDeudorProps) {
   if (estadoFicha.tipo !== 'listo') {
     return (
@@ -163,6 +164,9 @@ export function FichaDeudor({
           </>
         )}
       </section>
+
+      {/* --- FIADOS YA SALDADOS --- */}
+      {seccionSaldados}
 
       {/* --- LO QUE SE COBRA (HASTA XL) --- */}
       {hayFiados && <BarraCobroFiados resumen={resumenSeleccion} onCobrarFiados={onCobrarFiados} />}

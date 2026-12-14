@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { AnulacionCobro } from '@/features/ventas/deudores/types/cuenta-corriente'
 import type { OrigenFicha } from '@/features/ventas/deudores/config/rutas-deudores'
 import type { Deudor } from '@/features/ventas/deudores/types/deudor'
@@ -203,4 +204,6 @@ export interface FichaDeudorProps {
   onCobrarFiados: () => void
   /** Abre el comprobante de la venta de un fiado, sin salir de la ficha. */
   onVerVenta: (idVenta: number) => void
+  /** Los fiados ya saldados, debajo de los pendientes; null si no tiene ninguno. */
+  seccionSaldados: ReactNode
 }

@@ -51,7 +51,26 @@ export interface CuentaDeudor {
   saldo: number
   /** Del mas viejo al mas nuevo. */
   fiados: FiadoPendiente[]
+  /** Cuantos fiados ya saldo; se piden aparte y solo si se quieren ver. */
+  cantidadFiadosSaldados: number
 }
+
+/** Un fiado que ya se pago por completo. */
+export interface FiadoSaldado {
+  idVenta: number
+  numeroComprobante: string
+  /** Fecha y hora de la venta en formato ISO 8601. */
+  fechaHora: string
+  /** Cuando se termino de pagar; null en datos viejos que no lo registraron. */
+  fechaHoraPago: string | null
+  total: number
+}
+
+/** Estado de la pagina de fiados saldados que se esta viendo. */
+export type EstadoFiadosSaldados =
+  | { tipo: 'cargando' }
+  | { tipo: 'error'; mensaje: string }
+  | { tipo: 'listo'; fiados: FiadoSaldado[]; paginacion: PaginacionResultados }
 
 /** Estado de la lista de Deudores. */
 export type EstadoListaDeudores =
@@ -120,7 +139,7 @@ export type EstadoFichaDeudor =
   | { tipo: 'error'; mensaje: string }
   /** 404: el deudor no existe. */
   | { tipo: 'no-encontrado' }
-  | { tipo: 'listo'; deudor: Deudor; saldo: number; fiados: FiadoPendiente[] }
+  | { tipo: 'listo'; deudor: Deudor; saldo: number; fiados: FiadoPendiente[]; cantidadFiadosSaldados: number }
 
 /** Props de la lista de Deudores. */
 export interface ListaDeudoresProps {

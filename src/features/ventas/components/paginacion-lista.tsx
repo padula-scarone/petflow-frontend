@@ -7,16 +7,18 @@ import { subirAlComienzo } from '@/features/ventas/utils/subir-al-comienzo'
 interface PaginacionListaProps {
   paginacion: PaginacionResultados
   onCambiarPagina: (pagina: number) => void
+  /** false en una lista que no es lo primero de la pantalla: cambiar de pagina no lleva al comienzo. */
+  subir?: boolean
 }
 
-export function PaginacionLista({ paginacion, onCambiarPagina }: PaginacionListaProps) {
+export function PaginacionLista({ paginacion, onCambiarPagina, subir = true }: PaginacionListaProps) {
   const { pagina, totalPaginas } = paginacion
   // Con una sola pagina no hay nada que paginar
   if (totalPaginas <= 1) return null
 
   // La pagina nueva se lee desde el comienzo, no desde donde estaban los botones
   const irAPagina = (boton: Element, numero: number) => {
-    subirAlComienzo(boton)
+    if (subir) subirAlComienzo(boton)
     onCambiarPagina(numero)
   }
 

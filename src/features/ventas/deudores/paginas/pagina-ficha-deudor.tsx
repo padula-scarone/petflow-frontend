@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { RUTA_HISTORIAL, type EstadoVolverAlHistorial } from '@/features/ventas/config/rutas-historial'
 import { ContenedorDetalleVentaDeudor } from '@/features/ventas/deudores/components/contenedor-detalle-venta-deudor'
+import { ContenedorFiadosSaldados } from '@/features/ventas/deudores/components/contenedor-fiados-saldados'
 import { ContenedorDialogoDeudor } from '@/features/ventas/deudores/components/contenedor-dialogo-deudor'
 import { FichaDeudor } from '@/features/ventas/deudores/components/ficha-deudor'
 import {
@@ -58,6 +59,17 @@ export function PaginaFichaDeudor() {
         onSeleccionarTodos={seleccion.seleccionarTodos}
         onCobrarFiados={() => void navegar(construirRutaCobroDeudor(idDeudor))}
         onVerVenta={detalleVenta.abrir}
+        seccionSaldados={
+          estadoFicha.tipo === 'listo' && estadoFicha.cantidadFiadosSaldados > 0 ? (
+            // key: otro deudor arranca plegado y desde la primera pagina
+            <ContenedorFiadosSaldados
+              key={idDeudor}
+              idDeudor={idDeudor}
+              cantidad={estadoFicha.cantidadFiadosSaldados}
+              onVerVenta={detalleVenta.abrir}
+            />
+          ) : null
+        }
       />
       <ContenedorDetalleVentaDeudor detalle={detalleVenta} />
       {edicionAbierta && estadoFicha.tipo === 'listo' && (
