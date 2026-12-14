@@ -4,7 +4,6 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { cn } from '@/lib/utils'
 import { formatearFecha } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
-import { BotonPagosFiado } from '@/features/ventas/deudores/components/boton-pagos-fiado'
 import { BotonVerVenta } from '@/features/ventas/deudores/components/boton-ver-venta'
 import { CampoMontoFiado } from '@/features/ventas/deudores/components/campo-monto-fiado'
 import { EstadoProximoPago } from '@/features/ventas/deudores/components/estado-proximo-pago'
@@ -16,7 +15,6 @@ interface TarjetaFiadoPendienteProps {
   onAlternarFiado: (idVenta: number) => void
   onCambiarMontoFiado: (idVenta: number, monto: number | null) => void
   onVerVenta: (idVenta: number) => void
-  onVerPagos: (idVenta: number) => void
 }
 
 /** Tarjeta de un fiado: tildarlo lo elige para cobrar, y aparece el monto a cobrar para poder bajarlo. */
@@ -25,7 +23,6 @@ export function TarjetaFiadoPendiente({
   onAlternarFiado,
   onCambiarMontoFiado,
   onVerVenta,
-  onVerPagos,
 }: TarjetaFiadoPendienteProps) {
   const { fiado } = fila
   const referencia = useRef<HTMLDivElement>(null)
@@ -70,16 +67,7 @@ export function TarjetaFiadoPendiente({
         </div>
         <div>
           <dt className="text-auxiliar text-texto-suave">Pagado</dt>
-          <dd className="font-medium">
-            {/* -ml-3: el boton trae su propio aire; asi el monto queda alineado con el de al lado */}
-            <BotonPagosFiado
-              numeroComprobante={fiado.numeroComprobante}
-              montoPagado={fiado.montoPagado}
-              cantidadPagos={fiado.pagos.length}
-              onVerPagos={() => onVerPagos(fiado.idVenta)}
-              className="-my-2 -ml-3 font-medium"
-            />
-          </dd>
+          <dd className="font-medium tabular-nums">{formatearMoneda(fiado.montoPagado)}</dd>
         </div>
         <div className="col-span-2">
           <dt className="text-auxiliar text-texto-suave">Vence</dt>

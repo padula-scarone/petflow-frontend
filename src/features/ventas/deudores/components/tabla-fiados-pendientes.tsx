@@ -4,7 +4,6 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { cn } from '@/lib/utils'
 import { formatearFecha } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
-import { BotonPagosFiado } from '@/features/ventas/deudores/components/boton-pagos-fiado'
 import { BotonVerVenta } from '@/features/ventas/deudores/components/boton-ver-venta'
 import { CampoMontoFiado } from '@/features/ventas/deudores/components/campo-monto-fiado'
 import { EstadoProximoPago } from '@/features/ventas/deudores/components/estado-proximo-pago'
@@ -16,7 +15,6 @@ interface TablaFiadosPendientesProps {
   onAlternarFiado: (idVenta: number) => void
   onCambiarMontoFiado: (idVenta: number, monto: number | null) => void
   onVerVenta: (idVenta: number) => void
-  onVerPagos: (idVenta: number) => void
   /** Lo que se va a cobrar, al pie de la misma tarjeta. */
   pie: ReactNode
 }
@@ -30,14 +28,13 @@ interface FilaTablaFiadoProps {
   onAlternarFiado: (idVenta: number) => void
   onCambiarMontoFiado: (idVenta: number, monto: number | null) => void
   onVerVenta: (idVenta: number) => void
-  onVerPagos: (idVenta: number) => void
 }
 
 /**
  * Una fila de la tabla. El fiado que llego desde "Ver deuda" viene tildado y se lleva a la vista; el color es solo el
  * de la casilla, asi destildarlo lo quita.
  */
-function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta, onVerPagos }: FilaTablaFiadoProps) {
+function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta }: FilaTablaFiadoProps) {
   const { fiado } = fila
   const referencia = useRef<HTMLDivElement>(null)
 
@@ -82,15 +79,8 @@ function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta
         <div role="cell" className="justify-self-end whitespace-nowrap tabular-nums">
           {formatearMoneda(fiado.importeAdeudado)}
         </div>
-        <div role="cell" className="justify-self-end">
-          <BotonPagosFiado
-            numeroComprobante={fiado.numeroComprobante}
-            montoPagado={fiado.montoPagado}
-            cantidadPagos={fiado.pagos.length}
-            onVerPagos={() => onVerPagos(fiado.idVenta)}
-            // El boton trae su propio aire: se corre a la derecha para alinear el monto con su columna
-            className={fiado.pagos.length > 0 ? '-mr-3' : undefined}
-          />
+        <div role="cell" className="justify-self-end whitespace-nowrap tabular-nums">
+          {formatearMoneda(fiado.montoPagado)}
         </div>
         <div role="cell" className="justify-self-end font-bold whitespace-nowrap tabular-nums">
           {formatearMoneda(fiado.montoFaltante)}
@@ -126,7 +116,6 @@ export function TablaFiadosPendientes({
   onAlternarFiado,
   onCambiarMontoFiado,
   onVerVenta,
-  onVerPagos,
   pie,
 }: TablaFiadosPendientesProps) {
   return (
@@ -170,7 +159,6 @@ export function TablaFiadosPendientes({
             onAlternarFiado={onAlternarFiado}
             onCambiarMontoFiado={onCambiarMontoFiado}
             onVerVenta={onVerVenta}
-            onVerPagos={onVerPagos}
           />
         ))}
       </div>

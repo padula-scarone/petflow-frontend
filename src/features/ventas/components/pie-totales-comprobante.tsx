@@ -12,7 +12,6 @@ export interface FilaPieTotales {
 /** Props del pie de totales. */
 interface PieTotalesComprobanteProps {
   filas: FilaPieTotales[]
-  etiquetaTotal?: string
   /** Ya formateado. */
   total: string
 }
@@ -22,7 +21,7 @@ interface PieTotalesComprobanteProps {
  * la etiqueta a la izquierda y el importe a la derecha sin partirse nunca, asi nada baja de renglon ni se desalinea.
  * El total es la cifra mas grande del comprobante, una sola vez.
  */
-export function PieTotalesComprobante({ filas, etiquetaTotal = 'Total', total }: PieTotalesComprobanteProps) {
+export function PieTotalesComprobante({ filas, total }: PieTotalesComprobanteProps) {
   return (
     <dl className="flex flex-col gap-interno px-3 pt-interno text-cuerpo">
       {filas.map((fila) => (
@@ -35,7 +34,7 @@ export function PieTotalesComprobante({ filas, etiquetaTotal = 'Total', total }:
         </div>
       ))}
       <div className="flex items-baseline justify-between gap-bloque">
-        <dt className="text-titulo-seccion font-bold">{etiquetaTotal}</dt>
+        <dt className="text-titulo-seccion font-bold">Total</dt>
         <dd className="shrink-0 text-cifra-principal font-bold whitespace-nowrap tabular-nums">{total}</dd>
       </div>
     </dl>

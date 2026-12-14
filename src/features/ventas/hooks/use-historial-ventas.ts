@@ -76,7 +76,7 @@ export function useHistorialVentas() {
   }
   const estadoLista = calcularEstadoLista()
 
-  // --- COMPROBANTE DE UN COBRO: SE ABRE DESDE LOS PAGOS DE UN FIADO ---
+  // --- COMPROBANTE DE UN COBRO: SE VE DENTRO DE LA VENTANA DE LA VENTA ---
   const comprobanteCobro = useComprobanteCobro()
 
   // --- CALCULOS: DETALLE ---
@@ -159,14 +159,15 @@ export function useHistorialVentas() {
     onReintentar: lista.reintentar,
     onCerrarAviso: anulacion.cerrarAviso,
     onCerrarDetalle: detalle.cerrar,
+    onCerrarDetalleConCobro: detalle.cerrarConCobro,
     onReintentarDetalle: detalle.recargar,
     onReintentarDeudaFiado: reintentarDeudaFiado,
-    onVerCobro: comprobanteCobro.abrir,
+    comprobanteCobro,
     onAnularVenta: () => void anulacion.confirmarAnulacion(),
     onCancelarConfirmacion: anulacion.cancelarConfirmacion,
     onSeleccionarMotivo: anulacion.seleccionarMotivo,
     onCambiarDetalleMotivo: anulacion.cambiarDetalleMotivo,
   }
 
-  return { propiedadesHistorial, comprobanteCobro }
+  return { propiedadesHistorial }
 }

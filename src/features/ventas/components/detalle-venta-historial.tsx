@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useRef } from 'react'
 import { TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -21,6 +22,8 @@ import { PieTotalesComprobante } from '@/features/ventas/components/pie-totales-
 import { SeccionComprobante } from '@/features/ventas/components/seccion-comprobante'
 import { SeccionProductosComprobante } from '@/features/ventas/components/seccion-productos-comprobante'
 import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-medios-pago-comprobante'
+import { VistaComprobanteCobro } from '@/features/ventas/deudores/components/vista-comprobante-cobro'
+import type { PropiedadesComprobanteCobro } from '@/features/ventas/deudores/types/cobro-deudor'
 import { PagosFiadoDetalle } from '@/features/ventas/deudores/components/pagos-fiado-detalle'
 import { construirPieTotales } from '@/features/ventas/utils/construir-pie-totales-comprobante'
 import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
@@ -47,22 +50,42 @@ interface DetalleVentaHistorialProps {
   /** Sin ellas la ventana es solo para ver y enviar (la ficha de un deudor): no lleva pie. */
   acciones?: PropiedadesAccionesVenta
   onCerrar: () => void
+  /** Cierra todo cuando se esta viendo el comprobante de un cobro. */
+  onCerrarConCobro: () => void
   onReintentar: () => void
   onReintentarDeudaFiado: () => void
-  /** Con esto cada pago de un fiado abre el comprobante de su cobro. */
-  onVerCobro?: (idCobroDeudor: number) => void
+  /** El comprobante de cobro que se abre desde los pagos de un fiado, en esta misma ventana. */
+  cobro: PropiedadesComprobanteCobro
 }
 
 export function DetalleVentaHistorial({
   detalle,
   acciones,
   onCerrar,
+  onCerrarConCobro,
   onReintentar,
   onReintentarDeudaFiado,
-  onVerCobro,
+  cobro,
 }: DetalleVentaHistorialProps) {
+  // Solo de presentacion: hasta donde se habia bajado en la venta, para volver al mismo lugar desde un cobro
+  const posicionVenta = useRef(0)
+  const volverALaPosicion = useCallback((cuerpo: HTMLDivElement | null) => {
+    if (cuerpo !== null) cuerpo.scrollTop = posicionVenta.current
+  }, [])
+  const sinVenta = detalle === null
+  useEffect(() => {
+    if (sinVenta) posicionVenta.current = 0
+  }, [sinVenta])
+
   return (
-    <Dialog open={detalle !== null} onOpenChange={(abierto) => !abierto && onCerrar()}>
+    <Dialog
+      open={detalle !== null}
+      onOpenChange={(abierto) => {
+        if (abierto) return
+        if (cobro.estado === null) onCerrar()
+        else onCerrarConCobro()
+      }}
+    >
       <DialogContent className="sm:max-w-2xl">
         {detalle?.tipo === 'cargando' && (
           // El mismo encabezado que ya cargado, con el numero y el estado por llegar: al llegar no cambia de nombre
@@ -105,7 +128,16 @@ export function DetalleVentaHistorial({
           </>
         )}
 
-        {detalle?.tipo === 'listo' && (() => {
+        {detalle?.tipo === 'listo' && cobro.estado !== null && (
+          <VistaComprobanteCobro
+            estado={cobro.estado}
+            numeroComprobanteVenta={detalle.venta.numeroComprobante}
+            onVolver={cobro.cerrar}
+            onReintentar={cobro.reintentar}
+          />
+        )}
+
+        {detalle?.tipo === 'listo' && cobro.estado === null && (() => {
           const { venta, fila, deudaFiado } = detalle
           const comprobante = convertirVentaAComprobante(venta)
           const anulada = venta.estado === 'ANULADA'
@@ -115,7 +147,12 @@ export function DetalleVentaHistorial({
 
           return (
             <>
-              <DialogBody>
+              <DialogBody
+                ref={volverALaPosicion}
+                onScroll={(evento) => {
+                  posicionVenta.current = evento.currentTarget.scrollTop
+                }}
+              >
                 {/* --- ENCABEZADO: VA DENTRO DEL SCROLL --- */}
                 {/* Se mueve con el contenido en lugar de quedar fijo y ocupar espacio */}
                 <EncabezadoComprobante enVentana numeroComprobante={venta.numeroComprobante}>
@@ -180,7 +217,7 @@ export function DetalleVentaHistorial({
                       fechaEstimadaPago={venta.fechaEstimadaPago}
                       deudaFiado={deudaFiado}
                       onReintentar={onReintentarDeudaFiado}
-                      onVerCobro={onVerCobro}
+                      onVerCobro={cobro.abrir}
                     />
                   ) : (
                     <p className="text-texto-suave">Todavía no se registró ningún pago.</p>

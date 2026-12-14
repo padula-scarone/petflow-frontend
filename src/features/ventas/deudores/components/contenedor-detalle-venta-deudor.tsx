@@ -1,4 +1,5 @@
 import { DetalleVentaHistorial } from '@/features/ventas/components/detalle-venta-historial'
+import { useComprobanteCobro } from '@/features/ventas/deudores/hooks/use-comprobante-cobro'
 import type { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
 import { useEstadoDetalleVenta } from '@/features/ventas/hooks/use-estado-detalle-venta'
 import { useMediosPago } from '@/features/ventas/hooks/use-medios-pago'
@@ -12,14 +13,9 @@ const SIN_MEDIOS: MedioPago[] = []
  * El comprobante de un fiado, encima de la ficha y solo para ver y enviar: anular es desde el Historial. Al no salir de
  * la pantalla, lo que estaba elegido para cobrar se conserva.
  */
-interface ContenedorDetalleVentaDeudorProps {
-  detalle: ReturnType<typeof useDetalleVenta>
-  /** Abre el comprobante de un cobro de los que pagaron el fiado. */
-  onVerCobro: (idCobroDeudor: number) => void
-}
-
-export function ContenedorDetalleVentaDeudor({ detalle, onVerCobro }: ContenedorDetalleVentaDeudorProps) {
+export function ContenedorDetalleVentaDeudor({ detalle }: { detalle: ReturnType<typeof useDetalleVenta> }) {
   const mediosPago = useMediosPago()
+  const comprobanteCobro = useComprobanteCobro()
   const consultado = detalle.estadoConsulta?.fase === 'listo' ? detalle.estadoConsulta.detalle : null
   const ahoraServidor = usePlazoModificacionVenta(
     [consultado?.venta.fechaHoraLimiteModificacion ?? null],
@@ -35,9 +31,10 @@ export function ContenedorDetalleVentaDeudor({ detalle, onVerCobro }: Contenedor
     <DetalleVentaHistorial
       detalle={estadoDetalle}
       onCerrar={detalle.cerrar}
+      onCerrarConCobro={detalle.cerrarConCobro}
       onReintentar={detalle.recargar}
       onReintentarDeudaFiado={reintentarDeudaFiado}
-      onVerCobro={onVerCobro}
+      cobro={comprobanteCobro}
     />
   )
 }

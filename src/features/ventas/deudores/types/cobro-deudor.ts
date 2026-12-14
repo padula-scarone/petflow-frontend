@@ -164,6 +164,16 @@ export type EstadoComprobanteCobro =
   | { tipo: 'error'; mensaje: string }
   | { tipo: 'listo'; recibo: ReciboCobroGuardado }
 
+/** El comprobante de cobro que se esta viendo dentro de la ventana de una venta, y como moverse. */
+export interface PropiedadesComprobanteCobro {
+  /** null mientras se ve la venta. */
+  estado: EstadoComprobanteCobro | null
+  abrir: (idCobroDeudor: number) => void
+  /** Vuelve a la venta. */
+  cerrar: () => void
+  reintentar: () => void
+}
+
 /** Props de la ficha de un deudor: su cuenta y la seleccion de fiados a cobrar. */
 export interface FichaDeudorProps {
   estadoFicha: EstadoFichaDeudor
@@ -182,6 +192,4 @@ export interface FichaDeudorProps {
   onCobrarFiados: () => void
   /** Abre el comprobante de la venta de un fiado, sin salir de la ficha. */
   onVerVenta: (idVenta: number) => void
-  /** Muestra la lista de pagos de un fiado, solo los de esa venta. */
-  onVerPagos: (idVenta: number) => void
 }

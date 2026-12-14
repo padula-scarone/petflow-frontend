@@ -42,6 +42,5 @@ export function construirRutaCobroDeudor(idDeudor: number) {
   return `${RUTA_DEUDORES}/${idDeudor}/${SEGMENTO_COBRO_DEUDOR}`
 }
 
-/** Claves de `location.state` con las que se guarda que ventana esta abierta, para que "atras" la cierre. */
+/** Clave de `location.state` con la que se guarda que cobro se esta viendo, para que "atras" vuelva a la venta. */
 export const CLAVE_COBRO_ABIERTO = 'idCobroAbierto'
-export const CLAVE_PAGOS_FIADO_ABIERTOS = 'idFiadoPagosAbiertos'

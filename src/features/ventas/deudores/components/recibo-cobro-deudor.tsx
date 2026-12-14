@@ -76,9 +76,9 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
       {/* --- FIADOS ABONADOS, CON LO COBRADO COMO PIE --- */}
       <SeccionComprobante idTitulo="titulo-fiados-abonados" titulo="Fiados abonados">
         <div className="flex flex-col">
-          <CabeceraTablaComprobante aria-hidden="true" className={cn(columnas, 'hidden gap-x-interno sm:grid')}>
+          <CabeceraTablaComprobante aria-hidden="true" className={cn(columnas, 'gap-x-interno')}>
             <span>Comprobante</span>
-            {conEstado && <span>Estado</span>}
+            {conEstado && <span className="hidden sm:block">Estado</span>}
             <span className="text-right">Abonado</span>
           </CabeceraTablaComprobante>
           <RenglonesTablaComprobante>
@@ -100,7 +100,7 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
             ))}
           </RenglonesTablaComprobante>
         </div>
-        <PieTotalesComprobante filas={filasPie} etiquetaTotal="Total cobrado" total={formatearMoneda(recibo.montoTotalCobrado)} />
+        <PieTotalesComprobante filas={filasPie} total={formatearMoneda(recibo.montoTotalCobrado)} />
       </SeccionComprobante>
 
       <Separator />

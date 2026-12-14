@@ -4,7 +4,6 @@ import { formatearMoneda } from '@/lib/formatear-moneda'
 import {
   CabeceraTablaComprobante,
   RenglonesTablaComprobante,
-  RenglonTablaComprobante,
   RenglonTocableTablaComprobante,
 } from '@/features/ventas/components/tabla-comprobante'
 import type { PagoFiado } from '@/features/ventas/deudores/types/cuenta-corriente'
@@ -12,8 +11,8 @@ import type { PagoFiado } from '@/features/ventas/deudores/types/cuenta-corrient
 /** Props de la tabla con los pagos de un fiado. */
 interface TablaPagosFiadoComprobanteProps {
   pagos: PagoFiado[]
-  /** Con esto cada pago se toca y abre el comprobante de su cobro; sin esto es solo para leer. */
-  onVerCobro?: (idCobroDeudor: number) => void
+  /** Cada pago se toca y abre el comprobante de su cobro. */
+  onVerCobro: (idCobroDeudor: number) => void
 }
 
 // Desde sm, tres columnas. En celular no entran tres con esta letra, asi que son dos (pago y monto) y el comprobante baja
@@ -41,24 +40,19 @@ export function TablaPagosFiadoComprobante({ pagos, onVerCobro }: TablaPagosFiad
                 <span className="tabular-nums">{formatearFecha(pago.fechaHora)}</span>
                 <span className="flex items-center gap-1 text-auxiliar whitespace-nowrap text-texto-suave tabular-nums sm:hidden">
                   {numero}
-                  {onVerCobro !== undefined && <ChevronRight aria-hidden="true" className="size-3.5" />}
+                  <ChevronRight aria-hidden="true" className="size-3.5" />
                 </span>
               </div>
               <span className="hidden items-center gap-1 whitespace-nowrap tabular-nums sm:flex">
                 {numero}
-                {onVerCobro !== undefined && <ChevronRight aria-hidden="true" className="size-4 text-texto-suave" />}
+                <ChevronRight aria-hidden="true" className="size-4 text-texto-suave" />
               </span>
               <span className="text-right font-bold whitespace-nowrap tabular-nums">{formatearMoneda(pago.monto)}</span>
             </>
           )
-          const clave = `${pago.idCobroDeudor}-${pago.fechaHora}`
-          return onVerCobro === undefined ? (
-            <RenglonTablaComprobante key={clave} className={`${COLUMNAS} items-baseline`}>
-              {celdas}
-            </RenglonTablaComprobante>
-          ) : (
+          return (
             <RenglonTocableTablaComprobante
-              key={clave}
+              key={`${pago.idCobroDeudor}-${pago.fechaHora}`}
               aria-label={`Ver el comprobante ${numero} del pago del ${formatearFecha(pago.fechaHora)}, ${formatearMoneda(pago.monto)}`}
               className={`${COLUMNAS} items-baseline`}
               onClick={() => onVerCobro(pago.idCobroDeudor)}

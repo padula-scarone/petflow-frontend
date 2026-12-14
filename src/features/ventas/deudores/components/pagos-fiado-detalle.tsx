@@ -14,7 +14,7 @@ interface PagosFiadoDetalleProps {
   /** Lo pagado, lo que falta y cada pago salen de la ficha del deudor: ni la lista ni el detalle de la venta lo traen. */
   deudaFiado: EstadoDeudaFiadoDetalle | null
   onReintentar: () => void
-  onVerCobro?: (idCobroDeudor: number) => void
+  onVerCobro: (idCobroDeudor: number) => void
 }
 
 /**

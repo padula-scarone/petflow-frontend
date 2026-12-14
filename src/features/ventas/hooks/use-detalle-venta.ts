@@ -18,6 +18,8 @@ export function useDetalleVenta() {
     estadoConsulta: consulta.estado,
     abrir: apertura.abrir,
     cerrar: apertura.cerrar,
+    /** Cierra la ventana cuando ademas se esta viendo el comprobante de un cobro adentro. */
+    cerrarConCobro: () => apertura.cerrarConEncima(1),
     /** Repite el pedido; con el detalle ya cargado, la recarga es silenciosa. */
     recargar: consulta.recargar,
   }

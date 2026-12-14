@@ -1,3 +1,4 @@
+import type { PropiedadesComprobanteCobro } from '@/features/ventas/deudores/types/cobro-deudor'
 import type { PagoFiado } from '@/features/ventas/deudores/types/cuenta-corriente'
 import type { EstadoCargaRecurso } from '@/features/ventas/types/carga'
 import type { PropiedadesCobro } from '@/features/ventas/types/cobro'
@@ -344,11 +345,13 @@ export interface HistorialVentasProps {
   onReintentar: () => void
   onCerrarAviso: () => void
   onCerrarDetalle: () => void
+  /** Cierra la ventana cuando ademas se esta viendo el comprobante de un cobro adentro. */
+  onCerrarDetalleConCobro: () => void
   onReintentarDetalle: () => void
   /** Vuelve a pedir lo que falta pagar de un fiado, en el detalle abierto. */
   onReintentarDeudaFiado: () => void
-  /** Abre el comprobante de un cobro de los que pagaron un fiado. */
-  onVerCobro: (idCobroDeudor: number) => void
+  /** El comprobante de un cobro de los que pagaron un fiado, dentro de la misma ventana. */
+  comprobanteCobro: PropiedadesComprobanteCobro
   /** Confirma la anulacion (baja logica). */
   onAnularVenta: (idVenta: number) => void
   onCancelarConfirmacion: () => void
