@@ -10,7 +10,7 @@ import { CLASE_TARJETA_TOCABLE } from '@/features/ventas/config/clases-lista-pla
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { ProductosVentaResumidos } from '@/features/ventas/components/productos-venta-resumidos'
 import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-deuda-fiado'
-import { AvisoFaltanteFiado } from '@/features/ventas/deudores/components/aviso-faltante-fiado'
+import { AvisoPagoFiado } from '@/features/ventas/deudores/components/aviso-pago-fiado'
 import type { FilaHistorial, PropiedadesAccionesVenta } from '@/features/ventas/types/historial'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
 
@@ -62,6 +62,7 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
           <div className="ml-auto flex flex-col items-end">
             <InsigniaEstadoVenta estado={fila.estado} className={cn(anulada && 'bg-slate-200 text-texto-suave')} />
             <AvisoFiadoSaldado venta={fila} />
+            <AvisoPagoFiado fila={fila} className="items-end" />
           </div>
         </div>
       </div>
@@ -76,7 +77,6 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
             {describirOrigen(fila.origen)} · {describirEntrega(fila.modalidadEntrega)}
           </p>
           <LineaClienteVenta venta={fila} />
-          <AvisoFaltanteFiado fila={fila} />
           <AvisoVentanaVenta fila={fila} />
         </div>
         {/* z-10: por encima del area de toque de la tarjeta */}

@@ -72,6 +72,9 @@ export interface VentaHistorialConsultada extends VentaHistorial {
   productos: ProductoResumidoVenta[]
   /** Cuantos tiene la venta en total. */
   cantidadProductos: number
+  /** Lo pagado y lo que falta de un fiado; no estan en contado ni en una anulada. */
+  montoPagado?: number
+  montoFaltante?: number
 }
 
 /** Producto de una venta tal como se muestra en la lista del Historial. */
@@ -95,7 +98,8 @@ export interface FilaHistorial extends VentaHistorial {
   /** Solo en las filas de la lista: el detalle trae sus productos completos. */
   productos?: ProductoResumidoVenta[]
   cantidadProductos?: number
-  /** Lo que todavia falta pagar de un fiado pendiente; menor al total si ya pago una parte. */
+  /** Lo pagado y lo que falta de un fiado; no estan en contado ni en una anulada. */
+  montoPagado?: number
   montoFaltante?: number
   /** AAAA-MM-DD en que se estima que se paga un fiado pendiente; null = sin fecha. */
   fechaEstimadaPago?: string | null

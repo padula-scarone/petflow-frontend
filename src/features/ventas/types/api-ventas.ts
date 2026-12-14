@@ -263,6 +263,9 @@ export interface VentaHistorialApi {
   deudor?: { idDeudor: number; nombreCompleto: string } | null
   origen: OrigenApi
   modalidadEntrega: ModalidadEntregaApi
+  /** Lo cobrado y lo que falta de un fiado, texto con 2 decimales; null en contado y anulada. */
+  montoPagado?: string | null
+  montoFaltante?: string | null
   /** Devoluciones activas vinculadas a la venta. Es para Devoluciones. */
   cantidadCambiosActivos: number
   /** Hasta 2 renglones de la venta; con filtro por producto, ese va primero. Falta en un back sin actualizar. */

@@ -11,7 +11,7 @@ import { CLASE_FILA_TABLA, CLASE_FILA_TABLA_TOCABLE } from '@/features/ventas/co
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { ProductosVentaResumidos } from '@/features/ventas/components/productos-venta-resumidos'
 import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-deuda-fiado'
-import { AvisoFaltanteFiado } from '@/features/ventas/deudores/components/aviso-faltante-fiado'
+import { AvisoPagoFiado } from '@/features/ventas/deudores/components/aviso-pago-fiado'
 import type { FilaHistorial, PropiedadesAccionesVenta } from '@/features/ventas/types/historial'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
 
@@ -87,10 +87,11 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
             <div role="cell" className="flex flex-col items-start gap-1">
               <InsigniaEstadoVenta estado={fila.estado} className={cn(fila.estado === 'ANULADA' && 'bg-slate-200 text-texto-suave')} />
               <AvisoFiadoSaldado venta={fila} />
+              <AvisoPagoFiado fila={fila} />
               <AvisoVentanaVenta fila={fila} className="max-w-40" />
             </div>
 
-            {/* --- TOTAL, Y DEBAJO LO QUE FALTA Y "VER DEUDA" SOLO EN UN FIADO --- */}
+            {/* --- TOTAL, Y DEBAJO "VER DEUDA" SOLO EN UN FIADO --- */}
             <div role="cell" className="flex flex-col items-end gap-1 justify-self-end">
               <span
                 className={cn(
@@ -100,7 +101,6 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
               >
                 {formatearMoneda(fila.montoTotal)}
               </span>
-              <AvisoFaltanteFiado fila={fila} />
               <AccionDeudaFiado fila={fila} />
             </div>
             {/* La flecha es el boton para el teclado y el lector de pantalla; su clic lo atiende la fila */}
