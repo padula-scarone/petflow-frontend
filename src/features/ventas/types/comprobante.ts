@@ -1,3 +1,4 @@
+import type { AnulacionVentaRegistrada } from '@/features/ventas/hooks/use-anulacion-venta-registrada'
 import type { RegistroVenta } from '@/features/ventas/types/registro-venta'
 import type { CanalVenta, DatosEnvioGuardados, FormatoArticulo, TipoEntrega } from '@/features/ventas/types/venta'
 
@@ -113,6 +114,7 @@ export type EstadoComprobanteVenta =
 
 /** Props del componente presentacional de la Seccion 3 de Registrar Venta. */
 export interface RegistrarVentaComprobanteProps {
+  anulacion: AnulacionVentaRegistrada
   comprobante: Comprobante
   /** Enlace wa.me con el texto del comprobante, armado por el hook. */
   enlaceWhatsApp: string

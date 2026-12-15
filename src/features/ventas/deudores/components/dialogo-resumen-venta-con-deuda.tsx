@@ -135,16 +135,6 @@ export function DialogoResumenVentaConDeuda({
             </DetalleConfirmacionVenta>
           )}
 
-          {/* Solo con pago inicial: el pago es un cobro y los cobros no se anulan, asi que el fiado queda firme */}
-          {mostrarResumen && conDeuda && resumen.cobradoAhora > 0 && (
-            <Alert>
-              <TriangleAlert aria-hidden="true" />
-              <AlertDescription>
-                Una vez registrado el pago, este fiado ya no se puede anular.
-              </AlertDescription>
-            </Alert>
-          )}
-
           {(fase === "venta-incierta" ||
             fase === "pago-no-registrado" ||
             fase === "comprobante-pendiente") && (

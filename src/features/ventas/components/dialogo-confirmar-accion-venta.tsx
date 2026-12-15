@@ -1,3 +1,4 @@
+import { formatearMoneda } from '@/lib/formatear-moneda'
 import { DialogoConfirmarConMotivo } from '@/features/ventas/components/dialogo-confirmar-con-motivo'
 import { MOTIVOS_ANULACION } from '@/features/ventas/config/motivos-venta'
 import type { CodigoMotivo, ConfirmacionAccionVenta } from '@/features/ventas/types/historial'
@@ -28,15 +29,22 @@ export function DialogoConfirmarAccionVenta({
   onSeleccionarMotivo,
   onCambiarDetalleMotivo,
 }: DialogoConfirmarAccionVentaProps) {
+  // Lo que un fiado ya pago: anularlo lo revierte
+  const pagado = confirmacion?.fila.montoPagado ?? 0
+
   return (
     <DialogoConfirmarConMotivo
       abierto={confirmacion !== null}
       titulo={
         <>
-          ¿Anular la venta? <span className="tabular-nums">{confirmacion?.fila.numeroComprobante}</span>
+          ¿Anular la venta? <span className="whitespace-nowrap tabular-nums">{confirmacion?.fila.numeroComprobante}</span>
         </>
       }
-      descripcion="Se repone el stock y, si estaba cobrada, se revierte la caja. La venta queda en el historial como Anulada y no se puede deshacer."
+      descripcion={
+        pagado > 0
+          ? `Se repone el stock, se anulan sus pagos (${formatearMoneda(pagado)}) y se revierte la caja. Si un cobro pagó también otras ventas, solo se revierte la parte de esta. No se puede deshacer.`
+          : 'Se repone el stock y, si estaba cobrada, se revierte la caja. La venta queda en el historial como Anulada y no se puede deshacer.'
+      }
       esDestructiva
       etiquetaConfirmar="Sí, anular venta"
       etiquetaEnviando="Anulando…"

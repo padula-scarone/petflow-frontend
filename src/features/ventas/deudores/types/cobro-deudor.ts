@@ -4,6 +4,7 @@ import type { OrigenFicha } from '@/features/ventas/deudores/config/rutas-deudor
 import type { Deudor } from '@/features/ventas/deudores/types/deudor'
 import type { EstadoFichaDeudor, FiadoPendiente } from '@/features/ventas/deudores/types/cuenta-corriente'
 import type { PagoComprobante } from '@/features/ventas/types/comprobante'
+import type { ErrorAccionVenta } from '@/features/ventas/types/historial'
 
 /** Un fiado en la tabla de cobro, con lo que el vendedor tildo y tipeo. */
 export interface FilaFiadoSeleccionable {
@@ -87,6 +88,8 @@ export interface CobroConsultado {
   nombreDeudor: string
   /** null si el cobro sigue valido. */
   anulacion: AnulacionCobro | null
+  /** Hasta cuando se puede anular (ISO 8601); null si esta anulado. */
+  fechaHoraLimiteAnulacion: string | null
   /** Lo devuelto de los medios de pago (con sus ajustes): 0 si no se anulo nada. */
   montoRevertido: number
   /** anulado: esa parte del cobro ya no vale, porque se anulo el cobro o la venta. */
@@ -166,8 +169,29 @@ export interface ReciboCobroMostrable {
 /** El comprobante de un cobro ya guardado, con los enlaces para enviarlo. */
 export interface ReciboCobroGuardado extends ReciboCobroMostrable {
   idCobro: number
+  fechaHoraLimiteAnulacion: string | null
   enlaceWhatsApp: string
   enlaceMail: string
+}
+
+/** Lo que la anulacion de un cobro necesita saber de el. */
+export interface CobroAnulable {
+  idCobro: number
+  numeroRecibo: string
+  /** Lo que sale de la caja al anularlo, en pesos. */
+  totalARevertir: number
+  /** Los fiados que vuelven a deberse, con lo que este cobro les habia pagado. */
+  fiados: { idVenta: number; numeroComprobante: string; montoAbonado: number }[]
+}
+
+/** Confirmacion de anular un cobro, abierta. */
+export interface ConfirmacionAnulacionCobro {
+  cobro: CobroAnulable
+  enviando: boolean
+  error: ErrorAccionVenta | null
+  codigoMotivo: string | null
+  detalleMotivo: string
+  motivoValido: boolean
 }
 
 /** Estado de la ventana con el comprobante de un cobro ya guardado. */
@@ -184,6 +208,10 @@ export interface PropiedadesComprobanteCobro {
   /** Vuelve a la venta. */
   cerrar: () => void
   reintentar: () => void
+  /** Hora del servidor menos hora local, para saber si todavia se puede anular. */
+  desfaseServidorMilisegundos: number
+  /** El cobro que se esta viendo se anulo. */
+  alAnular: () => void
 }
 
 /** Las listas de la ficha de un deudor; se ve una por vez. */

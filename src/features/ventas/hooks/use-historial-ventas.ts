@@ -77,7 +77,14 @@ export function useHistorialVentas() {
   const estadoLista = calcularEstadoLista()
 
   // --- COMPROBANTE DE UN COBRO: SE VE DENTRO DE LA VENTANA DE LA VENTA ---
-  const comprobanteCobro = useComprobanteCobro()
+  const comprobanteCobro = useComprobanteCobro({
+    desfaseServidorMilisegundos,
+    // La venta vuelve a deber: se piden de nuevo la pagina y el detalle
+    alAnular: () => {
+      lista.refrescar()
+      detalle.recargar()
+    },
+  })
 
   // --- CALCULOS: DETALLE ---
   const estadoDetalle = calcularEstadoDetalleVenta(detalle, medios, ahoraServidor)
@@ -96,6 +103,7 @@ export function useHistorialVentas() {
   // --- ANULAR ---
   const anulacion = useAnularVenta({
     buscarFila,
+    idVentaAbierta: detalle.idVentaAbierta,
     desfaseServidorMilisegundos,
     // La verdad la tiene el servidor: se vuelve a pedir la pagina actual y, si hay uno abierto, el detalle
     alCambiarVenta: () => {
@@ -103,15 +111,6 @@ export function useHistorialVentas() {
       if (detalle.idVentaAbierta !== null) detalle.recargar()
     },
   })
-
-  // "Atras" cierra el comprobante: una confirmacion de anular abierta sobre el no puede quedar suelta
-  const [ventaAbiertaAntes, setVentaAbiertaAntes] = useState(detalle.idVentaAbierta)
-  if (ventaAbiertaAntes !== detalle.idVentaAbierta) {
-    setVentaAbiertaAntes(detalle.idVentaAbierta)
-    if (detalle.idVentaAbierta === null && anulacion.confirmacion && !anulacion.confirmacion.enviando) {
-      anulacion.cancelarConfirmacion()
-    }
-  }
 
   // --- ACCIONES ---
   const seleccionarProducto = (producto: ProductoFiltro | null) => {

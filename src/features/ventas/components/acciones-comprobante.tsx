@@ -9,7 +9,7 @@ interface AccionesComprobanteProps {
   variante: 'compacta' | 'completa'
 }
 
-/** Envio del comprobante por WhatsApp o Mail. Una venta registrada no se edita: solo se anula desde el Historial. */
+/** Envio del comprobante por WhatsApp o Mail. Una venta registrada no se edita: solo se anula. */
 export function AccionesComprobante({ enlaceWhatsApp, enlaceMail, variante }: AccionesComprobanteProps) {
   const compacta = variante === 'compacta'
 

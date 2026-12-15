@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { TriangleAlert } from 'lucide-react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
@@ -20,20 +21,23 @@ import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
 /** Props de la tarjeta con todo el desglose de una venta con deuda. */
 interface TarjetaComprobanteConDeudaProps {
   comprobante: ComprobanteConDeuda
+  anulada?: boolean
+  /** Lo que va al final de la tarjeta. */
+  children?: ReactNode
 }
 
 /**
  * Comprobante de una venta con deuda, con las mismas secciones que cualquier otro. Una deuda total no tiene medios de
  * pago (no pago nada); una parcial muestra con que pago la parte inicial.
  */
-export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteConDeudaProps) {
+export function TarjetaComprobanteConDeuda({ comprobante, anulada = false, children }: TarjetaComprobanteConDeudaProps) {
   const { deudor, tipoDeuda } = comprobante
   const subtotalProductos = comprobante.detalles.reduce((acumulado, detalle) => acumulado + detalle.subtotal, 0)
 
   return (
     <Card className="gap-bloque p-contorno">
       <EncabezadoComprobante numeroComprobante={comprobante.numeroComprobante}>
-        <InsigniaEstadoVenta estado="PENDIENTE_PAGO" />
+        <InsigniaEstadoVenta estado={anulada ? 'ANULADA' : 'PENDIENTE_PAGO'} />
       </EncabezadoComprobante>
 
       <DatosVentaComprobante
@@ -49,7 +53,7 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
       </DatosVentaComprobante>
 
       {/* --- AVISO: EL PAGO INICIAL NO QUEDO REGISTRADO (O NO SE PUDO CONFIRMAR) --- */}
-      {comprobante.avisoPagoInicial !== null && (
+      {!anulada && comprobante.avisoPagoInicial !== null && (
         <Alert>
           <TriangleAlert aria-hidden="true" />
           <AlertDescription>{comprobante.avisoPagoInicial}</AlertDescription>
@@ -68,6 +72,9 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
         }
       />
 
+      {/* Anulada no debe nada ni queda nada por cobrar: los pagos no se muestran */}
+      {!anulada && (
+        <>
       <Separator />
 
       {/* --- PAGOS: LO PAGADO AHORA, LO QUE QUEDA DEBIENDO Y CON QUE SE PAGO --- */}
@@ -94,6 +101,9 @@ export function TarjetaComprobanteConDeuda({ comprobante }: TarjetaComprobanteCo
             : 'Lo pagado ahora ingresó a la caja. El resto queda pendiente hasta que el cliente lo pague.'}
         </p>
       </SeccionComprobante>
+        </>
+      )}
+      {children}
     </Card>
   )
 }

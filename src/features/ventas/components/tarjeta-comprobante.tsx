@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { DatosVentaComprobante } from '@/features/ventas/components/datos-venta-comprobante'
@@ -14,16 +15,20 @@ import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
 /** Props de la tarjeta con todo el desglose de la venta. */
 interface TarjetaComprobanteProps {
   comprobante: Comprobante
+  anulada?: boolean
+  /** Lo que va al final de la tarjeta. */
+  children?: ReactNode
 }
 
 /** El comprobante de la venta recien registrada: encabezado, datos, productos con su total y pagos. */
-export function TarjetaComprobante({ comprobante }: TarjetaComprobanteProps) {
+export function TarjetaComprobante({ comprobante, anulada = false, children }: TarjetaComprobanteProps) {
+  const estado = comprobante.estado === 'pendiente-pago' ? 'PENDIENTE_PAGO' : 'COMPLETADA'
   const pie = construirPieTotales(comprobante)
 
   return (
     <Card className="gap-bloque p-contorno">
       <EncabezadoComprobante numeroComprobante={comprobante.numeroComprobante}>
-        <InsigniaEstadoVenta estado={comprobante.estado === 'pendiente-pago' ? 'PENDIENTE_PAGO' : 'COMPLETADA'} />
+        <InsigniaEstadoVenta estado={anulada ? 'ANULADA' : estado} />
       </EncabezadoComprobante>
 
       <DatosVentaComprobante
@@ -50,6 +55,7 @@ export function TarjetaComprobante({ comprobante }: TarjetaComprobanteProps) {
           </SeccionComprobante>
         </>
       )}
+      {children}
     </Card>
   )
 }

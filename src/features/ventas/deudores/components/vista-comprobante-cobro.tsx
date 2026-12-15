@@ -6,6 +6,7 @@ import { Separator } from '@/components/ui/separator'
 import { Skeleton } from '@/components/ui/skeleton'
 import { BotonesEnvioComprobante } from '@/features/ventas/components/botones-envio-comprobante'
 import { SeccionComprobante } from '@/features/ventas/components/seccion-comprobante'
+import { ContenedorAnulacionCobro } from '@/features/ventas/deudores/components/contenedor-anulacion-cobro'
 import { ContenidoReciboCobro } from '@/features/ventas/deudores/components/recibo-cobro-deudor'
 import type { EstadoComprobanteCobro } from '@/features/ventas/deudores/types/cobro-deudor'
 
@@ -16,20 +17,28 @@ interface VistaComprobanteCobroProps {
   numeroComprobanteVenta: string
   onVolver: () => void
   onReintentar: () => void
+  desfaseServidorMilisegundos: number
+  onAnulado: () => void
 }
 
 /**
- * El comprobante de un cobro ya guardado, solo para ver y enviar. No abre otra ventana: ocupa el lugar de la venta en la
- * misma, con una flecha para volver.
+ * El comprobante de un cobro ya guardado: se ve, se envia y, dentro del plazo, se anula. No abre otra ventana: ocupa el
+ * lugar de la venta en la misma, con una flecha para volver.
  */
 export function VistaComprobanteCobro({
   estado,
   numeroComprobanteVenta,
   onVolver,
   onReintentar,
+  desfaseServidorMilisegundos,
+  onAnulado,
 }: VistaComprobanteCobroProps) {
+  const recibo = estado.tipo === 'listo' ? estado.recibo : null
+
   return (
-    <DialogBody>
+    <>
+    {/* Otra key al anularse: se vuelve arriba, donde queda dicho que esta anulado */}
+    <DialogBody key={recibo?.anulacion ? 'anulado' : 'vigente'}>
       {/* pr-14: no pisa la X. Con el foco aca, quien usa el teclado sabe que cambio el contenido */}
       <Button type="button" variant="ghost" autoFocus className="-mt-1 -ml-3 self-start pr-3" onClick={onVolver}>
         <ArrowLeft aria-hidden="true" />
@@ -86,5 +95,22 @@ export function VistaComprobanteCobro({
         </>
       )}
     </DialogBody>
+
+    {recibo !== null && !recibo.anulacion && (
+      <ContenedorAnulacionCobro
+        key={recibo.idCobro}
+        cobro={{
+          idCobro: recibo.idCobro,
+          numeroRecibo: recibo.numeroRecibo,
+          totalARevertir: recibo.montoTotalCobrado - (recibo.montoRevertido ?? 0),
+          fiados: recibo.fiadosAbonados.filter((fiado) => !fiado.anulado),
+        }}
+        fechaHoraLimite={recibo.fechaHoraLimiteAnulacion}
+        desfaseServidorMilisegundos={desfaseServidorMilisegundos}
+        enVentana
+        onAnulado={onAnulado}
+      />
+    )}
+    </>
   )
 }

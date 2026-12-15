@@ -415,6 +415,7 @@ export async function consultarCobroApi(
       nombreVendedor: usuario.nombre,
       nombreDeudor: deudor.nombreCompleto,
       anulacion: convertirAnulacionCobroApi(cobro.anulacion),
+      fechaHoraLimiteAnulacion: cobro.fechaHoraLimiteAnulacion ?? null,
       montoRevertido: convertirCentavosAPesos(revertidoCentavos),
       fiados,
       pagos,

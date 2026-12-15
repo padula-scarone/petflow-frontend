@@ -6,6 +6,7 @@ import { construirRutaFichaDeudor } from '@/features/ventas/deudores/config/ruta
 import { useCobroDeudor } from '@/features/ventas/deudores/hooks/use-cobro-deudor'
 import { useContextoFichaDeudor } from '@/features/ventas/deudores/hooks/use-contexto-ficha-deudor'
 import type { FilaFiadoSeleccionable } from '@/features/ventas/deudores/types/cobro-deudor'
+import type { AnulacionCobro } from '@/features/ventas/deudores/types/cuenta-corriente'
 import type { Deudor } from '@/features/ventas/deudores/types/deudor'
 import { useMediosPago } from '@/features/ventas/hooks/use-medios-pago'
 import type { MedioPago } from '@/features/ventas/types/cobro'
@@ -65,6 +66,8 @@ function ContenidoCobroDeudor({
 }: ContenidoCobroDeudorProps) {
   const navegar = useNavigate()
   const mediosPago = useMediosPago()
+  // El cobro recien registrado se puede anular ahi mismo
+  const [anulacion, setAnulacion] = useState<AnulacionCobro | null>(null)
   const cobro = useCobroDeudor({
     deudor,
     filasACobrar,
@@ -77,7 +80,19 @@ function ContenidoCobroDeudor({
   // replace: con el cobro hecho, "atras" no tiene que volver a esta pantalla
   const volverALaFicha = () => void navegar(construirRutaFichaDeudor(deudor.idDeudor), { replace: true })
 
-  if (cobro.recibo) return <ComprobanteCobroDeudor recibo={cobro.recibo} onVolverALaFicha={volverALaFicha} />
+  if (cobro.recibo) {
+    return (
+      <ComprobanteCobroDeudor
+        recibo={cobro.recibo}
+        anulacion={anulacion}
+        onAnulado={(nueva) => {
+          setAnulacion(nueva)
+          alCambiarLaCuenta()
+        }}
+        onVolverALaFicha={volverALaFicha}
+      />
+    )
+  }
 
   return (
     <CobroDeudor

@@ -28,10 +28,7 @@ interface DialogoConfirmarCobroDeudorProps {
   onConfirmar: () => void
 }
 
-/**
- * La confirmacion antes de registrar un cobro, con la misma forma que la de una venta. Es necesaria porque un cobro no
- * se puede anular.
- */
+/** La confirmacion antes de registrar un cobro, con la misma forma que la de una venta: mueve la caja. */
 export function DialogoConfirmarCobroDeudor({
   nombreDeudor,
   filasACobrar,
@@ -47,7 +44,7 @@ export function DialogoConfirmarCobroDeudor({
         <DialogHeader>
           <DialogTitle>Confirmar cobro</DialogTitle>
           <DialogDescription id="descripcion-confirmar-cobro">
-            Revisá los datos. Un cobro registrado no se puede anular.
+            Revisá los datos. Después de registrarlo tenés 15 minutos para anularlo.
           </DialogDescription>
         </DialogHeader>
 

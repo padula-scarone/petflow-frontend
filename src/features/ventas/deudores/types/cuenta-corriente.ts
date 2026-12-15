@@ -111,6 +111,8 @@ export interface PagoFiado {
    * que se ve en el comprobante de su cobro.
    */
   anulado: boolean
+  /** Se anulo junto con la venta: esa plata salio de la caja al anularla, no antes. */
+  anuladoConLaVenta?: boolean
 }
 
 /** Un fiado pendiente de un deudor. Los importes estan en pesos. */

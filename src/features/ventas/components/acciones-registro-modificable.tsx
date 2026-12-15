@@ -120,12 +120,12 @@ export function AccionesRegistroModificable({
     <Button
       type="button"
       variant="outline"
-      aria-label={`Anular el ${nombreRegistro}`}
+      aria-label={sustantivo === 'venta' ? `Anular venta, ${nombreRegistro}` : `Anular el ${nombreRegistro}`}
       className={cn(CLASE_BOTON_TEXTO, 'text-peligro hover:text-peligro')}
       onClick={onAnular}
     >
       <Trash2 />
-      Anular
+      {sustantivo === 'venta' ? 'Anular venta' : 'Anular'}
     </Button>
   )
 

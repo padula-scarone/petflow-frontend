@@ -1,3 +1,4 @@
+import type { AnulacionVentaRegistrada } from '@/features/ventas/hooks/use-anulacion-venta-registrada'
 import type { Deudor } from '@/features/ventas/deudores/types/deudor'
 import type {
   DescuentoManualComprobante,
@@ -45,6 +46,7 @@ export interface ComprobanteConDeuda extends DatosEnvioGuardados {
 /** Props del comprobante de una venta con deuda. */
 export interface RegistrarVentaComprobanteConDeudaProps {
   comprobante: ComprobanteConDeuda
+  anulacion: AnulacionVentaRegistrada
   /** Enlace wa.me con el texto del comprobante. */
   enlaceWhatsApp: string
   /** Enlace mailto: con el asunto y el texto del comprobante. */

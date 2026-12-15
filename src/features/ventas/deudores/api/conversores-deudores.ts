@@ -165,6 +165,7 @@ export function convertirPagoDeFiadoApi(pago: PagoDeFiadoApi): PagoFiado | null 
     monto: convertirCentavosAPesos(montoCentavos),
     numeroRecibo: pago.numeroRecibo,
     anulado: pago.estado === 'ANULADO',
+    ...(pago.anulacion?.origen === 'VENTA' && { anuladoConLaVenta: true }),
   }
 }
 

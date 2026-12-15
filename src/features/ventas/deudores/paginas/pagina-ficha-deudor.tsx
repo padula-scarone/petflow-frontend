@@ -68,7 +68,7 @@ export function PaginaFichaDeudor() {
         onCambiarPestana={setPestana}
         listaSaldados={<ListaFiadosSaldados {...saldados} cantidad={cantidadSaldados} onVerVenta={detalleVenta.abrir} />}
       />
-      <ContenedorDetalleVentaDeudor detalle={detalleVenta} />
+      <ContenedorDetalleVentaDeudor detalle={detalleVenta} alCambiarLaCuenta={ficha.refrescar} />
       {edicionAbierta && estadoFicha.tipo === 'listo' && (
         <ContenedorDialogoDeudor
           modo="edicion"

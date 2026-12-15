@@ -99,6 +99,7 @@ export function armarReciboCobroGuardado(consultado: CobroConsultado): ReciboCob
   return {
     ...datosRecibo,
     idCobro: consultado.idCobro,
+    fechaHoraLimiteAnulacion: consultado.fechaHoraLimiteAnulacion,
     enlaceWhatsApp: construirEnlaceWhatsAppConTexto(texto),
     enlaceMail: construirEnlaceMailConTexto(`PetFlow - Comprobante ${datosRecibo.numeroRecibo}`, texto),
   }

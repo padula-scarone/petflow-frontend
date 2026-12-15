@@ -9,6 +9,13 @@ import { useMediosPago } from '@/features/ventas/hooks/use-medios-pago'
 import type { ErrorApi, ResultadoApi } from '@/lib/cliente-http.types'
 import { traducirErrorConsulta } from '@/features/ventas/utils/traducir-error-venta'
 
+/** Lo que necesita saber de la pantalla que lo muestra. */
+interface OpcionesComprobanteCobro {
+  desfaseServidorMilisegundos: number
+  /** El cobro se anulo: la venta, las listas y la cuenta de atras quedaron viejas. */
+  alAnular: () => void
+}
+
 interface CargaCobro {
   idCobro: number
   intento: number
@@ -19,7 +26,7 @@ interface CargaCobro {
  * El comprobante de un cobro ya guardado: cual esta abierto (se guarda en el historial del navegador, asi "atras" lo
  * cierra) y su consulta al back. Pide los medios de pago porque el comprobante los nombra.
  */
-export function useComprobanteCobro() {
+export function useComprobanteCobro({ desfaseServidorMilisegundos, alAnular }: OpcionesComprobanteCobro) {
   const { cliente } = useSesion()
   const mediosPago = useMediosPago()
   const apertura = useAperturaEnHistorial<number>(CLAVE_COBRO_ABIERTO)
@@ -58,7 +65,8 @@ export function useComprobanteCobro() {
         ? { tipo: 'error', mensaje: mediosPago.estado.mensajeError ?? '' }
         : { tipo: 'cargando' }
     }
-    if (carga === null || carga.idCobro !== idCobro || carga.intento !== numeroIntento) return { tipo: 'cargando' }
+    // Al volver a pedir el mismo cobro (se anulo) se sigue viendo lo anterior hasta que llega lo nuevo
+    if (carga === null || carga.idCobro !== idCobro) return { tipo: 'cargando' }
     return carga.resultado.exitoso
       ? { tipo: 'listo', recibo: armarReciboCobroGuardado(carga.resultado.datos) }
       : { tipo: 'error', mensaje: describirError(carga.resultado.error) }
@@ -72,6 +80,11 @@ export function useComprobanteCobro() {
       setCarga(null)
       if (medios === null) mediosPago.recargar()
       setNumeroIntento((actual) => actual + 1)
+    },
+    desfaseServidorMilisegundos,
+    alAnular: () => {
+      setNumeroIntento((actual) => actual + 1)
+      alAnular()
     },
   }
 }

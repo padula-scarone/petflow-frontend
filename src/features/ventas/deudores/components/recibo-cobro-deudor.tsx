@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
@@ -29,6 +30,8 @@ interface ContenidoReciboCobroProps {
 /** Props de la tarjeta del comprobante consolidado de un cobro. */
 interface TarjetaReciboCobroDeudorProps {
   recibo: ReciboCobroMostrable
+  /** Lo que va al final de la tarjeta. */
+  children?: ReactNode
 }
 
 /** Columnas de los fiados abonados: desde sm, tres; en celular, el comprobante y el monto arriba y el estado debajo. */
@@ -190,10 +193,11 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
 }
 
 /** El comprobante de un cobro dentro de una tarjeta, para la pantalla que sigue a un cobro registrado. */
-export function TarjetaReciboCobroDeudor({ recibo }: TarjetaReciboCobroDeudorProps) {
+export function TarjetaReciboCobroDeudor({ recibo, children }: TarjetaReciboCobroDeudorProps) {
   return (
     <Card className="gap-bloque p-contorno">
       <ContenidoReciboCobro recibo={recibo} />
+      {children}
     </Card>
   )
 }

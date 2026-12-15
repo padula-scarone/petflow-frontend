@@ -105,6 +105,8 @@ export interface AnulacionCobroApi {
 }
 
 export interface PagoDeFiadoApi {
+  /** origen VENTA: se anulo junto con la venta; COBRO: ya estaba anulado el cobro. */
+  anulacion?: { origen?: 'COBRO' | 'VENTA' } | null
   /** Faltan en un back sin actualizar: sin estado, el pago vale. */
   estado?: 'ACTIVO' | 'ANULADO'
   /** null en la linea de un fiado saldado con Liquidar Fiado. */
@@ -221,6 +223,8 @@ export interface ConsultarCobroResponse {
     fechaHora: string
     estado?: 'ACTIVO' | 'ANULADO'
     anulacion?: AnulacionCobroApi | null
+    /** Falta en un back sin actualizar: sin el, no se ofrece anular. */
+    fechaHoraLimiteAnulacion?: string | null
   }
   deudor: { idDeudor: number; nombreCompleto: string }
   usuario: { idUsuario: number; nombre: string }

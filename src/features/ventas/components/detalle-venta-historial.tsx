@@ -42,14 +42,16 @@ import {
 import { convertirVentaAComprobante } from '@/features/ventas/utils/convertir-venta-a-comprobante'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
+import { seRevirtioLaCaja } from '@/features/ventas/utils/se-revirtio-la-caja'
 import { describirClienteVenta } from '@/features/ventas/utils/describir-cliente-fiado'
 
 /** Props de la ventana con el detalle de una venta. */
 interface DetalleVentaHistorialProps {
   /** null mientras el ventana esta cerrada. */
   detalle: EstadoDetalleVenta | null
-  /** Sin ellas la ventana es solo para ver y enviar (la ficha de un deudor): no lleva pie. */
-  acciones?: PropiedadesAccionesVenta
+  acciones: PropiedadesAccionesVenta
+  /** false en la ficha del deudor: "Ver deuda" llevaria a donde ya se esta. */
+  conAccionDeuda?: boolean
   onCerrar: () => void
   /** Cierra todo cuando se esta viendo el comprobante de un cobro. */
   onCerrarConCobro: () => void
@@ -61,6 +63,7 @@ interface DetalleVentaHistorialProps {
 export function DetalleVentaHistorial({
   detalle,
   acciones,
+  conAccionDeuda = true,
   onCerrar,
   onCerrarConCobro,
   onReintentar,
@@ -135,6 +138,8 @@ export function DetalleVentaHistorial({
             numeroComprobanteVenta={detalle.venta.numeroComprobante}
             onVolver={cobro.cerrar}
             onReintentar={cobro.reintentar}
+            desfaseServidorMilisegundos={cobro.desfaseServidorMilisegundos}
+            onAnulado={cobro.alAnular}
           />
         )}
 
@@ -154,6 +159,7 @@ export function DetalleVentaHistorial({
             onAlternar: () => setVentaConAnuladosAbiertos((actual) => (actual === venta.idVenta ? null : venta.idVenta)),
           }
           const pie = construirPieTotales(comprobante)
+          const conVerDeuda = conAccionDeuda && fila.estado === 'PENDIENTE_PAGO' && fila.deudor !== null
 
           return (
             <>
@@ -174,7 +180,7 @@ export function DetalleVentaHistorial({
                 {anulada && (
                   <Alert role="status">
                     <AlertDescription>
-                      <p>Se repuso el stock{anuladaSinPagos ? '.' : ' y se revirtió la caja.'}</p>
+                      <p>Se repuso el stock{seRevirtioLaCaja(venta) ? ' y se revirtió la caja.' : '.'}</p>
                       {venta.anulacion && (
                         <dl className="mt-1 grid gap-1.5 text-cuerpo text-texto-principal">
                           <div>
@@ -220,7 +226,11 @@ export function DetalleVentaHistorial({
                     <p className="text-texto-suave">Se anuló antes de cobrarse: no pasó por la caja.</p>
                   ) : anulada && venta.pagosFiado.length > 0 ? (
                     <>
-                      <p className="text-texto-suave">Al anular la venta se revirtieron sus pagos.</p>
+                      <p className="text-texto-suave">
+                        {seRevirtioLaCaja(venta)
+                          ? 'Al anular la venta se revirtieron sus pagos.'
+                          : 'Sus pagos ya estaban anulados: no quedaba nada en la caja.'}
+                      </p>
                       <PagosAnuladosFiado
                         pagos={venta.pagosFiado.map((pago) => ({ ...pago, anulado: true }))}
                         despliegue={anulados}
@@ -255,12 +265,14 @@ export function DetalleVentaHistorial({
 
               {/* --- ACCIONES --- */}
               {/* Sin nada que hacer (plazo vencido y no es un fiado), el pie no se muestra */}
-              {acciones && (fila.ventanaVigente || (fila.estado === 'PENDIENTE_PAGO' && fila.deudor !== null)) && (
+              {(fila.ventanaVigente || conVerDeuda) && (
                 // Mobile: el aviso arriba y todos los botones en una sola fila. Desde sm: aviso a la izquierda y botones a la derecha
                 <DialogFooter className="flex-col sm:flex-row sm:items-center sm:justify-between">
                   <AvisoVentanaVenta fila={fila} />
                   <div className="flex gap-2 sm:ml-auto">
-                    <AccionDeudaFiado fila={fila} className="min-w-0 shrink flex-1 px-2 sm:flex-none sm:px-4" />
+                    {conVerDeuda && (
+                      <AccionDeudaFiado fila={fila} className="min-w-0 shrink flex-1 px-2 sm:flex-none sm:px-4" />
+                    )}
                     <AccionesVentaHistorial fila={fila} acciones={acciones} />
                   </div>
                 </DialogFooter>
