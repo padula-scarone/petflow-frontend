@@ -36,7 +36,7 @@ export function TablaDeudores({ filas, onAbrirFicha }: TablaDeudoresProps) {
         <div role="row" className={cn(CLASE_FILA_TABLA, 'min-h-control font-medium text-texto-suave')}>
           <span role="columnheader">Deudor</span>
           <span role="columnheader">Fiados pendientes</span>
-          <span role="columnheader">Fecha de fiado</span>
+          <span role="columnheader">Primer fiado</span>
           <span role="columnheader">Próximo pago</span>
           <span role="columnheader" className="justify-self-end">
             Saldo

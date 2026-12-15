@@ -28,7 +28,7 @@ export function FiltroProximoPago({ idCampo, variante, proximoPago, onCambiarPro
       idCampo={idCampo}
       variante={variante}
       etiqueta="Próximo pago"
-      etiquetaTodos="Todos los pagos"
+      etiquetaTodos="Cualquier fecha"
       opciones={OPCIONES}
       valor={proximoPago}
       onCambiarValor={onCambiarProximoPago}
