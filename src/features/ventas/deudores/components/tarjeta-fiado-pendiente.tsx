@@ -70,7 +70,7 @@ export function TarjetaFiadoPendiente({
           <dd className="font-medium tabular-nums">{formatearMoneda(fiado.montoPagado)}</dd>
         </div>
         <div className="col-span-2">
-          <dt className="text-auxiliar text-texto-suave">Vence</dt>
+          <dt className="text-auxiliar text-texto-suave">Pago estimado</dt>
           <dd className="font-medium">
             <EstadoProximoPago
               fecha={fiado.fechaEstimadaPago}

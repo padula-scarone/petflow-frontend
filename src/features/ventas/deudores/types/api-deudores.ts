@@ -157,6 +157,25 @@ export interface ConsultarFiadosSaldadosResponse {
   paginacion: { pagina: number; cantidadPorPagina: number; totalRegistros: number; totalPaginas: number }
 }
 
+// --- GET /api/cuentas-corrientes/:idDeudor/cobros ---
+
+/** Un cobro de la lista: no trae sus fiados ni sus medios, que estan en su comprobante. Los importes, con 2 decimales. */
+export interface CobroDeDeudorApi {
+  idCobroDeudor: number
+  numeroRecibo: string | null
+  fechaHora: string
+  estado: 'ACTIVO' | 'ANULADO'
+  /** Lo que se cobro, sin descontar lo revertido. */
+  totalCobrado: string
+  /** Lo que se revirtio despues (una venta anulada, o todo el cobro si se anulo). */
+  totalRevertido: string
+}
+
+export interface ConsultarCobrosDeudorResponse {
+  cobros: CobroDeDeudorApi[]
+  paginacion: { pagina: number; cantidadPorPagina: number; totalRegistros: number; totalPaginas: number }
+}
+
 // --- POST /api/cuentas-corrientes/:idDeudor/cobros ---
 
 /** Un fiado a cobrar: el monto es la porcion base, mayor a 0 y no mayor a lo que falta. */

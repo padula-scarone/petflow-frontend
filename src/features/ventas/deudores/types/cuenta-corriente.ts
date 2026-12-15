@@ -72,6 +72,25 @@ export type EstadoFiadosSaldados =
   | { tipo: 'error'; mensaje: string }
   | { tipo: 'listo'; fiados: FiadoSaldado[]; paginacion: PaginacionResultados }
 
+/** Un cobro de la lista de la ficha: se toca y abre su comprobante. */
+export interface CobroDeDeudor {
+  idCobro: number
+  numeroRecibo: string
+  /** Fecha y hora del cobro en formato ISO 8601. */
+  fechaHora: string
+  anulado: boolean
+  /** Lo que se cobro, sin descontar lo revertido. */
+  totalCobrado: number
+  /** Lo que se revirtio por una venta anulada; si se anulo el cobro entero, es lo mismo que se cobro. */
+  totalRevertido: number
+}
+
+/** Estado de la pagina de cobros que se esta viendo. */
+export type EstadoCobrosDeudor =
+  | { tipo: 'cargando' }
+  | { tipo: 'error'; mensaje: string }
+  | { tipo: 'listo'; cobros: CobroDeDeudor[]; paginacion: PaginacionResultados }
+
 /** Estado de la lista de Deudores. */
 export type EstadoListaDeudores =
   | { tipo: 'cargando' }

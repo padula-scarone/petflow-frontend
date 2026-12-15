@@ -13,9 +13,9 @@ import type { EstadoComprobanteCobro } from '@/features/ventas/deudores/types/co
 /** Props del comprobante de un cobro, visto dentro de la ventana de una venta. */
 interface VistaComprobanteCobroProps {
   estado: EstadoComprobanteCobro
-  /** El comprobante de la venta a la que se vuelve. */
-  numeroComprobanteVenta: string
-  onVolver: () => void
+  /** El comprobante de la venta a la que se vuelve; sin el, no hay venta debajo y no hay a donde volver. */
+  numeroComprobanteVenta?: string
+  onVolver?: () => void
   onReintentar: () => void
   desfaseServidorMilisegundos: number
   onAnulado: () => void
@@ -40,10 +40,12 @@ export function VistaComprobanteCobro({
     {/* Otra key al anularse: se vuelve arriba, donde queda dicho que esta anulado */}
     <DialogBody key={recibo?.anulacion ? 'anulado' : 'vigente'}>
       {/* pr-14: no pisa la X. Con el foco aca, quien usa el teclado sabe que cambio el contenido */}
-      <Button type="button" variant="ghost" autoFocus className="-mt-1 -ml-3 self-start pr-3" onClick={onVolver}>
-        <ArrowLeft aria-hidden="true" />
-        Volver a {numeroComprobanteVenta}
-      </Button>
+      {numeroComprobanteVenta !== undefined && onVolver !== undefined && (
+        <Button type="button" variant="ghost" autoFocus className="-mt-1 -ml-3 self-start pr-3" onClick={onVolver}>
+          <ArrowLeft aria-hidden="true" />
+          Volver a {numeroComprobanteVenta}
+        </Button>
+      )}
 
       {estado.tipo === 'cargando' && (
         <div role="status" aria-busy="true" className="flex flex-col gap-bloque">

@@ -14,6 +14,8 @@ interface OpcionesComprobanteCobro {
   desfaseServidorMilisegundos: number
   /** El cobro se anulo: la venta, las listas y la cuenta de atras quedaron viejas. */
   alAnular: () => void
+  /** Con que clave se guarda en el historial cual esta abierto; distinta si hay dos lugares desde donde abrir uno. */
+  clave?: string
 }
 
 interface CargaCobro {
@@ -26,10 +28,14 @@ interface CargaCobro {
  * El comprobante de un cobro ya guardado: cual esta abierto (se guarda en el historial del navegador, asi "atras" lo
  * cierra) y su consulta al back. Pide los medios de pago porque el comprobante los nombra.
  */
-export function useComprobanteCobro({ desfaseServidorMilisegundos, alAnular }: OpcionesComprobanteCobro) {
+export function useComprobanteCobro({
+  desfaseServidorMilisegundos,
+  alAnular,
+  clave = CLAVE_COBRO_ABIERTO,
+}: OpcionesComprobanteCobro) {
   const { cliente } = useSesion()
   const mediosPago = useMediosPago()
-  const apertura = useAperturaEnHistorial<number>(CLAVE_COBRO_ABIERTO)
+  const apertura = useAperturaEnHistorial<number>(clave)
   const idCobro = apertura.valor ?? null
   const medios = mediosPago.datos
 

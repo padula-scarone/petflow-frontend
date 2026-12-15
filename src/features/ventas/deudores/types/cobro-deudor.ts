@@ -215,7 +215,7 @@ export interface PropiedadesComprobanteCobro {
 }
 
 /** Las listas de la ficha de un deudor; se ve una por vez. */
-export type PestanaFicha = 'pendientes' | 'saldados'
+export type PestanaFicha = 'pendientes' | 'saldados' | 'cobros'
 
 /** Props de la ficha de un deudor: su cuenta y la seleccion de fiados a cobrar. */
 export interface FichaDeudorProps {
@@ -240,4 +240,6 @@ export interface FichaDeudorProps {
   onCambiarPestana: (pestana: PestanaFicha) => void
   /** El contenido de la pestana "Saldados". */
   listaSaldados: ReactNode
+  /** El contenido de la pestana "Cobros". */
+  listaCobros: ReactNode
 }

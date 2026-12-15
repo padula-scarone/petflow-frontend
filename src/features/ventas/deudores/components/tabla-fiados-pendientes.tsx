@@ -65,9 +65,11 @@ function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta
             />
           </label>
         </div>
+        <div role="cell" className="font-bold whitespace-nowrap tabular-nums">
+          {fiado.numeroComprobante}
+        </div>
         <div role="cell" className="whitespace-nowrap tabular-nums">
-          <p className="font-bold">{fiado.numeroComprobante}</p>
-          <p className="text-auxiliar text-texto-suave">{formatearFecha(fiado.fechaHora)}</p>
+          {formatearFecha(fiado.fechaHora)}
         </div>
         <div role="cell">
           <EstadoProximoPago
@@ -124,7 +126,7 @@ export function TablaFiadosPendientes({
       <div
         role="table"
         aria-label="Fiados pendientes, del más viejo al más nuevo"
-        className="grid grid-cols-[repeat(8,auto)] justify-between gap-x-interno text-cuerpo"
+        className="grid grid-cols-[repeat(9,auto)] justify-between gap-x-interno text-cuerpo"
       >
         {/* --- ENCABEZADO --- */}
         <div role="row" className={cn(CLASE_FILA, 'min-h-control font-medium text-texto-suave')}>
@@ -133,7 +135,8 @@ export function TablaFiadosPendientes({
             <span className="sr-only">Elegir</span>
           </span>
           <span role="columnheader">Comprobante</span>
-          <span role="columnheader">Vence</span>
+          <span role="columnheader">Fecha</span>
+          <span role="columnheader">Pago estimado</span>
           <span role="columnheader" className="justify-self-end">
             Total
           </span>

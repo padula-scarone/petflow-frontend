@@ -45,7 +45,7 @@ function EstadoCargandoFicha() {
 
 /**
  * Ficha de un deudor. Arriba quien es y cuanto debe; abajo, en pestanas, sus fiados pendientes (con lo que se va a
- * cobrar al pie) y los saldados. Se tildan los fiados y se elige cuanto de cada uno: un fiado a medias sigue pendiente. Tabla desde xl; antes, tarjetas
+ * cobrar al pie), los saldados y los cobros que se le hicieron. Se tildan los fiados y se elige cuanto de cada uno: un fiado a medias sigue pendiente. Tabla desde xl; antes, tarjetas
  * (secciones planas en celular y tablet, como las listas).
  */
 export function FichaDeudor({
@@ -64,6 +64,7 @@ export function FichaDeudor({
   pestana,
   onCambiarPestana,
   listaSaldados,
+  listaCobros,
 }: FichaDeudorProps) {
   if (estadoFicha.tipo !== 'listo') {
     return (
@@ -111,9 +112,21 @@ export function FichaDeudor({
 
       {/* --- FIADOS: UNA LISTA POR VEZ, PARA NO APILARLAS --- */}
       <Tabs value={pestana} onValueChange={(valor) => onCambiarPestana(valor as PestanaFicha)}>
-        <TabsList aria-label="Fiados del deudor" className="max-lg:mx-1 max-lg:w-auto">
-          <TabsTrigger value="pendientes">Pendientes ({filasFiados.length})</TabsTrigger>
-          <TabsTrigger value="saldados">Saldados ({estadoFicha.cantidadFiadosSaldados})</TabsTrigger>
+        <TabsList aria-label="Fiados y pagos del deudor" className="max-lg:mx-1 max-lg:w-auto">
+          {/* En celular, nombres cortos y menos aire a los lados: con los completos no entran en 320 px */}
+          <TabsTrigger value="pendientes" className="max-sm:px-1">
+            <span className="max-sm:hidden">Fiados pendientes</span>
+            <span className="sm:hidden">Pendientes</span> ({filasFiados.length})
+          </TabsTrigger>
+          <TabsTrigger value="saldados" className="max-sm:px-1">
+            <span className="max-sm:hidden">Fiados saldados</span>
+            <span className="sm:hidden">Saldados</span> ({estadoFicha.cantidadFiadosSaldados})
+          </TabsTrigger>
+          {/* Sin numero: la ficha todavia no dice cuantos pagos tiene */}
+          <TabsTrigger value="cobros" className="max-sm:px-1">
+            <span className="max-sm:hidden">Todos los pagos</span>
+            <span className="sm:hidden">Pagos</span>
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="pendientes">
@@ -171,6 +184,8 @@ export function FichaDeudor({
         </TabsContent>
 
         <TabsContent value="saldados">{listaSaldados}</TabsContent>
+
+        <TabsContent value="cobros">{listaCobros}</TabsContent>
       </Tabs>
 
       {/* --- LO QUE SE COBRA (HASTA XL) --- */}

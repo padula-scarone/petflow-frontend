@@ -44,3 +44,6 @@ export function construirRutaCobroDeudor(idDeudor: number) {
 
 /** Clave de `location.state` con la que se guarda que cobro se esta viendo, para que "atras" vuelva a la venta. */
 export const CLAVE_COBRO_ABIERTO = 'idCobroAbierto'
+
+/** Lo mismo para un cobro abierto desde la lista de Cobros de la ficha, donde no hay una venta debajo. */
+export const CLAVE_COBRO_DE_LA_LISTA_ABIERTO = 'idCobroDeLaListaAbierto'

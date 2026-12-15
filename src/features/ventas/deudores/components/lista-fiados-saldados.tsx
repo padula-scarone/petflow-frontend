@@ -20,7 +20,7 @@ interface ListaFiadosSaldadosProps {
 
 // Las mismas columnas en el encabezado y en cada fila. En celular, cuando se saldo va debajo del comprobante
 const COLUMNAS =
-  'grid grid-cols-[minmax(0,1fr)_7rem_1.25rem] items-center gap-x-interno px-contorno max-lg:px-3 sm:grid-cols-[minmax(0,1fr)_9rem_9rem_1.25rem]'
+  'grid grid-cols-[minmax(0,1fr)_7rem_1.25rem] items-center gap-x-interno px-contorno max-lg:px-3 sm:grid-cols-[minmax(0,1fr)_9rem_9rem_9rem_1.25rem]'
 
 /** Una fila: se toca entera y abre el comprobante de la venta, donde estan sus pagos. */
 function FilaFiadoSaldado({ fiado, onVerVenta }: { fiado: FiadoSaldado; onVerVenta: (idVenta: number) => void }) {
@@ -39,11 +39,9 @@ function FilaFiadoSaldado({ fiado, onVerVenta }: { fiado: FiadoSaldado; onVerVen
       >
         <span className="min-w-0">
           <span className="block font-bold tabular-nums">{fiado.numeroComprobante}</span>
-          <span className="block text-auxiliar text-texto-suave tabular-nums">
-            <span className="sm:hidden">Saldado {saldado}</span>
-            <span className="hidden sm:inline">{formatearFecha(fiado.fechaHora)}</span>
-          </span>
+          <span className="block text-auxiliar text-texto-suave tabular-nums sm:hidden">Saldado {saldado}</span>
         </span>
+        <span className="hidden tabular-nums sm:block">{formatearFecha(fiado.fechaHora)}</span>
         <span className="hidden tabular-nums sm:block">{saldado}</span>
         <span className="text-right whitespace-nowrap tabular-nums">{formatearMoneda(fiado.total)}</span>
         <ChevronRight aria-hidden="true" className="size-5 text-texto-suave" />
@@ -83,6 +81,7 @@ export function ListaFiadosSaldados({ cantidad, estado, onCambiarPagina, onReint
         <Card className="gap-0 overflow-clip p-0 text-cuerpo">
           <div aria-hidden="true" className={cn(COLUMNAS, 'min-h-control border-b font-medium text-texto-suave')}>
             <span>Comprobante</span>
+            <span className="hidden sm:block">Fecha</span>
             <span className="hidden sm:block">Saldado el</span>
             <span className="text-right">Total</span>
           </div>

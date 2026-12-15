@@ -50,7 +50,7 @@ export function EncabezadoFichaDeudor({ deudor, saldo, onEditarDeudor }: Encabez
           <dd className="font-medium tabular-nums">{formatearTelefonoDeudor(deudor.telefono)}</dd>
         </div>
         <div className="ml-auto text-right">
-          <dt className="text-cuerpo text-texto-suave">Saldo total</dt>
+          <dt className="text-cuerpo text-texto-suave">Deuda total</dt>
           <dd
             className={cn('text-cifra-principal font-bold whitespace-nowrap tabular-nums', saldo === 0 && 'font-normal text-texto-suave')}
           >

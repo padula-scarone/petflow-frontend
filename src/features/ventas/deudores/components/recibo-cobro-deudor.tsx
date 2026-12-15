@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { DatoComprobante, DatosComprobante } from '@/features/ventas/components/datos-comprobante'
 import { EncabezadoComprobante } from '@/features/ventas/components/encabezado-comprobante'
 import { InsigniaEstado } from '@/features/ventas/components/insignia-estado'
-import { PRESENTACION_ESTADO_VENTA } from '@/features/ventas/config/estados-venta'
+import { PRESENTACION_COBRO_ANULADO, PRESENTACION_COBRO_COBRADO } from '@/features/ventas/deudores/config/estados-cobro'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { PieTotalesComprobante, type FilaPieTotales } from '@/features/ventas/components/pie-totales-comprobante'
 import { SeccionComprobante } from '@/features/ventas/components/seccion-comprobante'
@@ -84,9 +84,7 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
   return (
     <>
       <EncabezadoComprobante enVentana={enVentana} numeroComprobante={recibo.numeroRecibo}>
-        {anulacion !== null && (
-          <InsigniaEstado presentacion={{ ...PRESENTACION_ESTADO_VENTA.ANULADA, etiqueta: 'Anulado' }} />
-        )}
+        <InsigniaEstado presentacion={anulacion === null ? PRESENTACION_COBRO_COBRADO : PRESENTACION_COBRO_ANULADO} />
       </EncabezadoComprobante>
 
       {anulacion !== null && (
