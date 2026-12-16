@@ -30,14 +30,14 @@ input::-ms-clear {
   --color-fondo-control: #fafafa;
   --color-fondo-control-hover: #f2f2f2;
   /* El contorno de esos controles: apenas mas oscuro que su relleno, para definirlos sin que se vea como una linea */
-  --color-borde-control: #e9e9e9;
+  --color-borde-control: var(--color-borde);
   --color-fondo-desplegable: #ffffff;
   --color-fondo-suave: var(--color-neutral-100);
   --color-fondo-secundario: var(--color-neutral-100);
 
   /* Estados de elementos interactivos. El hover es gris, para no mezclarse con los colores de los estados: el lila queda
      solo para lo elegido */
-  --color-fondo-hover: var(--color-neutral-100);
+  --color-fondo-hover: var(--color-fondo-control-hover);
   --color-fondo-seleccion: #d9d3ff;
   /* Las dos puntas del degradado de lo elegido */
   --color-seleccion-fuerte: #cfc7ff;
@@ -70,8 +70,9 @@ input::-ms-clear {
   --color-foco: var(--color-primario);
 
   /* Lineas */
-  --color-borde: var(--color-neutral-200);
-  --color-borde-campo: var(--color-neutral-200);
+  /* Un solo gris para todas las lineas: tarjetas, tablas, menu y el contorno de los controles */
+  --color-borde: #e9e9e9;
+  --color-borde-campo: var(--color-borde);
   /* El de un boton blanco que tiene que verse sobre una lista blanca ("Ver deuda", "Ver venta") y el de la casilla */
   --color-borde-boton: var(--color-neutral-300);
 

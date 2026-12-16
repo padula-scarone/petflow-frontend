@@ -166,6 +166,7 @@ Todos los comprobantes (la ventana del Historial y de la ficha, la venta recién
   | `shadow-perilla` | Solo la perilla del interruptor, que es parte de su dibujo |
 
 - La escala de Tailwind (`shadow-sm`, `shadow-md`...) está desactivada: usarla no genera ningún estilo. Un componente nuevo no lleva sombra salvo que flote o tape.
+- **Un solo gris de línea y uno de hover:** `--color-borde` (tarjetas, tablas, menú y controles) y `--color-fondo-control-hover` (botones, menú, pestañas y filas). No sumar otro tono para lo mismo.
 - **Bordes:** los contenedores (tarjetas, paneles, avisos, listas desplegables, islas del menú) usan `border`, que toma el color por defecto. Los controles usan `border-borde-control`, apenas más oscuro que su relleno (ver "Rellenos"); lo elegido no lleva borde propio, y el foco y el error marcan el suyo. `border-borde-campo` queda para la línea entre dos opciones pegadas y el botón de opción.
 
 # Control de Versiones (Git)
