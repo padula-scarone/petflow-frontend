@@ -39,7 +39,7 @@ function ToggleGroup({
         "group/toggle-group flex w-fit items-center gap-[--spacing(var(--separacion))] rounded-full",
         // Selector partido (opciones pegadas) sin nada elegido: una linea entre las opciones muestra que son varias. Al
         // elegir se va, porque ya las separa el relleno de la elegida
-        "data-[spacing=0]:not-has-[[data-state=on]]:[&>*+*]:border-l data-[spacing=0]:not-has-[[data-state=on]]:[&>*+*]:border-borde-campo",
+        "data-[spacing=0]:not-has-[[data-state=on]]:[&>*+*]:border-l data-[spacing=0]:not-has-[[data-state=on]]:[&>*+*]:border-l-borde-campo",
         className
       )}
       {...props}

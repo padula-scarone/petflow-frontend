@@ -74,7 +74,7 @@ export function MenuDoble({
           <div className="mx-auto flex w-full max-w-6xl items-start justify-between gap-bloque">
             {/* Un modulo sin secciones no muestra la isla vacia */}
             {seccionesDelModulo.length > 0 && (
-              <div className="flex h-16 min-w-0 items-center rounded-[2rem] border bg-fondo-tarjeta px-3 shadow-[0_1px_8px_rgba(0,0,0,0.05)] [&>nav]:px-0">
+              <div className="flex h-16 min-w-0 items-center rounded-[2rem] border bg-fondo-tarjeta px-3 [&>nav]:px-0">
                 <PestanasSecciones
                   secciones={seccionesDelModulo}
                   idSeccionActiva={idSeccionActiva}
@@ -85,14 +85,14 @@ export function MenuDoble({
             {/* La caja es un estado y la campana un boton: la caja va suelta, sin tarjeta, y solo la campana es una isla */}
             <div className="ml-auto flex h-16 shrink-0 items-center gap-bloque">
               <IndicadorCaja cajaAbierta={cajaAbierta} />
-              <CampanaNotificaciones className="size-16 border bg-fondo-tarjeta shadow-[0_1px_8px_rgba(0,0,0,0.05)]" />
+              <CampanaNotificaciones className="size-16 border bg-fondo-tarjeta" />
             </div>
           </div>
         </div>
       </header>
 
       {/* --- EL USUARIO, AL PIE DE LA COLUMNA DE LA ISLA LATERAL (ESCRITORIO) --- */}
-      <div className="fixed bottom-contorno left-contorno z-40 hidden h-16 w-57 items-center rounded-full border bg-fondo-tarjeta px-3 shadow-[0_1px_8px_rgba(0,0,0,0.05)] lg:flex">
+      <div className="fixed bottom-contorno left-contorno z-40 hidden h-16 w-57 items-center rounded-full border bg-fondo-tarjeta px-3 lg:flex">
         <MenuUsuario conNombre usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
       </div>
 

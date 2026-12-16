@@ -118,7 +118,7 @@ export function BuscadorDeudor({
             type="text"
             autoComplete="off"
             placeholder="Ej.: Marta o 20111222"
-            className="rounded-full bg-fondo-tarjeta pl-11"
+            className="rounded-full pl-11"
             value={textoBusqueda}
             {...navegacion.propiedadesCampo}
             onFocus={abrir}

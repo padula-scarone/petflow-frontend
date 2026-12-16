@@ -66,7 +66,6 @@ function CampoDatoDeudor({
         value={valor}
         aria-invalid={error !== undefined}
         aria-describedby={error !== undefined ? idMensaje : undefined}
-        className="bg-fondo-tarjeta"
         onChange={(evento) => onCambiarValor(campo, evento.target.value)}
         onBlur={() => onSalirDelCampo(campo)}
       />

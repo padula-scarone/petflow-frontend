@@ -58,7 +58,7 @@ export function SelectorMotivo({
         {opciones.map((opcion) => (
           <label
             key={opcion.codigo}
-            className="flex min-h-control cursor-pointer items-center gap-interno rounded-alto border border-borde-campo bg-fondo-tarjeta px-4 py-2 text-cuerpo has-[[data-state=checked]]:degradado-elegido has-[[data-state=checked]]:border-transparent has-[[data-state=checked]]:bg-fondo-seleccion has-[button:disabled]:cursor-not-allowed"
+            className="flex min-h-control cursor-pointer items-center gap-interno rounded-alto border border-transparent bg-fondo-control px-4 py-2 text-cuerpo has-[[data-state=checked]]:degradado-elegido has-[[data-state=checked]]:border-transparent has-[[data-state=checked]]:bg-fondo-seleccion has-[button:disabled]:cursor-not-allowed"
           >
             <RadioGroupItem value={opcion.codigo} />
             <span>{opcion.etiqueta}</span>

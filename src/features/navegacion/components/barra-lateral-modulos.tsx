@@ -17,7 +17,7 @@ export function BarraLateralModulos({
   return (
     // Isla que termina donde termina el menu; abajo, en la misma columna, va la isla de la cuenta (ver MenuDoble), y la
     // altura maxima le deja su lugar. El logo ocupa un renglon del alto de las secciones: "PetFlow" queda a su misma altura
-    <aside className="fixed top-contorno left-contorno z-40 hidden max-h-[calc(100dvh-8.5rem)] w-57 flex-col gap-bloque rounded-[2rem] border bg-fondo-tarjeta p-3 shadow-[0_1px_8px_rgba(0,0,0,0.05)] lg:flex">
+    <aside className="fixed top-contorno left-contorno z-40 hidden max-h-[calc(100dvh-8.5rem)] w-57 flex-col gap-bloque rounded-[2rem] border bg-fondo-tarjeta p-3 lg:flex">
       {/* --- LOGO --- */}
       <p className="flex h-10 shrink-0 items-center justify-center text-logo font-bold">PetFlow</p>
 

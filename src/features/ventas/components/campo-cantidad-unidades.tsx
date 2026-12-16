@@ -46,13 +46,13 @@ export function CampoCantidadUnidades({
   }
 
   return (
-    <div className={cn('flex items-center rounded-full border border-borde-campo bg-fondo-tarjeta', className)}>
+    <div className={cn('flex items-center rounded-full border border-transparent bg-fondo-control', className)}>
       <Button
         type="button"
         variant="ghost"
         size="icon"
         aria-label={`Disminuir cantidad de ${nombreProducto}`}
-        className="size-control"
+        className="size-control hover:bg-fondo-control-hover"
         disabled={unidades <= CANTIDAD_MINIMA_UNIDADES}
         onClick={() => {
           setBorrador(null)
@@ -67,7 +67,7 @@ export function CampoCantidadUnidades({
         autoComplete="off"
         aria-label={`Cantidad de ${nombreProducto}`}
         // Con espacio de sobra (mobile) el numero ocupa el centro entre los botones; si no, queda de ancho fijo
-        className="min-w-0 flex-1 rounded-none border-0 px-1 text-center font-medium tabular-nums focus-visible:ring-0 sm:w-14 sm:flex-none"
+        className="min-w-0 flex-1 rounded-none border-0 bg-transparent px-1 text-center font-medium tabular-nums focus-visible:bg-transparent focus-visible:ring-0 sm:w-14 sm:flex-none"
         value={borrador ?? String(unidades)}
         // Con la cantidad seleccionada, tipear la reemplaza en lugar de sumarse a ella (un 1 + un 5 daria 15)
         onFocus={(evento) => evento.target.select()}
@@ -79,7 +79,7 @@ export function CampoCantidadUnidades({
         variant="ghost"
         size="icon"
         aria-label={`Aumentar cantidad de ${nombreProducto}`}
-        className="size-control"
+        className="size-control hover:bg-fondo-control-hover"
         onClick={() => {
           setBorrador(null)
           onAumentar()

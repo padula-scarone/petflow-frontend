@@ -27,8 +27,8 @@ input::-ms-clear {
   --color-fondo-tarjeta: #ffffff;
   /* Los grises de superficies y lineas son neutros, sin azul: conviven con el amarillo, el rojo, el verde y el lila de
      los estados sin chocar. fondo-control es el relleno de botones de contorno, casillas y controles de filtro */
-  --color-fondo-control: #eeeeee;
-  --color-fondo-control-hover: var(--color-neutral-200);
+  --color-fondo-control: #f4f4f4;
+  --color-fondo-control-hover: #ebebeb;
   --color-fondo-desplegable: #ffffff;
   --color-fondo-suave: var(--color-neutral-100);
   --color-fondo-secundario: var(--color-neutral-100);
@@ -65,6 +65,8 @@ input::-ms-clear {
   /* Lineas */
   --color-borde: var(--color-neutral-200);
   --color-borde-campo: var(--color-neutral-200);
+  /* El de un boton blanco que tiene que verse sobre una lista blanca ("Ver deuda", "Ver venta") y el de la casilla */
+  --color-borde-boton: var(--color-neutral-300);
 
   /* Esquinas redondeadas */
   --radius-chico: 0.25rem;
@@ -205,8 +207,8 @@ input::-ms-clear {
    vertical de margen-toque (py-margen-toque) para que el area no se recorte, y un margen negativo igual
    (-my-margen-toque) para que ese relleno no ocupe lugar. Desde lg el margen es 0 y no hace nada. */
 /* Pantalla plana, en celular y tablet (antes de lg): como la pagina es blanca, las lineas que separan secciones y barras
-   son suaves, y el borde de lo que se toca o se escribe es mas marcado, para que los controles se distingan sin
-   necesidad de fondo. La pone la pantalla entera. */
+   son suaves, y el borde de la casilla y la linea entre dos opciones son mas marcados (el resto de los controles se
+   distingue por su relleno gris). La pone la pantalla entera. */
 @media (width < 64rem) {
   :root:has(.pantalla-plana) {
     --color-borde-campo: var(--color-neutral-300);
@@ -343,16 +345,16 @@ input::-ms-clear {
   background-image: linear-gradient(160deg, #ddd8ff, #f1efff 35%, #ffffff 70%);
 }
 
-/* El navegador pinta de celeste los campos que autocompleta, y choca con el resto. Se tapa con el blanco del campo; con
-   el foco se suma el mismo halo de siempre, que si no quedaria pisado. */
+/* El navegador pinta de celeste los campos que autocompleta, y choca con el resto. Se tapa con el relleno del campo; con
+   el foco pasa a blanco y se suma la misma linea de siempre, que si no quedaria pisado. */
 input:-webkit-autofill {
-  box-shadow: 0 0 0 100px var(--color-fondo-tarjeta) inset;
+  box-shadow: 0 0 0 100px var(--color-fondo-control) inset;
   -webkit-text-fill-color: var(--color-texto-principal);
 }
 
 input:-webkit-autofill:focus-visible {
   box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--color-foco) 50%, transparent),
+    0 0 0 1px var(--color-foco),
     0 0 0 100px var(--color-fondo-tarjeta) inset;
 }
 

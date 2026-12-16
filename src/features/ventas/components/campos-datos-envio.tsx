@@ -52,7 +52,6 @@ function CampoTextoEnvio({ id, etiqueta, ejemplo, valor, error, deshabilitado, o
         value={valor}
         aria-invalid={error !== undefined}
         aria-describedby={error !== undefined ? idError : undefined}
-        className="bg-fondo-tarjeta"
         onChange={(evento) => onCambiar(evento.target.value)}
       />
       {error !== undefined && (

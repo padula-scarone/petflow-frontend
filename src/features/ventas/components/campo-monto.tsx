@@ -57,7 +57,7 @@ export function CampoMonto({
           inputMode="decimal"
           autoComplete="off"
           placeholder="0,00"
-          className="bg-fondo-tarjeta pl-8 tabular-nums"
+          className="pl-8 tabular-nums"
           value={texto}
           onChange={(evento) => {
             const textoLimpio = limpiarTextoMonto(evento.target.value, cifrasEnteras)

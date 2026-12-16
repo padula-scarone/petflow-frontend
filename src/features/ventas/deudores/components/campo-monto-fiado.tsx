@@ -64,7 +64,7 @@ export function CampoMontoFiado({
           aria-invalid={error !== null}
           aria-describedby={error !== null ? idError : undefined}
           disabled={deshabilitado}
-          className="bg-fondo-tarjeta pl-8 text-right tabular-nums"
+          className="pl-8 text-right tabular-nums"
           value={texto}
           onChange={(evento) => {
             const textoLimpio = limpiarTextoMonto(evento.target.value)

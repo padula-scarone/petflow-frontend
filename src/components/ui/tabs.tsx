@@ -15,7 +15,7 @@ function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimi
   return (
     <TabsPrimitive.List
       data-slot="tabs-list"
-      className={cn("flex w-full gap-1 rounded-full border border-borde-campo bg-fondo-tarjeta p-1 sm:w-fit", className)}
+      className={cn("flex w-full gap-1 rounded-full border border-transparent bg-fondo-control p-1 sm:w-fit", className)}
       {...props}
     />
   )
@@ -27,7 +27,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
       data-slot="tabs-trigger"
       // El peso no cambia al elegirla: en negrita se ensancharia y las demas se correrian
       className={cn(
-        "min-h-10 flex-1 cursor-pointer rounded-full px-4 text-cuerpo font-medium whitespace-nowrap text-texto-suave tabular-nums outline-none hover:bg-fondo-hover focus-visible:ring-[3px] focus-visible:ring-foco/50 data-[state=active]:degradado-elegido data-[state=active]:bg-fondo-seleccion data-[state=active]:text-texto-principal sm:flex-none",
+        "min-h-10 flex-1 cursor-pointer rounded-full px-4 text-cuerpo font-medium whitespace-nowrap text-texto-suave tabular-nums outline-none hover:bg-fondo-control-hover focus-visible:ring-[3px] focus-visible:ring-foco/50 data-[state=active]:degradado-elegido data-[state=active]:bg-fondo-seleccion data-[state=active]:text-texto-principal sm:flex-none",
         className
       )}
       {...props}
