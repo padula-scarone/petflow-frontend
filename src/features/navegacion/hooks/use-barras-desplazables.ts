@@ -89,7 +89,12 @@ export function useBarrasDesplazables(
         Math.sign(variacion) === Math.sign(desplazadoEnLaDireccion)
           ? desplazadoEnLaDireccion + variacion
           : variacion
-      if (desplazadoEnLaDireccion > UMBRAL_OCULTAR) cambiarVisibilidad(false)
+      // Con poco recorrido no se ocultan: al liberar su lugar la pagina se acortaria tanto que volveria sola arriba,
+      // rebotando y dejando vacio el hueco de la cabecera. Dos veces su alto deja margen para el lugar que libera el menu
+      const recorrido = contenido.scrollHeight - contenido.clientHeight
+      const alcanzaParaOcultar = recorrido > (cabeceraRef.current?.offsetHeight ?? 0) * 2
+
+      if (desplazadoEnLaDireccion > UMBRAL_OCULTAR && alcanzaParaOcultar) cambiarVisibilidad(false)
       else if (desplazadoEnLaDireccion < -UMBRAL_MOSTRAR) cambiarVisibilidad(true)
     }
 
