@@ -92,7 +92,7 @@ export function MenuDoble({
       </header>
 
       {/* --- EL USUARIO, AL PIE DE LA COLUMNA DE LA ISLA LATERAL (ESCRITORIO) --- */}
-      <div className="fixed bottom-contorno left-contorno z-40 hidden h-16 w-57 items-center rounded-full border bg-fondo-tarjeta px-3 lg:flex">
+      <div className="fixed bottom-contorno left-contorno z-40 hidden h-16 w-57 items-center rounded-full border bg-fondo-tarjeta lg:flex">
         <MenuUsuario conNombre usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
       </div>
 

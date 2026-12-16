@@ -27,8 +27,11 @@ export function MenuUsuario({ usuario, onAbrirMiPerfil, onCerrarSesion, conNombr
           aria-label={`Menú de ${usuario.nombre}`}
           title={usuario.nombre}
           className={cn(
-            'toque-ampliado rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-foco/50',
-            conNombre ? 'flex w-full min-w-0 cursor-pointer items-center gap-interno text-left' : 'shrink-0',
+            'rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-foco/50',
+            // Con nombre llena la isla, para que el hover (y el menu abierto) la marquen entera
+            conNombre
+              ? 'flex h-full w-full min-w-0 cursor-pointer items-center gap-interno px-3 text-left transition-colors hover:bg-fondo-hover data-[state=open]:bg-fondo-hover'
+              : 'toque-ampliado shrink-0',
           )}
         >
           {/* Compacto en la cabecera; el area de toque llega a 40 px igual (toque-ampliado) */}
