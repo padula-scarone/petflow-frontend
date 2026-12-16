@@ -122,9 +122,11 @@ export function FichaDeudor({
             <span className="max-sm:hidden">Fiados saldados</span>
             <span className="sm:hidden">Saldados</span> ({estadoFicha.cantidadFiadosSaldados})
           </TabsTrigger>
+          {/* Los fiados son lo que se debe; los pagos, la plata que fue entrando: la linea los separa en dos grupos */}
+          <span aria-hidden="true" className="my-2 w-px shrink-0 bg-borde-campo" />
           {/* Sin numero: la ficha todavia no dice cuantos pagos tiene */}
           <TabsTrigger value="cobros" className="max-sm:px-1">
-            <span className="max-sm:hidden">Todos los pagos</span>
+            <span className="max-sm:hidden">Historial de pagos</span>
             <span className="sm:hidden">Pagos</span>
           </TabsTrigger>
         </TabsList>
