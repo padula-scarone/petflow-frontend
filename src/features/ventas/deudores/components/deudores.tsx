@@ -31,7 +31,7 @@ export function Deudores({
       <h1 className="sr-only">Deudores</h1>
 
       {/* --- FILTROS (FIJOS AL HACER SCROLL) --- */}
-      <ContenedorFiltrosFijos className="max-lg:px-3">
+      <ContenedorFiltrosFijos className="franja-translucida max-lg:px-3">
         <PanelFiltrosDeudores
           filtros={filtros}
           totalResultados={contarResultados(estadoLista)}

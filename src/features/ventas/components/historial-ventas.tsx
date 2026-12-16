@@ -33,7 +33,7 @@ export function HistorialVentas({
       <h1 className="sr-only">Historial de ventas</h1>
 
       {/* --- FILTROS (FIJOS AL HACER SCROLL) --- */}
-      <ContenedorFiltrosFijos className="max-lg:px-3">
+      <ContenedorFiltrosFijos className="franja-translucida max-lg:px-3">
         <PanelFiltrosHistorial propiedades={propiedadesFiltros} />
       </ContenedorFiltrosFijos>
 
