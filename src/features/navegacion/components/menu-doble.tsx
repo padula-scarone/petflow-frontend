@@ -88,6 +88,7 @@ export function MenuDoble({
       {/* --- CONTENIDO (UNICA ZONA CON SCROLL) --- */}
       <main
         ref={contenidoRef}
+        data-contenido
         // Las pantallas con elementos fijos arriba (como los filtros del Historial) se acomodan debajo
         // de la cabecera con esta variable: vale su alto mientras se ve y 0 cuando se oculta
         style={{ '--alto-cabecera': `${cabeceraVisible ? altoCabecera : 0}px` } as CSSProperties}
@@ -105,11 +106,11 @@ export function MenuDoble({
           ref={cabeceraRef}
           inert={!cabeceraVisible}
           className={cn(
-            'sticky -top-contorno z-30 -mx-contorno -mt-contorno shrink-0 bg-fondo-pagina pb-contorno transition-transform duration-200 motion-reduce:transition-none lg:hidden',
+            'cabecera-translucida sticky -top-contorno z-30 -mx-contorno -mt-contorno shrink-0 bg-fondo-pagina pb-contorno transition-transform duration-200 motion-reduce:transition-none lg:hidden',
             !cabeceraVisible && '-translate-y-full',
           )}
         >
-          <div className="border-b bg-fondo-tarjeta py-contorno">
+          <div className="border-b py-contorno">
             <div className="flex items-center justify-between gap-interno px-contorno">
               <p className="shrink-0 text-logo font-bold">PetFlow</p>
               {/* El estado de la caja y el usuario juntos, igual que en PC: los dos son datos del puesto de trabajo */}

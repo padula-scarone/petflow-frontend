@@ -9,7 +9,7 @@ interface BarraInferiorModulosProps {
   modulos: ModuloMenu[]
   idModuloActivo: string
   onSeleccionarModulo: MenuDobleProps['onSeleccionarModulo']
-  /** false mientras se desplaza el contenido hacia abajo: la barra se esconde y libera su lugar. */
+  /** false mientras se desplaza el contenido hacia abajo: la barra se esconde. */
   visible: boolean
 }
 
@@ -22,19 +22,21 @@ export function BarraInferiorModulos({
   const { modulosALaVista, modulosEnMas } = repartirModulosBarra(modulos)
 
   return (
-    // La barra se esconde achicando su alto hasta 0 (y no solo desplazandola): asi el area de contenido y los pies
-    // fijos de Ventas ocupan el lugar que queda libre, pegados al borde de la pantalla. El alto se anima con la fila
-    // de la grilla (1fr a 0fr); el relleno va en la barra y no en este contenedor, que tiene que poder llegar a 0.
-    // inert: oculta no recibe foco ni la lee un lector de pantalla
+    // Flota sobre el contenido, que pasa por detras y se adivina desenfocado. Al bajar se esconde corriendose hacia
+    // abajo. Con un pie de accion a la vista (COBRAR, REGISTRAR) no se muestra: queda una sola isla (ver index.css).
+    // El contenedor no atrapa los toques de los costados. inert: escondida no recibe foco ni la lee un lector de pantalla
     <div
+      data-barra-modulos
       inert={!visible}
       className={cn(
-        'grid shrink-0 transition-[grid-template-rows] duration-200 motion-reduce:transition-none lg:hidden',
-        visible ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+        'pointer-events-none absolute inset-x-0 bottom-0 z-40 px-3 pb-[max(0.625rem,env(safe-area-inset-bottom))] transition-transform duration-200 motion-reduce:transition-none lg:hidden',
+        !visible && 'translate-y-full',
       )}
     >
-      <div className="min-h-0 overflow-hidden">
-        <nav aria-label="Modulos" className="flex border-t bg-fondo-tarjeta">
+      <nav
+        aria-label="Modulos"
+        className="pointer-events-auto flex rounded-full border bg-fondo-tarjeta/45 px-1 shadow-[0_8px_24px_rgba(0,0,0,0.16)] backdrop-blur-[16px] backdrop-saturate-150"
+      >
           {modulosALaVista.map((modulo) => {
             const activo = modulo.idModulo === idModuloActivo
             return (
@@ -55,8 +57,7 @@ export function BarraInferiorModulos({
               onSeleccionarModulo={onSeleccionarModulo}
             />
           )}
-        </nav>
-      </div>
+      </nav>
     </div>
   )
 }

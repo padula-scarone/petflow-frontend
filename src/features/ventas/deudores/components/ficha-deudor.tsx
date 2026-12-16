@@ -206,7 +206,10 @@ export function FichaDeudor({
       </Tabs>
 
       {/* --- LO QUE SE COBRA (HASTA XL) --- */}
-      {hayFiados && pestana === 'pendientes' && <BarraCobroFiados resumen={resumenSeleccion} onCobrarFiados={onCobrarFiados} />}
+      {/* Sin nada elegido no hay que cobrar: se ve el menu en su lugar */}
+      {hayFiados && pestana === 'pendientes' && resumenSeleccion.cantidadSeleccionados > 0 && (
+        <BarraCobroFiados resumen={resumenSeleccion} onCobrarFiados={onCobrarFiados} />
+      )}
     </section>
   )
 }

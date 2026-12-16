@@ -62,7 +62,7 @@ export function RegistrarVentaComprobante({
 
       {/* --- FOOTER NUEVA VENTA (MOBILE) --- */}
       {/* Mismo patron que las secciones anteriores: pegado al borde inferior del area con scroll */}
-      <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno border-t bg-fondo-tarjeta p-contorno xl:hidden">
+      <footer data-pie-accion className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno border-t bg-fondo-tarjeta p-contorno xl:hidden">
         <BotonNuevaVenta onNuevaVenta={onNuevaVenta} className="w-full" />
       </footer>
     </section>

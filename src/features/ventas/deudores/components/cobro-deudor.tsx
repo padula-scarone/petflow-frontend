@@ -203,7 +203,7 @@ export function CobroDeudor({
 
       {/* --- FOOTER CONFIRMAR (MOBILE) --- */}
       {puedeReintentar && (
-        <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-interno border-t bg-fondo-tarjeta p-contorno xl:hidden">
+        <footer data-pie-accion className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-interno border-t bg-fondo-tarjeta p-contorno xl:hidden">
           {formaPago === 'mixto' && (
             <EstadoCobertura
               faltaCubrir={resumen.faltaCubrir}

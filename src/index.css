@@ -355,3 +355,66 @@ input:-webkit-autofill:focus-visible {
     0 0 0 3px color-mix(in oklab, var(--color-foco) 50%, transparent),
     0 0 0 100px var(--color-fondo-tarjeta) inset;
 }
+
+/* --- ISLAS FLOTANTES (celular y tablet) ---
+   Abajo hay una sola isla a la vez: la del menu (data-barra-modulos) o, cuando hay algo para hacer, el pie de accion de
+   la pantalla (data-pie-accion: COBRAR, REGISTRAR, Nueva venta). Van fuera de las capas para ganarle a las clases del
+   pie, que describen la franja que sigue usandose entre lg y xl. */
+@media (width < 64rem) {
+  /* Lugar libre al final para que la isla del menu no tape lo ultimo */
+  main[data-contenido] {
+    padding-bottom: 5rem;
+  }
+
+  :root:has([data-pie-accion]) main[data-contenido] {
+    padding-bottom: var(--spacing-contorno);
+  }
+
+  :root:has([data-pie-accion]) [data-barra-modulos] {
+    display: none;
+  }
+
+  [data-pie-accion] {
+    /* El padding del contenedor (8 px) mas esto dejan 12 px alrededor */
+    bottom: 0.25rem;
+    margin-inline: 0.25rem;
+    margin-bottom: 0.25rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 1.75rem;
+    padding: 0.5rem;
+    /* La segunda sombra es blanca y tapa lo que asomaria por debajo y por los costados de la isla */
+    box-shadow:
+      0 8px 24px rgb(0 0 0 / 0.12),
+      0 1.25rem 0 0.75rem var(--color-fondo-pagina);
+  }
+
+  [data-pie-accion] p:not([role='status']) {
+    padding-left: 0.5rem;
+  }
+}
+
+/* --- FRANJAS DE ARRIBA TRANSLUCIDAS (celular y tablet) ---
+   La cabecera y los buscadores fijos dejan adivinar, desenfocado, lo que pasa por debajo. El desenfoque va en un
+   pseudo-elemento y no en la franja: en la franja atraparia al buscador a pantalla completa, que es position: fixed. */
+@media (width < 64rem) {
+  .cabecera-translucida,
+  .franja-translucida {
+    background-color: transparent;
+  }
+
+  .cabecera-translucida::before,
+  .franja-translucida::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: color-mix(in srgb, var(--color-fondo-tarjeta) 70%, transparent);
+    backdrop-filter: blur(16px) saturate(1.5);
+  }
+
+  /* Con un buscador fijo debajo, su franja ya cubre el aire de la cabecera: dos capas encima se verian mas blancas */
+  :root:has(.franja-translucida) .cabecera-translucida::before {
+    bottom: var(--spacing-contorno);
+  }
+}

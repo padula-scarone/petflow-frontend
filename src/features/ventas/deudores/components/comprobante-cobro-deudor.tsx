@@ -107,7 +107,7 @@ export function ComprobanteCobroDeudor({ recibo, anulacion, onAnulado, onVolverA
       </div>
 
       {/* --- FOOTER VOLVER (MOBILE) --- */}
-      <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno border-t bg-fondo-tarjeta p-contorno xl:hidden">
+      <footer data-pie-accion className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno border-t bg-fondo-tarjeta p-contorno xl:hidden">
         <BotonVolverALaFicha onVolverALaFicha={onVolverALaFicha} />
       </footer>
     </section>
