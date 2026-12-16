@@ -14,7 +14,7 @@ const buttonVariants = cva(
         destructive:
           "bg-peligro text-white hover:bg-peligro/90 focus-visible:ring-peligro/20",
         outline:
-          "border border-transparent bg-fondo-control hover:bg-fondo-control-hover hover:text-texto-principal",
+          "border border-borde-control bg-fondo-control hover:bg-fondo-control-hover hover:text-texto-principal",
         secondary:
           "bg-fondo-secundario text-texto-sobre-secundario hover:bg-fondo-control-hover",
         ghost:

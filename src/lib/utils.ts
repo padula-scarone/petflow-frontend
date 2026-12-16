@@ -31,6 +31,7 @@ const combinarClasesTailwind = extendTailwindMerge({
         'foco',
         'borde',
         'borde-campo',
+        'borde-control',
         'borde-boton',
       ],
       radius: ['chico', 'mediano', 'grande', 'extragrande', 'alto'],

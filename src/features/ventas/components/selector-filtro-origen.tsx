@@ -2,7 +2,7 @@ import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-fi
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import type { OrigenVenta } from '@/features/ventas/types/historial'
 
-const CLASE_OPCION = `${CLASE_CONTROL_FILTRO} h-control rounded-full px-2 text-cuerpo`
+const CLASE_OPCION = `border ${CLASE_CONTROL_FILTRO} h-control rounded-full px-2 text-cuerpo`
 
 /** Props del filtro por origen de la venta. */
 interface SelectorFiltroOrigenProps {

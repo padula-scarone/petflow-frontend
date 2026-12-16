@@ -105,7 +105,7 @@ function FormularioDescuentoManual({ descuentoManual, error, onCerrar, onAplicar
       <div className="grid grid-cols-[auto_1fr] items-end gap-interno">
         <fieldset className="flex flex-col gap-1.5">
           <legend className="mb-1.5 text-cuerpo text-texto-suave">Tipo</legend>
-          <div data-selector-partido className="flex rounded-full border border-transparent bg-fondo-control">
+          <div data-selector-partido className="flex rounded-full border border-borde-control bg-fondo-control">
             {OPCIONES_TIPO.map((opcion) => (
               <label
                 key={opcion.valor}

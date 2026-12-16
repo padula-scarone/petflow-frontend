@@ -17,7 +17,7 @@ function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimi
     <TabsPrimitive.List
       data-slot="tabs-list"
       data-selector-partido
-      className={cn("flex w-full rounded-full border border-transparent bg-fondo-control sm:w-fit", className)}
+      className={cn("flex w-full rounded-full border border-borde-control bg-fondo-control sm:w-fit", className)}
       {...props}
     />
   )

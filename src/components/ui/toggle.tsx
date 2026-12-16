@@ -10,7 +10,7 @@ const toggleVariants = cva(
       variant: {
         default: "bg-transparent",
         outline:
-          "border border-transparent bg-fondo-control hover:bg-fondo-control-hover hover:text-texto-principal",
+          "border border-borde-control bg-fondo-control hover:bg-fondo-control-hover hover:text-texto-principal",
       },
       size: {
         // Una sola altura: toda opcion que se toca mide lo mismo que un control
