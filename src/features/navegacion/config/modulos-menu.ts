@@ -2,9 +2,9 @@ import {
   ChartBarIcon,
   PackageIcon,
   ReceiptIcon,
-  ShieldCheckIcon,
+  StorefrontIcon,
   ShoppingCartIcon,
-  WalletIcon,
+  CashRegisterIcon,
 } from '@phosphor-icons/react'
 import type { ModuloMenu } from '@/features/navegacion/types/menu'
 
@@ -32,7 +32,7 @@ export const MODULOS_MENU: ModuloMenu[] = [
   },
   // Provisorio: modulos sin secciones definidas, solo para completar visualmente el menu
   { idModulo: 'gastos', etiqueta: 'Gastos', icono: ReceiptIcon, secciones: [] },
-  { idModulo: 'caja', etiqueta: 'Caja', icono: WalletIcon, secciones: [] },
+  { idModulo: 'caja', etiqueta: 'Caja', icono: CashRegisterIcon, secciones: [] },
   { idModulo: 'estadisticas', etiqueta: 'Estadísticas', icono: ChartBarIcon, secciones: [] },
-  { idModulo: 'seguridad', etiqueta: 'Seguridad', icono: ShieldCheckIcon, secciones: [] },
+  { idModulo: 'administracion', etiqueta: 'Administración', icono: StorefrontIcon, secciones: [] },
 ]
