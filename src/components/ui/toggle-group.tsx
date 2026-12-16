@@ -34,6 +34,8 @@ function ToggleGroup({
       data-variant={variant}
       data-size={size}
       data-spacing={spacing}
+      // Pegadas: el degradado de la elegida depende de su lugar (ver index.css)
+      data-selector-partido={spacing === 0 || undefined}
       style={{ "--separacion": spacing } as React.CSSProperties}
       className={cn(
         "group/toggle-group flex w-fit items-center gap-[--spacing(var(--separacion))] rounded-full",

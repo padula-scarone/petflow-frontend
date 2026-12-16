@@ -37,6 +37,9 @@ input::-ms-clear {
      solo para lo elegido */
   --color-fondo-hover: var(--color-neutral-100);
   --color-fondo-seleccion: #d9d3ff;
+  /* Las dos puntas del degradado de lo elegido */
+  --color-seleccion-fuerte: #cfc7ff;
+  --color-seleccion-tenue: #efedff;
   /* Esqueleto de carga. Un poco mas oscuro que el lila de las superficies para que se vea tambien sobre el fondo de la
      pagina; la franja de carga (utilidad franja-carga) le pasa una luz por encima */
   --color-esqueleto: #e9e6fb;
@@ -380,7 +383,33 @@ input::-ms-clear {
 /* Lo elegido (seccion, pestana, opcion, medio de pago) va al reves que las acciones: hacia un lila mas claro, sin
    llegar a blanco para que la capsula no pierda su forma. Las casillas y los dias del calendario quedan planos */
 @utility degradado-elegido {
-  background-image: linear-gradient(135deg, #cfc7ff, #efedff);
+  background-image: linear-gradient(135deg, var(--color-seleccion-fuerte), var(--color-seleccion-tenue));
+}
+
+/* Selector partido (opciones pegadas sobre gris): la punta fuerte de lo elegido siempre queda contra las otras opciones,
+   porque la tenue se confunde con el gris. La primera va de tenue a fuerte, la ultima al reves y una del medio, fuerte en
+   las dos puntas */
+[data-selector-partido] > :is([data-state='on'], [data-state='active'], :has(:checked)) {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-seleccion-fuerte),
+    var(--color-seleccion-tenue) 50%,
+    var(--color-seleccion-fuerte)
+  );
+}
+
+[data-selector-partido] > :is([data-state='on'], [data-state='active'], :has(:checked)):first-child {
+  background-image: linear-gradient(90deg, var(--color-seleccion-tenue), var(--color-seleccion-fuerte));
+}
+
+[data-selector-partido] > :is([data-state='on'], [data-state='active'], :has(:checked)):last-child {
+  background-image: linear-gradient(90deg, var(--color-seleccion-fuerte), var(--color-seleccion-tenue));
+}
+
+/* La linea que separa dos grupos de pestanas sobra al lado de la elegida */
+[data-selector-partido] > [data-state='active'] + [aria-hidden='true'],
+[data-selector-partido] > [aria-hidden='true']:has(+ [data-state='active']) {
+  opacity: 0;
 }
 
 /* Fondo de la pantalla de inicio de sesion: el unico lugar donde hay color detras del contenido, porque no hay datos que
