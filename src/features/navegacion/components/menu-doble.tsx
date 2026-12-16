@@ -1,6 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { cn } from '@/lib/utils'
 import { IndicadorCaja } from '@/features/caja/components/indicador-caja'
+import { CampanaNotificaciones } from '@/features/navegacion/components/campana-notificaciones'
 import { useBarrasDesplazables } from '@/features/navegacion/hooks/use-barras-desplazables'
 import { useGestoSecciones } from '@/features/navegacion/hooks/use-gesto-secciones'
 import { BarraInferiorModulos } from '@/features/navegacion/components/barra-inferior-modulos'
@@ -61,29 +62,39 @@ export function MenuDoble({
         onSeleccionarModulo={onSeleccionarModulo}
       />
 
-      {/* --- CABECERA DE ESCRITORIO: SECCIONES, ESTADO DE LA CAJA Y USUARIO, SIEMPRE A LA VISTA --- */}
-      {/* El logo vive en la isla lateral; la caja y el usuario van arriba a la derecha, en el mismo lugar que en
-          celular. En mobile la cabecera esta dentro del contenido.
-          Es una isla de punta a punta, hermana de la lateral: mismo margen, misma curva (32 px: los 20 de las capsulas de adentro mas los 12 que las separan del borde) y sus
-          renglones a la misma
-          altura. El degradado de abajo desvanece lo que se va al desplazar, para que no se corte en una linea recta. */}
-      <header className="relative z-30 hidden shrink-0 pb-4 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:from-fondo-pagina after:to-transparent lg:ml-60 lg:block">
-        <div className="relative z-10 mx-3 mt-3 flex h-16 items-center justify-between gap-bloque rounded-[2rem] border bg-fondo-tarjeta px-3 shadow-[0_1px_8px_rgba(0,0,0,0.05)]">
-          <div className="min-w-0 [&>nav]:px-0">
+      {/* --- CABECERA DE ESCRITORIO: SECCIONES, ESTADO DE LA CAJA Y NOTIFICACIONES, SIEMPRE A LA VISTA --- */}
+      {/* El logo vive en la isla lateral y en mobile la cabecera esta dentro del contenido. Son dos islas que miden lo
+          que su contenido, con la misma curva que la lateral (32 px: los 20 de las capsulas de adentro mas los 12 que las
+          separan del borde de la isla). Todo se separa con contorno (24 px): del borde de la pantalla y entre islas.
+          En pantallas anchas la fila respeta el mismo ancho maximo que las pantallas, asi las islas empiezan y terminan
+          donde el contenido. El degradado de abajo desvanece lo que se va al desplazar. */}
+      <header className="relative z-30 hidden shrink-0 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:from-fondo-pagina after:to-transparent lg:ml-63 lg:block">
+        {/* Reserva el mismo lugar que la barra de desplazamiento del contenido, para quedar centrada como el */}
+        <div className="relative z-10 overflow-hidden px-contorno pt-contorno pb-4 [scrollbar-gutter:stable]">
+          <div className="mx-auto flex w-full max-w-6xl items-start justify-between gap-bloque">
+            {/* Un modulo sin secciones no muestra la isla vacia */}
             {seccionesDelModulo.length > 0 && (
-              <PestanasSecciones
-                secciones={seccionesDelModulo}
-                idSeccionActiva={idSeccionActiva}
-                onSeleccionarSeccion={onSeleccionarSeccion}
-              />
+              <div className="flex h-16 min-w-0 items-center rounded-[2rem] border bg-fondo-tarjeta px-3 shadow-[0_1px_8px_rgba(0,0,0,0.05)] [&>nav]:px-0">
+                <PestanasSecciones
+                  secciones={seccionesDelModulo}
+                  idSeccionActiva={idSeccionActiva}
+                  onSeleccionarSeccion={onSeleccionarSeccion}
+                />
+              </div>
             )}
-          </div>
-          <div className="flex shrink-0 items-center gap-interno">
-            <IndicadorCaja cajaAbierta={cajaAbierta} />
-            <MenuUsuario usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
+            {/* La caja es un estado y la campana un boton: la caja va suelta, sin tarjeta, y solo la campana es una isla */}
+            <div className="ml-auto flex h-16 shrink-0 items-center gap-bloque">
+              <IndicadorCaja cajaAbierta={cajaAbierta} />
+              <CampanaNotificaciones className="size-16 border bg-fondo-tarjeta shadow-[0_1px_8px_rgba(0,0,0,0.05)]" />
+            </div>
           </div>
         </div>
       </header>
+
+      {/* --- EL USUARIO, AL PIE DE LA COLUMNA DE LA ISLA LATERAL (ESCRITORIO) --- */}
+      <div className="fixed bottom-contorno left-contorno z-40 hidden h-16 w-57 items-center rounded-full border bg-fondo-tarjeta px-3 shadow-[0_1px_8px_rgba(0,0,0,0.05)] lg:flex">
+        <MenuUsuario conNombre usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
+      </div>
 
       {/* --- CONTENIDO (UNICA ZONA CON SCROLL) --- */}
       <main
@@ -92,7 +103,7 @@ export function MenuDoble({
         // Las pantallas con elementos fijos arriba (como los filtros del Historial) se acomodan debajo
         // de la cabecera con esta variable: vale su alto mientras se ve y 0 cuando se oculta
         style={{ '--alto-cabecera': `${cabeceraVisible ? altoCabecera : 0}px` } as CSSProperties}
-        className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-contorno lg:ml-60"
+        className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-contorno lg:ml-63 lg:[scrollbar-gutter:stable]"
       >
         {/* --- CABECERA DE MOBILE: UNA SOLA BARRA BLANCA CON LOGO, CAJA, USUARIO Y SECCIONES --- */}
         {/* Va dentro del area con scroll y se oculta al bajar; reaparece apenas se sube un poco.
@@ -116,6 +127,8 @@ export function MenuDoble({
               {/* El estado de la caja y el usuario juntos, igual que en PC: los dos son datos del puesto de trabajo */}
               <div className="flex min-w-0 items-center gap-interno">
                 <IndicadorCaja cajaAbierta={cajaAbierta} />
+                <span aria-hidden="true" className="h-6 w-px shrink-0 bg-borde" />
+                <CampanaNotificaciones />
                 <MenuUsuario usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
               </div>
             </div>

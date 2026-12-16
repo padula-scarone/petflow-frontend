@@ -15,9 +15,9 @@ export function BarraLateralModulos({
   onSeleccionarModulo,
 }: BarraLateralModulosProps) {
   return (
-    // Isla de todo el alto, con la misma curva y el mismo margen que la de arriba. El logo ocupa un renglon del alto de
-    // las secciones y con el mismo aire: asi "PetFlow" queda a su misma altura y las dos islas se leen como una pieza
-    <aside className="fixed top-3 bottom-3 left-3 z-40 hidden w-57 flex-col gap-bloque rounded-[2rem] border bg-fondo-tarjeta p-3 shadow-[0_1px_8px_rgba(0,0,0,0.05)] lg:flex">
+    // Isla que termina donde termina el menu; abajo, en la misma columna, va la isla de la cuenta (ver MenuDoble), y la
+    // altura maxima le deja su lugar. El logo ocupa un renglon del alto de las secciones: "PetFlow" queda a su misma altura
+    <aside className="fixed top-contorno left-contorno z-40 hidden max-h-[calc(100dvh-8.5rem)] w-57 flex-col gap-bloque rounded-[2rem] border bg-fondo-tarjeta p-3 shadow-[0_1px_8px_rgba(0,0,0,0.05)] lg:flex">
       {/* --- LOGO --- */}
       <p className="flex h-10 shrink-0 items-center justify-center text-logo font-bold">PetFlow</p>
 
