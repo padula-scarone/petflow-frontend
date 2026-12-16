@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type CSSProperties } from 'react'
-import { ArrowLeft, Loader2, Plus, Search } from 'lucide-react'
+import { ArrowLeft, Plus, Search } from 'lucide-react'
+import { HuellaCargando } from '@/components/ui/huella-cargando'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -147,7 +148,7 @@ export function BuscadorDeudor({
             >
               {estadoBusqueda.fase === 'cargando' && (
                 <li role="presentation" className="flex items-center gap-interno px-3 py-3 text-cuerpo text-texto-suave">
-                  <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                  <HuellaCargando className="size-4" />
                   Buscando…
                 </li>
               )}

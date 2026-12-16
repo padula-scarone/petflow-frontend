@@ -94,7 +94,7 @@ export function RegistrarVentaCarrito({
         {/* --- COLUMNA PRINCIPAL: BUSCADOR Y ARTICULOS --- */}
         <div className="order-2 flex min-w-0 flex-col gap-bloque xl:col-start-1 xl:row-start-1">
           {/* --- BUSCADOR --- */}
-          {/* El campo se ve y se usa siempre: mientras carga el catalogo muestra un spinner, y con error, un aviso
+          {/* El campo se ve y se usa siempre: mientras carga el catalogo muestra la huella girando, y con error, un aviso
               debajo con Reintentar (lo resuelve el propio buscador). Queda fijo arriba: se puede agregar otro
               producto sin volver al inicio. Con la busqueda a pantalla completa pasa por encima de la cabecera */}
           <div

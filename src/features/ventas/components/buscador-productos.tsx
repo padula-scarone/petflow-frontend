@@ -1,6 +1,7 @@
 import { CLASE_BUSCADOR } from '@/features/ventas/config/clases-control-filtro'
 import { Fragment, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
-import { ArrowLeft, Loader2, Search } from 'lucide-react'
+import { ArrowLeft, Search } from 'lucide-react'
+import { HuellaCargando } from '@/components/ui/huella-cargando'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
@@ -57,7 +58,7 @@ interface BuscadorProductosProps<Identificador extends string | number> {
   gruposSugerencias?: GrupoSugerenciasBuscador<Identificador>[]
   /**
    * Estado de carga del catalogo donde se busca. Si viene, el campo se ve y se puede usar siempre: mientras carga
-   * muestra un spinner y, si ya se escribio algo, una fila "Cargando productos…" en lugar de "Sin resultados"; lo
+   * muestra la huella girando y, si ya se escribio algo, una fila "Cargando productos…" en lugar de "Sin resultados"; lo
    * escrito se resuelve solo cuando llega el catalogo. Con error, un aviso debajo del campo con Reintentar.
    * Sin esta prop el buscador se comporta como siempre.
    */
@@ -253,13 +254,10 @@ export function BuscadorProductos<Identificador extends string | number>({
             aria-hidden="true"
             className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-texto-suave"
           />
-          {/* Mientras llega el catalogo el campo sigue siendo usable: solo un spinner a la derecha avisa que carga */}
+          {/* Mientras llega el catalogo el campo sigue siendo usable: solo la huella girando a la derecha avisa que carga */}
           {cargandoCatalogo && (
             <>
-              <Loader2
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 animate-spin text-texto-suave"
-              />
+              <HuellaCargando className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-texto-suave" />
               <span role="status" className="sr-only">
                 Cargando productos
               </span>
@@ -320,7 +318,7 @@ export function BuscadorProductos<Identificador extends string | number>({
               {/* Sin catalogo todavia no se puede decir que no hay resultados */}
               {cargandoCatalogo ? (
                 <>
-                  <Loader2 aria-hidden="true" className="size-4 shrink-0 animate-spin" />
+                  <HuellaCargando className="size-4 shrink-0" />
                   Cargando productos…
                 </>
               ) : (

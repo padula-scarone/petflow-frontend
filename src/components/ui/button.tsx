@@ -52,7 +52,7 @@ function Button({
     asChild?: boolean
     /**
      * true mientras el boton espera la respuesta de algo que registra: se bloquea y muestra la franja de carga, el
-     * spinner y `children` (el texto de lo que esta pasando, por ejemplo "Registrando…"). Es igual en toda la app.
+     * la huella que gira y `children` (el texto de lo que esta pasando, por ejemplo "Registrando…"). Es igual en toda la app.
      * No se combina con asChild: ahi lo resuelve quien envuelve al elemento (ver AlertDialogAction).
      */
     enCurso?: boolean
