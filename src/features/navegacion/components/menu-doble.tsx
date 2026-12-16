@@ -62,14 +62,14 @@ export function MenuDoble({
       />
 
       {/* --- CABECERA DE ESCRITORIO: SECCIONES, ESTADO DE LA CAJA Y USUARIO, SIEMPRE A LA VISTA --- */}
-      {/* El logo vive en la barra lateral; la caja y el usuario van arriba a la derecha, en el mismo lugar que en
+      {/* El logo vive en la isla lateral; la caja y el usuario van arriba a la derecha, en el mismo lugar que en
           celular. En mobile la cabecera esta dentro del contenido.
-          La franja blanca con borde es la misma de la barra lateral: juntas forman una L y el contenido queda en el
-          gris. El pb-interno va afuera de la franja, como aire extra sobre el contenido: asi no se toca el padding del
-          main, del que dependen los filtros fijos de las pantallas */}
-      <header className="hidden shrink-0 lg:ml-60 lg:block lg:pb-interno">
-        <div className="flex items-center border-b bg-fondo-tarjeta py-interno pr-contorno">
-          <div className="min-w-0 flex-1">
+          Es una isla de punta a punta, hermana de la lateral: mismo margen, misma curva (32 px: los 20 de las capsulas de adentro mas los 12 que las separan del borde) y sus
+          renglones a la misma
+          altura. El degradado de abajo desvanece lo que se va al desplazar, para que no se corte en una linea recta. */}
+      <header className="relative z-30 hidden shrink-0 pb-4 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:from-fondo-pagina after:to-transparent lg:ml-60 lg:block">
+        <div className="relative z-10 mx-3 mt-3 flex h-16 items-center justify-between gap-bloque rounded-[2rem] border bg-fondo-tarjeta px-3 shadow-[0_1px_8px_rgba(0,0,0,0.05)]">
+          <div className="min-w-0 [&>nav]:px-0">
             {seccionesDelModulo.length > 0 && (
               <PestanasSecciones
                 secciones={seccionesDelModulo}
