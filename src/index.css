@@ -55,6 +55,8 @@ input::-ms-clear {
 
   /* Acciones y alertas */
   --color-primario: #B8B0FF;
+  /* La etapa por la que ya se paso, en las barras de Registrar Venta y del cobro */
+  --color-primario-suave: #e2deff;
   --color-peligro: var(--color-red-600);
   /* Verde menta reservado para dinero que entra y operaciones confirmadas */
   --color-exito: #5ad8a6;

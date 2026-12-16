@@ -153,7 +153,7 @@ Todos los comprobantes (la ventana del Historial y de la ficha, la venta recién
 - **La venta en curso no se pierde** al cambiar de pestaña o de módulo: vive por encima del menú (`ProveedorVentaEnCurso`). Termina al registrarla, cancelarla o cerrar sesión; recargar la página la pierde. Al volver se piden de nuevo los productos y los medios de pago. Un fiado que quedó guardado, o que no se sabe si se guardó, se marca (`marcarVentaConDeudaGuardada`) para que la venta no reaparezca y se registre dos veces.
 - **Campos que se despliegan** al elegir una opción: se abren en su lugar, no en una ventana, y la vista se desplaza lo necesario para mostrarlos (`useMostrarAlAparecer` con `CLASE_MARGEN_APARICION`).
 - **Campos vacíos:** en los formularios de la venta llevan un ejemplo ("Ej.: Marta Gómez"; en los montos, "0,00"). El ejemplo no reemplaza a la etiqueta.
-- **Indicador de etapas de la venta:** nombres unidos por líneas finas, la actual en negrita. Queda fijo solo desde `lg`.
+- **Indicador de etapas** (venta y cobro de un deudor): una barra fina sobre cada nombre. La actual va en lila y en negrita; las que ya se pasaron, en lila claro (`bg-primario-suave`); las que faltan, en gris. Sin tildes: el comprobante no se completa, es adonde se llega. Queda fijo solo desde `lg`.
 
 # Sombras y Bordes (Diseño)
 - **Una sombra significa que algo flota sobre la página.** Todo lo que está apoyado en ella va plano, sin sombra: tarjetas, campos, selectores, toggles, todos los botones (incluida la acción principal) y las islas del menú de PC, que se distinguen por su borde. La barra inferior y el pie de acción de celular sí llevan sombra, porque el contenido pasa por debajo.

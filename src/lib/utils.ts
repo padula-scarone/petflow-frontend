@@ -23,6 +23,7 @@ const combinarClasesTailwind = extendTailwindMerge({
         'texto-sobre-secundario',
         'texto-sobre-primario',
         'primario',
+        'primario-suave',
         'peligro',
         'exito',
         'exito-hover',
