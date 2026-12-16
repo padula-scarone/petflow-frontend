@@ -7,7 +7,7 @@ import type { PeriodoRapido } from '@/features/ventas/types/historial'
 import { PERIODOS_RAPIDOS } from '@/features/ventas/utils/describir-fechas'
 
 const CLASE_OPCION = 'justify-start px-3'
-const CLASE_OPCION_ELEGIDA = 'bg-fondo-seleccion hover:bg-fondo-seleccion'
+const CLASE_OPCION_ELEGIDA = 'degradado-elegido bg-fondo-seleccion hover:bg-fondo-seleccion'
 
 /** Props de lo que se ofrece al abrir el filtro de fecha. */
 interface OpcionesFechaProps {

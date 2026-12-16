@@ -49,7 +49,7 @@ export function PestanasSecciones({
             className={cn(
               'shrink-0 rounded-full',
               // El peso no cambia al elegirla: en negrita se ensancharia y las demas pestanas se correrian
-              marcada && 'bg-fondo-seleccion text-texto-principal hover:bg-fondo-seleccion',
+              marcada && 'degradado-elegido bg-fondo-seleccion text-texto-principal hover:bg-fondo-seleccion',
             )}
             onClick={() => onSeleccionarSeccion(seccion.idSeccion)}
           >

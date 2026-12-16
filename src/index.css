@@ -312,3 +312,46 @@ input::-ms-clear {
     display: none;
   }
 }
+
+/* Las acciones principales (lila, o verde cuando entra plata) llevan degradado hacia el mismo color mas oscuro; el resto
+   de los botones son planos. Al pasar el mouse se oscurecen apenas: cambiar el color de fondo no se veria debajo. */
+@utility degradado-primario {
+  background-image: linear-gradient(135deg, #cbc4ff, #a99cff);
+
+  &:hover {
+    filter: brightness(0.96);
+  }
+}
+
+@utility degradado-exito {
+  background-image: linear-gradient(135deg, #63dfae, #30ad7b);
+
+  &:hover {
+    filter: brightness(0.96);
+  }
+}
+
+/* Lo elegido (seccion, pestana, opcion, medio de pago) va al reves que las acciones: hacia un lila mas claro, sin
+   llegar a blanco para que la capsula no pierda su forma. Las casillas y los dias del calendario quedan planos */
+@utility degradado-elegido {
+  background-image: linear-gradient(135deg, #cfc7ff, #efedff);
+}
+
+/* Fondo de la pantalla de inicio de sesion: el unico lugar donde hay color detras del contenido, porque no hay datos que
+   leer */
+@utility degradado-acceso {
+  background-image: linear-gradient(160deg, #ddd8ff, #f1efff 35%, #ffffff 70%);
+}
+
+/* El navegador pinta de celeste los campos que autocompleta, y choca con el resto. Se tapa con el blanco del campo; con
+   el foco se suma el mismo halo de siempre, que si no quedaria pisado. */
+input:-webkit-autofill {
+  box-shadow: 0 0 0 100px var(--color-fondo-tarjeta) inset;
+  -webkit-text-fill-color: var(--color-texto-principal);
+}
+
+input:-webkit-autofill:focus-visible {
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--color-foco) 50%, transparent),
+    0 0 0 100px var(--color-fondo-tarjeta) inset;
+}

@@ -9,9 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primario text-texto-sobre-primario hover:bg-primario/90",
-        exito:
-          "bg-exito text-texto-sobre-exito hover:bg-exito-hover",
+        default: "degradado-primario bg-primario text-texto-sobre-primario",
+        exito: "degradado-exito bg-exito text-texto-sobre-exito",
         destructive:
           "bg-peligro text-white hover:bg-peligro/90 focus-visible:ring-peligro/20",
         outline:

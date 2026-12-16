@@ -49,7 +49,7 @@ export function MenuMasModulos({ modulos, idModuloActivo, onSeleccionarModulo }:
             <DropdownMenuItem
               key={modulo.idModulo}
               aria-current={activo ? 'page' : undefined}
-              className={cn('min-h-accion font-medium', activo && 'bg-fondo-seleccion data-highlighted:bg-fondo-seleccion')}
+              className={cn('min-h-accion font-medium', activo && 'degradado-elegido bg-fondo-seleccion data-highlighted:bg-fondo-seleccion')}
               onSelect={(evento) => elegirModulo(evento, modulo.idModulo)}
             >
               <Icono aria-hidden="true" weight={activo ? 'fill' : 'regular'} className="size-6" />

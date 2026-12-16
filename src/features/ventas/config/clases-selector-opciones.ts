@@ -8,8 +8,9 @@ export const CLASE_GRUPO_SELECTOR = 'w-full rounded-full border border-borde-cam
 /** Cada opcion: reparten el ancho en partes iguales y llevan el mismo padding en todos los tamanos. */
 export const CLASE_OPCION_SELECTOR = 'flex-1 px-4'
 
-/** Boton suelto con el que se elige una respuesta (fecha estimada de pago, fecha de entrega). */
-export const CLASE_BOTON_ELECCION = 'flex-1 justify-center bg-fondo-tarjeta sm:flex-none sm:min-w-40'
+/** Boton suelto con el que se elige una respuesta (fecha estimada de pago, fecha de entrega): es una eleccion, no una
+ * accion, asi que va en blanco con borde. */
+export const CLASE_BOTON_ELECCION = 'flex-1 justify-center border-borde-campo bg-fondo-tarjeta sm:flex-none sm:min-w-40'
 
 /** El boton elegido, con el color de seleccion de todo el sistema. El peso de la letra no cambia: elegir no mueve nada. */
-export const CLASE_BOTON_ELECCION_ELEGIDO = 'border-fondo-seleccion bg-fondo-seleccion hover:bg-fondo-seleccion'
+export const CLASE_BOTON_ELECCION_ELEGIDO = 'degradado-elegido border-transparent bg-fondo-seleccion hover:bg-fondo-seleccion'
