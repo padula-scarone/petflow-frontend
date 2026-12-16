@@ -57,11 +57,13 @@ export function TarjetaDeudor({ fila, onAbrirFicha }: TarjetaDeudorProps) {
       {tieneSaldo && (
         <div className="flex flex-col">
           <p className="tabular-nums">Próximo pago: {describirFechaEstimada(fila.proximaFechaEstimadaPago)}</p>
-          <p className="text-texto-suave tabular-nums">
+          <p className="tabular-nums">
             {fila.cantidadFiadosPendientes}{' '}
             {fila.cantidadFiadosPendientes === 1 ? 'fiado pendiente' : 'fiados pendientes'}
-            {fila.fiadoDesde !== null && ` · desde ${formatearFecha(fila.fiadoDesde)}`}
           </p>
+          {fila.fiadoDesde !== null && (
+            <p className="tabular-nums">Debe desde {formatearFecha(fila.fiadoDesde)}</p>
+          )}
         </div>
       )}
     </Card>

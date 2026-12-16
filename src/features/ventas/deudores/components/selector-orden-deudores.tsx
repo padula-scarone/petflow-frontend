@@ -25,7 +25,7 @@ const OPCIONES_ORDEN: OpcionSelector<CriterioOrdenDeudores>[] = [
   { valor: 'NOMBRE', etiqueta: 'Nombre' },
   { valor: 'FIADOS_PENDIENTES', etiqueta: 'Fiados pendientes' },
   { valor: 'SALDO', etiqueta: 'Saldo' },
-  { valor: 'FIADO_DESDE', etiqueta: 'Primer fiado' },
+  { valor: 'FIADO_DESDE', etiqueta: 'Antigüedad de la deuda' },
 ]
 
 /**
@@ -58,7 +58,7 @@ export function SelectorOrdenDeudores({
             id={idCampo}
             aria-label={enBarra ? 'Ordenar la lista' : undefined}
             // flex-1 solo en la fila de la barra: en la columna de la hoja le aplastaba la altura
-            className={cn(CLASE_CONTROL_FILTRO, 'min-w-0', enBarra ? 'flex-1 sm:w-64 sm:flex-none' : 'w-full')}
+            className={cn(CLASE_CONTROL_FILTRO, 'min-w-0', enBarra ? 'flex-1 sm:w-72 sm:flex-none' : 'w-full')}
           >
             <SelectValue />
           </SelectTrigger>

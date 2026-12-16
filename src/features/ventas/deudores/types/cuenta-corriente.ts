@@ -40,7 +40,7 @@ export interface FilaDeudor {
   proximoPagoVencido: boolean
   /**
    * Fecha y hora (ISO 8601) de la venta del fiado pendiente mas antiguo, el mas viejo que todavia tiene saldo; null
-   * si no tiene fiados pendientes. Se muestra como "Primer fiado".
+   * si no tiene fiados pendientes. Se muestra como "Debe desde".
    */
   fiadoDesde: string | null
 }
