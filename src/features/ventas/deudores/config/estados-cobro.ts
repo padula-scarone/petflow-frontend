@@ -8,4 +8,4 @@ export const PRESENTACION_COBRO_COBRADO: PresentacionEstado = { ...PRESENTACION_
 export const PRESENTACION_COBRO_ANULADO: PresentacionEstado = { ...PRESENTACION_ESTADO_VENTA.ANULADA, etiqueta: 'Anulado' }
 
 /** Lo que se le agrega a la insignia de un cobro anulado en una lista: gris, para que no compita con los demas. */
-export const CLASE_INSIGNIA_COBRO_ANULADO_EN_LISTA = 'bg-slate-200 text-texto-suave'
+export const CLASE_INSIGNIA_COBRO_ANULADO_EN_LISTA = 'bg-neutral-200 text-texto-suave'

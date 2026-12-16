@@ -68,7 +68,7 @@ export function VistaComprobanteCobro({
             <AlertTitle>No se pudo cargar el comprobante</AlertTitle>
             <AlertDescription>
               <p>{estado.mensaje}</p>
-              <Button type="button" variant="outline" className="mt-2 bg-fondo-tarjeta text-texto-principal" onClick={onReintentar}>
+              <Button type="button" variant="outline" className="mt-2 text-texto-principal" onClick={onReintentar}>
                 Reintentar
               </Button>
             </AlertDescription>

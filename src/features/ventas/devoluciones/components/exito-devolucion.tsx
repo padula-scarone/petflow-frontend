@@ -63,10 +63,10 @@ export function ExitoDevolucion({ devolucion, acciones }: ExitoDevolucionProps) 
       </DialogBody>
 
       <DialogFooter>
-        <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={acciones.onCargarOtraDevolucion}>
+        <Button type="button" variant="outline" onClick={acciones.onCargarOtraDevolucion}>
           Cargar otra devolución
         </Button>
-        <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={acciones.onVerDetalleDevolucionCreada}>
+        <Button type="button" variant="outline" onClick={acciones.onVerDetalleDevolucionCreada}>
           Ver detalle
         </Button>
         <Button type="button" onClick={acciones.onSolicitarCierre}>

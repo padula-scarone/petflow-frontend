@@ -156,7 +156,7 @@ export function BuscadorDeudor({
                   <span role="alert" className="text-peligro">
                     {estadoBusqueda.mensaje}
                   </span>
-                  <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onReintentarBusqueda}>
+                  <Button type="button" variant="outline" onClick={onReintentarBusqueda}>
                     Reintentar
                   </Button>
                 </li>
@@ -166,7 +166,7 @@ export function BuscadorDeudor({
                   <span role="status" className="text-texto-suave">
                     No encontramos a nadie con «{estadoBusqueda.textoBuscado}».
                   </span>
-                  <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={cargarNuevoDeudor}>
+                  <Button type="button" variant="outline" onClick={cargarNuevoDeudor}>
                     <Plus aria-hidden="true" />
                     Cargar como nuevo deudor
                   </Button>
@@ -191,7 +191,7 @@ export function BuscadorDeudor({
         <Button
           type="button"
           variant="outline"
-          className={cn('bg-fondo-tarjeta', abierta && 'max-lg:m-contorno max-lg:mt-auto')}
+          className={cn(abierta && 'max-lg:m-contorno max-lg:mt-auto')}
           // Tocarlo no debe sacar el foco del campo antes del clic
           onMouseDown={(evento) => evento.preventDefault()}
           onClick={cargarNuevoDeudor}

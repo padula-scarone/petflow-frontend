@@ -33,7 +33,7 @@ function FilaFiadoSaldado({ fiado, onVerVenta }: { fiado: FiadoSaldado; onVerVen
         aria-label={`Ver la venta del comprobante ${fiado.numeroComprobante}, saldado el ${saldado}, ${formatearMoneda(fiado.total)}`}
         className={cn(
           COLUMNAS,
-          'w-full cursor-pointer py-interno text-left outline-none hover:bg-fondo-hover/60 focus-visible:bg-fondo-hover',
+          'w-full cursor-pointer py-interno text-left outline-none hover:bg-fondo-hover/50 focus-visible:bg-fondo-hover',
         )}
         onClick={() => onVerVenta(fiado.idVenta)}
       >

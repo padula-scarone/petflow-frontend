@@ -55,7 +55,7 @@ export function TablaDevoluciones({ filas, acciones }: TablaDevolucionesProps) {
           <div
             key={fila.idDevolucion}
             role="row"
-            className={cn(CLASE_FILA, 'min-h-21 py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/60')}
+            className={cn(CLASE_FILA, 'min-h-21 py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/50')}
           >
             <div role="cell" className="whitespace-nowrap tabular-nums">
               <p className="font-bold">{formatearFecha(fila.fechaHora)}</p>

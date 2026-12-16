@@ -154,7 +154,7 @@ function FormularioDescuentoManual({ descuentoManual, error, onCerrar, onAplicar
       )}
 
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onCerrar}>
+        <Button type="button" variant="outline" onClick={onCerrar}>
           Cancelar
         </Button>
         <Button type="submit">
@@ -187,7 +187,6 @@ export function TarjetaDescuentoManual({
             type="button"
             variant="outline"
             aria-label="Agregar descuento manual"
-            className="bg-fondo-tarjeta"
             onClick={onAbrirFormulario}
           >
             <Plus />

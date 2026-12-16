@@ -26,7 +26,7 @@ interface ComprobanteCobroDeudorProps {
 /** Boton para volver a la ficha del deudor, ya con la cuenta actualizada. */
 function BotonVolverALaFicha({ onVolverALaFicha }: Pick<ComprobanteCobroDeudorProps, 'onVolverALaFicha'>) {
   return (
-    <Button type="button" variant="outline" className="w-full bg-fondo-tarjeta" onClick={onVolverALaFicha}>
+    <Button type="button" variant="outline" className="w-full" onClick={onVolverALaFicha}>
       <ArrowLeft aria-hidden="true" />
       Volver a la ficha
     </Button>

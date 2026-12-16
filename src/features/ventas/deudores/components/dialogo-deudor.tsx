@@ -114,7 +114,7 @@ export function DialogoDeudor({
         </DialogBody>
 
         <DialogFooter>
-          <Button type="button" variant="outline" disabled={guardando} className="bg-fondo-tarjeta" onClick={onCerrar}>
+          <Button type="button" variant="outline" disabled={guardando} onClick={onCerrar}>
             Cancelar
           </Button>
           <Button type="submit" form={ID_FORMULARIO_DEUDOR} disabled={!datosCompletos} enCurso={guardando}>

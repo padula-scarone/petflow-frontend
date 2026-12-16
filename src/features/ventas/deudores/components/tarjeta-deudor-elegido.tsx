@@ -28,7 +28,7 @@ export function TarjetaDeudorElegido({ deudor, avisoDniExistente, onCambiarDeudo
           <Button
             type="button"
             variant="outline"
-            className="shrink-0 bg-fondo-tarjeta"
+            className="shrink-0"
             aria-label={`Cambiar el deudor ${deudor.nombreCompleto}`}
             onClick={onCambiarDeudor}
           >

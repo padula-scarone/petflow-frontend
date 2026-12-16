@@ -1,3 +1,5 @@
+import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
+import { cn } from '@/lib/utils'
 import type { ReactNode } from 'react'
 import { Filter, FilterX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -47,7 +49,7 @@ export function HojaFiltros({
         <Button
           type="button"
           variant="outline"
-          className="shrink-0 gap-2 bg-fondo-tarjeta max-sm:min-w-control max-sm:px-2"
+          className={cn(CLASE_CONTROL_FILTRO, 'shrink-0 gap-2 max-sm:min-w-control max-sm:px-2')}
         >
           <Filter />
           {/* sr-only por debajo de sm: el icono solo no se anuncia */}

@@ -31,7 +31,7 @@ export function BotonCancelarVenta({
         <Button
           type="button"
           variant="outline"
-          className="w-full bg-fondo-tarjeta"
+          className="w-full"
           disabled={deshabilitado}
         >
           {etiqueta}

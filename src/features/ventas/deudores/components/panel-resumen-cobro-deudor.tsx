@@ -92,7 +92,7 @@ export function PanelResumenCobroDeudor({
         <Button
           type="button"
           variant="outline"
-          className="w-full bg-fondo-tarjeta"
+          className="w-full"
           disabled={enviando}
           onClick={puedeReintentar ? onCancelarCobro : onVolverALaFicha}
         >

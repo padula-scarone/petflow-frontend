@@ -1,3 +1,5 @@
+import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
+import { cn } from '@/lib/utils'
 import { CalendarDays } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CalendarioEmergente } from '@/features/ventas/components/calendario-emergente'
@@ -61,7 +63,7 @@ export function FiltroFecha({
               type="button"
               variant="outline"
               aria-label={etiquetaAccesible}
-              className="w-full justify-start gap-2 bg-fondo-tarjeta px-3 font-normal"
+              className={cn(CLASE_CONTROL_FILTRO, 'w-full justify-start gap-2 px-3 font-normal')}
             >
               <CalendarDays aria-hidden="true" className="text-texto-suave" />
               <span className="truncate tabular-nums">{descripcion}</span>

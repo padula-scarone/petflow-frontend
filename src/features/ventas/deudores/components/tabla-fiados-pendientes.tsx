@@ -49,10 +49,9 @@ function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta
         aria-selected={fila.seleccionado}
         className={cn(
           CLASE_FILA,
-          'min-h-[5.25rem] py-2 transition-colors hover:bg-fondo-hover/60',
+          'min-h-[5.25rem] py-2 transition-colors hover:bg-fondo-hover/50',
+          // Una fila tildada no cambia de fondo: ya la distinguen la casilla y el campo "A cobrar"
           'last:border-b-0',
-          // Relleno muy claro: la fila tiene varios datos y controles, y la casilla marcada tiene que seguir viendose
-          fila.seleccionado && 'bg-fondo-hover hover:bg-fondo-hover',
         )}
       >
         <div role="cell">

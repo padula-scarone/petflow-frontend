@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Card } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
-import { cn } from '@/lib/utils'
 import { formatearFecha } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { BotonVerVenta } from '@/features/ventas/deudores/components/boton-ver-venta'
@@ -35,11 +34,7 @@ export function TarjetaFiadoPendiente({
   return (
     <Card
       ref={referencia}
-      className={cn(
-        'h-full min-w-0 gap-interno p-contorno',
-        // "!": en celular la seccion plana deja el fondo transparente y esto tiene que ganarle
-        fila.seleccionado && 'bg-fondo-hover!',
-      )}
+      className="h-full min-w-0 gap-interno p-contorno"
     >
       {/* --- CASILLA, COMPROBANTE Y FECHA --- */}
       {/* Todo el encabezado es un label: tocar el comprobante tilda el fiado, con un area de al menos 44 px */}

@@ -78,7 +78,7 @@ export function DialogoConfirmarCobroDeudor({
         </DialogBody>
 
         <DialogFooter>
-          <Button type="button" variant="outline" className="bg-fondo-tarjeta" disabled={enviando} onClick={onCerrar}>
+          <Button type="button" variant="outline" disabled={enviando} onClick={onCerrar}>
             Volver y corregir
           </Button>
           <Button type="button" variant="exito" enCurso={enviando} onClick={onConfirmar}>

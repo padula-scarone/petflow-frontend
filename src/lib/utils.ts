@@ -8,6 +8,8 @@ const combinarClasesTailwind = extendTailwindMerge({
       color: [
         'fondo-pagina',
         'fondo-tarjeta',
+        'fondo-control',
+        'fondo-control-hover',
         'fondo-desplegable',
         'fondo-suave',
         'fondo-secundario',

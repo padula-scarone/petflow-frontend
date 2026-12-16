@@ -1,3 +1,4 @@
+import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { EtiquetaFiltro, type VarianteFiltro } from '@/features/ventas/components/etiqueta-filtro'
 import type { OpcionSelector } from '@/features/ventas/types/compartidos'
@@ -35,7 +36,11 @@ export function FiltroSelector<Valor extends string>({
           onCambiarValor(seleccionado === 'TODOS' ? null : (seleccionado as Valor))
         }
       >
-        <SelectTrigger id={idCampo} aria-label={variante === 'barra' ? etiqueta : undefined}>
+        <SelectTrigger
+          id={idCampo}
+          aria-label={variante === 'barra' ? etiqueta : undefined}
+          className={CLASE_CONTROL_FILTRO}
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

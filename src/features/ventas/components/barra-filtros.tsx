@@ -1,3 +1,4 @@
+import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
 import type { ReactNode } from 'react'
 import { Filter } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -34,7 +35,7 @@ export function BarraFiltros({
       {/* --- MAS FILTROS --- */}
       <Popover>
         <PopoverTrigger asChild>
-          <Button type="button" variant="outline" className="w-full gap-2 bg-fondo-tarjeta">
+          <Button type="button" variant="outline" className={cn(CLASE_CONTROL_FILTRO, 'w-full gap-2')}>
             <Filter />
             Más filtros
             {cantidadFiltrosAdicionales > 0 && (

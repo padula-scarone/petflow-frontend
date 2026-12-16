@@ -29,7 +29,7 @@ export function EncabezadoFichaDeudor({ deudor, saldo, onEditarDeudor }: Encabez
           type="button"
           variant="outline"
           aria-label={`Editar los datos de ${deudor.nombreCompleto}`}
-          className="shrink-0 bg-fondo-tarjeta"
+          className="shrink-0"
           onClick={onEditarDeudor}
         >
           <Pencil aria-hidden="true" />

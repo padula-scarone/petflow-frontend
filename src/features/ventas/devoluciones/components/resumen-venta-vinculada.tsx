@@ -38,7 +38,7 @@ export function ResumenVentaVinculada({ venta, onDesvincularVenta, etiquetaQuita
       <Button
         type="button"
         variant="outline"
-        className="shrink-0 gap-1.5 bg-fondo-tarjeta"
+        className="shrink-0 gap-1.5"
         onClick={onDesvincularVenta}
       >
         <Link2Off />

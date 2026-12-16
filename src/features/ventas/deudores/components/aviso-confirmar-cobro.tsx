@@ -40,7 +40,7 @@ export function AvisoConfirmarCobro({ estadoPago, onAjustarAutomaticamente }: Av
     return (
       <div className="flex flex-col items-center gap-1.5">
         <Mensaje texto={`Excedido por ${formatearMoneda(excedido.monto)}`} esError />
-        <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onAjustarAutomaticamente}>
+        <Button type="button" variant="outline" onClick={onAjustarAutomaticamente}>
           Ajustar automáticamente
         </Button>
       </div>

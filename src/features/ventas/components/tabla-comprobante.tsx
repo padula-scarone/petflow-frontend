@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
  * separan con una linea mas clara y mas corta (no llega a los bordes), que se ve como parte de la tabla.
  */
 const LINEA_ENTRE_RENGLONES =
-  'not-first:before:absolute not-first:before:inset-x-3 not-first:before:top-0 not-first:before:border-t not-first:before:border-slate-200'
+  'not-first:before:absolute not-first:before:inset-x-3 not-first:before:top-0 not-first:before:border-t not-first:before:border-neutral-200'
 
 /** Encabezado de columnas: etiquetas en gris sobre un fondo suave, sin subrayado. */
 export function CabeceraTablaComprobante({ className, ...propiedades }: ComponentProps<'div'>) {
@@ -35,7 +35,7 @@ export function RenglonTocableTablaComprobante({ className, ...propiedades }: Co
     <button
       type="button"
       className={cn(
-        'relative w-full cursor-pointer rounded-chico px-3 py-interno text-left outline-none hover:bg-fondo-hover/60 focus-visible:ring-[3px] focus-visible:ring-foco/50',
+        'relative w-full cursor-pointer rounded-chico px-3 py-interno text-left outline-none hover:bg-fondo-hover/50 focus-visible:ring-[3px] focus-visible:ring-foco/50',
         LINEA_ENTRE_RENGLONES,
         className,
       )}

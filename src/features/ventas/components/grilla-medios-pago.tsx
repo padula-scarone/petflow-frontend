@@ -101,7 +101,7 @@ export function GrillaMediosPago({
             <Button
               type="button"
               variant="outline"
-              className="self-start bg-fondo-tarjeta text-cuerpo tabular-nums sm:col-start-1 sm:row-start-2"
+              className="self-start text-cuerpo tabular-nums sm:col-start-1 sm:row-start-2"
               onClick={() => onCambiarPagaCon(montoPagaJusto)}
             >
               Paga justo ({formatearMoneda(montoPagaJusto)})

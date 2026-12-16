@@ -160,7 +160,7 @@ export function DialogoResumenVentaConDeuda({
                   <Button
                     type="button"
                     variant="outline"
-                    className="mt-interno bg-fondo-tarjeta text-texto-principal"
+                    className="mt-interno text-texto-principal"
                     onClick={onCambiarDeudor}
                   >
                     Elegir otro deudor
@@ -182,7 +182,6 @@ export function DialogoResumenVentaConDeuda({
               <Button
                 type="button"
                 variant="outline"
-                className="bg-fondo-tarjeta"
                 onClick={onContinuarSinPagoInicial}
               >
                 Seguir sin el pago
@@ -204,7 +203,6 @@ export function DialogoResumenVentaConDeuda({
               <Button
                 type="button"
                 variant="outline"
-                className="bg-fondo-tarjeta"
                 disabled={enviando}
                 onClick={onCerrar}
               >

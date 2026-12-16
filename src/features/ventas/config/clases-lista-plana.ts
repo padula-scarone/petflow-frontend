@@ -18,4 +18,4 @@ export const CLASE_FILA_TABLA = 'col-span-full grid grid-cols-subgrid items-cent
 
 /** Fila que se toca entera, con un alto minimo parejo. */
 export const CLASE_FILA_TABLA_TOCABLE =
-  'min-h-[5.25rem] cursor-pointer py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/60 has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-foco/50 has-[button:focus-visible]:ring-inset'
+  'min-h-[5.25rem] cursor-pointer py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/50 has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-foco/50 has-[button:focus-visible]:ring-inset'

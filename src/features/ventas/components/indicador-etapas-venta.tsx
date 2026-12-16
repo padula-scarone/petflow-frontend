@@ -75,7 +75,7 @@ export function IndicadorEtapas({ etapas, etapaActual, etiquetaAccesible, classN
               >
                 {/* La linea que llega a esta etapa: marcada si ya se llego hasta aca */}
                 {indice > 0 && (
-                  <span aria-hidden="true" className={cn('mx-3 h-px flex-1 rounded-full sm:mx-4 lg:h-0.5', indice <= indiceActual ? 'bg-slate-500' : 'bg-slate-300')} />
+                  <span aria-hidden="true" className={cn('mx-3 h-px flex-1 rounded-full sm:mx-4 lg:h-0.5', indice <= indiceActual ? 'bg-neutral-500' : 'bg-neutral-300')} />
                 )}
                 <span
                   className={cn(

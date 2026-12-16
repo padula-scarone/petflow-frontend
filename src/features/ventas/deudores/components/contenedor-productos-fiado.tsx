@@ -43,7 +43,7 @@ export function ContenedorProductosFiado({ idVenta, numeroComprobante }: Contene
           variant="outline"
           aria-expanded={abierto}
           aria-label={`${abierto ? 'Ver menos' : 'Ver todos los'} productos del fiado ${numeroComprobante}`}
-          className="gap-1 bg-fondo-tarjeta"
+          className="gap-1"
           onClick={() => setAbierto(!abierto)}
         >
           {abierto ? 'Ver menos' : `y ${restantes} ${restantes === 1 ? 'producto' : 'productos'} más`}

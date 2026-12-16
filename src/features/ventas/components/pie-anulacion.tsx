@@ -23,7 +23,7 @@ export function PieAnulacion({ fechaHoraLimite, etiqueta, enVentana, onAnular }:
       <Button
         type="button"
         variant="outline"
-        className="bg-fondo-tarjeta text-peligro hover:text-peligro sm:ml-auto"
+        className="text-peligro hover:text-peligro sm:ml-auto"
         onClick={onAnular}
       >
         <Trash2 aria-hidden="true" />

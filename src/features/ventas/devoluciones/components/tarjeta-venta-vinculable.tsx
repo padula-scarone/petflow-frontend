@@ -36,7 +36,7 @@ export function TarjetaVentaVinculable({ venta, idVentaVinculando, onVincularVen
         type="button"
         variant="outline"
         aria-label={`Vincular la venta ${venta.numeroComprobante}`}
-        className="shrink-0 bg-fondo-tarjeta"
+        className="shrink-0"
         disabled={idVentaVinculando !== null}
         onClick={() => onVincularVenta(venta.idVenta)}
       >

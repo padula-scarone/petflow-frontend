@@ -33,7 +33,7 @@ export function EstadoCobertura({
         <Button
           type="button"
           variant="outline"
-          className="bg-fondo-tarjeta text-cuerpo"
+          className="text-cuerpo"
           onClick={onAjustarAutomaticamente}
         >
           Ajustar automáticamente

@@ -27,7 +27,7 @@ export function PaginacionLista({ paginacion, onCambiarPagina, subir = true }: P
       <Button
         type="button"
         variant="outline"
-        className="gap-1 bg-fondo-tarjeta"
+        className="gap-1"
         disabled={pagina <= 1}
         onClick={(evento) => irAPagina(evento.currentTarget, pagina - 1)}
       >
@@ -47,7 +47,7 @@ export function PaginacionLista({ paginacion, onCambiarPagina, subir = true }: P
       <Button
         type="button"
         variant="outline"
-        className="gap-1 bg-fondo-tarjeta"
+        className="gap-1"
         disabled={pagina >= totalPaginas}
         onClick={(evento) => irAPagina(evento.currentTarget, pagina + 1)}
       >

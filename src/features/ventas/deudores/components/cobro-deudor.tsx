@@ -104,7 +104,7 @@ export function CobroDeudor({
                   type="button"
                   variant="outline"
                   aria-label="Editar los fiados a cobrar"
-                  className="shrink-0 bg-fondo-tarjeta"
+                  className="shrink-0"
                   disabled={enviando}
                   onClick={onVolverALaFicha}
                 >
@@ -193,7 +193,7 @@ export function CobroDeudor({
         <Button
           type="button"
           variant="outline"
-          className="w-full bg-fondo-tarjeta"
+          className="w-full"
           disabled={enviando}
           onClick={puedeReintentar ? onCancelarCobro : onVolverALaFicha}
         >

@@ -85,8 +85,9 @@ La forma dice qué se puede hacer con un elemento.
 # Pantallas en Celular (Diseño)
 Antes de `lg`, un formulario que se completa de arriba hacia abajo (Carrito, Cobro) las listas del Historial y de Deudores y la ficha de un deudor **no usan tarjetas**.
 
-- La pantalla lleva `pantalla-plana` y el contenedor de sus secciones, `secciones-planas` (las dos en `src/index.css`): toda la página va **sobre blanco** y las tarjetas hijas se ven como secciones de borde a borde, separadas por una línea de 1 px.
+- La pantalla lleva `pantalla-plana` y el contenedor de sus secciones, `secciones-planas` (las dos en `src/index.css`): toda la página va **sobre blanco** (en PC también: `--color-fondo-pagina` es blanco, igual que las tarjetas, que se separan por su borde) y las tarjetas hijas se ven como secciones de borde a borde, separadas por una línea de 1 px.
 - En esas pantallas las líneas son suaves y **el borde de lo que se toca o se escribe, más marcado**, para que los controles se distingan sin fondo. El blanco es el del contenido: no ponerlo sobre un fondo gris.
+- **Rellenos:** todo lo que se toca para hacer algo va con relleno y **sin borde**; el blanco con borde queda para donde se escribe o se elige una opción (campos, medios de pago, "Único / Mixto"). Los botones secundarios (`variant="outline"`), las casillas y los filtros van en **gris neutro**, sin azul (`--color-fondo-control`), para no chocar con los colores de los estados; no se les pone `bg-fondo-tarjeta`, que los deja en blanco. En una barra u hoja de filtros se usa `CLASE_CONTROL_FILTRO`; en un buscador (también el de productos de Registrar Venta), `CLASE_BUSCADOR`: gris, sin hover, y blanco con borde fino al escribir. El **hover es gris y muy suave** (filas `--color-fondo-hover` al 50 %, botones y filtros `--color-fondo-control-hover`). El lila queda para lo elegido y para la acción principal; una fila tildada para cobrar no cambia de fondo.
 - **La línea solo separa una cosa de otra** (un producto del siguiente). Adentro no hay líneas: las partes se agrupan con aire.
 - Hay un solo margen de 12 px: etapas, buscador y pie usan `max-lg:px-3`.
 - No separar con franjas gruesas.

@@ -1,3 +1,4 @@
+import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
 import { ArrowDownWideNarrow, ArrowUpNarrowWide } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -57,7 +58,7 @@ export function SelectorOrdenDeudores({
             id={idCampo}
             aria-label={enBarra ? 'Ordenar la lista' : undefined}
             // flex-1 solo en la fila de la barra: en la columna de la hoja le aplastaba la altura
-            className={cn('min-w-0', enBarra ? 'flex-1 sm:w-64 sm:flex-none' : 'w-full')}
+            className={cn(CLASE_CONTROL_FILTRO, 'min-w-0', enBarra ? 'flex-1 sm:w-64 sm:flex-none' : 'w-full')}
           >
             <SelectValue />
           </SelectTrigger>
@@ -75,7 +76,8 @@ export function SelectorOrdenDeudores({
           variant="outline"
           aria-label={nombreAccesibleBoton}
           className={cn(
-            'justify-start gap-2 bg-fondo-tarjeta px-3 font-normal whitespace-nowrap',
+            CLASE_CONTROL_FILTRO,
+            'justify-start gap-2 px-3 font-normal whitespace-nowrap',
             enBarra ? 'shrink-0' : 'w-full',
           )}
           onClick={onInvertirSentido}

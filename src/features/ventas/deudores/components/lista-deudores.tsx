@@ -59,7 +59,7 @@ export function ListaDeudoresEstados({
           // En PC "Limpiar filtros" ya esta arriba de la lista
           accionSoloEnCelular
           accion={
-            <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onLimpiarFiltros}>
+            <Button type="button" variant="outline" onClick={onLimpiarFiltros}>
               Limpiar filtros
             </Button>
           }

@@ -1,3 +1,4 @@
+import { CLASE_BUSCADOR } from '@/features/ventas/config/clases-control-filtro'
 import { Fragment, useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { ArrowLeft, Loader2, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -271,7 +272,7 @@ export function BuscadorProductos<Identificador extends string | number>({
             autoComplete="off"
             aria-label={etiquetaAccesible}
             placeholder={placeholder}
-            className={cn('rounded-full bg-fondo-tarjeta pl-11', cargandoCatalogo && 'pr-11')}
+            className={cn(CLASE_BUSCADOR, 'rounded-full pl-11', cargandoCatalogo && 'pr-11')}
             value={textoBusqueda}
             {...navegacion.propiedadesCampo}
             onFocus={abrir}

@@ -1,3 +1,4 @@
+import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
 import { useState } from 'react'
 import { CalendarDays } from 'lucide-react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -57,7 +58,7 @@ export function ListaFechas({
   return (
     <>
       <Select value={valor} onValueChange={elegirOpcion}>
-        <SelectTrigger id={idCampo} aria-label={etiquetaAccesible}>
+        <SelectTrigger id={idCampo} aria-label={etiquetaAccesible} className={CLASE_CONTROL_FILTRO}>
           <span className="flex min-w-0 items-center gap-2 tabular-nums">
             <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-texto-suave" />
             <SelectValue>{descripcion}</SelectValue>

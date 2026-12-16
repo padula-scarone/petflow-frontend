@@ -50,7 +50,7 @@ function FilaCobro({ cobro, onVerCobro }: { cobro: CobroDeDeudor; onVerCobro: (i
         aria-label={`Ver el comprobante del cobro ${cobro.numeroRecibo}, ${fecha}, ${cobro.anulado ? `anulado, eran ${total}` : `pagó ${total}`}${devuelto === null ? '' : `, ${devuelto.toLowerCase()}`}`}
         className={cn(
           COLUMNAS,
-          'w-full cursor-pointer py-interno text-left outline-none hover:bg-fondo-hover/60 focus-visible:bg-fondo-hover',
+          'w-full cursor-pointer py-interno text-left outline-none hover:bg-fondo-hover/50 focus-visible:bg-fondo-hover',
           cobro.anulado && 'text-texto-suave',
         )}
         onClick={() => onVerCobro(cobro.idCobro)}
