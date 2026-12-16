@@ -73,7 +73,7 @@ export function IndicadorEtapas({ etapas, etapaActual, etiquetaAccesible, classN
                   aria-hidden="true"
                   className={cn(
                     'h-1.5 w-full rounded-full',
-                    actual ? 'bg-primario' : completada ? 'bg-primario-suave' : 'bg-borde',
+                    actual ? 'bg-primario' : completada ? 'bg-primario-suave' : 'bg-borde-control',
                   )}
                 />
                 <span
