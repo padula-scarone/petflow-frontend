@@ -84,6 +84,9 @@ input::-ms-clear {
   /* Lo que se toca o se escribe y puede ocupar mas de un renglon: en uno se ve como capsula (rounded-full) y en dos
      no se deforma. Lo de un solo renglon usa rounded-full; lo que agrupa, grande o extragrande */
   --radius-alto: 1.5rem;
+  /* La curva de las barras de celular que van de borde a borde: la cabecera abajo y el pie de accion arriba. Es la misma
+     del boton grande */
+  --radius-barra: 1.5rem;
 
   /* Sombras. Solo hay tres y significan una cosa: algo flota sobre la pagina. Todo lo que esta apoyado en ella
      (tarjetas, campos, selectores, toggles y botones, incluida la accion principal) va plano y se distingue por
@@ -229,7 +232,7 @@ input::-ms-clear {
    solo margen de 12 px. */
 @utility secciones-planas {
   @media (width < 64rem) {
-    & > [data-slot='card'] {
+    &>[data-slot='card'] {
       margin-inline: calc(var(--spacing-contorno) * -1);
       border-width: 1px 0 0;
       border-radius: 0;
@@ -242,14 +245,14 @@ input::-ms-clear {
 /* Filas de una lista que se recorre de un vistazo (Historial): la misma seccion plana con menos relleno arriba y abajo,
    para que entren mas por pantalla */
 @media (width < 64rem) {
-  .secciones-compactas > [data-slot='card'] {
+  .secciones-compactas>[data-slot='card'] {
     padding-block: 0.75rem;
   }
 }
 
 /* La ultima seccion de una lista tambien se cierra con linea abajo */
 @media (width < 64rem) {
-  .secciones-planas:last-child > [data-slot='card'] {
+  .secciones-planas:last-child>[data-slot='card'] {
     border-bottom-width: 1px;
   }
 }
@@ -259,7 +262,7 @@ input::-ms-clear {
    el borde redondeado y ::before tapa de blanco lo que se veria por fuera de la curva. En reposo coinciden con los de la
    tarjeta y no se notan. */
 @utility encabezado-tabla {
-  @media (width >= 64rem) {
+  @media (width >=64rem) {
     position: sticky;
     top: calc(var(--alto-franja-fija, 0px) - var(--spacing-contorno));
     z-index: 10;
@@ -294,6 +297,18 @@ input::-ms-clear {
 /* La tarjeta recorta lo que tiene adentro; se le deja el pixel del borde para que los titulos puedan dibujar el suyo */
 [data-slot='card']:has(.encabezado-tabla) {
   overflow-clip-margin: 1px;
+}
+
+/* Las pestanas que siguen fuera de la fila se desvanecen en el borde. Es una mascara y no un parche blanco, para que tambien
+   se desvanezca el relleno de la marcada. Los anchos los pone useDifuminadoPestanas */
+@utility pestanas-difuminadas {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--difuminado-izq, 0px),
+    #000 calc(100% - var(--difuminado-der, 0px)),
+    transparent
+  );
 }
 
 @utility toque-ampliado {
@@ -337,6 +352,7 @@ input::-ms-clear {
   from {
     transform: translateX(-100%);
   }
+
   to {
     transform: translateX(100%);
   }
@@ -392,26 +408,24 @@ input::-ms-clear {
 /* Selector partido (opciones pegadas sobre gris): la punta fuerte de lo elegido siempre queda contra las otras opciones,
    porque la tenue se confunde con el gris. La primera va de tenue a fuerte, la ultima al reves y una del medio, fuerte en
    las dos puntas */
-[data-selector-partido] > :is([data-state='on'], [data-state='active'], :has(:checked)) {
-  background-image: linear-gradient(
-    90deg,
-    var(--color-seleccion-fuerte),
-    var(--color-seleccion-tenue) 50%,
-    var(--color-seleccion-fuerte)
-  );
+[data-selector-partido]> :is([data-state='on'], [data-state='active'], :has(:checked)) {
+  background-image: linear-gradient(90deg,
+      var(--color-seleccion-fuerte),
+      var(--color-seleccion-tenue) 50%,
+      var(--color-seleccion-fuerte));
 }
 
-[data-selector-partido] > :is([data-state='on'], [data-state='active'], :has(:checked)):first-child {
+[data-selector-partido]> :is([data-state='on'], [data-state='active'], :has(:checked)):first-child {
   background-image: linear-gradient(90deg, var(--color-seleccion-tenue), var(--color-seleccion-fuerte));
 }
 
-[data-selector-partido] > :is([data-state='on'], [data-state='active'], :has(:checked)):last-child {
+[data-selector-partido]> :is([data-state='on'], [data-state='active'], :has(:checked)):last-child {
   background-image: linear-gradient(90deg, var(--color-seleccion-fuerte), var(--color-seleccion-tenue));
 }
 
 /* La linea que separa dos grupos de pestanas sobra al lado de la elegida */
-[data-selector-partido] > [data-state='active'] + [aria-hidden='true'],
-[data-selector-partido] > [aria-hidden='true']:has(+ [data-state='active']) {
+[data-selector-partido]>[data-state='active']+[aria-hidden='true'],
+[data-selector-partido]>[aria-hidden='true']:has(+ [data-state='active']) {
   opacity: 0;
 }
 
@@ -434,65 +448,53 @@ input:-webkit-autofill:focus-visible {
     0 0 0 100px var(--color-fondo-tarjeta) inset;
 }
 
-/* --- ISLAS FLOTANTES (celular y tablet) ---
-   Abajo hay una sola isla a la vez: la del menu (data-barra-modulos) o, cuando hay algo para hacer, el pie de accion de
-   la pantalla (data-pie-accion: COBRAR, REGISTRAR, Nueva venta). Van fuera de las capas para ganarle a las clases del
-   pie, que describen la franja que sigue usandose entre lg y xl. */
+/* --- ABAJO EN CELULAR Y TABLET ---
+   La barra de modulos (data-barra-modulos) va de borde a borde. Cuando hay algo para hacer, la barra de accion de la
+   pantalla (data-pie-accion: COBRAR, REGISTRAR, Nueva venta) se apoya encima y forman un solo bloque, solido, con las
+   esquinas de arriba curvas. Al bajar, el menu se esconde y la accion baja a ocupar su lugar. --alto-menu lo mide
+   useAltoBarraModulos. Va fuera de las capas para ganarle a las clases del pie, que describen la franja que sigue
+   usandose entre lg y xl. */
 @media (width < 64rem) {
-  /* Lugar libre al final para que la isla del menu no tape lo ultimo */
+
+  /* Lugar libre al final para que el menu no tape lo ultimo */
   main[data-contenido] {
-    padding-bottom: 5rem;
-  }
-
-  :root:has([data-pie-accion]) main[data-contenido] {
-    padding-bottom: var(--spacing-contorno);
-  }
-
-  :root:has([data-pie-accion]) [data-barra-modulos] {
-    display: none;
+    padding-bottom: calc(var(--alto-menu, 4rem) + var(--spacing-contorno));
   }
 
   [data-pie-accion] {
-    /* El padding del contenedor (8 px) mas esto dejan 12 px alrededor */
-    bottom: 0.25rem;
-    margin-inline: 0.25rem;
-    margin-bottom: 0.25rem;
     border: 1px solid var(--color-borde);
-    border-radius: 1.75rem;
-    padding: 0.5rem;
-    /* La segunda sombra es blanca y tapa lo que asomaria por debajo y por los costados de la isla */
-    box-shadow:
-      0 8px 24px rgb(0 0 0 / 0.12),
-      0 1.25rem 0 0.75rem var(--color-fondo-pagina);
+    border-width: 1px 0 0;
+    border-radius: var(--radius-barra) var(--radius-barra) 0 0;
+    padding: 0.875rem 1rem 0.75rem;
+    transition: transform 200ms;
   }
 
-  [data-pie-accion] p:not([role='status']) {
-    padding-left: 0.5rem;
+  /* Se corre y no se reacomoda: cambiar el alto del contenido al desplazar haria saltar la pantalla */
+  :root:has([data-barra-modulos][inert]) [data-pie-accion] {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    transform: translateY(var(--alto-menu, 4rem));
+  }
+
+  /* Debajo de una accion, el menu sigue el mismo bloque: sin curva ni linea propia */
+  :root:has([data-pie-accion]) [data-barra-modulos] nav {
+    border-radius: 0;
+    border-top-width: 0;
   }
 }
 
-/* --- FRANJAS DE ARRIBA TRANSLUCIDAS (celular y tablet) ---
-   La cabecera y los buscadores fijos dejan adivinar, desenfocado, lo que pasa por debajo. El desenfoque va en un
-   pseudo-elemento y no en la franja: en la franja atraparia al buscador a pantalla completa, que es position: fixed. */
+/* --- FRANJAS DE ARRIBA (celular y tablet) ---
+   La cabecera y los buscadores fijos, de borde a borde y solidos, terminan curvos abajo. Con un buscador pegado debajo de
+   la cabecera (data-arriba, ver useUnirFranjaFija) las dos son un solo bloque: la cabecera pierde su curva y su linea, y
+   pasan a estar abajo del buscador. La linea es una sombra sin desenfoque y no un borde, para que no cambie el alto */
 @media (width < 64rem) {
-  .cabecera-translucida,
-  .franja-translucida {
-    background-color: transparent;
+
+  :root:has(.franja-fija[data-arriba]) .cabecera-celular>div {
+    border-radius: 0;
+    box-shadow: none;
   }
 
-  .cabecera-translucida::before,
-  .franja-translucida::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-color: color-mix(in srgb, var(--color-fondo-tarjeta) 70%, transparent);
-    backdrop-filter: blur(16px) saturate(1.5);
-  }
-
-  /* Con un buscador fijo debajo, su franja ya cubre el aire de la cabecera: dos capas encima se verian mas blancas */
-  :root:has(.franja-translucida) .cabecera-translucida::before {
-    bottom: var(--spacing-contorno);
+  .franja-fija[data-arriba] {
+    border-radius: 0 0 var(--radius-barra) var(--radius-barra);
+    box-shadow: 0 1px 0 var(--color-borde);
   }
 }

@@ -37,9 +37,10 @@ export function ResumenResultados({
       <div
         className={cn(
           'min-h-control items-center justify-between gap-interno lg:flex',
-          // En celular va pegado a la fila de filtros y a lo que sigue, para no restarle alto a la lista
+          // En celular va cerca de la fila de filtros (con 12 px de aire, para no quedar contra su linea) y pegado a lo que
+          // sigue, para no restarle alto a la lista
           conteoEnCelular && textoResultados !== ''
-            ? 'flex max-lg:-mt-bloque max-lg:-mb-2 max-lg:min-h-0 max-lg:px-1'
+            ? 'flex max-lg:-mt-1 max-lg:-mb-2 max-lg:min-h-0 max-lg:px-1'
             : 'hidden',
         )}
       >

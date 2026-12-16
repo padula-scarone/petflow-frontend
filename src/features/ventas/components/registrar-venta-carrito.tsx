@@ -99,7 +99,7 @@ export function RegistrarVentaCarrito({
               producto sin volver al inicio. Con la busqueda a pantalla completa pasa por encima de la cabecera */}
           <div
             className={cn(
-              'franja-translucida -mb-3 bg-fondo-pagina pb-3 transition-[top] duration-200 motion-reduce:transition-none has-[[data-busqueda-completa]]:z-50 max-xl:-mx-contorno max-xl:px-contorno max-lg:px-3',
+              'franja-fija -mb-3 bg-fondo-pagina pb-3 max-lg:-mb-1 transition-[top] duration-200 motion-reduce:transition-none has-[[data-busqueda-completa]]:z-50 max-xl:-mx-contorno max-xl:px-contorno max-lg:px-3',
               CLASE_BUSCADOR_FIJO,
             )}
           >

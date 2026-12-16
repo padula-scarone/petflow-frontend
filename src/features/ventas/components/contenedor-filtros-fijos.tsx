@@ -19,8 +19,8 @@ interface ContenedorFiltrosFijosProps {
  * barra queda debajo de ella cuando reaparece y sube a 0 cuando se oculta. Queda metida bajo el aire inferior de la
  * cabecera (su margen negativo), asi la separacion con las pestanas sigue siendo un contorno: por eso el top resta un
  * contorno mas, sin pasar de 0 cuando la cabecera se oculta, ahi la barra pega al borde con su propio relleno.
- * Los filtros le suman `franja-translucida`. Solo puede llevarla si queda fija en celular: su desenfoque se posiciona
- * respecto de la franja, y en una estatica (como las etapas) se extenderia sobre toda la pantalla.
+ * Los filtros le suman `franja-fija`. Con eso, al quedar pegada a la cabecera se ven como un
+ * solo bloque.
  */
 export function ContenedorFiltrosFijos({ children, className }: ContenedorFiltrosFijosProps) {
   const referencia = useAltoFranjaFija()

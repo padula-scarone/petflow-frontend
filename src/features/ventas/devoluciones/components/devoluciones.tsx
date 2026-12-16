@@ -31,7 +31,7 @@ export function Devoluciones({
       <h1 className="sr-only">Devoluciones</h1>
 
       {/* --- FILTROS Y "CARGAR NUEVA DEVOLUCIÓN" (FIJOS AL HACER SCROLL) --- */}
-      <ContenedorFiltrosFijos className="franja-translucida">
+      <ContenedorFiltrosFijos className="franja-fija">
         <PanelFiltrosDevoluciones propiedades={propiedadesFiltros} onCargarNuevaDevolucion={onCargarNuevaDevolucion} />
       </ContenedorFiltrosFijos>
 

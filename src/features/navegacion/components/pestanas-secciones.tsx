@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
+import { useDifuminadoPestanas } from '@/features/navegacion/hooks/use-difuminado-pestanas'
 import { usePestanaActivaALaVista } from '@/features/navegacion/hooks/use-pestana-activa-a-la-vista'
 import type { SeccionMenu } from '@/features/navegacion/types/menu'
 
@@ -20,12 +21,13 @@ export function PestanasSecciones({
 }: PestanasSeccionesProps) {
   const idMarcada = idSeccionResaltada ?? idSeccionActiva
   const filaRef = usePestanaActivaALaVista(idMarcada)
+  useDifuminadoPestanas(filaRef)
 
   return (
     // Si no entran en pantalla se desplazan en horizontal en lugar de romper el layout, y la activa queda a la vista.
-    // El margen lateral es relleno de la propia nav (px-contorno) y no del contenedor: asi la zona que se
-    // desplaza llega hasta el borde de la pantalla y las pestanas se cortan ahi, no un contorno antes.
-    // En PC el mismo relleno las alinea con el contenido de la pagina.
+    // El margen lateral es relleno de la propia nav (px-contorno) y no del contenedor: asi la zona que se desplaza llega
+    // hasta el borde de la pantalla, donde las que siguen fuera se desvanecen. En celular la cabecera las recorta con su
+    // curva, asi ninguna asoma por fuera. En PC el mismo relleno las alinea con el contenido de la pagina.
     // Mismo estilo que los modulos: la activa en color primario y las demas sin marca, sobre la barra blanca.
     // Las pestanas son compactas (32 px en celular, 40 px desde lg) y su area de toque llega siempre a 40 px; como la
     // nav recorta lo que sobresale, el area cabe en su relleno vertical (margen-toque: 4 px por lado en celular, 0 en
@@ -33,7 +35,7 @@ export function PestanasSecciones({
     <nav
       ref={filaRef}
       aria-label="Secciones"
-      className="sin-barra-desplazamiento -my-margen-toque flex gap-interno overflow-x-auto px-contorno py-margen-toque"
+      className="sin-barra-desplazamiento pestanas-difuminadas -my-margen-toque flex gap-interno overflow-x-auto px-contorno py-margen-toque"
     >
       {secciones.map((seccion) => {
         const activa = seccion.idSeccion === idSeccionActiva

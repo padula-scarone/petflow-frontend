@@ -4,6 +4,7 @@ import { IndicadorCaja } from '@/features/caja/components/indicador-caja'
 import { CampanaNotificaciones } from '@/features/navegacion/components/campana-notificaciones'
 import { useBarrasDesplazables } from '@/features/navegacion/hooks/use-barras-desplazables'
 import { useGestoSecciones } from '@/features/navegacion/hooks/use-gesto-secciones'
+import { useUnirFranjaFija } from '@/features/navegacion/hooks/use-unir-franja-fija'
 import { BarraInferiorModulos } from '@/features/navegacion/components/barra-inferior-modulos'
 import { BarraLateralModulos } from '@/features/navegacion/components/barra-lateral-modulos'
 import { MenuUsuario } from '@/features/navegacion/components/menu-usuario'
@@ -31,6 +32,7 @@ export function MenuDoble({
     visible: cabeceraVisible,
     altoCabecera,
   } = useBarrasDesplazables(contenidoRef)
+  useUnirFranjaFija(contenidoRef, cabeceraRef)
   const seccionesDelModulo =
     modulos.find((modulo) => modulo.idModulo === idModuloActivo)?.secciones ?? []
 
@@ -109,19 +111,18 @@ export function MenuDoble({
         {/* Va dentro del area con scroll y se oculta al bajar; reaparece apenas se sube un poco.
             Los margenes negativos la llevan de borde a borde, sobre el padding del contenido; el top
             negativo compensa ese padding (sticky se mide desde el borde interno).
-            El contenedor es gris y la barra blanca va adentro: pb-contorno es el aire de abajo, parte de la cabecera y
-            no un margen de afuera. Asi, al quedar fija, el contenido que pasa por debajo no roza la barra: lo cubre
-            el fondo de la cabecera.
+            El fondo blanco y la curva van en la caja de adentro: pb-contorno es el aire de abajo, parte de la cabecera y
+            no un margen de afuera, y ahi queda libre lo que se ve por las esquinas.
             inert: oculta no recibe foco ni lee un lector de pantalla */}
         <div
           ref={cabeceraRef}
           inert={!cabeceraVisible}
           className={cn(
-            'cabecera-translucida sticky -top-contorno z-30 -mx-contorno -mt-contorno shrink-0 bg-fondo-pagina pb-contorno transition-transform duration-200 motion-reduce:transition-none lg:hidden',
+            'cabecera-celular sticky -top-contorno z-30 -mx-contorno -mt-contorno shrink-0 pb-contorno transition-transform duration-200 motion-reduce:transition-none lg:hidden',
             !cabeceraVisible && '-translate-y-full',
           )}
         >
-          <div className="border-b py-contorno">
+          <div className="overflow-hidden rounded-b-barra bg-fondo-pagina pt-contorno pb-3 shadow-[0_1px_0_var(--color-borde)]">
             <div className="flex items-center justify-between gap-interno px-contorno">
               <p className="shrink-0 text-logo font-bold">PetFlow</p>
               {/* El estado de la caja y el usuario juntos, igual que en PC: los dos son datos del puesto de trabajo */}

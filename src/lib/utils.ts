@@ -34,7 +34,7 @@ const combinarClasesTailwind = extendTailwindMerge({
         'borde-control',
         'borde-boton',
       ],
-      radius: ['chico', 'mediano', 'grande', 'extragrande', 'alto'],
+      radius: ['chico', 'mediano', 'grande', 'extragrande', 'alto', 'barra'],
       shadow: ['flotante', 'superpuesto', 'perilla'],
       // Sistema de tamanos: sin esto p-contorno o text-cuerpo se confundirian con otros valores y no se resolverian
       spacing: ['contorno', 'ventana', 'bloque', 'interno', 'control', 'accion'],
