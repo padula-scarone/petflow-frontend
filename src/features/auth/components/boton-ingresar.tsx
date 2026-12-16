@@ -1,4 +1,3 @@
-import { LogIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 /** Props del boton que envia el formulario de inicio de sesion. */
@@ -15,14 +14,7 @@ export function BotonIngresar({ enviando }: BotonIngresarProps) {
       className="w-full tracking-wide"
       enCurso={enviando}
     >
-      {enviando ? (
-        'INGRESANDO…'
-      ) : (
-        <>
-          INGRESAR
-          <LogIn aria-hidden="true" className="size-5" />
-        </>
-      )}
+      {enviando ? 'INGRESANDO…' : 'INGRESAR'}
     </Button>
   )
 }

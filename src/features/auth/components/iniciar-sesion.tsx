@@ -26,18 +26,18 @@ export function IniciarSesion({
 
   return (
     // Pantalla independiente, sin menu de modulos. min-h-dvh (no h-dvh) deja hacer scroll con el teclado abierto
-    <main className="flex min-h-dvh items-center justify-center bg-fondo-pagina p-contorno">
-      <Card className="w-full max-w-sm">
+    <main className="degradado-acceso flex min-h-dvh items-center justify-center bg-fondo-pagina p-4">
+      <Card className="w-full max-w-sm gap-6 py-6 lg:py-8">
         {/* --- MARCA Y TITULO --- */}
-        <CardHeader className="items-center justify-items-center text-center">
+        <CardHeader className="items-center justify-items-center gap-4 px-6 text-center lg:px-8">
           {/* Solo texto: el logotipo con su propio icono se incorporara mas adelante */}
-          <p className="text-logo font-bold">PetFlow</p>
+          <p className="text-[1.75rem] leading-9 font-bold">PetFlow</p>
           {/* h1 propio: CardTitle es un div y la pantalla necesita un encabezado semantico */}
-          <h1 className="text-titulo-pagina font-bold">Iniciar sesión</h1>
+          <h1 className="text-titulo-seccion font-medium text-texto-suave">Iniciar sesión</h1>
         </CardHeader>
 
         {/* --- FORMULARIO --- */}
-        <CardContent>
+        <CardContent className="px-6 lg:px-8">
           <form
             noValidate
             aria-busy={enviando}
