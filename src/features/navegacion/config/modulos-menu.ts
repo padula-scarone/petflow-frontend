@@ -23,14 +23,8 @@ export const MODULOS_MENU: ModuloMenu[] = [
       { idSeccion: 'devoluciones', etiqueta: 'Devoluciones' },
     ],
   },
-  {
-    idModulo: 'inventario',
-    etiqueta: 'Inventario',
-    icono: PackageIcon,
-    // Provisorio: el wireframe todavia no define las secciones de Inventario
-    secciones: [{ idSeccion: 'catalogo', etiqueta: 'Catálogo' }],
-  },
   // Provisorio: modulos sin secciones definidas, solo para completar visualmente el menu
+  { idModulo: 'inventario', etiqueta: 'Inventario', icono: PackageIcon, secciones: [] },
   { idModulo: 'gastos', etiqueta: 'Gastos', icono: ReceiptIcon, secciones: [] },
   { idModulo: 'caja', etiqueta: 'Caja', icono: CashRegisterIcon, secciones: [] },
   { idModulo: 'estadisticas', etiqueta: 'Estadísticas', icono: ChartBarIcon, secciones: [] },

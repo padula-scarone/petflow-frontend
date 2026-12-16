@@ -9,15 +9,17 @@ import { LayoutFichaDeudor } from '@/features/ventas/deudores/paginas/layout-fic
 import { PaginaCobroDeudor } from '@/features/ventas/deudores/paginas/pagina-cobro-deudor'
 import { PaginaFichaDeudor } from '@/features/ventas/deudores/paginas/pagina-ficha-deudor'
 import { PaginaListaDeudores } from '@/features/ventas/deudores/paginas/pagina-lista-deudores'
-import { ID_SECCION_DEVOLUCIONES } from '@/features/ventas/devoluciones/config/rutas-devoluciones'
-import { PaginaDevoluciones } from '@/features/ventas/devoluciones/paginas/pagina-devoluciones'
 import { PaginaHistorialVentas } from '@/features/ventas/paginas/pagina-historial-ventas'
 import { LayoutRegistrarVenta } from '@/features/ventas/paginas/layout-registrar-venta'
 import { PaginaRegistrarVentaCarrito } from '@/features/ventas/paginas/pagina-registrar-venta-carrito'
 import { PaginaRegistrarVentaCobro } from '@/features/ventas/paginas/pagina-registrar-venta-cobro'
 import { PaginaRegistrarVentaComprobante } from '@/features/ventas/paginas/pagina-registrar-venta-comprobante'
 
-/** Secciones de Ventas que ya tienen pantalla; el resto muestra "en construccion". */
+/**
+ * Secciones de Ventas que ya tienen pantalla; el resto muestra "Muy pronto".
+ * Devoluciones esta hecha a medias y no va en la demo: para reconectarla, sumar aca su entrada con ID_SECCION_DEVOLUCIONES
+ * y PaginaDevoluciones (features/ventas/devoluciones).
+ */
 export const RUTAS_VENTAS: RutaSeccion[] = [
   {
     idModulo: ID_MODULO_VENTAS,
@@ -52,10 +54,5 @@ export const RUTAS_VENTAS: RutaSeccion[] = [
         },
       ],
     },
-  },
-  {
-    idModulo: ID_MODULO_VENTAS,
-    idSeccion: ID_SECCION_DEVOLUCIONES,
-    ruta: { element: <PaginaDevoluciones /> },
   },
 ]

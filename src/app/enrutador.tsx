@@ -33,7 +33,7 @@ export const enrutador = createBrowserRouter([
                 children: [
                   ...construirRutasMenu(MODULOS_MENU, RUTAS_VENTAS),
                   // Mi perfil no es un modulo del menu: vive dentro del marco, sin pestana ni modulo marcado
-                  { path: RUTA_PERFIL, element: <SeccionEnConstruccion /> },
+                  { path: RUTA_PERFIL, element: <SeccionEnConstruccion nombre="Mi perfil" /> },
                 ],
               },
             ],
