@@ -6,7 +6,7 @@ import { formatearMoneda } from '@/lib/formatear-moneda'
 import { cn } from '@/lib/utils'
 import { EstadoErrorLista } from '@/features/ventas/components/estado-error-lista'
 import { PaginacionLista } from '@/features/ventas/components/paginacion-lista'
-import { CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
+import { CLASE_ENCABEZADO_TABLA, CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
 import type { EstadoFiadosSaldados, FiadoSaldado } from '@/features/ventas/deudores/types/cuenta-corriente'
 
 /** Props de la lista de fiados saldados. */
@@ -79,7 +79,7 @@ export function ListaFiadosSaldados({ cantidad, estado, onCambiarPagina, onReint
     <>
       <div className="secciones-planas secciones-compactas">
         <Card className="gap-0 overflow-clip p-0 text-cuerpo">
-          <div aria-hidden="true" className={cn(COLUMNAS, 'min-h-control border-b font-medium text-texto-suave')}>
+          <div aria-hidden="true" className={cn(COLUMNAS, CLASE_ENCABEZADO_TABLA, 'min-h-control border-b font-medium text-texto-suave')}>
             <span>Comprobante</span>
             <span className="hidden sm:block">Fecha</span>
             <span className="hidden sm:block">Saldado el</span>

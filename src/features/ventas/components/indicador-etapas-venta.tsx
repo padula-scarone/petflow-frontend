@@ -14,7 +14,7 @@ const ETAPAS: { id: EtapaVenta; etiqueta: string }[] = [
 // desde sm (h-7). El mb negativo anula el espacio de la columna: lo que sigue queda a un bloque de las etapas, igual
 // quieto que al hacer scroll. En celular y tablet (antes de lg) la franja no queda fija: se va con el scroll y deja el
 // alto libre. Las cuentas de abajo parten de estas medidas: si cambian, hay que actualizarlas.
-const CLASE_FRANJA_ETAPAS = 'pt-bloque pb-bloque mb-[calc(var(--spacing-bloque)*-1)] max-lg:static'
+const CLASE_FRANJA_ETAPAS = 'pt-bloque pb-bloque mb-[calc(var(--spacing-bloque)*-1)] max-lg:static lg:mb-[calc(var(--spacing-bloque)*-1)]'
 
 /**
  * Top de los paneles fijos de la columna derecha (desde xl), para que queden justo donde termina la franja de etapas y

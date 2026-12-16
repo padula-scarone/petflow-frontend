@@ -246,6 +246,48 @@ input::-ms-clear {
   }
 }
 
+/* Los titulos de columna de una tabla: en PC quedan fijos al desplazar, justo debajo de la franja de filtros o de etapas
+   (ver useAltoFranjaFija). Al quedar fijos tienen que cerrar la tabla por arriba como lo hacia la tarjeta: ::after dibuja
+   el borde redondeado y ::before tapa de blanco lo que se veria por fuera de la curva. En reposo coinciden con los de la
+   tarjeta y no se notan. */
+@utility encabezado-tabla {
+  @media (width >= 64rem) {
+    position: sticky;
+    top: calc(var(--alto-franja-fija, 0px) - var(--spacing-contorno));
+    z-index: 10;
+    margin-top: -1px;
+    background-color: var(--color-fondo-tarjeta);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -1px;
+      left: -1px;
+      pointer-events: none;
+    }
+
+    &::before {
+      z-index: -1;
+      height: var(--radius-extragrande);
+      background-color: var(--color-fondo-tarjeta);
+    }
+
+    &::after {
+      bottom: 0;
+      border: 1px solid var(--color-borde);
+      border-bottom: 0;
+      border-radius: var(--radius-extragrande) var(--radius-extragrande) 0 0;
+    }
+  }
+}
+
+/* La tarjeta recorta lo que tiene adentro; se le deja el pixel del borde para que los titulos puedan dibujar el suyo */
+[data-slot='card']:has(.encabezado-tabla) {
+  overflow-clip-margin: 1px;
+}
+
 @utility toque-ampliado {
   position: relative;
 

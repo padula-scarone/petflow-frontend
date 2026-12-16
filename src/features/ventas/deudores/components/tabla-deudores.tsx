@@ -5,7 +5,11 @@ import { cn } from '@/lib/utils'
 import { formatearFecha } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { InsigniaEstado } from '@/features/ventas/components/insignia-estado'
-import { CLASE_FILA_TABLA, CLASE_FILA_TABLA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
+import {
+  CLASE_ENCABEZADO_TABLA,
+  CLASE_FILA_TABLA,
+  CLASE_FILA_TABLA_TOCABLE,
+} from '@/features/ventas/config/clases-lista-plana'
 import { DatosContactoDeudor } from '@/features/ventas/deudores/components/datos-contacto-deudor'
 import { EstadoProximoPago } from '@/features/ventas/deudores/components/estado-proximo-pago'
 import { PRESENTACION_ESTADO_DEUDOR } from '@/features/ventas/deudores/config/estados-deudor'
@@ -26,14 +30,14 @@ export function TablaDeudores({ filas, onAbrirFicha }: TablaDeudoresProps) {
   }
 
   return (
-    <Card className="gap-0 overflow-hidden p-0">
+    <Card className="gap-0 overflow-clip p-0">
       <div
         role="table"
         aria-label="Deudores"
         className="grid grid-cols-[repeat(6,auto)] justify-between gap-x-4 text-cuerpo"
       >
         {/* --- ENCABEZADO --- */}
-        <div role="row" className={cn(CLASE_FILA_TABLA, 'min-h-control font-medium text-texto-suave')}>
+        <div role="row" className={cn(CLASE_FILA_TABLA, CLASE_ENCABEZADO_TABLA, 'min-h-control font-medium text-texto-suave')}>
           <span role="columnheader">Deudor</span>
           <span role="columnheader">Fiados pendientes</span>
           <span role="columnheader">Primer fiado</span>

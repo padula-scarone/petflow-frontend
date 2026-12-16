@@ -8,6 +8,7 @@ import { BotonVerVenta } from '@/features/ventas/deudores/components/boton-ver-v
 import { CampoMontoFiado } from '@/features/ventas/deudores/components/campo-monto-fiado'
 import { EstadoProximoPago } from '@/features/ventas/deudores/components/estado-proximo-pago'
 import type { FilaFiadoSeleccionable } from '@/features/ventas/deudores/types/cobro-deudor'
+import { CLASE_ENCABEZADO_TABLA } from '@/features/ventas/config/clases-lista-plana'
 
 /** Props de la tabla de fiados pendientes (desde xl). */
 interface TablaFiadosPendientesProps {
@@ -128,7 +129,7 @@ export function TablaFiadosPendientes({
         className="grid grid-cols-[repeat(9,auto)] justify-between gap-x-interno text-cuerpo"
       >
         {/* --- ENCABEZADO --- */}
-        <div role="row" className={cn(CLASE_FILA, 'min-h-control font-medium text-texto-suave')}>
+        <div role="row" className={cn(CLASE_FILA, CLASE_ENCABEZADO_TABLA, 'min-h-control font-medium text-texto-suave')}>
           {/* Ancho de la casilla de las filas, para que la columna no cambie */}
           <span role="columnheader" className="w-8">
             <span className="sr-only">Elegir</span>

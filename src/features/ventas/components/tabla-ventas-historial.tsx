@@ -7,7 +7,11 @@ import { formatearMoneda } from '@/lib/formatear-moneda'
 import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
 import { LineaClienteVenta } from '@/features/ventas/components/linea-cliente-venta'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
-import { CLASE_FILA_TABLA, CLASE_FILA_TABLA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
+import {
+  CLASE_ENCABEZADO_TABLA,
+  CLASE_FILA_TABLA,
+  CLASE_FILA_TABLA_TOCABLE,
+} from '@/features/ventas/config/clases-lista-plana'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { ProductosVentaResumidos } from '@/features/ventas/components/productos-venta-resumidos'
 import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-deuda-fiado'
@@ -32,14 +36,14 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
   }
 
   return (
-    <Card className="gap-0 overflow-hidden p-0">
+    <Card className="gap-0 overflow-clip p-0">
       <div
         role="table"
         aria-label="Ventas registradas, de la más nueva a la más vieja"
         className="grid grid-cols-[repeat(8,auto)] justify-between gap-x-4 text-cuerpo"
       >
         {/* --- ENCABEZADO --- */}
-        <div role="row" className={cn(CLASE_FILA_TABLA, 'min-h-control font-medium text-texto-suave')}>
+        <div role="row" className={cn(CLASE_FILA_TABLA, CLASE_ENCABEZADO_TABLA, 'min-h-control font-medium text-texto-suave')}>
           <span role="columnheader">N.º de comprobante</span>
           <span role="columnheader">Fecha y hora</span>
           <span role="columnheader">Productos</span>

@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 import { EstadoErrorLista } from '@/features/ventas/components/estado-error-lista'
 import { InsigniaEstado } from '@/features/ventas/components/insignia-estado'
 import { PaginacionLista } from '@/features/ventas/components/paginacion-lista'
-import { CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
+import { CLASE_ENCABEZADO_TABLA, CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
 import {
   CLASE_INSIGNIA_COBRO_ANULADO_EN_LISTA,
   PRESENTACION_COBRO_ANULADO,
@@ -107,7 +107,7 @@ export function ListaCobrosDeudor({ estado, onCambiarPagina, onReintentar, onVer
     <>
       <div className="secciones-planas secciones-compactas">
         <Card className="gap-0 overflow-clip p-0 text-cuerpo">
-          <div aria-hidden="true" className={cn(COLUMNAS, 'min-h-control border-b font-medium text-texto-suave')}>
+          <div aria-hidden="true" className={cn(COLUMNAS, CLASE_ENCABEZADO_TABLA, 'min-h-control border-b font-medium text-texto-suave')}>
             <span>Comprobante</span>
             <span className="hidden sm:block">Fecha</span>
             <span className="hidden sm:block">Estado</span>

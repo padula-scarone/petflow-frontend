@@ -16,6 +16,12 @@ export const CLASE_TARJETA_TOCABLE =
 // Las filas usan subgrid para compartir las columnas. pr-interno: la flecha ya trae aire propio dentro de su boton.
 export const CLASE_FILA_TABLA = 'col-span-full grid grid-cols-subgrid items-center border-b pr-interno pl-contorno'
 
+/**
+ * Los titulos de columna de una tabla: en PC quedan fijos al desplazar (utilidad encabezado-tabla, en index.css). La
+ * tarjeta que los contiene usa overflow-clip, porque con hidden no se fijan.
+ */
+export const CLASE_ENCABEZADO_TABLA = 'encabezado-tabla'
+
 /** Fila que se toca entera, con un alto minimo parejo. */
 export const CLASE_FILA_TABLA_TOCABLE =
   'min-h-[5.25rem] cursor-pointer py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/50 has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-foco/50 has-[button:focus-visible]:ring-inset'
