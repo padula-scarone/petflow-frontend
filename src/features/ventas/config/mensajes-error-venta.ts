@@ -1,10 +1,13 @@
 // Textos propios para el vendedor: claros y sin detalle tecnico. Los mensajes del back son para desarrolladores.
 
-/**
- * Motivo por el que no se puede confirmar el cobro cuando todavia no se eligio un medio de pago. Es evidente
- * con el boton bloqueado, asi que el pie de celular no lo repite; el resto de los motivos si se muestran.
- */
+/** Motivo por el que no se puede confirmar el cobro cuando todavia no se eligio Unico o Mixto. */
+export const MOTIVO_ELEGIR_FORMA_PAGO = 'Elegí la forma de pago'
+
+/** Motivo por el que no se puede confirmar el cobro cuando todavia no se eligio un medio de pago. */
 export const MOTIVO_ELEGIR_MEDIO_PAGO = 'Elegí un medio de pago'
+
+/** Motivo por el que no se puede confirmar el cobro mientras llegan los medios de pago. */
+export const MOTIVO_CARGANDO_MEDIOS = 'Cargando los medios de pago'
 
 /**
  * Motivo por el que no se puede confirmar un cobro en efectivo sin "Paga con". Sin el dato el back toma el pago como

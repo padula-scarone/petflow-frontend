@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 import { CLASE_TOP_BAJO_ETAPAS } from '@/features/ventas/components/indicador-etapas-venta'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
 import { EstadoCobertura } from '@/features/ventas/components/estado-cobertura'
+import { AvisoConfirmarCobro } from '@/features/ventas/deudores/components/aviso-confirmar-cobro'
 import type { EstadoCobro } from '@/features/ventas/types/cobro'
 
 /** Props del resumen del cobro de fiados. Los botones solo se muestran en escritorio. */
@@ -70,6 +71,13 @@ export function PanelResumenCobroDeudor({
 
       {/* --- ACCIONES (ESCRITORIO) --- */}
       <div className="hidden flex-col gap-interno border-t pt-bloque xl:flex">
+        {/* Lo proximo que hay que hacer. El excedente de un cobro mixto ya lo muestra la cobertura, con su boton */}
+        {puedeReintentar && (
+          <AvisoConfirmarCobro
+            estadoPago={{ excedido: null, puedeConfirmar, motivoNoConfirmable: estadoCobro.motivoNoConfirmable }}
+            onAjustarAutomaticamente={onAjustarMontosAutomaticamente}
+          />
+        )}
         {puedeReintentar && (
           <BotonConfirmarCobro
             avanzaDePaso

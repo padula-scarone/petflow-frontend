@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card'
 import { formatearFecha } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { BotonConfirmarCobro } from '@/features/ventas/components/boton-confirmar-cobro'
+import { AvisoConfirmarCobro } from '@/features/ventas/deudores/components/aviso-confirmar-cobro'
 import { EstadoCobertura } from '@/features/ventas/components/estado-cobertura'
 import { EstadoMediosPago } from '@/features/ventas/components/estado-medios-pago'
 import { PanelFormaPago } from '@/features/ventas/components/panel-forma-pago'
@@ -210,6 +211,11 @@ export function CobroDeudor({
               onAjustarAutomaticamente={propiedadesCobro.onAjustarMontosAutomaticamente}
             />
           )}
+          {/* A todo el ancho, arriba de la fila: junto al boton un mensaje largo ocuparia mas renglones */}
+          <AvisoConfirmarCobro
+            estadoPago={{ excedido: null, puedeConfirmar, motivoNoConfirmable: estadoCobro.motivoNoConfirmable }}
+            onAjustarAutomaticamente={propiedadesCobro.onAjustarMontosAutomaticamente}
+          />
           <div className="flex items-center justify-between gap-interno">
             <p className="flex min-w-0 flex-col">
               <span className="text-cuerpo text-texto-suave">Total</span>
