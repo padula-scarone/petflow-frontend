@@ -138,7 +138,7 @@ export async function consultarEstadoCuentaApi(
   if (!resultado.exitoso) return resultado
   if (!esEstadoCuentaResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
 
-  const { deudor, saldo, fiados, cantidadFiadosSaldados = 0 } = resultado.datos
+  const { deudor, saldo, fiados, cantidadFiadosSaldados = 0, cantidadCobros = null } = resultado.datos
   const saldoCentavos = convertirTextoACentavos(saldo)
   const fiadosConvertidos = descartarSiHayNulos(fiados.map(convertirFiadoDeEstadoCuentaApi))
   if (saldoCentavos === null || fiadosConvertidos === null) return crearFalloRespuestaInvalida(200)
@@ -149,6 +149,7 @@ export async function consultarEstadoCuentaApi(
       saldo: convertirCentavosAPesos(saldoCentavos),
       fiados: fiadosConvertidos,
       cantidadFiadosSaldados,
+      cantidadCobros,
     },
   }
 }

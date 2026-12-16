@@ -53,6 +53,8 @@ export interface CuentaDeudor {
   fiados: FiadoPendiente[]
   /** Cuantos fiados ya saldo; se piden aparte y solo si se quieren ver. */
   cantidadFiadosSaldados: number
+  /** Cuantos cobros tiene, activos y anulados; null con un back que todavia no lo informa. */
+  cantidadCobros: number | null
 }
 
 /** Un fiado que ya se pago por completo. */
@@ -160,7 +162,7 @@ export type EstadoFichaDeudor =
   | { tipo: 'error'; mensaje: string }
   /** 404: el deudor no existe. */
   | { tipo: 'no-encontrado' }
-  | { tipo: 'listo'; deudor: Deudor; saldo: number; fiados: FiadoPendiente[]; cantidadFiadosSaldados: number }
+  | { tipo: 'listo'; deudor: Deudor; saldo: number; fiados: FiadoPendiente[]; cantidadFiadosSaldados: number; cantidadCobros: number | null }
 
 /** Props de la lista de Deudores. */
 export interface ListaDeudoresProps {

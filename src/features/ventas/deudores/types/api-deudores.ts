@@ -139,6 +139,8 @@ export interface EstadoCuentaResponse {
   fiados: FiadoDeEstadoCuentaApi[]
   /** Cuantos fiados ya saldo. Falta en un back sin actualizar. */
   cantidadFiadosSaldados?: number
+  /** Cuantos cobros tiene, activos y anulados. Falta en un back sin actualizar. */
+  cantidadCobros?: number
 }
 
 // --- GET /api/cuentas-corrientes/:idDeudor/fiados-saldados ---

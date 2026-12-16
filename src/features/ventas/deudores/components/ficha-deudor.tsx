@@ -32,6 +32,18 @@ function BotonVolver({ origen, onVolver }: { origen: OrigenFicha; onVolver: () =
   )
 }
 
+/** El numero de una pestana: entre parentesis y, en celular, sin ellos para que las tres pestanas entren en 320 px. */
+function ConteoPestana({ cantidad }: { cantidad: number }) {
+  return (
+    <>
+      {' '}
+      <span className="max-sm:hidden">(</span>
+      {cantidad}
+      <span className="max-sm:hidden">)</span>
+    </>
+  )
+}
+
 /** Marcador de posicion mientras se pide la cuenta del deudor. */
 function EstadoCargandoFicha() {
   return (
@@ -116,18 +128,21 @@ export function FichaDeudor({
           {/* En celular, nombres cortos y menos aire a los lados: con los completos no entran en 320 px */}
           <TabsTrigger value="pendientes" className="max-sm:px-1">
             <span className="max-sm:hidden">Fiados pendientes</span>
-            <span className="sm:hidden">Pendientes</span> ({filasFiados.length})
+            <span className="sm:hidden">Pendientes</span>
+            <ConteoPestana cantidad={filasFiados.length} />
           </TabsTrigger>
           <TabsTrigger value="saldados" className="max-sm:px-1">
             <span className="max-sm:hidden">Fiados saldados</span>
-            <span className="sm:hidden">Saldados</span> ({estadoFicha.cantidadFiadosSaldados})
+            <span className="sm:hidden">Saldados</span>
+            <ConteoPestana cantidad={estadoFicha.cantidadFiadosSaldados} />
           </TabsTrigger>
           {/* Los fiados son lo que se debe; los pagos, la plata que fue entrando: la linea los separa en dos grupos */}
           <span aria-hidden="true" className="my-2 w-px shrink-0 bg-borde-campo" />
-          {/* Sin numero: la ficha todavia no dice cuantos pagos tiene */}
           <TabsTrigger value="cobros" className="max-sm:px-1">
             <span className="max-sm:hidden">Historial de pagos</span>
             <span className="sm:hidden">Pagos</span>
+            {/* Con un back que todavia no dice cuantos son, va sin numero */}
+            {estadoFicha.cantidadCobros !== null && <ConteoPestana cantidad={estadoFicha.cantidadCobros} />}
           </TabsTrigger>
         </TabsList>
 
