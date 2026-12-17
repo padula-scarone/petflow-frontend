@@ -30,6 +30,7 @@ export function MenuDoble({
   const {
     cabeceraRef,
     visible: cabeceraVisible,
+    menuVisible,
     altoCabecera,
   } = useBarrasDesplazables(contenidoRef)
   useUnirFranjaFija(contenidoRef, cabeceraRef)
@@ -163,6 +164,7 @@ export function MenuDoble({
         modulos={modulos}
         idModuloActivo={idModuloActivo}
         onSeleccionarModulo={onSeleccionarModulo}
+        visible={menuVisible}
       />
     </div>
   )

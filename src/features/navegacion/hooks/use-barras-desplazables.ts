@@ -10,18 +10,27 @@ const UMBRAL_MOSTRAR = 8
  */
 const PAUSA_TRANSICION = 300
 
-/** Lo que devuelve el hook de la cabecera que se oculta al bajar y reaparece al subir. */
+/**
+ * Cuanto antes del final (ademas del alto del menu) reaparece el menu: justo ahi, con el menu escondido, quedaria un hueco
+ * entre lo ultimo de la lista y el borde.
+ */
+const MARGEN_FINAL = 16
+
+/** Lo que devuelve el hook de la cabecera y el menu de abajo, que se ocultan al bajar y reaparecen al subir. */
 interface BarrasDesplazables {
   /** Asignar al elemento de la cabecera: se mide su alto y se la saca del foco cuando esta oculta. */
   cabeceraRef: RefObject<HTMLDivElement | null>
   visible: boolean
+  /** El menu de abajo: sigue a la cabecera, pero reaparece al llegar al final de la lista. */
+  menuVisible: boolean
   /** Alto de la cabecera en px; 0 si no se muestra (escritorio). */
   altoCabecera: number
 }
 
 /**
- * La cabecera de mobile se esconde al desplazarse hacia abajo y reaparece apenas se sube un poco, sin llegar hasta el
- * principio. Siempre es visible cerca del principio del contenido. La barra de modulos queda fija.
+ * La cabecera y la barra de modulos de mobile se esconden al desplazarse hacia abajo y reaparecen apenas se sube un
+ * poco, sin llegar hasta el principio. Siempre son visibles cerca del principio del contenido; el menu, ademas, al llegar
+ * al final.
  * @param contenidoRef Elemento con el scroll.
  */
 export function useBarrasDesplazables(
@@ -30,6 +39,7 @@ export function useBarrasDesplazables(
   // --- ESTADOS ---
   const cabeceraRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(true)
+  const [cercaDelFinal, setCercaDelFinal] = useState(false)
   const [altoCabecera, setAltoCabecera] = useState(0)
 
   // --- ALTO DE LA CABECERA ---
@@ -68,6 +78,12 @@ export function useBarrasDesplazables(
       const variacion = posicionActual - posicionAnterior
       posicionAnterior = posicionActual
 
+      // Se esconden moviendose, sin cambiar el alto de la pagina (si no, rebota). Por eso, al llegar al final, el menu
+      // vuelve a ocupar el lugar que quedaria vacio
+      const restante = contenido.scrollHeight - contenido.clientHeight - posicionActual
+      const altoMenu = parseFloat(getComputedStyle(contenido).getPropertyValue('--alto-menu')) || 0
+      setCercaDelFinal(restante <= altoMenu + MARGEN_FINAL)
+
       if (performance.now() < ignorarHasta) return
 
       // Cerca del principio la cabecera esta en su lugar natural: siempre visible. Ocultarla ahi dejaria un hueco
@@ -93,5 +109,5 @@ export function useBarrasDesplazables(
     return () => contenido.removeEventListener('scroll', alDesplazar)
   }, [contenidoRef])
 
-  return { cabeceraRef, visible, altoCabecera }
+  return { cabeceraRef, visible, menuVisible: visible || cercaDelFinal, altoCabecera }
 }

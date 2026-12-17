@@ -448,7 +448,8 @@ input:-webkit-autofill:focus-visible {
 }
 
 /* --- ABAJO EN CELULAR Y TABLET ---
-   La barra de modulos (data-barra-modulos) va de borde a borde y queda siempre a la vista. Cuando hay algo para hacer, la
+   La barra de modulos (data-barra-modulos) va de borde a borde; se esconde al bajar y reaparece al subir y al llegar al
+   final. Cuando hay algo para hacer, la
    barra de accion de la pantalla (data-pie-accion: COBRAR, REGISTRAR, Nueva venta) se apoya encima y forman un solo
    bloque, solido, con las esquinas de arriba curvas. --alto-menu lo mide useAltoBarraModulos. Va fuera de las capas para
    ganarle a las clases del pie, que describen la franja que sigue usandose entre lg y xl. */
@@ -467,6 +468,13 @@ input:-webkit-autofill:focus-visible {
     border-radius: var(--radius-barra) var(--radius-barra) 0 0;
     padding: 0.875rem 1rem 0.75rem;
     box-shadow: var(--sombra-barra-abajo);
+    transition: transform 200ms;
+  }
+
+  /* Con el menu escondido la accion baja a ocupar su lugar. Se corre y no se reacomoda: cambiar el alto del contenido
+     al desplazar lo haria rebotar */
+  :root:has([data-barra-modulos][inert]) [data-pie-accion] {
+    transform: translateY(var(--alto-menu, 4rem));
   }
 
   [data-barra-modulos] nav {
