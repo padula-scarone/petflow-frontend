@@ -9,8 +9,6 @@ import { EstadoVacioLista } from '@/features/ventas/components/estado-vacio-list
 import { CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
 import type { OrigenFicha } from '@/features/ventas/deudores/config/rutas-deudores'
 import { BarraCobroFiados } from '@/features/ventas/deudores/components/barra-cobro-fiados'
-import { FranjaDeudorFija } from '@/features/ventas/deudores/components/franja-deudor-fija'
-import { useDeudaFueraDeVista } from '@/features/ventas/deudores/hooks/use-deuda-fuera-de-vista'
 import { EncabezadoFichaDeudor } from '@/features/ventas/deudores/components/encabezado-ficha-deudor'
 import { IndicadorEtapasCobro } from '@/features/ventas/deudores/components/indicador-etapas-cobro'
 import { PieCobroFiados } from '@/features/ventas/deudores/components/pie-cobro-fiados'
@@ -82,8 +80,6 @@ export function FichaDeudor({
   listaSaldados,
   listaCobros,
 }: FichaDeudorProps) {
-  const { referencia: referenciaDeudor, fuera: deudaFueraDeVista } = useDeudaFueraDeVista()
-
   if (estadoFicha.tipo !== 'listo') {
     return (
       <section className="flex flex-1 flex-col gap-bloque">
@@ -118,7 +114,6 @@ export function FichaDeudor({
 
   return (
     <section className="pantalla-plana flex min-h-full flex-col gap-bloque">
-      <FranjaDeudorFija nombre={deudor.nombreCompleto} saldo={saldo} visible={deudaFueraDeVista} />
       {/* Elegir los fiados es el primer paso del cobro. Sin nada pendiente no hay cobro que recorrer */}
       {hayFiados && <IndicadorEtapasCobro etapaActual="fiados" className="max-lg:px-3" />}
 
@@ -127,7 +122,6 @@ export function FichaDeudor({
       {/* --- QUIEN ES Y CUANTO DEBE --- */}
       {/* El after es la linea que la separa de la lista en celular, de borde a borde */}
       <div
-        ref={referenciaDeudor}
         className="secciones-planas secciones-compactas max-lg:after:-mx-contorno max-lg:after:block max-lg:after:border-b max-lg:after:border-borde"
       >
         <EncabezadoFichaDeudor deudor={deudor} saldo={saldo} onEditarDeudor={onEditarDeudor} />

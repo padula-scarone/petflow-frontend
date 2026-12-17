@@ -157,7 +157,7 @@ Todos los comprobantes (la ventana del Historial y de la ficha, la venta recién
 - **Indicador de etapas** (venta y cobro de un deudor): una barra fina sobre cada nombre. La actual va en lila y en negrita; las que ya se pasaron, en lila claro (`bg-primario-suave`); las que faltan, en gris. Sin tildes: el comprobante no se completa, es adonde se llega. Queda fijo solo desde `lg`.
 
 # Sombras y Bordes (Diseño)
-- **Una sombra significa que algo flota sobre la página.** Todo lo que está apoyado en ella va plano, sin sombra: tarjetas, campos, selectores, toggles, todos los botones (incluida la acción principal) y las islas del menú de PC, que se distinguen por su borde. En celular, la cabecera (con el buscador o el nombre fijo), la barra inferior y el pie de acción sí llevan una sombra muy tenue hacia el contenido, porque pasa por debajo (`--sombra-barra-arriba` y `--sombra-barra-abajo`).
+- **Una sombra significa que algo flota sobre la página.** Todo lo que está apoyado en ella va plano, sin sombra: tarjetas, campos, selectores, toggles, todos los botones (incluida la acción principal) y las islas del menú de PC, que se distinguen por su borde. En celular, la cabecera (con el buscador), la barra inferior y el pie de acción sí llevan una sombra muy tenue hacia el contenido, porque pasa por debajo (`--sombra-barra-arriba` y `--sombra-barra-abajo`).
 - **Las únicas sombras** (en `src/index.css`):
 
   | Clase | Uso |

@@ -50,7 +50,7 @@ export function EncabezadoFichaDeudor({ deudor, saldo, onEditarDeudor }: Encabez
           <dt className="text-cuerpo max-xl:after:content-[':'] xl:text-texto-suave">Teléfono</dt>
           <dd className="tabular-nums max-xl:text-cuerpo xl:font-medium">{formatearTelefonoDeudor(deudor.telefono)}</dd>
         </div>
-        <div data-deuda-total className="max-xl:mt-2 max-xl:flex max-xl:basis-full max-xl:items-baseline max-xl:justify-between max-xl:gap-interno xl:ml-auto xl:text-right">
+        <div className="max-xl:mt-2 max-xl:flex max-xl:basis-full max-xl:items-baseline max-xl:justify-between max-xl:gap-interno xl:ml-auto xl:text-right">
           <dt className="text-cuerpo xl:text-texto-suave">Deuda total</dt>
           <dd
             className={cn('text-cifra-principal font-bold whitespace-nowrap tabular-nums', saldo === 0 && 'font-normal text-texto-suave')}
