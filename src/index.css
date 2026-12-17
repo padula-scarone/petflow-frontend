@@ -8,6 +8,11 @@
    Al sumar el modo oscuro, cambiar a "light dark" aca y en la meta color-scheme de index.html. */
 :root {
   color-scheme: light;
+
+  /* La sombra de las barras de celular, solo hacia el contenido que les pasa por debajo: la de arriba (cabecera y lo que
+     se le une) y la de abajo (menu y pie de accion). Muy tenue y corta */
+  --sombra-barra-arriba: 0 2px 6px rgb(0 0 0 / 0.07);
+  --sombra-barra-abajo: 0 -2px 6px rgb(0 0 0 / 0.07);
 }
 
 /* Edge agrega su propio ojo de mostrar contrasena y la cruz de borrar: la app ya tiene el suyo */
@@ -500,12 +505,19 @@ input:-webkit-autofill:focus-visible {
     border-width: 1px 0 0;
     border-radius: var(--radius-barra) var(--radius-barra) 0 0;
     padding: 0.875rem 1rem 0.75rem;
+    box-shadow: var(--sombra-barra-abajo);
+  }
+
+  [data-barra-modulos] nav {
+    box-shadow: var(--sombra-barra-abajo);
   }
 
   /* Debajo de una accion, el menu sigue el mismo bloque: sin curva ni linea propia */
   :root:has([data-pie-accion]) [data-barra-modulos] nav {
     border-radius: 0;
     border-top-width: 0;
+    /* La sombra ya la pone la accion: aca marcaria una division en medio del bloque */
+    box-shadow: none;
   }
 }
 
@@ -515,6 +527,12 @@ input:-webkit-autofill:focus-visible {
    pasan a estar abajo del buscador. La linea es una sombra sin desenfoque y no un borde, para que no cambie el alto */
 @media (width < 64rem) {
 
+  .cabecera-celular>div {
+    box-shadow:
+      0 1px 0 var(--color-borde),
+      var(--sombra-barra-arriba);
+  }
+
   :root:has(.franja-fija[data-arriba]) .cabecera-celular>div {
     border-radius: 0;
     box-shadow: none;
@@ -522,6 +540,8 @@ input:-webkit-autofill:focus-visible {
 
   .franja-fija[data-arriba] {
     border-radius: 0 0 var(--radius-barra) var(--radius-barra);
-    box-shadow: 0 1px 0 var(--color-borde);
+    box-shadow:
+      0 1px 0 var(--color-borde),
+      var(--sombra-barra-arriba);
   }
 }
