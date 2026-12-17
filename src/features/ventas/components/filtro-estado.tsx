@@ -12,7 +12,7 @@ interface FiltroEstadoProps {
 }
 
 const OPCIONES_ESTADO_VENTA: OpcionSelector<EstadoVentaHistorial>[] = [
-  { valor: 'COMPLETADA', etiqueta: 'Completada' },
+  { valor: 'COMPLETADA', etiqueta: 'Pagada' },
   { valor: 'PENDIENTE_PAGO', etiqueta: 'Fiada' },
   { valor: 'ANULADA', etiqueta: 'Anulada' },
 ]

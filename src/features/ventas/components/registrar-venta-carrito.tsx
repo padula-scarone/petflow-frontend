@@ -65,6 +65,8 @@ export function RegistrarVentaCarrito({
               el ancho. Con el carrito vacio la barra pegada abajo no se muestra, porque no hay nada que cobrar y quita
               alto; aparece al agregar el primer producto. La tarjeta de xl si se mantiene: ahi no le quita lugar a nada */}
           <footer
+            // Con el carrito vacio no hay nada que cobrar: se sigue viendo el menu
+            data-pie-accion={carritoVacio ? undefined : true}
             className={cn(
               'sticky -bottom-contorno z-10 order-3 mt-auto -mx-contorno -mb-contorno flex items-center justify-between gap-interno border-t bg-fondo-tarjeta p-contorno max-lg:px-3 xl:static xl:mx-0 xl:mb-0 xl:mt-0 xl:flex-col xl:items-stretch xl:gap-bloque xl:rounded-extragrande xl:border',
               carritoVacio && 'max-xl:hidden',
@@ -92,12 +94,12 @@ export function RegistrarVentaCarrito({
         {/* --- COLUMNA PRINCIPAL: BUSCADOR Y ARTICULOS --- */}
         <div className="order-2 flex min-w-0 flex-col gap-bloque xl:col-start-1 xl:row-start-1">
           {/* --- BUSCADOR --- */}
-          {/* El campo se ve y se usa siempre: mientras carga el catalogo muestra un spinner, y con error, un aviso
+          {/* El campo se ve y se usa siempre: mientras carga el catalogo muestra la huella girando, y con error, un aviso
               debajo con Reintentar (lo resuelve el propio buscador). Queda fijo arriba: se puede agregar otro
               producto sin volver al inicio. Con la busqueda a pantalla completa pasa por encima de la cabecera */}
           <div
             className={cn(
-              '-mb-3 bg-fondo-pagina pb-3 transition-[top] duration-200 motion-reduce:transition-none has-[[data-busqueda-completa]]:z-50 max-xl:-mx-contorno max-xl:px-contorno max-lg:px-3',
+              'franja-fija -mb-3 bg-fondo-pagina pb-3 max-lg:-mb-1 transition-[top] duration-200 motion-reduce:transition-none has-[[data-busqueda-completa]]:z-50 max-xl:-mx-contorno max-xl:px-contorno max-lg:px-3',
               CLASE_BUSCADOR_FIJO,
             )}
           >

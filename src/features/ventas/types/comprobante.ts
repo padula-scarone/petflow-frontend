@@ -1,3 +1,4 @@
+import type { AnulacionVentaRegistrada } from '@/features/ventas/hooks/use-anulacion-venta-registrada'
 import type { RegistroVenta } from '@/features/ventas/types/registro-venta'
 import type { CanalVenta, DatosEnvioGuardados, FormatoArticulo, TipoEntrega } from '@/features/ventas/types/venta'
 
@@ -32,6 +33,8 @@ interface PagoComprobanteBase {
   montoAjuste: number
   /** Lo que efectivamente se cobro con este medio. */
   montoFinal: number
+  /** Lo devuelto despues de este medio al anular una venta que ese cobro habia pagado; sin nada devuelto no esta. */
+  montoRevertido?: number
 }
 
 /** Pago con un medio que admite vuelto (efectivo). Sin "Paga con" el back no registra recibido ni vuelto. */
@@ -81,8 +84,19 @@ export interface ComprobanteFiado extends ComprobanteBase {
   clienteReferencia: string
 }
 
+/**
+ * Fiado que ya se pago por completo con cobros de la deuda. Es una venta cobrada, pero sin pagos propios: lo pagado vive
+ * en esos cobros, no en la venta. No es una deuda y todavia no se puede listar de que cobros salio.
+ */
+export interface ComprobanteFiadoSaldado extends ComprobanteBase {
+  estado: 'fiado-saldado'
+  clienteReferencia: string
+  /** Cuando se termino de pagar; null si el servidor no lo informo. */
+  fechaHoraPago: string | null
+}
+
 /** Comprobante de una venta registrada. */
-export type Comprobante = ComprobanteCobrado | ComprobanteFiado
+export type Comprobante = ComprobanteCobrado | ComprobanteFiado | ComprobanteFiadoSaldado
 
 /** Estado del comprobante de la venta recien registrada; la venta ya existe en las tres fases. */
 export type EstadoComprobanteVenta =
@@ -100,6 +114,7 @@ export type EstadoComprobanteVenta =
 
 /** Props del componente presentacional de la Seccion 3 de Registrar Venta. */
 export interface RegistrarVentaComprobanteProps {
+  anulacion: AnulacionVentaRegistrada
   comprobante: Comprobante
   /** Enlace wa.me con el texto del comprobante, armado por el hook. */
   enlaceWhatsApp: string

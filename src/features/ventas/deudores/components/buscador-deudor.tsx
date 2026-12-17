@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type CSSProperties } from 'react'
-import { ArrowLeft, Loader2, Plus, Search } from 'lucide-react'
+import { ArrowLeft, Plus, Search } from 'lucide-react'
+import { HuellaCargando } from '@/components/ui/huella-cargando'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -117,7 +118,7 @@ export function BuscadorDeudor({
             type="text"
             autoComplete="off"
             placeholder="Ej.: Marta o 20111222"
-            className="rounded-full bg-fondo-tarjeta pl-11"
+            className="rounded-full pl-11"
             value={textoBusqueda}
             {...navegacion.propiedadesCampo}
             onFocus={abrir}
@@ -147,7 +148,7 @@ export function BuscadorDeudor({
             >
               {estadoBusqueda.fase === 'cargando' && (
                 <li role="presentation" className="flex items-center gap-interno px-3 py-3 text-cuerpo text-texto-suave">
-                  <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+                  <HuellaCargando className="size-4" />
                   Buscando…
                 </li>
               )}
@@ -156,7 +157,7 @@ export function BuscadorDeudor({
                   <span role="alert" className="text-peligro">
                     {estadoBusqueda.mensaje}
                   </span>
-                  <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onReintentarBusqueda}>
+                  <Button type="button" variant="outline" onClick={onReintentarBusqueda}>
                     Reintentar
                   </Button>
                 </li>
@@ -166,7 +167,7 @@ export function BuscadorDeudor({
                   <span role="status" className="text-texto-suave">
                     No encontramos a nadie con «{estadoBusqueda.textoBuscado}».
                   </span>
-                  <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={cargarNuevoDeudor}>
+                  <Button type="button" variant="outline" onClick={cargarNuevoDeudor}>
                     <Plus aria-hidden="true" />
                     Cargar como nuevo deudor
                   </Button>
@@ -191,7 +192,7 @@ export function BuscadorDeudor({
         <Button
           type="button"
           variant="outline"
-          className={cn('bg-fondo-tarjeta', abierta && 'max-lg:m-contorno max-lg:mt-auto')}
+          className={cn(abierta && 'max-lg:m-contorno max-lg:mt-auto')}
           // Tocarlo no debe sacar el foco del campo antes del clic
           onMouseDown={(evento) => evento.preventDefault()}
           onClick={cargarNuevoDeudor}

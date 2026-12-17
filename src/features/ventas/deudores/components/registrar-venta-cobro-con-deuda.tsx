@@ -149,7 +149,7 @@ export function RegistrarVentaCobroConDeuda({
 
       {/* --- FOOTER CONFIRMAR (MOBILE) --- */}
       {/* Mismo patron que la Seccion 1: pegado al borde inferior del area con scroll */}
-      <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-1.5 border-t bg-fondo-tarjeta px-contorno py-2 max-lg:px-3 xl:hidden">
+      <footer data-pie-accion className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno flex flex-col gap-1.5 border-t bg-fondo-tarjeta px-contorno py-2 max-lg:px-3 xl:hidden">
         {/* A todo el ancho, arriba de la fila: junto al boton un mensaje largo ocuparia mas renglones */}
         <AvisoConfirmarCobro
           estadoPago={estadoPago}
@@ -161,8 +161,9 @@ export function RegistrarVentaCobroConDeuda({
           <ImportesPieCobro importes={describirImportesPago(estadoPago)} />
           <BotonConfirmarCobro
             avanzaDePaso
-            // Morado solo en el fiado total; si algo se cobra ahora, entra plata y va en verde
             formaPago={estadoPago.fiarTodo ? 'fiado' : 'unico'}
+            // El bloque Deuda aparece recien cuando ya se eligio como paga: antes no se sabe si queda algo debiendo
+            dejaDeuda={estadoPago.deuda !== null}
             etiqueta="REGISTRAR"
             habilitado={puedeConfirmar && !enviando}
             enviando={enviando}

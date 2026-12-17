@@ -2,20 +2,33 @@ import { Info, TriangleAlert } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { formatearMoneda } from '@/lib/formatear-moneda'
-import { MOTIVO_COMPLETAR_MEDIOS, MOTIVO_INGRESAR_PAGA_CON } from '@/features/ventas/config/mensajes-error-venta'
+import {
+  MOTIVO_CARGANDO_MEDIOS,
+  MOTIVO_COMPLETAR_MEDIOS,
+  MOTIVO_ELEGIR_FORMA_PAGO,
+  MOTIVO_ELEGIR_MEDIO_PAGO,
+  MOTIVO_INGRESAR_PAGA_CON,
+} from '@/features/ventas/config/mensajes-error-venta'
 import type { EstadoPagoConDeuda } from '@/features/ventas/deudores/types/pago-con-deuda'
 
 // Bloquean la confirmacion, pero son un dato que todavia no se cargo: no se muestran como error
-const MOTIVOS_DE_DATO_PENDIENTE = [MOTIVO_INGRESAR_PAGA_CON, MOTIVO_COMPLETAR_MEDIOS]
+const MOTIVOS_DE_DATO_PENDIENTE = [
+  MOTIVO_ELEGIR_FORMA_PAGO,
+  MOTIVO_ELEGIR_MEDIO_PAGO,
+  MOTIVO_CARGANDO_MEDIOS,
+  MOTIVO_INGRESAR_PAGA_CON,
+  MOTIVO_COMPLETAR_MEDIOS,
+]
 
 /** Props del aviso que explica por que el boton de confirmar esta apagado. */
 interface AvisoConfirmarCobroProps {
-  estadoPago: EstadoPagoConDeuda
+  /** Lo que necesita del estado del pago: sirve tanto el de una venta con deuda como el de un cobro de fiados. */
+  estadoPago: Pick<EstadoPagoConDeuda, 'excedido' | 'puedeConfirmar' | 'motivoNoConfirmable' | 'siguientePaso'>
   onAjustarAutomaticamente: () => void
 }
 
 /**
- * Va arriba del boton de confirmar y se ve igual en todos los tamanos. Muestra un solo problema: el excedente, con el
+ * Va arriba del boton de confirmar, en Registrar Venta con deuda y al cobrar fiados, y se ve igual en todos los tamanos. Muestra un solo problema: el excedente, con el
  * boton para corregirlo, tapa a los demas porque suelen ser su consecuencia; despues el motivo del bloqueo y, sin
  * error, lo proximo que hay que elegir. Sin nada que avisar no ocupa lugar.
  */
@@ -27,7 +40,7 @@ export function AvisoConfirmarCobro({ estadoPago, onAjustarAutomaticamente }: Av
     return (
       <div className="flex flex-col items-center gap-1.5">
         <Mensaje texto={`Excedido por ${formatearMoneda(excedido.monto)}`} esError />
-        <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onAjustarAutomaticamente}>
+        <Button type="button" variant="outline" onClick={onAjustarAutomaticamente}>
           Ajustar automáticamente
         </Button>
       </div>

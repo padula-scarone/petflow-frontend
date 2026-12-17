@@ -4,7 +4,7 @@ const DESCRIPCIONES: Record<CriterioOrdenDeudores, Record<SentidoOrden, string>>
   NOMBRE: { ASCENDENTE: 'De la A a la Z', DESCENDENTE: 'De la Z a la A' },
   FIADOS_PENDIENTES: { ASCENDENTE: 'Menos fiados primero', DESCENDENTE: 'Más fiados primero' },
   SALDO: { ASCENDENTE: 'Menor saldo primero', DESCENDENTE: 'Mayor saldo primero' },
-  FIADO_DESDE: { ASCENDENTE: 'Fecha más vieja primero', DESCENDENTE: 'Fecha más nueva primero' },
+  FIADO_DESDE: { ASCENDENTE: 'Más antiguo primero', DESCENDENTE: 'Más reciente primero' },
   PROXIMO_PAGO: { ASCENDENTE: 'Fecha más vieja primero', DESCENDENTE: 'Fecha más nueva primero' },
 }
 

@@ -1,7 +1,7 @@
+import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
 import { ArrowDownWideNarrow, ArrowUpNarrowWide } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { EtiquetaFiltro, type VarianteFiltro } from '@/features/ventas/components/etiqueta-filtro'
 import type { CriterioOrdenDeudores, SentidoOrden } from '@/features/ventas/deudores/types/cuenta-corriente'
@@ -19,19 +19,20 @@ interface SelectorOrdenDeudoresProps {
   onInvertirSentido: () => void
 }
 
+// El orden con el que arranca la lista va primero
 const OPCIONES_ORDEN: OpcionSelector<CriterioOrdenDeudores>[] = [
+  { valor: 'PROXIMO_PAGO', etiqueta: 'Próximo pago' },
   { valor: 'NOMBRE', etiqueta: 'Nombre' },
   { valor: 'FIADOS_PENDIENTES', etiqueta: 'Fiados pendientes' },
   { valor: 'SALDO', etiqueta: 'Saldo' },
-  { valor: 'FIADO_DESDE', etiqueta: 'Fecha de fiado' },
-  { valor: 'PROXIMO_PAGO', etiqueta: 'Próximo pago' },
+  { valor: 'FIADO_DESDE', etiqueta: 'Antigüedad de la deuda' },
 ]
 
 /**
  * Orden de la lista: un selector con el dato y un boton para invertir el sentido. Se usa un selector y no los
  * encabezados de la tabla porque las tarjetas de mobile no tienen encabezados.
- * En la barra de escritorio el boton es solo el icono, con un tooltip que dice como queda ordenada la lista. En la hoja
- * de mobile no hay tooltip: el boton ocupa su propia fila y lleva ese mismo texto a la vista.
+ * El boton lleva siempre a la vista como queda ordenada la lista ("Menor saldo primero"): un icono solo no se entendia.
+ * En la barra de escritorio va a la derecha del selector; en la hoja de mobile ocupa su propia fila.
  */
 export function SelectorOrdenDeudores({
   idCampo,
@@ -57,7 +58,7 @@ export function SelectorOrdenDeudores({
             id={idCampo}
             aria-label={enBarra ? 'Ordenar la lista' : undefined}
             // flex-1 solo en la fila de la barra: en la columna de la hoja le aplastaba la altura
-            className={cn('min-w-0', enBarra ? 'flex-1 sm:w-64 sm:flex-none' : 'w-full')}
+            className={cn(CLASE_CONTROL_FILTRO, 'min-w-0', enBarra ? 'flex-1 sm:w-72 sm:flex-none' : 'w-full')}
           >
             <SelectValue />
           </SelectTrigger>
@@ -70,33 +71,20 @@ export function SelectorOrdenDeudores({
           </SelectContent>
         </Select>
 
-        {enBarra ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                variant="outline"
-                aria-label={nombreAccesibleBoton}
-                className="size-control shrink-0 bg-fondo-tarjeta"
-                onClick={onInvertirSentido}
-              >
-                <Icono aria-hidden="true" className="size-5" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>{descripcionSentido}</TooltipContent>
-          </Tooltip>
-        ) : (
-          <Button
-            type="button"
-            variant="outline"
-            aria-label={nombreAccesibleBoton}
-            className="w-full justify-start gap-2 bg-fondo-tarjeta px-3 font-normal"
-            onClick={onInvertirSentido}
-          >
-            <Icono aria-hidden="true" className="size-5 shrink-0" />
-            {descripcionSentido}
-          </Button>
-        )}
+        <Button
+          type="button"
+          variant="outline"
+          aria-label={nombreAccesibleBoton}
+          className={cn(
+            CLASE_CONTROL_FILTRO,
+            'justify-start gap-2 px-3 font-normal whitespace-nowrap',
+            enBarra ? 'shrink-0' : 'w-full',
+          )}
+          onClick={onInvertirSentido}
+        >
+          <Icono aria-hidden="true" className="size-5 shrink-0" />
+          {descripcionSentido}
+        </Button>
       </div>
     </div>
   )

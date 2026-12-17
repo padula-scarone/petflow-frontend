@@ -26,7 +26,6 @@ export function CampoClienteFiado({
           required
           maxLength={80}
           autoComplete="off"
-          className="bg-fondo-tarjeta"
           value={nombreCliente}
           onChange={(evento) => onCambiarNombreCliente(evento.target.value)}
         />

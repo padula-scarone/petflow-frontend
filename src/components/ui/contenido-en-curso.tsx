@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { LoaderCircle } from 'lucide-react'
+import { HuellaCargando } from '@/components/ui/huella-cargando'
 import { SEGUNDOS_ENVIO_LENTO, useSegundosEnCurso } from '@/lib/envios-en-curso'
 
 /**
@@ -10,7 +10,7 @@ import { SEGUNDOS_ENVIO_LENTO, useSegundosEnCurso } from '@/lib/envios-en-curso'
 export const CLASES_BOTON_EN_CURSO = 'franja-carga disabled:opacity-100!'
 
 /**
- * Lo que lleva por dentro un boton ocupado: el spinner, el texto de lo que esta pasando y, cuando ya tarda, los segundos
+ * Lo que lleva por dentro un boton ocupado: la huella que gira, el texto de lo que esta pasando y, cuando ya tarda, los segundos
  * (la franja la pone CLASES_BOTON_EN_CURSO en el boton). Todos los botones que registran algo lo usan igual, asi que se ven y funcionan igual.
  * Aparece solo mientras hay algo en curso: eso es lo que cuenta el tiempo y avisa de la espera larga.
  * Siempre se mueve, tambien con la preferencia "reducir movimiento" del sistema: es lo unico que dice que el pedido sigue
@@ -21,7 +21,7 @@ export function ContenidoEnCurso({ children }: { children: ReactNode }) {
 
   return (
     <>
-      <LoaderCircle aria-hidden="true" className="size-5 animate-spin" />
+      <HuellaCargando className="size-5" />
       {children}
       {segundos >= SEGUNDOS_ENVIO_LENTO && <span className="tabular-nums">{segundos} s</span>}
     </>

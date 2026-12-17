@@ -2,6 +2,7 @@ import type {
   CobroConsultado,
   CobroDeudorRegistrado,
   ReciboCobroDeudor,
+  ReciboCobroGuardado,
 } from '@/features/ventas/deudores/types/cobro-deudor'
 import type { CuentaDeudor } from '@/features/ventas/deudores/types/cuenta-corriente'
 import type { Deudor } from '@/features/ventas/deudores/types/deudor'
@@ -38,7 +39,7 @@ export function armarReciboCobroDeudor(
   return {
     ...datosRecibo,
     enlaceWhatsApp: construirEnlaceWhatsAppConTexto(texto),
-    enlaceMail: construirEnlaceMailConTexto(`PetFlow - Recibo ${datosRecibo.numeroRecibo}`, texto),
+    enlaceMail: construirEnlaceMailConTexto(`PetFlow - Comprobante ${datosRecibo.numeroRecibo}`, texto),
   }
 }
 
@@ -70,5 +71,36 @@ export function completarCobroConsultado(consultado: CobroConsultado, cuenta: Cu
     montoTotalCobrado: consultado.montoTotalCobrado,
     vuelto: consultado.vuelto,
     saldoRestanteDeudor: cuenta.saldo,
+  }
+}
+
+/**
+ * Arma el comprobante de un cobro ya guardado, para verlo y enviarlo despues. El back no devuelve el saldo del deudor
+ * ni como quedo cada fiado, asi que el comprobante no los muestra.
+ */
+export function armarReciboCobroGuardado(consultado: CobroConsultado): ReciboCobroGuardado {
+  const montoAbonadoCentavos = consultado.fiados.reduce(
+    (suma, fiado) => suma + convertirPesosACentavos(fiado.montoAbonado),
+    0,
+  )
+  const datosRecibo = {
+    numeroRecibo: consultado.numeroRecibo ?? NUMERO_RECIBO_PENDIENTE,
+    fechaHora: consultado.fechaHora,
+    deudor: { nombreCompleto: consultado.nombreDeudor },
+    nombreVendedor: consultado.nombreVendedor,
+    fiadosAbonados: consultado.fiados,
+    pagos: consultado.pagos,
+    montoAbonado: convertirCentavosAPesos(montoAbonadoCentavos),
+    montoTotalCobrado: consultado.montoTotalCobrado,
+    anulacion: consultado.anulacion,
+    montoRevertido: consultado.montoRevertido,
+  }
+  const texto = construirTextoReciboCobro(datosRecibo)
+  return {
+    ...datosRecibo,
+    idCobro: consultado.idCobro,
+    fechaHoraLimiteAnulacion: consultado.fechaHoraLimiteAnulacion,
+    enlaceWhatsApp: construirEnlaceWhatsAppConTexto(texto),
+    enlaceMail: construirEnlaceMailConTexto(`PetFlow - Comprobante ${datosRecibo.numeroRecibo}`, texto),
   }
 }

@@ -62,7 +62,6 @@ export function PieAltaDevolucion({ paso, borrador, resumenSaldo, validacion, es
           <Button
             type="button"
             variant="outline"
-            className="bg-fondo-tarjeta"
             disabled={enviando}
             onClick={acciones.onPasoAnterior}
           >

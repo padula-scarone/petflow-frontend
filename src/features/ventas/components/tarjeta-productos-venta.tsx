@@ -62,7 +62,7 @@ export function TarjetaProductosVenta({ articulos, subtotal, deshabilitado, onEd
           type="button"
           variant="outline"
           aria-label="Editar productos"
-          className="shrink-0 bg-fondo-tarjeta"
+          className="shrink-0"
           disabled={deshabilitado}
           onClick={onEditar}
         >

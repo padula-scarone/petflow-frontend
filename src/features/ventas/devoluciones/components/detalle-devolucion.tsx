@@ -113,7 +113,7 @@ export function DetalleDevolucion({ detalle, acciones, onCerrar, onReintentar }:
                   <Button
                     type="button"
                     variant="outline"
-                    className="mt-2 bg-fondo-tarjeta text-texto-principal"
+                    className="mt-2 text-texto-principal"
                     onClick={onReintentar}
                   >
                     Reintentar

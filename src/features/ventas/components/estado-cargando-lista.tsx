@@ -8,7 +8,7 @@ const CANTIDAD_ESQUELETOS = 6
 interface EstadoCargandoListaProps {
   /** Lo que anuncia el lector de pantalla, por ejemplo "Cargando ventas". */
   textoAccesible: string
-  /** true: la forma de las filas del Historial (resumen compacto, y secciones planas antes de lg). */
+  /** true: la forma de las filas del Historial y Deudores (resumen compacto, y secciones planas antes de lg). */
   filasCompactas?: boolean
 }
 

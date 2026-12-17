@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { convertirDetalleApiAVentaDetalle } from '@/features/ventas/api/convertir-detalle-api-a-venta-detalle'
-import { MENSAJE_DETALLE_ILEGIBLE } from '@/features/ventas/config/mensajes-error-venta'
-import { useDeudaFiadoDetalle } from '@/features/ventas/deudores/hooks/use-deuda-fiado-detalle'
+import { useComprobanteCobro } from '@/features/ventas/deudores/hooks/use-comprobante-cobro'
 import { useCatalogoProductos } from '@/features/ventas/hooks/use-catalogo-productos'
 import { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
 import { useListaHistorial } from '@/features/ventas/hooks/use-lista-historial'
@@ -10,7 +8,6 @@ import { useAnularVenta } from '@/features/ventas/hooks/use-anular-venta'
 import { usePlazoModificacionVenta } from '@/features/ventas/hooks/use-plazo-modificacion-venta'
 import type { MedioPago } from '@/features/ventas/types/cobro'
 import type {
-  EstadoDetalleVenta,
   EstadoListaHistorial,
   FilaHistorial,
   HistorialVentasProps,
@@ -23,9 +20,9 @@ import {
   contarFiltrosAdicionales,
   contarFiltrosEnHoja,
 } from '@/features/ventas/utils/contar-filtros-activos'
+import { calcularEstadoDetalleVenta } from '@/features/ventas/utils/calcular-estado-detalle-venta'
 import { detectarPeriodoRapido } from '@/features/ventas/utils/detectar-periodo-rapido'
 import { filtrarProductosCatalogo } from '@/features/ventas/utils/filtrar-productos-catalogo'
-import { traducirErrorConsulta } from '@/features/ventas/utils/traducir-error-venta'
 
 // Listas vacias estables: un recurso todavia sin cargar no cambia de identidad en cada render
 const SIN_MEDIOS: MedioPago[] = []
@@ -79,30 +76,18 @@ export function useHistorialVentas() {
   }
   const estadoLista = calcularEstadoLista()
 
+  // --- COMPROBANTE DE UN COBRO: SE VE DENTRO DE LA VENTANA DE LA VENTA ---
+  const comprobanteCobro = useComprobanteCobro({
+    desfaseServidorMilisegundos,
+    // La venta vuelve a deber: se piden de nuevo la pagina y el detalle
+    alAnular: () => {
+      lista.refrescar()
+      detalle.recargar()
+    },
+  })
+
   // --- CALCULOS: DETALLE ---
-  const calcularEstadoDetalle = (): EstadoDetalleVenta | null => {
-    const { idVentaAbierta, estadoConsulta } = detalle
-    if (idVentaAbierta === null || estadoConsulta === null) return null
-    if (estadoConsulta.fase === 'cargando') return { tipo: 'cargando', idVenta: idVentaAbierta }
-    if (estadoConsulta.fase === 'error') {
-      return {
-        tipo: 'error',
-        idVenta: idVentaAbierta,
-        mensaje: traducirErrorConsulta(estadoConsulta.error, 'la venta', 'ver la venta'),
-      }
-    }
-    const venta = convertirDetalleApiAVentaDetalle(estadoConsulta.detalle.venta, medios)
-    if (venta === null) return { tipo: 'error', idVenta: idVentaAbierta, mensaje: MENSAJE_DETALLE_ILEGIBLE }
-    // La fila sale del propio detalle: la venta puede no estar en la pagina que se esta viendo
-    return { tipo: 'listo', venta, fila: crearFilaHistorial(venta, ahoraServidor), deudaFiado: null }
-  }
-  const estadoDetalleBase = calcularEstadoDetalle()
-  // Lo que falta de un fiado pendiente con deudor sale de la ficha del deudor: la lista y el detalle no lo traen
-  const deudaFiado = useDeudaFiadoDetalle(estadoDetalleBase?.tipo === 'listo' ? estadoDetalleBase.venta : null)
-  const estadoDetalle: EstadoDetalleVenta | null =
-    estadoDetalleBase?.tipo === 'listo'
-      ? { ...estadoDetalleBase, deudaFiado: deudaFiado.deudaFiado }
-      : estadoDetalleBase
+  const estadoDetalle = calcularEstadoDetalleVenta(detalle, medios, ahoraServidor)
 
   /** Busca la fila en el detalle abierto y, si no esta, en la lista. */
   const buscarFila = (idVenta: number): FilaHistorial | undefined => {
@@ -118,6 +103,7 @@ export function useHistorialVentas() {
   // --- ANULAR ---
   const anulacion = useAnularVenta({
     buscarFila,
+    idVentaAbierta: detalle.idVentaAbierta,
     desfaseServidorMilisegundos,
     // La verdad la tiene el servidor: se vuelve a pedir la pagina actual y, si hay uno abierto, el detalle
     alCambiarVenta: () => {
@@ -125,15 +111,6 @@ export function useHistorialVentas() {
       if (detalle.idVentaAbierta !== null) detalle.recargar()
     },
   })
-
-  // "Atras" cierra el comprobante: una confirmacion de anular abierta sobre el no puede quedar suelta
-  const [ventaAbiertaAntes, setVentaAbiertaAntes] = useState(detalle.idVentaAbierta)
-  if (ventaAbiertaAntes !== detalle.idVentaAbierta) {
-    setVentaAbiertaAntes(detalle.idVentaAbierta)
-    if (detalle.idVentaAbierta === null && anulacion.confirmacion && !anulacion.confirmacion.enviando) {
-      anulacion.cancelarConfirmacion()
-    }
-  }
 
   // --- ACCIONES ---
   const seleccionarProducto = (producto: ProductoFiltro | null) => {
@@ -181,8 +158,9 @@ export function useHistorialVentas() {
     onReintentar: lista.reintentar,
     onCerrarAviso: anulacion.cerrarAviso,
     onCerrarDetalle: detalle.cerrar,
+    onCerrarDetalleConCobro: detalle.cerrarConCobro,
     onReintentarDetalle: detalle.recargar,
-    onReintentarDeudaFiado: deudaFiado.reintentar,
+    comprobanteCobro,
     onAnularVenta: () => void anulacion.confirmarAnulacion(),
     onCancelarConfirmacion: anulacion.cancelarConfirmacion,
     onSeleccionarMotivo: anulacion.seleccionarMotivo,

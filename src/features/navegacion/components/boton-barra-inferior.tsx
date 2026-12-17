@@ -16,7 +16,7 @@ export function BotonBarraInferior({ icono: Icono, etiqueta, activo, className, 
       type="button"
       className={cn(
         // El relleno va en el boton y no en la barra: la barra queda baja y se puede tocar en todo su alto
-        'flex min-w-0 flex-1 flex-col items-center gap-0.5 py-1.25 text-auxiliar leading-none outline-none focus-visible:bg-fondo-hover',
+        'flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-full py-1.25 text-auxiliar leading-none outline-none focus-visible:bg-fondo-hover',
         className,
       )}
       {...props}
@@ -24,7 +24,7 @@ export function BotonBarraInferior({ icono: Icono, etiqueta, activo, className, 
       <span
         className={cn(
           'flex h-7 w-12 items-center justify-center rounded-full sm:w-14',
-          activo && 'bg-fondo-seleccion text-texto-principal',
+          activo && 'degradado-elegido bg-fondo-seleccion text-texto-principal',
         )}
       >
         <Icono aria-hidden="true" weight={activo ? 'fill' : 'regular'} className="size-6" />

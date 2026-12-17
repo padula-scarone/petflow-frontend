@@ -63,7 +63,7 @@ export function ListaDevoluciones({
         titulo="No encontramos devoluciones con estos filtros"
         descripcion="Probá con otra fecha o quitá algún filtro."
         accion={
-          <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onLimpiarFiltros}>
+          <Button type="button" variant="outline" onClick={onLimpiarFiltros}>
             Limpiar filtros
           </Button>
         }

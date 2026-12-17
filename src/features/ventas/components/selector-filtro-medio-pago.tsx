@@ -1,3 +1,4 @@
+import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import type { FiltroMedioPago, MedioPagoFiltro } from '@/features/ventas/types/historial'
@@ -39,7 +40,11 @@ export function SelectorFiltroMedioPago({
           onCambiarMedioPago(valor === 'TODOS' ? null : valor === 'MIXTO' ? 'MIXTO' : Number(valor))
         }
       >
-        <SelectTrigger id={idCampo} aria-describedby={deshabilitado && textoAyuda ? idAyuda : undefined}>
+        <SelectTrigger
+          id={idCampo}
+          aria-describedby={deshabilitado && textoAyuda ? idAyuda : undefined}
+          className={CLASE_CONTROL_FILTRO}
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

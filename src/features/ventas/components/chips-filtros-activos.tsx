@@ -21,7 +21,7 @@ export function ChipsFiltrosActivos({ chips, className }: ChipsFiltrosActivosPro
             type="button"
             variant="outline"
             aria-label={`Quitar el filtro de ${chip.descripcion}: ${chip.etiqueta}`}
-            className="max-w-full gap-1.5 rounded-full bg-fondo-seleccion text-cuerpo"
+            className="degradado-elegido max-w-full gap-1.5 rounded-full bg-fondo-seleccion text-cuerpo"
             onClick={chip.onQuitar}
           >
             <span className="truncate">{chip.etiqueta}</span>

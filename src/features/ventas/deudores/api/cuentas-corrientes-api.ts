@@ -1,3 +1,4 @@
+import type { CobroDeDeudor, FiadoSaldado } from '@/features/ventas/deudores/types/cuenta-corriente'
 import { esObjeto } from '@/lib/es-objeto'
 import type { ClienteHttp, ResultadoApi } from '@/lib/cliente-http.types'
 import { crearFalloRespuestaInvalida } from '@/features/ventas/api/crear-fallo-respuesta-invalida'
@@ -15,10 +16,16 @@ import {
   esEstadoCuentaResponse,
   esFilaCuentaCorrienteApi,
   esPaginacionApi,
+  convertirAnulacionCobroApi,
+  esAnulacionCobroApi,
 } from '@/features/ventas/deudores/api/conversores-deudores'
 import type {
+  CobroDeDeudorApi,
   ConsultaCuentasCorrientesApi,
   ConsultarCobroResponse,
+  ConsultarCobrosDeudorResponse,
+  ConsultarFiadosSaldadosResponse,
+  FiadoSaldadoApi,
   FiadoCobradoApi,
   OrdenarPorApi,
   PagoDeCobroApi,
@@ -131,14 +138,137 @@ export async function consultarEstadoCuentaApi(
   if (!resultado.exitoso) return resultado
   if (!esEstadoCuentaResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
 
-  const { deudor, saldo, fiados } = resultado.datos
+  const { deudor, saldo, fiados, cantidadFiadosSaldados = 0, cantidadCobros = null } = resultado.datos
   const saldoCentavos = convertirTextoACentavos(saldo)
   const fiadosConvertidos = descartarSiHayNulos(fiados.map(convertirFiadoDeEstadoCuentaApi))
   if (saldoCentavos === null || fiadosConvertidos === null) return crearFalloRespuestaInvalida(200)
   return {
     exitoso: true,
-    datos: { deudor: convertirDeudorApi(deudor), saldo: convertirCentavosAPesos(saldoCentavos), fiados: fiadosConvertidos },
+    datos: {
+      deudor: convertirDeudorApi(deudor),
+      saldo: convertirCentavosAPesos(saldoCentavos),
+      fiados: fiadosConvertidos,
+      cantidadFiadosSaldados,
+      cantidadCobros,
+    },
   }
+}
+
+// --- FIADOS SALDADOS ---
+
+function esFiadoSaldadoApi(valor: unknown): valor is FiadoSaldadoApi {
+  return (
+    esObjeto(valor) &&
+    typeof valor.idVenta === 'number' &&
+    (valor.numeroComprobante === null || typeof valor.numeroComprobante === 'string') &&
+    typeof valor.fechaHora === 'string' &&
+    (valor.fechaHoraPago === null || typeof valor.fechaHoraPago === 'string') &&
+    typeof valor.importeAdeudado === 'string'
+  )
+}
+
+function esConsultarFiadosSaldadosResponse(valor: unknown): valor is ConsultarFiadosSaldadosResponse {
+  return (
+    esObjeto(valor) &&
+    Array.isArray(valor.fiados) &&
+    valor.fiados.every(esFiadoSaldadoApi) &&
+    esObjeto(valor.paginacion) &&
+    typeof valor.paginacion.pagina === 'number' &&
+    typeof valor.paginacion.cantidadPorPagina === 'number' &&
+    typeof valor.paginacion.totalRegistros === 'number' &&
+    typeof valor.paginacion.totalPaginas === 'number'
+  )
+}
+
+/** GET /api/cuentas-corrientes/:idDeudor/fiados-saldados: una pagina, del saldado mas reciente al mas viejo. */
+export async function consultarFiadosSaldadosApi(
+  cliente: ClienteHttp,
+  idDeudor: number,
+  pagina: number,
+  cantidadPorPagina: number,
+): Promise<ResultadoApi<{ fiados: FiadoSaldado[]; paginacion: PaginacionResultados }>> {
+  const resultado = await cliente.solicitar<unknown>(`${RUTA_CUENTAS_CORRIENTES_API}/${idDeudor}/fiados-saldados`, {
+    parametros: { pagina: String(pagina), cantidadPorPagina: String(cantidadPorPagina) },
+  })
+  if (!resultado.exitoso) return resultado
+  if (!esConsultarFiadosSaldadosResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
+
+  const fiados = descartarSiHayNulos(
+    resultado.datos.fiados.map((fiado) => {
+      const totalCentavos = convertirTextoACentavos(fiado.importeAdeudado)
+      return totalCentavos === null
+        ? null
+        : {
+            idVenta: fiado.idVenta,
+            numeroComprobante: fiado.numeroComprobante ?? NUMERO_COMPROBANTE_AUSENTE,
+            fechaHora: fiado.fechaHora,
+            fechaHoraPago: fiado.fechaHoraPago,
+            total: convertirCentavosAPesos(totalCentavos),
+          }
+    }),
+  )
+  if (fiados === null) return crearFalloRespuestaInvalida(200)
+  return { exitoso: true, datos: { fiados, paginacion: resultado.datos.paginacion } }
+}
+
+// --- COBROS DE UN DEUDOR ---
+
+function esCobroDeDeudorApi(valor: unknown): valor is CobroDeDeudorApi {
+  return (
+    esObjeto(valor) &&
+    typeof valor.idCobroDeudor === 'number' &&
+    (valor.numeroRecibo === null || typeof valor.numeroRecibo === 'string') &&
+    typeof valor.fechaHora === 'string' &&
+    (valor.estado === 'ACTIVO' || valor.estado === 'ANULADO') &&
+    typeof valor.totalCobrado === 'string' &&
+    typeof valor.totalRevertido === 'string'
+  )
+}
+
+function esConsultarCobrosDeudorResponse(valor: unknown): valor is ConsultarCobrosDeudorResponse {
+  return (
+    esObjeto(valor) &&
+    Array.isArray(valor.cobros) &&
+    valor.cobros.every(esCobroDeDeudorApi) &&
+    esObjeto(valor.paginacion) &&
+    typeof valor.paginacion.pagina === 'number' &&
+    typeof valor.paginacion.cantidadPorPagina === 'number' &&
+    typeof valor.paginacion.totalRegistros === 'number' &&
+    typeof valor.paginacion.totalPaginas === 'number'
+  )
+}
+
+/** GET /api/cuentas-corrientes/:idDeudor/cobros: una pagina de sus cobros, activos y anulados, del mas reciente al mas viejo. */
+export async function consultarCobrosDeudorApi(
+  cliente: ClienteHttp,
+  idDeudor: number,
+  pagina: number,
+  cantidadPorPagina: number,
+): Promise<ResultadoApi<{ cobros: CobroDeDeudor[]; paginacion: PaginacionResultados }>> {
+  const resultado = await cliente.solicitar<unknown>(`${RUTA_CUENTAS_CORRIENTES_API}/${idDeudor}/cobros`, {
+    parametros: { pagina: String(pagina), cantidadPorPagina: String(cantidadPorPagina) },
+  })
+  if (!resultado.exitoso) return resultado
+  if (!esConsultarCobrosDeudorResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
+
+  const cobros = descartarSiHayNulos(
+    resultado.datos.cobros.map((cobro) => {
+      const cobradoCentavos = convertirTextoACentavos(cobro.totalCobrado)
+      const revertidoCentavos = convertirTextoACentavos(cobro.totalRevertido)
+      return cobradoCentavos === null || revertidoCentavos === null
+        ? null
+        : {
+            idCobro: cobro.idCobroDeudor,
+            numeroRecibo: cobro.numeroRecibo ?? NUMERO_COMPROBANTE_AUSENTE,
+            fechaHora: cobro.fechaHora,
+            anulado: cobro.estado === 'ANULADO',
+            totalCobrado: convertirCentavosAPesos(cobradoCentavos),
+            totalRevertido: convertirCentavosAPesos(revertidoCentavos),
+          }
+    }),
+  )
+  if (cobros === null) return crearFalloRespuestaInvalida(200)
+  return { exitoso: true, datos: { cobros, paginacion: resultado.datos.paginacion } }
 }
 
 // --- COBRO: PAGOS Y FIADOS DE LA RESPUESTA ---
@@ -203,8 +333,11 @@ function esConsultarCobroResponse(valor: unknown): valor is ConsultarCobroRespon
     typeof valor.cobro.idCobroDeudor === 'number' &&
     (valor.cobro.numeroRecibo === null || typeof valor.cobro.numeroRecibo === 'string') &&
     typeof valor.cobro.fechaHora === 'string' &&
+    (valor.cobro.anulacion === undefined || valor.cobro.anulacion === null || esAnulacionCobroApi(valor.cobro.anulacion)) &&
     esObjeto(valor.usuario) &&
     typeof valor.usuario.nombre === 'string' &&
+    esObjeto(valor.deudor) &&
+    typeof valor.deudor.nombreCompleto === 'string' &&
     Array.isArray(valor.fiados) &&
     valor.fiados.every(esFiadoDeReciboApi) &&
     Array.isArray(valor.pagos) &&
@@ -302,9 +435,23 @@ export async function consultarCobroApi(
 
   if (!esConsultarCobroResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
 
-  const { cobro, usuario, fiados: fiadosApi, pagos: pagosApi, totalCobrado } = resultado.datos
+  const { cobro, deudor, usuario, fiados: fiadosApi, pagos: pagosApi, totalCobrado } = resultado.datos
+  const revertidoCentavos = pagosApi.reduce<number | null>((suma, pago) => {
+    const centavos = convertirTextoACentavos(pago.montoFinalRevertido ?? '0')
+    return suma === null || centavos === null ? null : suma + centavos
+  }, 0)
   const cobradoCentavos = convertirTextoACentavos(totalCobrado)
-  const pagos = descartarSiHayNulos(pagosApi.map((pago) => convertirPagoApiAComprobante(pago, medios)))
+  const pagos = descartarSiHayNulos(
+    pagosApi.map((pagoApi) => {
+      const pago = convertirPagoApiAComprobante(pagoApi, medios)
+      const devueltoCentavos = convertirTextoACentavos(pagoApi.montoFinalRevertido ?? '0')
+      if (pago === null || devueltoCentavos === null) return null
+      // Con el cobro entero anulado se devolvio todo y ya lo dice el comprobante arriba: no se repite en cada medio
+      return devueltoCentavos === 0 || cobro.estado === 'ANULADO'
+        ? pago
+        : { ...pago, montoRevertido: convertirCentavosAPesos(devueltoCentavos) }
+    }),
+  )
   const fiados = descartarSiHayNulos(
     fiadosApi.map((fiado) => {
       const abonadoCentavos = convertirTextoACentavos(fiado.montoAbonado)
@@ -314,10 +461,13 @@ export async function consultarCobroApi(
             idVenta: fiado.idVenta,
             numeroComprobante: fiado.numeroComprobante ?? NUMERO_COMPROBANTE_AUSENTE,
             montoAbonado: convertirCentavosAPesos(abonadoCentavos),
+            anulado: fiado.estado === 'ANULADO',
           }
     }),
   )
-  if (cobradoCentavos === null || pagos === null || fiados === null) return crearFalloRespuestaInvalida(200)
+  if (cobradoCentavos === null || revertidoCentavos === null || pagos === null || fiados === null) {
+    return crearFalloRespuestaInvalida(200)
+  }
 
   return {
     exitoso: true,
@@ -326,6 +476,10 @@ export async function consultarCobroApi(
       numeroRecibo: cobro.numeroRecibo,
       fechaHora: cobro.fechaHora,
       nombreVendedor: usuario.nombre,
+      nombreDeudor: deudor.nombreCompleto,
+      anulacion: convertirAnulacionCobroApi(cobro.anulacion),
+      fechaHoraLimiteAnulacion: cobro.fechaHoraLimiteAnulacion ?? null,
+      montoRevertido: convertirCentavosAPesos(revertidoCentavos),
       fiados,
       pagos,
       montoTotalCobrado: convertirCentavosAPesos(cobradoCentavos),

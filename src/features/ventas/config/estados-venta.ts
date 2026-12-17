@@ -7,19 +7,19 @@ export type PresentacionEstadoVenta = PresentacionEstado
 
 export const PRESENTACION_ESTADO_VENTA: Record<EstadoVentaHistorial, PresentacionEstadoVenta> = {
   COMPLETADA: {
-    etiqueta: 'Completada',
+    etiqueta: 'Pagada',
     icono: CircleCheck,
-    claseInsignia: 'text-green-700',
+    claseInsignia: 'bg-green-200',
   },
   PENDIENTE_PAGO: {
     etiqueta: 'Fiada',
     icono: Clock,
-    claseInsignia: 'text-yellow-700',
+    claseInsignia: 'bg-amber-200',
   },
   // Rojo donde se mira esa venta en particular (el detalle). En las listas va en gris, para que no compita
   ANULADA: {
     etiqueta: 'Anulada',
     icono: Ban,
-    claseInsignia: 'text-red-700',
+    claseInsignia: 'bg-red-200',
   },
 }

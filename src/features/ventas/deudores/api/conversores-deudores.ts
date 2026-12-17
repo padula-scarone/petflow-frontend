@@ -6,10 +6,11 @@ import type {
   EstadoCuentaResponse,
   FilaCuentaCorrienteApi,
   FiadoDeEstadoCuentaApi,
+  AnulacionCobroApi,
   PagoDeFiadoApi,
   PaginacionApi,
 } from '@/features/ventas/deudores/types/api-deudores'
-import type { FilaDeudor, FiadoPendiente, PagoFiado } from '@/features/ventas/deudores/types/cuenta-corriente'
+import type { AnulacionCobro, FilaDeudor, FiadoPendiente, PagoFiado } from '@/features/ventas/deudores/types/cuenta-corriente'
 import type { Deudor } from '@/features/ventas/deudores/types/deudor'
 import { esFechaPasada } from '@/features/ventas/deudores/utils/fechas-estimadas'
 import type { PaginacionResultados } from '@/features/ventas/types/compartidos'
@@ -101,10 +102,26 @@ export function convertirFilaCuentaCorrienteApi(fila: FilaCuentaCorrienteApi, ho
 
 // --- ESTADO DE CUENTA ---
 
-function esPagoDeFiadoApi(valor: unknown): valor is PagoDeFiadoApi {
+/** La auditoria de una anulacion, si esta completa. */
+export function esAnulacionCobroApi(valor: unknown): valor is AnulacionCobroApi {
   return (
     esObjeto(valor) &&
-    typeof valor.idCobroDeudor === 'number' &&
+    typeof valor.fechaHora === 'string' &&
+    typeof valor.motivo === 'string' &&
+    esObjeto(valor.usuario) &&
+    typeof valor.usuario.nombre === 'string'
+  )
+}
+
+export function convertirAnulacionCobroApi(anulacion: AnulacionCobroApi | null | undefined): AnulacionCobro | null {
+  if (anulacion === null || anulacion === undefined) return null
+  return { fechaHora: anulacion.fechaHora, motivo: anulacion.motivo, nombreUsuario: anulacion.usuario.nombre }
+}
+
+export function esPagoDeFiadoApi(valor: unknown): valor is PagoDeFiadoApi {
+  return (
+    esObjeto(valor) &&
+    (typeof valor.idCobroDeudor === 'number' || valor.idCobroDeudor === null) &&
     esTextoONulo(valor.numeroRecibo) &&
     typeof valor.fechaHora === 'string' &&
     typeof valor.monto === 'string'
@@ -138,14 +155,17 @@ export function esEstadoCuentaResponse(valor: unknown): valor is EstadoCuentaRes
   )
 }
 
-function convertirPagoDeFiadoApi(pago: PagoDeFiadoApi): PagoFiado | null {
+export function convertirPagoDeFiadoApi(pago: PagoDeFiadoApi): PagoFiado | null {
   const montoCentavos = convertirTextoACentavos(pago.monto)
   if (montoCentavos === null) return null
   return {
     idCobroDeudor: pago.idCobroDeudor,
+    mediosPago: (pago.mediosPago ?? []).map((medio) => medio.nombreMedioPago),
     fechaHora: pago.fechaHora,
     monto: convertirCentavosAPesos(montoCentavos),
     numeroRecibo: pago.numeroRecibo,
+    anulado: pago.estado === 'ANULADO',
+    ...(pago.anulacion?.origen === 'VENTA' && { anuladoConLaVenta: true }),
   }
 }
 

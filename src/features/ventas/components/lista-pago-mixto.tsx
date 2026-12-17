@@ -49,7 +49,7 @@ export function ListaPagoMixto({
               key={medio.idMedioPago}
               type="button"
               variant="outline"
-              className="gap-2 rounded-full bg-fondo-tarjeta"
+              className="gap-2 rounded-full"
               onClick={() => onAgregarLineaPago(medio.idMedioPago)}
             >
               <Plus />

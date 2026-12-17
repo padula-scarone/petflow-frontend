@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
+import { useAltoFranjaFija } from '@/features/ventas/hooks/use-alto-franja-fija'
 
 /** Props del contenedor de la fila de filtros que queda fija arriba. */
 interface ContenedorFiltrosFijosProps {
@@ -18,12 +19,17 @@ interface ContenedorFiltrosFijosProps {
  * barra queda debajo de ella cuando reaparece y sube a 0 cuando se oculta. Queda metida bajo el aire inferior de la
  * cabecera (su margen negativo), asi la separacion con las pestanas sigue siendo un contorno: por eso el top resta un
  * contorno mas, sin pasar de 0 cuando la cabecera se oculta, ahi la barra pega al borde con su propio relleno.
+ * Los filtros le suman `franja-fija`. Con eso, al quedar pegada a la cabecera se ven como un
+ * solo bloque.
  */
 export function ContenedorFiltrosFijos({ children, className }: ContenedorFiltrosFijosProps) {
+  const referencia = useAltoFranjaFija()
+
   return (
     <div
+      ref={referencia}
       className={cn(
-        'sticky top-[max(calc(var(--spacing-contorno)*-1),calc(var(--alto-cabecera,0px)-var(--spacing-contorno)*2))] z-20 -mx-contorno -mt-contorno bg-fondo-pagina px-contorno pt-contorno pb-interno transition-[top] duration-200 motion-reduce:transition-none has-[[data-busqueda-completa]]:z-50',
+        'sticky top-[max(calc(var(--spacing-contorno)*-1),calc(var(--alto-cabecera,0px)-var(--spacing-contorno)*2))] z-20 -mx-contorno -mt-contorno bg-fondo-pagina px-contorno pt-contorno pb-interno transition-[top] lg:-mb-interno lg:pb-bloque duration-200 motion-reduce:transition-none has-[[data-busqueda-completa]]:z-50',
         className,
       )}
     >

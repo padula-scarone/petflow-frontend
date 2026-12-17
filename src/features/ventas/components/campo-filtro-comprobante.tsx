@@ -1,3 +1,5 @@
+import { CLASE_BUSCADOR } from '@/features/ventas/config/clases-control-filtro'
+import { cn } from '@/lib/utils'
 import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 
@@ -26,7 +28,7 @@ export function CampoFiltroComprobante({
         autoComplete="off"
         aria-label="N.º de comprobante"
         placeholder="N.º comprobante"
-        className="rounded-full bg-fondo-tarjeta pl-11 tabular-nums"
+        className={cn(CLASE_BUSCADOR, 'rounded-full pl-11 tabular-nums')}
         value={numeroComprobante}
         onChange={(evento) => onCambiarNumeroComprobante(evento.target.value)}
         onKeyDown={(evento) => {

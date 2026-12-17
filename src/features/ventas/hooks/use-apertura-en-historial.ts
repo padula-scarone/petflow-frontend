@@ -30,5 +30,15 @@ export function useAperturaEnHistorial<Valor extends number | boolean>(clave: st
     void navegar(ruta, { replace: true, state: resto })
   }
 
-  return { valor, abrir, cerrar }
+  // Con una vista abierta adentro de la ventana hay una entrada mas en el historial: se retroceden las dos de una
+  const cerrarConEncima = (entradasEncima: number) => {
+    if (valor === undefined) return
+    if (estado[claveEntradaPropia] === true) {
+      void navegar(-(1 + entradasEncima))
+      return
+    }
+    cerrar()
+  }
+
+  return { valor, abrir, cerrar, cerrarConEncima }
 }

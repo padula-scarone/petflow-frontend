@@ -3,14 +3,16 @@ import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
+import { LineaClienteVenta } from '@/features/ventas/components/linea-cliente-venta'
+import { CLASE_TARJETA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
 import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estado-venta'
 import { ProductosVentaResumidos } from '@/features/ventas/components/productos-venta-resumidos'
 import { AccionDeudaFiado } from '@/features/ventas/deudores/components/accion-deuda-fiado'
-import { AvisoFaltanteFiado } from '@/features/ventas/deudores/components/aviso-faltante-fiado'
+import { AvisoPagoFiado } from '@/features/ventas/deudores/components/aviso-pago-fiado'
 import type { FilaHistorial, PropiedadesAccionesVenta } from '@/features/ventas/types/historial'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
-import { obtenerNombreDeudor } from '@/features/ventas/utils/obtener-nombre-deudor'
 
 /** Props del resumen de una venta (hasta xl, donde empieza la tabla). */
 interface TarjetaVentaHistorialProps {
@@ -24,17 +26,13 @@ interface TarjetaVentaHistorialProps {
  * esta Anular. La unica accion propia es "Ver deuda", en un fiado: es algo que se quiere ver rapido.
  */
 export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialProps) {
-  const nombreDeudor = obtenerNombreDeudor(fila)
   // Una anulada ya no cuenta: toda en gris y con el total tachado, para que no compita con las demas
   const anulada = fila.estado === 'ANULADA'
 
   return (
     // relative: el boton del comprobante estira su area de toque a toda la tarjeta, que es la que marca el toque y el foco
     <Card
-      className={cn(
-        'relative h-full min-w-0 gap-1 p-contorno has-[button:active]:bg-fondo-hover has-[button:focus-visible]:ring-[3px] has-[button:focus-visible]:ring-foco/50 has-[button:focus-visible]:ring-inset [@media(hover:hover)]:has-[button:hover]:bg-fondo-hover',
-        anulada && 'text-texto-suave',
-      )}
+      className={cn(CLASE_TARJETA_TOCABLE, anulada && 'text-texto-suave')}
     >
       {/* --- IDENTIFICACION --- */}
       {/* flex-wrap: en 320 px el total o el estado bajan a su propio renglon en vez de cortarse */}
@@ -43,7 +41,10 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
           <button
             type="button"
             aria-label={`Ver detalle del comprobante ${fila.numeroComprobante}`}
-            className="text-left font-bold tabular-nums outline-none after:absolute after:inset-0"
+            className={cn(
+              'text-left font-bold tabular-nums outline-none after:absolute after:inset-0',
+              anulada && 'font-normal',
+            )}
             onClick={() => acciones.onVerDetalle(fila.idVenta)}
           >
             {fila.numeroComprobante}
@@ -58,7 +59,11 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
         </div>
         <div className="flex flex-wrap items-center justify-between gap-x-2">
           <p className="tabular-nums">{formatearFechaHora(fila.fechaHora)}</p>
-          <InsigniaEstadoVenta estado={fila.estado} className={cn('ml-auto', anulada && 'text-texto-suave')} />
+          <div className="ml-auto flex flex-col items-end">
+            <InsigniaEstadoVenta estado={fila.estado} className={cn(anulada && 'bg-neutral-200 text-texto-suave')} />
+            <AvisoFiadoSaldado venta={fila} />
+            <AvisoPagoFiado fila={fila} className="items-end" />
+          </div>
         </div>
       </div>
 
@@ -71,8 +76,7 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
           <p className="text-texto-suave">
             {describirOrigen(fila.origen)} · {describirEntrega(fila.modalidadEntrega)}
           </p>
-          {nombreDeudor !== null && <p>Deudor: {nombreDeudor}</p>}
-          <AvisoFaltanteFiado fila={fila} />
+          <LineaClienteVenta venta={fila} />
           <AvisoVentanaVenta fila={fila} />
         </div>
         {/* z-10: por encima del area de toque de la tarjeta */}

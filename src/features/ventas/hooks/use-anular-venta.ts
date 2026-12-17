@@ -21,8 +21,8 @@ import { construirTextoMotivo } from '@/features/ventas/utils/construir-texto-mo
 import { esMotivoValido } from '@/features/ventas/utils/motivos-venta'
 import {
   clasificarFalloAccion,
-  CODIGO_FIADO_CON_COBROS,
   crearErrorAccionVenta,
+  esConflictoFirmeDeAnulacion,
   traducirRechazoAnulacion,
 } from '@/features/ventas/utils/traducir-error-accion-venta'
 import { verificarAnulacionAplicada } from '@/features/ventas/utils/verificar-resultado-venta'
@@ -42,6 +42,8 @@ type ResultadoAnulacion =
 interface OpcionesAnularVenta {
   /** Busca la fila en el detalle abierto o, si no esta, en la lista. */
   buscarFila: (idVenta: number) => FilaHistorial | undefined
+  /** La venta que se esta viendo; null si no hay ninguna. */
+  idVentaAbierta: number | null
   /** Hora del servidor menos hora local, para estimar cuando salio un pedido. */
   desfaseServidorMilisegundos: number
   /** El servidor cambio la venta (o la lista quedo vieja): hay que volver a pedir lista y detalle. */
@@ -53,7 +55,12 @@ interface OpcionesAnularVenta {
  * incierto, consulta el detalle para saber que paso; reintentar es seguro porque el back responde 409 a una
  * segunda anulacion y ese 409 tambien se verifica.
  */
-export function useAnularVenta({ buscarFila, desfaseServidorMilisegundos, alCambiarVenta }: OpcionesAnularVenta) {
+export function useAnularVenta({
+  buscarFila,
+  idVentaAbierta,
+  desfaseServidorMilisegundos,
+  alCambiarVenta,
+}: OpcionesAnularVenta) {
   const { cliente } = useSesion()
   const usuario = useUsuarioSesion()
 
@@ -62,6 +69,13 @@ export function useAnularVenta({ buscarFila, desfaseServidorMilisegundos, alCamb
   const [aviso, setAviso] = useState<AvisoHistorial | null>(null)
   // Un ref y no un estado: un segundo toque puede llegar antes del siguiente render
   const envioBloqueadoRef = useRef(false)
+
+  // "Atras" cierra el comprobante: una confirmacion de anular abierta sobre el no puede quedar suelta
+  const [ventaAbiertaAntes, setVentaAbiertaAntes] = useState(idVentaAbierta)
+  if (ventaAbiertaAntes !== idVentaAbierta) {
+    setVentaAbiertaAntes(idVentaAbierta)
+    if (idVentaAbierta === null && confirmacion && !confirmacion.enviando) setConfirmacion(null)
+  }
 
   // --- PEDIDOS ---
   /** Pide el detalle de la venta para verificar si la anulacion se aplico. */
@@ -125,9 +139,8 @@ export function useAnularVenta({ buscarFila, desfaseServidorMilisegundos, alCamb
     const clasificacion = clasificarFalloAccion(respuesta.error)
     if (clasificacion === 'sin-sesion') return { tipo: 'sin-sesion' }
     // 400, 403 y 404 son rechazos firmes: nada se anulo. El 403 es ventana vencida aunque la fila dijera otra cosa.
-    // Tambien lo es el 409 de un fiado con cobros: no es una repeticion ni "ya anulada", asi que no hay nada que verificar
-    const esFiadoConCobros = respuesta.error.estado === 409 && respuesta.error.codigo === CODIGO_FIADO_CON_COBROS
-    if (clasificacion === 'rechazo' && (respuesta.error.estado !== 409 || esFiadoConCobros)) {
+    // Tambien los 409 con motivo conocido: no son una repeticion ni "ya anulada", asi que no hay nada que verificar
+    if (clasificacion === 'rechazo' && (respuesta.error.estado !== 409 || esConflictoFirmeDeAnulacion(respuesta.error))) {
       const error = traducirRechazoAnulacion(respuesta.error)
       return { tipo: 'error', error, ventaCambio: error.estadoHttp === 403 || error.estadoHttp === 404 }
     }
@@ -190,7 +203,7 @@ export function useAnularVenta({ buscarFila, desfaseServidorMilisegundos, alCamb
       alCambiarVenta()
       setAviso({
         mensaje: `Venta ${enCurso.fila.numeroComprobante} anulada. Se repuso el stock${
-          resultado.huboCobro ? ' y se revirtió la caja' : ''
+          resultado.huboCobro || (enCurso.fila.montoPagado ?? 0) > 0 ? ' y se revirtió la caja' : ''
         }.`,
       })
     } finally {

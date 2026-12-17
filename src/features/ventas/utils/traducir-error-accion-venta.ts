@@ -1,7 +1,8 @@
 import {
   crearMensajeSinPermiso,
   MENSAJE_ANULACION_FALLIDA,
-  MENSAJE_ANULACION_FIADO_CON_COBROS,
+  MENSAJE_ANULACION_CAJA_DEL_PAGO_CERRADA,
+  MENSAJE_ANULACION_CON_DEVOLUCION,
   MENSAJE_ANULACION_SIN_CAJA,
   MENSAJE_MOTIVO_INVALIDO,
   MENSAJE_PLAZO_VENCIDO,
@@ -56,11 +57,18 @@ export function crearErrorAccionVenta(
   }
 }
 
-/** Codigo del 409 de la anulacion de un fiado que ya tiene cobros. */
-export const CODIGO_FIADO_CON_COBROS = 'FIADO_CON_COBROS'
+/** Los 409 que no cambian por repetir: cada uno dice por que no se puede y no hace falta consultar la venta. */
+const MENSAJE_POR_CODIGO_DE_CONFLICTO: Record<string, string> = {
+  CAJA_DEL_COBRO_CERRADA: MENSAJE_ANULACION_CAJA_DEL_PAGO_CERRADA,
+  VENTA_CON_CAMBIOS: MENSAJE_ANULACION_CON_DEVOLUCION,
+}
+
+export function esConflictoFirmeDeAnulacion(error: ErrorApi) {
+  return error.estado === ESTADO_CONFLICTO && (error.codigo ?? '') in MENSAJE_POR_CODIGO_DE_CONFLICTO
+}
 
 /**
- * Traduce un rechazo (4xx) de la anulacion. El 409 de un fiado con cobros es firme y tiene su propio texto; cualquier
+ * Traduce un rechazo (4xx) de la anulacion. Un 409 con `codigo` conocido es firme y tiene su propio texto; cualquier
  * otro 409 lo resuelve quien llama consultando el detalle.
  */
 export function traducirRechazoAnulacion(error: ErrorApi): ErrorAccionVenta {
@@ -76,9 +84,8 @@ export function traducirRechazoAnulacion(error: ErrorApi): ErrorAccionVenta {
     return crearErrorAccionVenta(404, MENSAJE_VENTA_INEXISTENTE, { reintentable: false })
   }
   if (error.estado === ESTADO_CONFLICTO) {
-    // Repetirlo no cambia nada: los cobros no se anulan. Se manda a la cuenta del deudor
-    if (error.codigo === CODIGO_FIADO_CON_COBROS) {
-      return crearErrorAccionVenta(409, MENSAJE_ANULACION_FIADO_CON_COBROS, { reintentable: false })
+    if (esConflictoFirmeDeAnulacion(error)) {
+      return crearErrorAccionVenta(409, MENSAJE_POR_CODIGO_DE_CONFLICTO[error.codigo ?? ''], { reintentable: false })
     }
     return crearErrorAccionVenta(409, MENSAJE_ANULACION_SIN_CAJA)
   }

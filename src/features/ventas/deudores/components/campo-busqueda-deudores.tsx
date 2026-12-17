@@ -1,3 +1,5 @@
+import { CLASE_BUSCADOR } from '@/features/ventas/config/clases-control-filtro'
+import { cn } from '@/lib/utils'
 import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 
@@ -23,7 +25,7 @@ export function CampoBusquedaDeudores({ idCampo, busqueda, onCambiarBusqueda }: 
         aria-label="Buscar deudor por nombre o DNI"
         // Corto a proposito: en mobile comparte la fila con el boton de filtros
         placeholder="Nombre o DNI"
-        className="rounded-full bg-fondo-tarjeta pl-11"
+        className={cn(CLASE_BUSCADOR, 'rounded-full pl-11')}
         value={busqueda}
         onChange={(evento) => onCambiarBusqueda(evento.target.value)}
         onKeyDown={(evento) => {

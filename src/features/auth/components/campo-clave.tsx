@@ -41,7 +41,7 @@ export function CampoClave({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? 'error-clave' : undefined}
           readOnly={enviando}
-          className="bg-fondo-tarjeta pr-control"
+          className="pr-control"
           value={clave}
           onChange={(evento) => onCambiarClave(evento.target.value)}
         />

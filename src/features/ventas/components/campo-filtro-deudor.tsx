@@ -1,3 +1,5 @@
+import { CLASE_BUSCADOR } from '@/features/ventas/config/clases-control-filtro'
+import { cn } from '@/lib/utils'
 import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 
@@ -22,7 +24,7 @@ export function CampoFiltroDeudor({ idCampo, textoCliente, onCambiarTextoCliente
         autoComplete="off"
         aria-label="Deudor"
         placeholder="Buscar deudor"
-        className="rounded-full bg-fondo-tarjeta pl-11"
+        className={cn(CLASE_BUSCADOR, 'rounded-full pl-11')}
         value={textoCliente}
         onChange={(evento) => onCambiarTextoCliente(evento.target.value)}
         onKeyDown={(evento) => {

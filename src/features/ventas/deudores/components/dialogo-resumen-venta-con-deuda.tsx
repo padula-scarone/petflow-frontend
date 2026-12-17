@@ -135,16 +135,6 @@ export function DialogoResumenVentaConDeuda({
             </DetalleConfirmacionVenta>
           )}
 
-          {/* Solo con pago inicial: el pago es un cobro y los cobros no se anulan, asi que el fiado queda firme */}
-          {mostrarResumen && conDeuda && resumen.cobradoAhora > 0 && (
-            <Alert>
-              <TriangleAlert aria-hidden="true" />
-              <AlertDescription>
-                Una vez registrado el pago, este fiado ya no se puede anular.
-              </AlertDescription>
-            </Alert>
-          )}
-
           {(fase === "venta-incierta" ||
             fase === "pago-no-registrado" ||
             fase === "comprobante-pendiente") && (
@@ -170,7 +160,7 @@ export function DialogoResumenVentaConDeuda({
                   <Button
                     type="button"
                     variant="outline"
-                    className="mt-interno bg-fondo-tarjeta text-texto-principal"
+                    className="mt-interno text-texto-principal"
                     onClick={onCambiarDeudor}
                   >
                     Elegir otro deudor
@@ -192,7 +182,6 @@ export function DialogoResumenVentaConDeuda({
               <Button
                 type="button"
                 variant="outline"
-                className="bg-fondo-tarjeta"
                 onClick={onContinuarSinPagoInicial}
               >
                 Seguir sin el pago
@@ -214,7 +203,6 @@ export function DialogoResumenVentaConDeuda({
               <Button
                 type="button"
                 variant="outline"
-                className="bg-fondo-tarjeta"
                 disabled={enviando}
                 onClick={onCerrar}
               >

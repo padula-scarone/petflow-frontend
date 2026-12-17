@@ -8,7 +8,7 @@ import { LayoutMenu } from '@/features/navegacion/paginas/layout-menu'
 import { PaginaNoEncontrada } from '@/features/navegacion/paginas/pagina-no-encontrada'
 import { construirRutasMenu } from '@/features/navegacion/utils/construir-rutas-menu'
 import { RUTAS_REGISTRAR_VENTA } from '@/features/ventas/config/rutas-registrar-venta'
-import { ProveedorMemoriaHistorial } from '@/features/ventas/paginas/proveedor-memoria-historial'
+import { ProveedorMemoriaListas } from '@/features/ventas/paginas/proveedor-memoria-listas'
 import { ProveedorVentaEnCurso } from '@/features/ventas/paginas/proveedor-venta-en-curso'
 import { RUTAS_VENTAS } from '@/features/ventas/rutas/rutas-ventas'
 
@@ -25,15 +25,15 @@ export const enrutador = createBrowserRouter([
         element: <ProveedorVentaEnCurso />,
         children: [
           {
-            // Tambien por encima del menu: los filtros del Historial se recuperan al volver a el
-            element: <ProveedorMemoriaHistorial />,
+            // Tambien por encima del menu: los filtros del Historial y de Deudores se recuperan al volver a ellos
+            element: <ProveedorMemoriaListas />,
             children: [
               {
                 element: <LayoutMenu />,
                 children: [
                   ...construirRutasMenu(MODULOS_MENU, RUTAS_VENTAS),
                   // Mi perfil no es un modulo del menu: vive dentro del marco, sin pestana ni modulo marcado
-                  { path: RUTA_PERFIL, element: <SeccionEnConstruccion /> },
+                  { path: RUTA_PERFIL, element: <SeccionEnConstruccion nombre="Mi perfil" /> },
                 ],
               },
             ],

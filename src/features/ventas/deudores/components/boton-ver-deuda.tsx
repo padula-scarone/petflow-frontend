@@ -1,7 +1,6 @@
 import { NotebookText } from 'lucide-react'
 import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
 import {
   construirRutaFichaDeudor,
   type EstadoOrigenFicha,
@@ -23,7 +22,7 @@ export function BotonVerDeuda({ fila, className }: BotonVerDeudaProps) {
   if (fila.estado !== 'PENDIENTE_PAGO' || !fila.deudor) return null
 
   return (
-    <Button asChild variant="outline" className={cn('bg-fondo-tarjeta', className)}>
+    <Button asChild variant="outline" className={className}>
       <Link
         to={construirRutaFichaDeudor(fila.deudor.idDeudor, fila.idVenta)}
         // La ficha recuerda que se llego desde el Historial: su "Volver" regresa aca y no a la lista de Deudores

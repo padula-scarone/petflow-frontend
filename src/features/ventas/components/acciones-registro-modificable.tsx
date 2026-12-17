@@ -23,7 +23,7 @@ interface AccionesRegistroModificableProps {
 
 // Editar y Anular, con texto: se reparten por mitades la fila que comparten (min-w-0 + shrink anulan
 // el shrink-0 del Button para que nunca desborden).
-const CLASE_BOTON_TEXTO = 'min-w-0 shrink flex-1 gap-1.5 bg-fondo-tarjeta px-2'
+const CLASE_BOTON_TEXTO = 'min-w-0 shrink flex-1 gap-1.5 px-2'
 
 /** Boton de solo icono de la tabla, con su tooltip y su aria-label. */
 function BotonIconoTabla({
@@ -120,12 +120,12 @@ export function AccionesRegistroModificable({
     <Button
       type="button"
       variant="outline"
-      aria-label={`Anular el ${nombreRegistro}`}
+      aria-label={sustantivo === 'venta' ? `Anular venta, ${nombreRegistro}` : `Anular el ${nombreRegistro}`}
       className={cn(CLASE_BOTON_TEXTO, 'text-peligro hover:text-peligro')}
       onClick={onAnular}
     >
       <Trash2 />
-      Anular
+      {sustantivo === 'venta' ? 'Anular venta' : 'Anular'}
     </Button>
   )
 
@@ -149,7 +149,7 @@ export function AccionesRegistroModificable({
         type="button"
         variant="outline"
         aria-label={`Ver detalle del ${nombreRegistro}`}
-        className="w-full gap-1.5 bg-fondo-tarjeta px-2"
+        className="w-full gap-1.5 px-2"
         onClick={onVerDetalle}
       >
         <FileText />

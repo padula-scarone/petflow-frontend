@@ -48,8 +48,9 @@ export function PanelFiltrosDeudores({
         />
       }
       barra={
-        <div className="flex items-center gap-interno">
-          <div className="min-w-0 flex-1">
+        // wrap: con el boton del orden escrito, en un ancho justo los controles pasan a una segunda fila
+        <div className="flex flex-wrap items-center gap-interno">
+          <div className="min-w-56 flex-1">
             <CampoBusquedaDeudores
               idCampo="barra-deudores-busqueda"
               busqueda={filtros.busqueda}

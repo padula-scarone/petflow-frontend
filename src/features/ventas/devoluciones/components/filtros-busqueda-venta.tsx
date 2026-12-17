@@ -1,3 +1,5 @@
+import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
+import { cn } from '@/lib/utils'
 import { useState } from 'react'
 import { Filter, FilterX } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -49,7 +51,7 @@ export function FiltrosBusquedaVenta({ propiedades }: FiltrosBusquedaVentaProps)
         <Button
           type="button"
           variant="outline"
-          className="shrink-0 gap-2 bg-fondo-tarjeta sm:hidden"
+          className={cn(CLASE_CONTROL_FILTRO, 'shrink-0 gap-2 sm:hidden')}
           aria-expanded={desplegado}
           aria-controls="filtros-secundarios-busqueda-venta"
           onClick={() => setDesplegado(!desplegado)}

@@ -11,6 +11,7 @@ import { SaldoDevolucion } from '@/features/ventas/devoluciones/components/saldo
 import type { FilaDevolucion, PropiedadesAccionesDevolucion } from '@/features/ventas/devoluciones/types/devolucion'
 import { formatearFecha, formatearHora } from '@/lib/formatear-fecha-hora'
 import { cn } from '@/lib/utils'
+import { CLASE_ENCABEZADO_TABLA } from '@/features/ventas/config/clases-lista-plana'
 
 /** Props de la tabla de devoluciones (desde xl). */
 interface TablaDevolucionesProps {
@@ -29,14 +30,14 @@ const CLASE_FILA = 'col-span-full grid grid-cols-subgrid items-center border-b p
 
 export function TablaDevoluciones({ filas, acciones }: TablaDevolucionesProps) {
   return (
-    <Card className="gap-0 overflow-hidden p-0">
+    <Card className="gap-0 overflow-clip p-0">
       <div
         role="table"
         aria-label="Devoluciones registradas, del más nuevo al más viejo"
         className="grid grid-cols-[auto_auto_minmax(10rem,1fr)_minmax(10rem,1fr)_auto_auto_auto] gap-x-interno text-cuerpo"
       >
         {/* --- ENCABEZADO --- */}
-        <div role="row" className={cn(CLASE_FILA, 'min-h-control font-medium text-texto-suave')}>
+        <div role="row" className={cn(CLASE_FILA, CLASE_ENCABEZADO_TABLA, 'min-h-control font-medium text-texto-suave')}>
           <span role="columnheader">Fecha y hora</span>
           <span role="columnheader">Venta vinculada</span>
           <span role="columnheader">Devuelto</span>
@@ -55,7 +56,7 @@ export function TablaDevoluciones({ filas, acciones }: TablaDevolucionesProps) {
           <div
             key={fila.idDevolucion}
             role="row"
-            className={cn(CLASE_FILA, 'min-h-21 py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/60')}
+            className={cn(CLASE_FILA, 'min-h-21 py-2 transition-colors last:border-b-0 hover:bg-fondo-hover/50')}
           >
             <div role="cell" className="whitespace-nowrap tabular-nums">
               <p className="font-bold">{formatearFecha(fila.fechaHora)}</p>

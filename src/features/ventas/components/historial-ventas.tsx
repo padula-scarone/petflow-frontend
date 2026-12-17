@@ -18,8 +18,9 @@ export function HistorialVentas({
   onReintentar,
   onCerrarAviso,
   onCerrarDetalle,
+  onCerrarDetalleConCobro,
   onReintentarDetalle,
-  onReintentarDeudaFiado,
+  comprobanteCobro,
   onAnularVenta,
   onCancelarConfirmacion,
   onSeleccionarMotivo,
@@ -32,7 +33,7 @@ export function HistorialVentas({
       <h1 className="sr-only">Historial de ventas</h1>
 
       {/* --- FILTROS (FIJOS AL HACER SCROLL) --- */}
-      <ContenedorFiltrosFijos className="max-lg:px-3">
+      <ContenedorFiltrosFijos className="franja-fija max-lg:px-3">
         <PanelFiltrosHistorial propiedades={propiedadesFiltros} />
       </ContenedorFiltrosFijos>
 
@@ -59,8 +60,9 @@ export function HistorialVentas({
         detalle={detalle}
         acciones={acciones}
         onCerrar={onCerrarDetalle}
+        onCerrarConCobro={onCerrarDetalleConCobro}
         onReintentar={onReintentarDetalle}
-        onReintentarDeudaFiado={onReintentarDeudaFiado}
+        cobro={comprobanteCobro}
       />
       <DialogoConfirmarAccionVenta
         confirmacion={confirmacion}

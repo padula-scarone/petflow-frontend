@@ -6,6 +6,11 @@ export const ID_SECCION_DEUDORES = 'deudores'
 /** Ruta absoluta de la lista de Deudores. */
 export const RUTA_DEUDORES = `/${ID_MODULO_VENTAS}/${ID_SECCION_DEUDORES}`
 
+/** `location.state` con el que se vuelve a la lista de Deudores para retomarla como estaba. */
+export interface EstadoVolverADeudores {
+  conservarFiltros: boolean
+}
+
 /** Nombre del parametro de la ficha que trae el fiado ya tildado ("Ver deuda" del Historial). */
 export const PARAMETRO_FIADO_RESALTADO = 'fiado'
 
@@ -36,3 +41,9 @@ export const SEGMENTO_COBRO_DEUDOR = 'cobro'
 export function construirRutaCobroDeudor(idDeudor: number) {
   return `${RUTA_DEUDORES}/${idDeudor}/${SEGMENTO_COBRO_DEUDOR}`
 }
+
+/** Clave de `location.state` con la que se guarda que cobro se esta viendo, para que "atras" vuelva a la venta. */
+export const CLAVE_COBRO_ABIERTO = 'idCobroAbierto'
+
+/** Lo mismo para un cobro abierto desde la lista de Cobros de la ficha, donde no hay una venta debajo. */
+export const CLAVE_COBRO_DE_LA_LISTA_ABIERTO = 'idCobroDeLaListaAbierto'

@@ -67,7 +67,7 @@ export function GrillaMediosPago({
               value={String(medio.idMedioPago)}
               // Icono al costado: la tarjeta queda baja y pueden sumarse medios sin alargar tanto el cobro
               // whitespace-normal: el boton base no pasa de renglon y un nombre de varias palabras se saldria de la tarjeta
-              className="h-auto min-h-14 w-full justify-start gap-1.5 rounded-alto border border-borde-campo bg-fondo-tarjeta py-1.5 pr-2 pl-4 text-left whitespace-normal"
+              className="h-auto min-h-14 w-full justify-start gap-1.5 rounded-alto border border-borde-control bg-fondo-control hover:bg-fondo-control-hover py-1.5 pr-2 pl-4 text-left whitespace-normal"
             >
               <Icono className="size-4 shrink-0 sm:size-5" />
               <span className="flex flex-col">
@@ -101,7 +101,7 @@ export function GrillaMediosPago({
             <Button
               type="button"
               variant="outline"
-              className="self-start bg-fondo-tarjeta text-cuerpo tabular-nums sm:col-start-1 sm:row-start-2"
+              className="self-start text-cuerpo tabular-nums sm:col-start-1 sm:row-start-2"
               onClick={() => onCambiarPagaCon(montoPagaJusto)}
             >
               Paga justo ({formatearMoneda(montoPagaJusto)})

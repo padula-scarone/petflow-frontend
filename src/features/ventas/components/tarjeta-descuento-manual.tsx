@@ -105,11 +105,11 @@ function FormularioDescuentoManual({ descuentoManual, error, onCerrar, onAplicar
       <div className="grid grid-cols-[auto_1fr] items-end gap-interno">
         <fieldset className="flex flex-col gap-1.5">
           <legend className="mb-1.5 text-cuerpo text-texto-suave">Tipo</legend>
-          <div className="flex rounded-full border border-borde-campo bg-fondo-tarjeta">
+          <div data-selector-partido className="flex rounded-full border border-borde-control bg-fondo-control">
             {OPCIONES_TIPO.map((opcion) => (
               <label
                 key={opcion.valor}
-                className="flex h-control min-w-12 cursor-pointer items-center justify-center px-4 text-cuerpo font-medium first:rounded-l-full last:rounded-r-full hover:bg-fondo-hover has-[:checked]:bg-fondo-seleccion has-[:checked]:outline-1 has-[:checked]:outline-solid has-[:checked]:outline-fondo-seleccion has-[:checked]:hover:bg-fondo-seleccion has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-foco/50"
+                className="flex h-control min-w-12 cursor-pointer items-center justify-center px-4 text-cuerpo font-medium first:rounded-l-full last:rounded-r-full hover:bg-fondo-control-hover has-[:checked]:degradado-elegido has-[:checked]:bg-fondo-seleccion has-[:checked]:hover:bg-fondo-seleccion has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-foco/50"
               >
                 <input
                   type="radio"
@@ -142,7 +142,7 @@ function FormularioDescuentoManual({ descuentoManual, error, onCerrar, onAplicar
                 ? formatearMontoParaCampo(descuentoManual.valor)
                 : descuentoManual?.valor.toString().replace('.', ',')
             }
-            className="bg-fondo-tarjeta tabular-nums"
+            className="tabular-nums"
           />
         </div>
       </div>
@@ -154,7 +154,7 @@ function FormularioDescuentoManual({ descuentoManual, error, onCerrar, onAplicar
       )}
 
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onCerrar}>
+        <Button type="button" variant="outline" onClick={onCerrar}>
           Cancelar
         </Button>
         <Button type="submit">
@@ -187,7 +187,6 @@ export function TarjetaDescuentoManual({
             type="button"
             variant="outline"
             aria-label="Agregar descuento manual"
-            className="bg-fondo-tarjeta"
             onClick={onAbrirFormulario}
           >
             <Plus />

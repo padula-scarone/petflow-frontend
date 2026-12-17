@@ -40,7 +40,7 @@ export interface FilaDeudor {
   proximoPagoVencido: boolean
   /**
    * Fecha y hora (ISO 8601) de la venta del fiado pendiente mas antiguo, el mas viejo que todavia tiene saldo; null
-   * si no tiene fiados pendientes. Se muestra como "Fecha de fiado".
+   * si no tiene fiados pendientes. Se muestra como "Debe desde".
    */
   fiadoDesde: string | null
 }
@@ -51,7 +51,47 @@ export interface CuentaDeudor {
   saldo: number
   /** Del mas viejo al mas nuevo. */
   fiados: FiadoPendiente[]
+  /** Cuantos fiados ya saldo; se piden aparte y solo si se quieren ver. */
+  cantidadFiadosSaldados: number
+  /** Cuantos cobros tiene, activos y anulados; null con un back que todavia no lo informa. */
+  cantidadCobros: number | null
 }
+
+/** Un fiado que ya se pago por completo. */
+export interface FiadoSaldado {
+  idVenta: number
+  numeroComprobante: string
+  /** Fecha y hora de la venta en formato ISO 8601. */
+  fechaHora: string
+  /** Cuando se termino de pagar; null en datos viejos que no lo registraron. */
+  fechaHoraPago: string | null
+  total: number
+}
+
+/** Estado de la pagina de fiados saldados que se esta viendo. */
+export type EstadoFiadosSaldados =
+  | { tipo: 'cargando' }
+  | { tipo: 'error'; mensaje: string }
+  | { tipo: 'listo'; fiados: FiadoSaldado[]; paginacion: PaginacionResultados }
+
+/** Un cobro de la lista de la ficha: se toca y abre su comprobante. */
+export interface CobroDeDeudor {
+  idCobro: number
+  numeroRecibo: string
+  /** Fecha y hora del cobro en formato ISO 8601. */
+  fechaHora: string
+  anulado: boolean
+  /** Lo que se cobro, sin descontar lo revertido. */
+  totalCobrado: number
+  /** Lo que se revirtio por una venta anulada; si se anulo el cobro entero, es lo mismo que se cobro. */
+  totalRevertido: number
+}
+
+/** Estado de la pagina de cobros que se esta viendo. */
+export type EstadoCobrosDeudor =
+  | { tipo: 'cargando' }
+  | { tipo: 'error'; mensaje: string }
+  | { tipo: 'listo'; cobros: CobroDeDeudor[]; paginacion: PaginacionResultados }
 
 /** Estado de la lista de Deudores. */
 export type EstadoListaDeudores =
@@ -61,18 +101,39 @@ export type EstadoListaDeudores =
   | { tipo: 'sin-deudores' }
   /** Hay deudores, pero la busqueda o los filtros no devuelven ninguno. */
   | { tipo: 'sin-resultados' }
-  | { tipo: 'con-deudores'; filas: FilaDeudor[]; paginacion: PaginacionResultados }
+  /** filtrada: la consulta llevaba busqueda o filtro, asi que no son todos los que deben. */
+  | { tipo: 'con-deudores'; filas: FilaDeudor[]; paginacion: PaginacionResultados; filtrada: boolean }
+
+/** Quien, cuando y por que se anulo un cobro (o la parte de un cobro aplicada a una venta). */
+export interface AnulacionCobro {
+  /** ISO 8601. */
+  fechaHora: string
+  motivo: string
+  nombreUsuario: string
+}
 
 /** Un pago que recibio un fiado. El monto esta en pesos. */
 export interface PagoFiado {
-  /** Cobro que lo registro: el pago inicial de un fiado tambien es un cobro. */
-  idCobroDeudor: number
+  /**
+   * Cobro que lo registro (el pago inicial de un fiado tambien es un cobro); null si se saldo con Liquidar Fiado, que no
+   * genera comprobante de cobro.
+   */
+  idCobroDeudor: number | null
+  /** Con que se pago: solo se muestra en un pago sin comprobante, donde no hay otro lugar para verlo. */
+  mediosPago: string[]
   /** Fecha y hora del pago en formato ISO 8601. */
   fechaHora: string
   /** Porcion base que se abono a ESTE fiado (no el total del cobro, que puede cubrir varios). */
   monto: number
   /** Numero del recibo del cobro (REC-...); null si el back no lo asigno todavia. */
   numeroRecibo: string | null
+  /**
+   * Un pago anulado no cuenta: no suma a lo pagado. Se sigue mostrando, aparte, porque nada se borra; quien, cuando y por
+   * que se ve en el comprobante de su cobro.
+   */
+  anulado: boolean
+  /** Se anulo junto con la venta: esa plata salio de la caja al anularla, no antes. */
+  anuladoConLaVenta?: boolean
 }
 
 /** Un fiado pendiente de un deudor. Los importes estan en pesos. */
@@ -101,7 +162,7 @@ export type EstadoFichaDeudor =
   | { tipo: 'error'; mensaje: string }
   /** 404: el deudor no existe. */
   | { tipo: 'no-encontrado' }
-  | { tipo: 'listo'; deudor: Deudor; saldo: number; fiados: FiadoPendiente[] }
+  | { tipo: 'listo'; deudor: Deudor; saldo: number; fiados: FiadoPendiente[]; cantidadFiadosSaldados: number; cantidadCobros: number | null }
 
 /** Props de la lista de Deudores. */
 export interface ListaDeudoresProps {

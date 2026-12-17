@@ -52,7 +52,7 @@ export function AlertaErrorDevolucion({ error, onElegirOtraVenta, onReintentar }
             <Button
               type="button"
               variant="outline"
-              className="mt-2 bg-fondo-tarjeta text-texto-principal"
+              className="mt-2 text-texto-principal"
               onClick={onElegirOtraVenta}
             >
               Elegir otra venta
@@ -62,7 +62,7 @@ export function AlertaErrorDevolucion({ error, onElegirOtraVenta, onReintentar }
             <Button
               type="button"
               variant="outline"
-              className="mt-2 bg-fondo-tarjeta text-texto-principal"
+              className="mt-2 text-texto-principal"
               onClick={onReintentar}
             >
               Reintentar

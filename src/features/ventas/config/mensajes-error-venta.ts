@@ -1,10 +1,13 @@
 // Textos propios para el vendedor: claros y sin detalle tecnico. Los mensajes del back son para desarrolladores.
 
-/**
- * Motivo por el que no se puede confirmar el cobro cuando todavia no se eligio un medio de pago. Es evidente
- * con el boton bloqueado, asi que el pie de celular no lo repite; el resto de los motivos si se muestran.
- */
+/** Motivo por el que no se puede confirmar el cobro cuando todavia no se eligio Unico o Mixto. */
+export const MOTIVO_ELEGIR_FORMA_PAGO = 'Elegí la forma de pago'
+
+/** Motivo por el que no se puede confirmar el cobro cuando todavia no se eligio un medio de pago. */
 export const MOTIVO_ELEGIR_MEDIO_PAGO = 'Elegí un medio de pago'
+
+/** Motivo por el que no se puede confirmar el cobro mientras llegan los medios de pago. */
+export const MOTIVO_CARGANDO_MEDIOS = 'Cargando los medios de pago'
 
 /**
  * Motivo por el que no se puede confirmar un cobro en efectivo sin "Paga con". Sin el dato el back toma el pago como
@@ -62,9 +65,11 @@ export const MENSAJE_MOTIVO_INVALIDO = 'El motivo no es válido. Escribí entre 
 export const MENSAJE_ANULACION_SIN_CAJA =
   'No se pudo anular. Revisá que haya una caja abierta (una venta cobrada la necesita) y que la venta no haya cambiado, y volvé a intentar.'
 export const MENSAJE_ANULACION_FALLIDA = 'No se pudo anular la venta. Intentá de nuevo.'
-/** 409 FIADO_CON_COBROS: los cobros no se anulan, asi que un fiado que ya tiene uno no se puede anular. */
-export const MENSAJE_ANULACION_FIADO_CON_COBROS =
-  'Este fiado ya tiene cobros registrados, por eso no se puede anular. Revisá su cuenta en Deudores.'
+/** 409 CAJA_DEL_COBRO_CERRADA: anular la venta revierte sus pagos, y la caja de uno ya se cerro. */
+export const MENSAJE_ANULACION_CAJA_DEL_PAGO_CERRADA =
+  'Uno de sus pagos entró en una caja que ya está cerrada, así que la venta no se puede anular.'
+/** 409 VENTA_CON_CAMBIOS. */
+export const MENSAJE_ANULACION_CON_DEVOLUCION = 'Esta venta tiene una devolución, así que no se puede anular.'
 export const MENSAJE_ANULACION_NO_APLICADA = 'La venta no se anuló. Podés intentar de nuevo.'
 export const MENSAJE_ANULACION_INCIERTA =
   'No pudimos confirmar si la venta se anuló. Actualizá el listado para ver su estado. Si seguís viéndola vigente, podés intentar de nuevo: no se anulará dos veces.'

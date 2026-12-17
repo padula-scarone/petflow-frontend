@@ -38,7 +38,7 @@ export function FiltroProducto({
       {/* --- PRODUCTO ELEGIDO --- */}
       {productoSeleccionado ? (
         // rounded-alto y alto minimo: un nombre largo pasa a dos renglones en vez de cortarse
-        <div className="flex min-h-control items-center justify-between gap-1 rounded-alto border border-fondo-seleccion bg-fondo-seleccion pl-4">
+        <div className="flex min-h-control items-center justify-between gap-1 degradado-elegido rounded-alto border border-transparent bg-fondo-seleccion pl-4">
           <span id={idCampo} className="min-w-0 py-1 text-cuerpo font-medium">
             <span className="sr-only">Producto: </span>
             <NombreProducto nombre={productoSeleccionado.nombreProducto} formato={productoSeleccionado.formato} />

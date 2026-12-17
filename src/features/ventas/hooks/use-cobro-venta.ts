@@ -5,6 +5,8 @@ import {
 } from '@/features/ventas/config/reglas-venta'
 import {
   MOTIVO_COMPLETAR_MEDIOS,
+  MOTIVO_CARGANDO_MEDIOS,
+  MOTIVO_ELEGIR_FORMA_PAGO,
   MOTIVO_ELEGIR_MEDIO_PAGO,
   MOTIVO_INGRESAR_PAGA_CON,
 } from '@/features/ventas/config/mensajes-error-venta'
@@ -148,12 +150,12 @@ export function useCobroVenta({
   const calcularMotivoNoConfirmable = () => {
     // El fiado no usa medios de pago: se puede registrar aunque no hayan cargado
     if (formaPago !== 'fiado') {
-      if (estadoMediosPago.fase === 'cargando') return 'Cargando los medios de pago'
+      if (estadoMediosPago.fase === 'cargando') return MOTIVO_CARGANDO_MEDIOS
       if (estadoMediosPago.fase === 'error') return 'No se pudieron cargar los medios de pago'
       // El back exige montos positivos en cada pago: con total cero solo queda registrarlo como fiado
       if (baseCentavos <= 0) return 'El descuento deja el total en cero: no hay nada para cobrar'
     }
-    if (formaPago === null) return 'Elegí la forma de pago'
+    if (formaPago === null) return MOTIVO_ELEGIR_FORMA_PAGO
     if (formaPago === 'unico') {
       if (!medioUnico) return MOTIVO_ELEGIR_MEDIO_PAGO
       if (medioUnico.admiteVuelto) {

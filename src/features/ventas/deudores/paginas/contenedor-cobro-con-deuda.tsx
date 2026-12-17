@@ -1,5 +1,6 @@
 import { RegistrarVentaCobroConDeuda } from '@/features/ventas/deudores/components/registrar-venta-cobro-con-deuda'
 import { RegistrarVentaComprobanteConDeuda } from '@/features/ventas/deudores/components/registrar-venta-comprobante-con-deuda'
+import { useAnulacionVentaRegistrada } from '@/features/ventas/hooks/use-anulacion-venta-registrada'
 import { usePagoConDeuda } from '@/features/ventas/deudores/hooks/use-pago-con-deuda'
 import {
   construirEnlaceMailConTexto,
@@ -45,11 +46,14 @@ export function ContenedorCobroConDeuda({
     alGuardarVenta: contexto.marcarVentaConDeudaGuardada,
   })
 
+  const anulacion = useAnulacionVentaRegistrada(comprobante?.idVenta ?? null)
+
   if (comprobante) {
     const texto = construirTextoComprobanteConDeuda(comprobante)
     return (
       <RegistrarVentaComprobanteConDeuda
         comprobante={comprobante}
+        anulacion={anulacion}
         enlaceWhatsApp={construirEnlaceWhatsAppConTexto(texto)}
         enlaceMail={construirEnlaceMailConTexto(`PetFlow - Comprobante ${comprobante.numeroComprobante}`, texto)}
         onNuevaVenta={onNuevaVenta}

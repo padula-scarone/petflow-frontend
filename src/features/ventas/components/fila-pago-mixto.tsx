@@ -74,7 +74,7 @@ export function FilaPagoMixto({
             <Button
               type="button"
               variant="outline"
-              className="self-start bg-fondo-tarjeta text-cuerpo tabular-nums"
+              className="self-start text-cuerpo tabular-nums"
               onClick={() => onCompletarConRestante(medio.idMedioPago)}
             >
               Sumar el restante ({formatearMoneda(faltaCubrir)})
@@ -100,7 +100,7 @@ export function FilaPagoMixto({
                 <Button
                   type="button"
                   variant="outline"
-                  className="self-start bg-fondo-tarjeta text-cuerpo tabular-nums"
+                  className="self-start text-cuerpo tabular-nums"
                   onClick={() => onCambiarPagaCon(medio.idMedioPago, linea.montoTotal)}
                 >
                   Paga justo ({formatearMoneda(linea.montoTotal)})

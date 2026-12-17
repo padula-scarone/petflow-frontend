@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { formatearMoneda, formatearMonedaConSigno } from '@/lib/formatear-moneda'
 import { FilaDetalleConfirmacion } from '@/features/ventas/components/fila-detalle-confirmacion'
 import { NombreProducto } from '@/features/ventas/components/nombre-producto'
+import { PagosConfirmacion } from '@/features/ventas/components/pagos-confirmacion'
 import type { ResumenConfirmacionVenta } from '@/features/ventas/types/resumen-confirmacion-venta'
 import { formatearCantidad } from '@/features/ventas/utils/formatear-cantidad'
 
@@ -55,32 +56,10 @@ export function DetalleConfirmacionVenta({ resumen, children }: DetalleConfirmac
         </Grupo>
       )}
 
-      {/* --- MEDIOS DE PAGO: el ajuste, lo recibido y el vuelto dependen de su medio --- */}
+      {/* --- MEDIOS DE PAGO --- */}
       {pagos.length > 0 && (
         <Grupo>
-          {pagos.map((pago) => (
-            <div key={pago.idMedioPago} className="flex flex-col gap-1.5">
-              {/* Con ajuste la fila dice "Total": es lo que paga el medio, y debajo se explica de donde sale */}
-              <FilaDetalleConfirmacion
-                etiqueta={pago.montoAjuste === 0 ? pago.nombreMedioPago : `Total ${pago.nombreMedioPago}`}
-                dato={formatearMoneda(pago.montoBase + pago.montoAjuste)}
-              />
-              {pago.montoAjuste !== 0 && (
-                <FilaDetalleConfirmacion
-                  etiqueta={`${pago.montoAjuste < 0 ? 'Descuento' : 'Recargo'} aplicado (${pago.descripcionAjuste} sobre ${formatearMoneda(pago.montoBase)})`}
-                  dato={formatearMonedaConSigno(pago.montoAjuste)}
-                  sangria
-                />
-              )}
-              {/* Sin "Paga con" no se registra recibido ni vuelto: no hay nada que mostrar */}
-              {pago.montoRecibido !== null && (
-                <FilaDetalleConfirmacion etiqueta="Recibido" dato={formatearMoneda(pago.montoRecibido)} sangria />
-              )}
-              {pago.montoRecibido !== null && pago.vuelto !== null && (
-                <FilaDetalleConfirmacion etiqueta="Vuelto" dato={formatearMoneda(pago.vuelto)} sangria />
-              )}
-            </div>
-          ))}
+          <PagosConfirmacion pagos={pagos} />
         </Grupo>
       )}
 

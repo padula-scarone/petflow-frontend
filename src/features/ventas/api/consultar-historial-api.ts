@@ -84,6 +84,11 @@ function esDeudorResumidoApi(valor: unknown) {
   return esObjeto(valor) && typeof valor.idDeudor === 'number' && typeof valor.nombreCompleto === 'string'
 }
 
+/** Un importe que solo trae un fiado: texto, null o ausente. */
+function esImporteOpcionalApi(valor: unknown) {
+  return valor === undefined || valor === null || typeof valor === 'string'
+}
+
 function esProductoDeVentaApi(valor: unknown) {
   return (
     esObjeto(valor) &&
@@ -106,6 +111,8 @@ function esVentaHistorialApi(valor: unknown): valor is VentaHistorialApi {
     (valor.clienteReferencia === null || typeof valor.clienteReferencia === 'string') &&
     esOrigenApi(valor.origen) &&
     esModalidadEntregaApi(valor.modalidadEntrega) &&
+    esImporteOpcionalApi(valor.montoPagado) &&
+    esImporteOpcionalApi(valor.montoFaltante) &&
     esEnteroNoNegativo(valor.cantidadCambiosActivos) &&
     (valor.productos === undefined || (Array.isArray(valor.productos) && valor.productos.every(esProductoDeVentaApi))) &&
     (valor.cantidadProductos === undefined || esEnteroNoNegativo(valor.cantidadProductos))
@@ -142,6 +149,9 @@ function convertirVentaHistorialApi(venta: VentaHistorialApi): VentaHistorialCon
   if (montoTotalCentavos === null) return null
   const productos = descartarSiHayNulos((venta.productos ?? []).map(convertirProductoDeVentaApi))
   if (productos === null) return null
+  const montoPagadoCentavos = convertirTextoACentavos(venta.montoPagado ?? '0')
+  const montoFaltanteCentavos = convertirTextoACentavos(venta.montoFaltante ?? '0')
+  if (montoPagadoCentavos === null || montoFaltanteCentavos === null) return null
   return {
     idVenta: venta.idVenta,
     numeroComprobante: venta.numeroComprobante ?? NUMERO_COMPROBANTE_AUSENTE,
@@ -157,6 +167,13 @@ function convertirVentaHistorialApi(venta: VentaHistorialApi): VentaHistorialCon
     cantidadDevolucionesActivas: venta.cantidadCambiosActivos,
     productos,
     cantidadProductos: venta.cantidadProductos ?? productos.length,
+    // Solo un fiado sin anular trae los dos
+    ...(typeof venta.montoPagado === 'string' && typeof venta.montoFaltante === 'string'
+      ? {
+          montoPagado: convertirCentavosAPesos(montoPagadoCentavos),
+          montoFaltante: convertirCentavosAPesos(montoFaltanteCentavos),
+        }
+      : {}),
   }
 }
 

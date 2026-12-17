@@ -6,9 +6,9 @@ import { construirRutaSeccion } from '@/features/navegacion/utils/construir-ruta
 
 /**
  * Deriva las rutas del menu sin duplicar sus ids.
- * - Modulo sin rutas de seccion declaradas: una sola ruta /<modulo> en construccion.
+ * - Modulo sin rutas de seccion declaradas: una sola ruta /<modulo> con "Muy pronto".
  * - Modulo con rutas declaradas: /<modulo> redirige a su primera seccion y cada seccion usa
- *   la ruta de su feature, o "en construccion" si todavia no tiene pantalla.
+ *   la ruta de su feature, o "Muy pronto" si todavia no tiene pantalla.
  */
 export function construirRutasMenu(
   modulos: ModuloMenu[],
@@ -25,7 +25,7 @@ export function construirRutasMenu(
   return modulos.map((modulo): RouteObject => {
     const rutasDelModulo = rutasSecciones.filter((ruta) => ruta.idModulo === modulo.idModulo)
     if (rutasDelModulo.length === 0) {
-      return { path: modulo.idModulo, element: <SeccionEnConstruccion /> }
+      return { path: modulo.idModulo, element: <SeccionEnConstruccion nombre={modulo.etiqueta} /> }
     }
     const primeraSeccion = modulo.secciones[0]
     return {
@@ -39,7 +39,7 @@ export function construirRutasMenu(
           const declarada = rutasDelModulo.find((ruta) => ruta.idSeccion === seccion.idSeccion)
           return {
             path: seccion.idSeccion,
-            ...(declarada?.ruta ?? { element: <SeccionEnConstruccion /> }),
+            ...(declarada?.ruta ?? { element: <SeccionEnConstruccion nombre={seccion.etiqueta} /> }),
           }
         }),
       ],

@@ -8,6 +8,11 @@
    Al sumar el modo oscuro, cambiar a "light dark" aca y en la meta color-scheme de index.html. */
 :root {
   color-scheme: light;
+
+  /* La sombra de las barras de celular, solo hacia el contenido que les pasa por debajo: la de arriba (cabecera y lo que
+     se le une) y la de abajo (menu y pie de accion). Muy tenue y corta */
+  --sombra-barra-arriba: 0 2px 6px rgb(0 0 0 / 0.07);
+  --sombra-barra-abajo: 0 -2px 6px rgb(0 0 0 / 0.07);
 }
 
 /* Edge agrega su propio ojo de mostrar contrasena y la cruz de borrar: la app ya tiene el suyo */
@@ -22,15 +27,26 @@ input::-ms-clear {
   --font-principal: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Superficies */
-  --color-fondo-pagina: var(--color-slate-100);
+  /* Blanco, igual que las tarjetas: se separan por su borde, en PC y en celular */
+  --color-fondo-pagina: #ffffff;
   --color-fondo-tarjeta: #ffffff;
+  /* Los grises de superficies y lineas son neutros, sin azul: conviven con el amarillo, el rojo, el verde y el lila de
+     los estados sin chocar. fondo-control es el relleno de botones de contorno, casillas y controles de filtro */
+  --color-fondo-control: #fafafa;
+  --color-fondo-control-hover: #f2f2f2;
+  /* El contorno de esos controles: apenas mas oscuro que su relleno, para definirlos sin que se vea como una linea */
+  --color-borde-control: var(--color-borde);
   --color-fondo-desplegable: #ffffff;
-  --color-fondo-suave: var(--color-slate-100);
-  --color-fondo-secundario: var(--color-slate-100);
+  --color-fondo-suave: var(--color-neutral-100);
+  --color-fondo-secundario: var(--color-neutral-100);
 
-  /* Estados de elementos interactivos: el hover es mas claro que el seleccionado */
-  --color-fondo-hover: #f1efff;
+  /* Estados de elementos interactivos. El hover es gris, para no mezclarse con los colores de los estados: el lila queda
+     solo para lo elegido */
+  --color-fondo-hover: var(--color-fondo-control-hover);
   --color-fondo-seleccion: #d9d3ff;
+  /* Las dos puntas del degradado de lo elegido */
+  --color-seleccion-fuerte: #cfc7ff;
+  --color-seleccion-tenue: #efedff;
   /* Esqueleto de carga. Un poco mas oscuro que el lila de las superficies para que se vea tambien sobre el fondo de la
      pagina; la franja de carga (utilidad franja-carga) le pasa una luz por encima */
   --color-esqueleto: #e9e6fb;
@@ -49,6 +65,8 @@ input::-ms-clear {
 
   /* Acciones y alertas */
   --color-primario: #B8B0FF;
+  /* La etapa por la que ya se paso, en las barras de Registrar Venta y del cobro */
+  --color-primario-suave: #e2deff;
   --color-peligro: var(--color-red-600);
   /* Verde menta reservado para dinero que entra y operaciones confirmadas */
   --color-exito: #5ad8a6;
@@ -57,8 +75,11 @@ input::-ms-clear {
   --color-foco: var(--color-primario);
 
   /* Lineas */
-  --color-borde: var(--color-slate-300);
-  --color-borde-campo: var(--color-slate-200);
+  /* Un solo gris para todas las lineas: tarjetas, tablas, menu y el contorno de los controles */
+  --color-borde: #e9e9e9;
+  --color-borde-campo: var(--color-borde);
+  /* El de la casilla, mas marcado que el de los controles: es chica y sin relleno */
+  --color-borde-boton: var(--color-neutral-300);
 
   /* Esquinas redondeadas */
   --radius-chico: 0.25rem;
@@ -68,6 +89,9 @@ input::-ms-clear {
   /* Lo que se toca o se escribe y puede ocupar mas de un renglon: en uno se ve como capsula (rounded-full) y en dos
      no se deforma. Lo de un solo renglon usa rounded-full; lo que agrupa, grande o extragrande */
   --radius-alto: 1.5rem;
+  /* La curva de las barras de celular que van de borde a borde: la cabecera abajo y el pie de accion arriba. Es la misma
+     del boton grande */
+  --radius-barra: 1.5rem;
 
   /* Sombras. Solo hay tres y significan una cosa: algo flota sobre la pagina. Todo lo que esta apoyado en ella
      (tarjetas, campos, selectores, toggles y botones, incluida la accion principal) va plano y se distingue por
@@ -140,9 +164,6 @@ input::-ms-clear {
   /* auxiliar: ayudas, metadatos, contadores. Normal. */
   --text-auxiliar: 0.75rem;
   --text-auxiliar--line-height: 1rem;
-  /* logo: la marca "PetFlow". Negrita. Igual en celular y en PC. */
-  --text-logo: 1.5rem;
-  --text-logo--line-height: 1;
   /* decorativo: el "404". Negrita. Igual en celular y en PC. */
   --text-decorativo: 3.75rem;
   --text-decorativo--line-height: 1;
@@ -198,14 +219,12 @@ input::-ms-clear {
    van uno al lado del otro). Si el elemento esta en un contenedor con overflow, ese contenedor debe tener un relleno
    vertical de margen-toque (py-margen-toque) para que el area no se recorte, y un margen negativo igual
    (-my-margen-toque) para que ese relleno no ocupe lugar. Desde lg el margen es 0 y no hace nada. */
-/* Pantalla plana, en celular y tablet (antes de lg): toda la pagina va sobre blanco, que es donde se lee el contenido.
-   Las lineas que separan secciones y barras son suaves, y el borde de lo que se toca o se escribe es mas marcado, para
-   que los controles se distingan sin necesidad de fondo. La pone la pantalla entera. */
+/* Pantalla plana, en celular y tablet (antes de lg): como la pagina es blanca, las lineas que separan secciones y barras
+   son suaves, y el borde de la casilla y la linea entre dos opciones son mas marcados (el resto de los controles se
+   distingue por su relleno gris). La pone la pantalla entera. */
 @media (width < 64rem) {
   :root:has(.pantalla-plana) {
-    --color-fondo-pagina: var(--color-fondo-tarjeta);
-    --color-borde: var(--color-slate-200);
-    --color-borde-campo: var(--color-slate-300);
+    --color-borde-campo: var(--color-neutral-300);
   }
 }
 
@@ -215,7 +234,7 @@ input::-ms-clear {
    solo margen de 12 px. */
 @utility secciones-planas {
   @media (width < 64rem) {
-    & > [data-slot='card'] {
+    &>[data-slot='card'] {
       margin-inline: calc(var(--spacing-contorno) * -1);
       border-width: 1px 0 0;
       border-radius: 0;
@@ -228,16 +247,70 @@ input::-ms-clear {
 /* Filas de una lista que se recorre de un vistazo (Historial): la misma seccion plana con menos relleno arriba y abajo,
    para que entren mas por pantalla */
 @media (width < 64rem) {
-  .secciones-compactas > [data-slot='card'] {
+  .secciones-compactas>[data-slot='card'] {
     padding-block: 0.75rem;
   }
 }
 
 /* La ultima seccion de una lista tambien se cierra con linea abajo */
 @media (width < 64rem) {
-  .secciones-planas:last-child > [data-slot='card'] {
+  .secciones-planas:last-child>[data-slot='card'] {
     border-bottom-width: 1px;
   }
+}
+
+/* Los titulos de columna de una tabla: en PC quedan fijos al desplazar, justo debajo de la franja de filtros o de etapas
+   (ver useAltoFranjaFija). Al quedar fijos tienen que cerrar la tabla por arriba como lo hacia la tarjeta: ::after dibuja
+   el borde redondeado y ::before tapa de blanco lo que se veria por fuera de la curva. En reposo coinciden con los de la
+   tarjeta y no se notan. */
+@utility encabezado-tabla {
+  @media (width >=64rem) {
+    position: sticky;
+    top: calc(var(--alto-franja-fija, 0px) - var(--spacing-contorno));
+    z-index: 10;
+    margin-top: -1px;
+    background-color: var(--color-fondo-tarjeta);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -1px;
+      left: -1px;
+      pointer-events: none;
+    }
+
+    &::before {
+      z-index: -1;
+      height: var(--radius-extragrande);
+      background-color: var(--color-fondo-tarjeta);
+    }
+
+    &::after {
+      bottom: 0;
+      border: 1px solid var(--color-borde);
+      border-bottom: 0;
+      border-radius: var(--radius-extragrande) var(--radius-extragrande) 0 0;
+    }
+  }
+}
+
+/* La tarjeta recorta lo que tiene adentro; se le deja el pixel del borde para que los titulos puedan dibujar el suyo */
+[data-slot='card']:has(.encabezado-tabla) {
+  overflow-clip-margin: 1px;
+}
+
+/* Las pestanas que siguen fuera de la fila se desvanecen en el borde. Es una mascara y no un parche blanco, para que tambien
+   se desvanezca el relleno de la marcada. Los anchos los pone useDifuminadoPestanas */
+@utility pestanas-difuminadas {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--difuminado-izq, 0px),
+    #000 calc(100% - var(--difuminado-der, 0px)),
+    transparent
+  );
 }
 
 @utility toque-ampliado {
@@ -281,6 +354,7 @@ input::-ms-clear {
   from {
     transform: translateX(-100%);
   }
+
   to {
     transform: translateX(100%);
   }
@@ -306,5 +380,134 @@ input::-ms-clear {
 
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Las acciones principales (lila, o verde cuando entra plata) llevan degradado hacia el mismo color mas oscuro; el resto
+   de los botones son planos. Al pasar el mouse se oscurecen apenas: cambiar el color de fondo no se veria debajo. */
+@utility degradado-primario {
+  background-image: linear-gradient(135deg, #cbc4ff, #a99cff);
+
+  &:hover {
+    filter: brightness(0.96);
+  }
+}
+
+@utility degradado-exito {
+  background-image: linear-gradient(135deg, #63dfae, #30ad7b);
+
+  &:hover {
+    filter: brightness(0.96);
+  }
+}
+
+/* Lo elegido (seccion, pestana, opcion, medio de pago) va al reves que las acciones: hacia un lila mas claro, sin
+   llegar a blanco para que la capsula no pierda su forma. Las casillas y los dias del calendario quedan planos */
+@utility degradado-elegido {
+  background-image: linear-gradient(135deg, var(--color-seleccion-fuerte), var(--color-seleccion-tenue));
+}
+
+/* Selector partido (opciones pegadas sobre gris): la punta fuerte de lo elegido siempre queda contra las otras opciones,
+   porque la tenue se confunde con el gris. La primera va de tenue a fuerte, la ultima al reves y una del medio, fuerte en
+   las dos puntas */
+[data-selector-partido]> :is([data-state='on'], :has(:checked)) {
+  background-image: linear-gradient(90deg,
+      var(--color-seleccion-fuerte),
+      var(--color-seleccion-tenue) 50%,
+      var(--color-seleccion-fuerte));
+}
+
+[data-selector-partido]> :is([data-state='on'], :has(:checked)):first-child {
+  background-image: linear-gradient(90deg, var(--color-seleccion-tenue), var(--color-seleccion-fuerte));
+}
+
+[data-selector-partido]> :is([data-state='on'], :has(:checked)):last-child {
+  background-image: linear-gradient(90deg, var(--color-seleccion-fuerte), var(--color-seleccion-tenue));
+}
+
+/* Fondo de la pantalla de inicio de sesion: el unico lugar donde hay color detras del contenido, porque no hay datos que
+   leer */
+@utility degradado-acceso {
+  background-image: linear-gradient(160deg, #ddd8ff, #f1efff 35%, #ffffff 70%);
+}
+
+/* El navegador pinta de celeste los campos que autocompleta, y choca con el resto. Se tapa con el relleno del campo; con
+   el foco pasa a blanco y se suma la misma linea de siempre, que si no quedaria pisado. */
+input:-webkit-autofill {
+  box-shadow: 0 0 0 100px var(--color-fondo-control) inset;
+  -webkit-text-fill-color: var(--color-texto-principal);
+}
+
+input:-webkit-autofill:focus-visible {
+  box-shadow:
+    0 0 0 1px var(--color-foco),
+    0 0 0 100px var(--color-fondo-tarjeta) inset;
+}
+
+/* --- ABAJO EN CELULAR Y TABLET ---
+   La barra de modulos (data-barra-modulos) va de borde a borde; se esconde al bajar y reaparece al subir y al llegar al
+   final. Cuando hay algo para hacer, la
+   barra de accion de la pantalla (data-pie-accion: COBRAR, REGISTRAR, Nueva venta) se apoya encima y forman un solo
+   bloque, solido, con las esquinas de arriba curvas. --alto-menu lo mide useAltoBarraModulos. Va fuera de las capas para
+   ganarle a las clases del pie, que describen la franja que sigue usandose entre lg y xl. */
+@media (width < 64rem) {
+
+  /* Lugar libre al final para que el menu no tape lo ultimo. Sin el rebote elastico del navegador al llegar a un
+     extremo: con barras fijas arriba y abajo se ve como un salto */
+  main[data-contenido] {
+    padding-bottom: calc(var(--alto-menu, 4rem) + var(--spacing-contorno));
+    overscroll-behavior-y: none;
+  }
+
+  [data-pie-accion] {
+    border: 1px solid var(--color-borde);
+    border-width: 1px 0 0;
+    border-radius: var(--radius-barra) var(--radius-barra) 0 0;
+    padding: 0.875rem 1rem 0.75rem;
+    box-shadow: var(--sombra-barra-abajo);
+    transition: transform 200ms;
+  }
+
+  /* Con el menu escondido la accion baja a ocupar su lugar. Se corre y no se reacomoda: cambiar el alto del contenido
+     al desplazar lo haria rebotar */
+  :root:has([data-barra-modulos][inert]) [data-pie-accion] {
+    transform: translateY(var(--alto-menu, 4rem));
+  }
+
+  [data-barra-modulos] nav {
+    box-shadow: var(--sombra-barra-abajo);
+  }
+
+  /* Debajo de una accion, el menu sigue el mismo bloque: sin curva ni linea propia */
+  :root:has([data-pie-accion]) [data-barra-modulos] nav {
+    border-radius: 0;
+    border-top-width: 0;
+    /* La sombra ya la pone la accion: aca marcaria una division en medio del bloque */
+    box-shadow: none;
+  }
+}
+
+/* --- FRANJAS DE ARRIBA (celular y tablet) ---
+   La cabecera y los buscadores fijos, de borde a borde y solidos, terminan curvos abajo. Con un buscador pegado debajo de
+   la cabecera (data-arriba, ver useUnirFranjaFija) las dos son un solo bloque: la cabecera pierde su curva y su linea, y
+   pasan a estar abajo del buscador. La linea es una sombra sin desenfoque y no un borde, para que no cambie el alto */
+@media (width < 64rem) {
+
+  .cabecera-celular>div {
+    box-shadow:
+      0 1px 0 var(--color-borde),
+      var(--sombra-barra-arriba);
+  }
+
+  :root:has(.franja-fija[data-arriba]) .cabecera-celular>div {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .franja-fija[data-arriba] {
+    border-radius: 0 0 var(--radius-barra) var(--radius-barra);
+    box-shadow:
+      0 1px 0 var(--color-borde),
+      var(--sombra-barra-arriba);
   }
 }

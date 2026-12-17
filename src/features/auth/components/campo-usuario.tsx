@@ -32,7 +32,6 @@ export function CampoUsuario({ username, enviando, error, onCambiarUsername }: C
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? 'error-username' : undefined}
         readOnly={enviando}
-        className="bg-fondo-tarjeta"
         value={username}
         onChange={(evento) => onCambiarUsername(evento.target.value)}
       />

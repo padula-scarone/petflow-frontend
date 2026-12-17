@@ -34,7 +34,7 @@ export const MENSAJE_COBRO_FALLIDO = 'No pudimos registrar el cobro. No se cobr�
 export const MENSAJE_COBRO_INCIERTO =
   'No pudimos confirmar si el cobro se registró. Antes de cobrar de nuevo, revisá la cuenta del deudor para no cobrar dos veces.'
 export const MENSAJE_COBRO_APLICADO_SIN_RECIBO =
-  'El cobro se registró, pero no pudimos cargar el recibo. Revisá la cuenta del deudor.'
+  'El cobro se registró, pero no pudimos cargar el comprobante. Revisá la cuenta del deudor.'
 
 // --- VENTA CON DEUDA (DOS PASOS: EL FIADO Y, SI HAY, EL PAGO INICIAL) ---
 

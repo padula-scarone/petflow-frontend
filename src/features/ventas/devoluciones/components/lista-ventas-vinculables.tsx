@@ -50,7 +50,7 @@ export function ListaVentasVinculables({ propiedades }: ListaVentasVinculablesPr
             cargá la devolución sin vincular.
           </p>
         </div>
-        <Button type="button" variant="outline" className="bg-fondo-tarjeta" onClick={onLimpiarFiltros}>
+        <Button type="button" variant="outline" onClick={onLimpiarFiltros}>
           Limpiar filtros
         </Button>
       </Card>

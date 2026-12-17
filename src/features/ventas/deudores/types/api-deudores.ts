@@ -98,8 +98,20 @@ export interface ConsultarCuentasCorrientesResponse {
 // --- GET /api/cuentas-corrientes/:idDeudor ---
 
 /** Un pago que recibio un fiado: lo aplicado a ESE fiado, no el total del cobro. */
+export interface AnulacionCobroApi {
+  fechaHora: string
+  motivo: string
+  usuario: { idUsuario: number; nombre: string }
+}
+
 export interface PagoDeFiadoApi {
-  idCobroDeudor: number
+  /** origen VENTA: se anulo junto con la venta; COBRO: ya estaba anulado el cobro. */
+  anulacion?: { origen?: 'COBRO' | 'VENTA' } | null
+  /** Faltan en un back sin actualizar: sin estado, el pago vale. */
+  estado?: 'ACTIVO' | 'ANULADO'
+  /** null en la linea de un fiado saldado con Liquidar Fiado. */
+  idCobroDeudor: number | null
+  mediosPago?: { nombreMedioPago: string }[]
   /** REC- y 8 digitos. La columna es nullable en el back. */
   numeroRecibo: string | null
   fechaHora: string
@@ -125,6 +137,45 @@ export interface EstadoCuentaResponse {
   deudor: DeudorApi
   saldo: string
   fiados: FiadoDeEstadoCuentaApi[]
+  /** Cuantos fiados ya saldo. Falta en un back sin actualizar. */
+  cantidadFiadosSaldados?: number
+  /** Cuantos cobros tiene, activos y anulados. Falta en un back sin actualizar. */
+  cantidadCobros?: number
+}
+
+// --- GET /api/cuentas-corrientes/:idDeudor/fiados-saldados ---
+
+/** Un fiado ya saldado. Los pagos vienen tambien, pero se ven en el comprobante de la venta. */
+export interface FiadoSaldadoApi {
+  idVenta: number
+  numeroComprobante: string | null
+  fechaHora: string
+  fechaHoraPago: string | null
+  importeAdeudado: string
+}
+
+export interface ConsultarFiadosSaldadosResponse {
+  fiados: FiadoSaldadoApi[]
+  paginacion: { pagina: number; cantidadPorPagina: number; totalRegistros: number; totalPaginas: number }
+}
+
+// --- GET /api/cuentas-corrientes/:idDeudor/cobros ---
+
+/** Un cobro de la lista: no trae sus fiados ni sus medios, que estan en su comprobante. Los importes, con 2 decimales. */
+export interface CobroDeDeudorApi {
+  idCobroDeudor: number
+  numeroRecibo: string | null
+  fechaHora: string
+  estado: 'ACTIVO' | 'ANULADO'
+  /** Lo que se cobro, sin descontar lo revertido. */
+  totalCobrado: string
+  /** Lo que se revirtio despues (una venta anulada, o todo el cobro si se anulo). */
+  totalRevertido: string
+}
+
+export interface ConsultarCobrosDeudorResponse {
+  cobros: CobroDeDeudorApi[]
+  paginacion: { pagina: number; cantidadPorPagina: number; totalRegistros: number; totalPaginas: number }
 }
 
 // --- POST /api/cuentas-corrientes/:idDeudor/cobros ---
@@ -187,10 +238,19 @@ export type CodigoErrorCobroApi =
 
 /** Respuesta 200 del recibo de un cobro ya guardado: sin saldo, sin faltas, sin DNI ni telefono. */
 export interface ConsultarCobroResponse {
-  cobro: { idCobroDeudor: number; numeroRecibo: string | null; fechaHora: string }
+  cobro: {
+    idCobroDeudor: number
+    numeroRecibo: string | null
+    fechaHora: string
+    estado?: 'ACTIVO' | 'ANULADO'
+    anulacion?: AnulacionCobroApi | null
+    /** Falta en un back sin actualizar: sin el, no se ofrece anular. */
+    fechaHoraLimiteAnulacion?: string | null
+  }
   deudor: { idDeudor: number; nombreCompleto: string }
   usuario: { idUsuario: number; nombre: string }
-  fiados: { idVenta: number; numeroComprobante: string | null; montoAbonado: string }[]
-  pagos: PagoDeCobroApi[]
+  fiados: { idVenta: number; numeroComprobante: string | null; montoAbonado: string; estado?: 'ACTIVO' | 'ANULADO' }[]
+  /** montoFinalRevertido: lo que se devolvio de ese medio al anular ventas o el cobro. */
+  pagos: (PagoDeCobroApi & { montoFinalRevertido?: string })[]
   totalCobrado: string
 }

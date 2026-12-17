@@ -1,6 +1,8 @@
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { BotonesEnvioComprobante } from '@/features/ventas/components/botones-envio-comprobante'
+import { PieVentaRegistrada } from '@/features/ventas/components/pie-venta-registrada'
+import { useSubirAlAnular } from '@/features/ventas/hooks/use-subir-al-anular'
 import { BotonNuevaVenta } from '@/features/ventas/components/boton-nueva-venta'
 import { EncabezadoExitoVenta } from '@/features/ventas/components/encabezado-exito-venta'
 import { CLASE_TOP_BAJO_ETAPAS, IndicadorEtapasVenta } from '@/features/ventas/components/indicador-etapas-venta'
@@ -17,39 +19,53 @@ export function RegistrarVentaComprobanteConDeuda({
   enlaceWhatsApp,
   enlaceMail,
   onNuevaVenta,
+  anulacion,
 }: RegistrarVentaComprobanteConDeudaProps) {
+  const { anulada, conCobro } = anulacion
+  const raiz = useSubirAlAnular(anulada)
+  const detalleAnulado = conCobro ? 'Se repuso el stock y se revirtió la caja' : 'Se repuso el stock'
+
   return (
-    <section className="flex min-h-full flex-col gap-bloque">
+    <section ref={raiz} className="flex min-h-full flex-col gap-bloque">
       <IndicadorEtapasVenta etapaActual="comprobante" />
 
       {/* --- ENCABEZADO DE EXITO --- */}
       <EncabezadoExitoVenta
         estado="pendiente-pago"
-        titulo={comprobante.tipoDeuda === 'TOTAL' ? 'Fiado registrado' : 'Venta registrada con deuda'}
+        titulo={anulada ? 'Venta anulada' : comprobante.tipoDeuda === 'TOTAL' ? 'Fiado registrado' : 'Venta registrada con deuda'}
+        detalleAnulado={anulada ? detalleAnulado : undefined}
       />
 
       {/* --- ACCIONES (MOBILE) --- */}
       {/* Arriba: enviar el comprobante es lo primero que se hace apenas se registra */}
-      <div className="flex max-w-lg gap-2 xl:hidden">
-        <BotonesEnvioComprobante enlaceWhatsApp={enlaceWhatsApp} enlaceMail={enlaceMail} variante="compacta" />
-      </div>
+      {!anulada && (
+        <div className="flex max-w-lg gap-2 xl:hidden">
+          <BotonesEnvioComprobante enlaceWhatsApp={enlaceWhatsApp} enlaceMail={enlaceMail} variante="compacta" />
+        </div>
+      )}
 
       <div className="grid gap-bloque xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
         {/* --- COMPROBANTE --- */}
-        <TarjetaComprobanteConDeuda comprobante={comprobante} />
+        <TarjetaComprobanteConDeuda comprobante={comprobante} anulada={anulada}>
+          <PieVentaRegistrada anulacion={anulacion} />
+        </TarjetaComprobanteConDeuda>
 
         {/* --- ACCIONES (ESCRITORIO) --- */}
         <Card className={cn('hidden gap-bloque p-contorno xl:sticky xl:flex', CLASE_TOP_BAJO_ETAPAS)}>
-          <div className="flex flex-col gap-interno">
-            <BotonesEnvioComprobante enlaceWhatsApp={enlaceWhatsApp} enlaceMail={enlaceMail} variante="completa" />
-          </div>
-          <Separator />
+          {!anulada && (
+            <>
+              <div className="flex flex-col gap-interno">
+                <BotonesEnvioComprobante enlaceWhatsApp={enlaceWhatsApp} enlaceMail={enlaceMail} variante="completa" />
+              </div>
+              <Separator />
+            </>
+          )}
           <BotonNuevaVenta onNuevaVenta={onNuevaVenta} className="w-full" />
         </Card>
       </div>
 
       {/* --- FOOTER NUEVA VENTA (MOBILE) --- */}
-      <footer className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno border-t bg-fondo-tarjeta p-contorno xl:hidden">
+      <footer data-pie-accion className="sticky -bottom-contorno z-10 mt-auto -mx-contorno -mb-contorno border-t bg-fondo-tarjeta p-contorno xl:hidden">
         <BotonNuevaVenta onNuevaVenta={onNuevaVenta} className="w-full" />
       </footer>
     </section>

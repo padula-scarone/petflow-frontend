@@ -9,15 +9,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primario text-texto-sobre-primario hover:bg-primario/90",
-        exito:
-          "bg-exito text-texto-sobre-exito hover:bg-exito-hover",
+        default: "degradado-primario bg-primario text-texto-sobre-primario",
+        exito: "degradado-exito bg-exito text-texto-sobre-exito",
         destructive:
           "bg-peligro text-white hover:bg-peligro/90 focus-visible:ring-peligro/20",
         outline:
-          "border border-borde-campo bg-fondo-pagina hover:bg-fondo-hover hover:text-texto-principal",
+          "border border-borde-control bg-fondo-control hover:bg-fondo-control-hover hover:text-texto-principal",
         secondary:
-          "bg-fondo-secundario text-texto-sobre-secundario hover:bg-fondo-hover",
+          "bg-fondo-secundario text-texto-sobre-secundario hover:bg-fondo-control-hover",
         ghost:
           "hover:bg-fondo-hover hover:text-texto-principal",
         link: "text-primario underline-offset-4 hover:underline",
@@ -53,7 +52,7 @@ function Button({
     asChild?: boolean
     /**
      * true mientras el boton espera la respuesta de algo que registra: se bloquea y muestra la franja de carga, el
-     * spinner y `children` (el texto de lo que esta pasando, por ejemplo "Registrando…"). Es igual en toda la app.
+     * la huella que gira y `children` (el texto de lo que esta pasando, por ejemplo "Registrando…"). Es igual en toda la app.
      * No se combina con asChild: ahi lo resuelve quien envuelve al elemento (ver AlertDialogAction).
      */
     enCurso?: boolean

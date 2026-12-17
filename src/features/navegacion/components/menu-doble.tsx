@@ -1,8 +1,11 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { LogoPetflow } from '@/components/logo-petflow'
 import { cn } from '@/lib/utils'
-import { IndicadorCaja } from '@/features/caja/components/indicador-caja'
+import { AvisoCajaCerrada } from '@/features/caja/components/aviso-caja-cerrada'
+import { CampanaNotificaciones } from '@/features/navegacion/components/campana-notificaciones'
 import { useBarrasDesplazables } from '@/features/navegacion/hooks/use-barras-desplazables'
 import { useGestoSecciones } from '@/features/navegacion/hooks/use-gesto-secciones'
+import { useUnirFranjaFija } from '@/features/navegacion/hooks/use-unir-franja-fija'
 import { BarraInferiorModulos } from '@/features/navegacion/components/barra-inferior-modulos'
 import { BarraLateralModulos } from '@/features/navegacion/components/barra-lateral-modulos'
 import { MenuUsuario } from '@/features/navegacion/components/menu-usuario'
@@ -28,8 +31,10 @@ export function MenuDoble({
   const {
     cabeceraRef,
     visible: cabeceraVisible,
+    menuVisible,
     altoCabecera,
   } = useBarrasDesplazables(contenidoRef)
+  useUnirFranjaFija(contenidoRef, cabeceraRef)
   const seccionesDelModulo =
     modulos.find((modulo) => modulo.idModulo === idModuloActivo)?.secciones ?? []
 
@@ -61,61 +66,81 @@ export function MenuDoble({
         onSeleccionarModulo={onSeleccionarModulo}
       />
 
-      {/* --- CABECERA DE ESCRITORIO: SECCIONES, ESTADO DE LA CAJA Y USUARIO, SIEMPRE A LA VISTA --- */}
-      {/* El logo vive en la barra lateral; la caja y el usuario van arriba a la derecha, en el mismo lugar que en
-          celular. En mobile la cabecera esta dentro del contenido.
-          La franja blanca con borde es la misma de la barra lateral: juntas forman una L y el contenido queda en el
-          gris. El pb-interno va afuera de la franja, como aire extra sobre el contenido: asi no se toca el padding del
-          main, del que dependen los filtros fijos de las pantallas */}
-      <header className="hidden shrink-0 lg:ml-60 lg:block lg:pb-interno">
-        <div className="flex items-center border-b bg-fondo-tarjeta py-interno pr-contorno">
-          <div className="min-w-0 flex-1">
+      {/* --- CABECERA DE ESCRITORIO: SECCIONES, ESTADO DE LA CAJA Y NOTIFICACIONES, SIEMPRE A LA VISTA --- */}
+      {/* El logo vive en el menu lateral y en mobile la cabecera esta dentro del contenido. En PC no hay tarjetas ni
+          bordes: las secciones van sueltas sobre la pagina y solo la campana, que se toca sin navegar, lleva el estilo de
+          los controles. La caja solo se avisa cuando esta cerrada: una franja debajo, del ancho del contenido. El marco (menu, cabecera y cuenta) queda a 16 px de los bordes de la pantalla; el
+          contenido tiene su propio aire (contorno). La fila mide lo que las secciones (40 px) y respeta el mismo ancho
+          maximo que las pantallas, asi empieza y termina donde el contenido. Sin linea ni degradado debajo: el fondo
+          solido de la cabecera corta lo que se desplaza. */}
+      <header className="relative z-30 hidden shrink-0 lg:ml-58 lg:block">
+        {/* Reserva el mismo lugar que la barra de desplazamiento del contenido, para quedar centrada como el */}
+        <div className="relative z-10 overflow-hidden px-contorno py-4 [scrollbar-gutter:stable]">
+          <div className="mx-auto flex w-full max-w-6xl items-start justify-between gap-bloque">
+            {/* Un modulo sin secciones no muestra la isla vacia */}
             {seccionesDelModulo.length > 0 && (
-              <PestanasSecciones
-                secciones={seccionesDelModulo}
-                idSeccionActiva={idSeccionActiva}
-                onSeleccionarSeccion={onSeleccionarSeccion}
-              />
+              <div className="flex h-10 min-w-0 items-center [&>nav]:px-0">
+                <PestanasSecciones
+                  secciones={seccionesDelModulo}
+                  idSeccionActiva={idSeccionActiva}
+                  onSeleccionarSeccion={onSeleccionarSeccion}
+                />
+              </div>
             )}
+            <CampanaNotificaciones conBorde className="ml-auto" />
           </div>
-          <div className="flex shrink-0 items-center gap-interno">
-            <IndicadorCaja cajaAbierta={cajaAbierta} />
-            <MenuUsuario usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
-          </div>
+          <AvisoCajaCerrada cajaAbierta={cajaAbierta} className="mx-auto mt-4 max-w-6xl" />
         </div>
       </header>
+
+      {/* --- EL USUARIO, AL PIE DE LA COLUMNA DEL MENU LATERAL (ESCRITORIO) --- */}
+      {/* Mismo ancho y relleno lateral que el menu, asi la pastilla mide lo que miden los modulos */}
+      <div className="fixed bottom-4 left-0 z-40 hidden h-14 w-58 items-center px-4 lg:flex">
+        <MenuUsuario
+          conNombre
+          usuario={usuario}
+          cajaAbierta={cajaAbierta}
+          onAbrirMiPerfil={onAbrirMiPerfil}
+          onCerrarSesion={onCerrarSesion}
+        />
+      </div>
 
       {/* --- CONTENIDO (UNICA ZONA CON SCROLL) --- */}
       <main
         ref={contenidoRef}
+        data-contenido
         // Las pantallas con elementos fijos arriba (como los filtros del Historial) se acomodan debajo
         // de la cabecera con esta variable: vale su alto mientras se ve y 0 cuando se oculta
         style={{ '--alto-cabecera': `${cabeceraVisible ? altoCabecera : 0}px` } as CSSProperties}
-        className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-contorno lg:ml-60"
+        className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-contorno lg:ml-58 lg:[scrollbar-gutter:stable]"
       >
         {/* --- CABECERA DE MOBILE: UNA SOLA BARRA BLANCA CON LOGO, CAJA, USUARIO Y SECCIONES --- */}
-        {/* Va dentro del area con scroll y se oculta al bajar; reaparece apenas se sube un poco.
+        {/* Va dentro del area con scroll y se oculta al bajar; reaparece apenas se sube un poco. Se corre sin ocupar ni
+            liberar lugar, asi el contenido no salta.
             Los margenes negativos la llevan de borde a borde, sobre el padding del contenido; el top
             negativo compensa ese padding (sticky se mide desde el borde interno).
-            El contenedor es gris y la barra blanca va adentro: pb-contorno es el aire de abajo, parte de la cabecera y
-            no un margen de afuera. Asi, al quedar fija, el contenido que pasa por debajo no roza la barra: lo cubre
-            el fondo de la cabecera.
+            El fondo blanco y la curva van en la caja de adentro: pb-contorno es el aire de abajo, parte de la cabecera y
+            no un margen de afuera, y ahi queda libre lo que se ve por las esquinas.
             inert: oculta no recibe foco ni lee un lector de pantalla */}
         <div
           ref={cabeceraRef}
           inert={!cabeceraVisible}
           className={cn(
-            'sticky -top-contorno z-30 -mx-contorno -mt-contorno shrink-0 bg-fondo-pagina pb-contorno transition-transform duration-200 motion-reduce:transition-none lg:hidden',
+            'cabecera-celular sticky -top-contorno z-30 -mx-contorno -mt-contorno shrink-0 pb-contorno transition-transform duration-200 motion-reduce:transition-none lg:hidden',
             !cabeceraVisible && '-translate-y-full',
           )}
         >
-          <div className="border-b bg-fondo-tarjeta py-contorno">
+          <div className="overflow-hidden rounded-b-barra bg-fondo-pagina pt-contorno pb-3 shadow-[0_1px_0_var(--color-borde)]">
             <div className="flex items-center justify-between gap-interno px-contorno">
-              <p className="shrink-0 text-logo font-bold">PetFlow</p>
-              {/* El estado de la caja y el usuario juntos, igual que en PC: los dos son datos del puesto de trabajo */}
+              <LogoPetflow forma="horizontal-barra" className="h-7 w-auto shrink-0" />
               <div className="flex min-w-0 items-center gap-interno">
-                <IndicadorCaja cajaAbierta={cajaAbierta} />
-                <MenuUsuario usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
+                <CampanaNotificaciones />
+                <MenuUsuario
+                  usuario={usuario}
+                  cajaAbierta={cajaAbierta}
+                  onAbrirMiPerfil={onAbrirMiPerfil}
+                  onCerrarSesion={onCerrarSesion}
+                />
               </div>
             </div>
             {seccionesDelModulo.length > 0 && (
@@ -126,6 +151,12 @@ export function MenuDoble({
                   idSeccionResaltada={idSeccionResaltada}
                   onSeleccionarSeccion={onSeleccionarSeccion}
                 />
+              </div>
+            )}
+            {/* Con la caja cerrada, la franja tiene su propio renglon dentro de la cabecera: se oculta y vuelve con ella */}
+            {!cajaAbierta && (
+              <div className="px-contorno pt-interno">
+                <AvisoCajaCerrada cajaAbierta={cajaAbierta} />
               </div>
             )}
           </div>
@@ -147,7 +178,7 @@ export function MenuDoble({
         modulos={modulos}
         idModuloActivo={idModuloActivo}
         onSeleccionarModulo={onSeleccionarModulo}
-        visible={cabeceraVisible}
+        visible={menuVisible}
       />
     </div>
   )

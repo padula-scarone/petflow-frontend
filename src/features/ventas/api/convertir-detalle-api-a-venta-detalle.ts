@@ -1,3 +1,5 @@
+import { convertirPagoDeFiadoApi, esPagoDeFiadoApi } from '@/features/ventas/deudores/api/conversores-deudores'
+import type { PagoFiado } from '@/features/ventas/deudores/types/cuenta-corriente'
 import { descartarSiHayNulos } from '@/features/ventas/api/descartar-si-hay-nulos'
 import { convertirDatosEnvioApi } from '@/features/ventas/api/datos-envio-api'
 import {
@@ -87,6 +89,13 @@ export function convertirDetalleApiAVentaDetalle(
   const items = descartarSiHayNulos(venta.items.map(convertirItem))
   const pagos = descartarSiHayNulos(venta.pagos.map((pago) => convertirPago(pago, medios)))
   if (items === null || pagos === null) return null
+  const pagosFiado = (venta.pagosFiado ?? [])
+    .filter(esPagoDeFiadoApi)
+    .map(convertirPagoDeFiadoApi)
+    .filter((pago): pago is PagoFiado => pago !== null)
+  const montoPagadoCentavos = convertirTextoACentavos(venta.montoPagado ?? '0')
+  const montoFaltanteCentavos = convertirTextoACentavos(venta.montoFaltante ?? '0')
+  if (montoPagadoCentavos === null || montoFaltanteCentavos === null) return null
 
   return {
     idVenta: venta.idVenta,
@@ -121,5 +130,13 @@ export function convertirDetalleApiAVentaDetalle(
     motivoDescuento: venta.motivoDescuento,
     items,
     pagos,
+    pagosFiado,
+    // Solo un fiado sin anular trae los dos
+    ...(typeof venta.montoPagado === 'string' && typeof venta.montoFaltante === 'string'
+      ? {
+          montoPagado: convertirCentavosAPesos(montoPagadoCentavos),
+          montoFaltante: convertirCentavosAPesos(montoFaltanteCentavos),
+        }
+      : {}),
   }
 }

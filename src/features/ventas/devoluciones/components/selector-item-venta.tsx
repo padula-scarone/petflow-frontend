@@ -32,7 +32,7 @@ export function SelectorItemVenta({ venta, idProductoSeleccionado, onSeleccionar
           <label
             key={item.idProducto}
             className={cn(
-              'flex min-h-control cursor-pointer items-start gap-interno rounded-alto border border-borde-campo bg-fondo-tarjeta px-4 py-3 text-cuerpo has-[[data-state=checked]]:border-fondo-seleccion has-[[data-state=checked]]:bg-fondo-seleccion',
+              'flex min-h-control cursor-pointer items-start gap-interno rounded-alto border border-borde-control bg-fondo-control px-4 py-3 text-cuerpo has-[[data-state=checked]]:degradado-elegido has-[[data-state=checked]]:border-transparent has-[[data-state=checked]]:bg-fondo-seleccion',
               agotado && 'cursor-not-allowed opacity-70',
             )}
           >
