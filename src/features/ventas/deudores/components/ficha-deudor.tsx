@@ -135,15 +135,13 @@ export function FichaDeudor({
 
       {/* --- FIADOS: UNA LISTA POR VEZ, PARA NO APILARLAS --- */}
       <Tabs value={pestana} onValueChange={(valor) => onCambiarPestana(valor as PestanaFicha)}>
-        <TabsList data-pestanas-subrayadas aria-label="Fiados y pagos del deudor" className="max-lg:-mx-contorno max-lg:w-auto">
+        <TabsList aria-label="Fiados y pagos del deudor" className="max-lg:-mx-contorno max-lg:w-auto">
           <TabsTrigger value="pendientes" className={CLASE_PESTANA}>
             <NombrePestana primera="Fiados" resto="pendientes" cantidad={filasFiados.length} />
           </TabsTrigger>
           <TabsTrigger value="saldados" className={CLASE_PESTANA}>
             <NombrePestana primera="Fiados" resto="saldados" cantidad={estadoFicha.cantidadFiadosSaldados} />
           </TabsTrigger>
-          {/* Los fiados son lo que se debe; los pagos, la plata que fue entrando: la linea los separa en dos grupos */}
-          <span aria-hidden="true" className="my-2 w-px shrink-0 bg-borde-campo" />
           <TabsTrigger value="cobros" className={CLASE_PESTANA}>
             {/* Con un back que todavia no dice cuantos son, va sin numero */}
             <NombrePestana primera="Historial" resto="de pagos" cantidad={estadoFicha.cantidadCobros} />

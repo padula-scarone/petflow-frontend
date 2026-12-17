@@ -1,6 +1,5 @@
 import { ReceiptText } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
 
 /** Props del boton que abre el comprobante de la venta de un fiado. */
 interface BotonVerVentaProps {
@@ -18,7 +17,7 @@ export function BotonVerVenta({ idVenta, numeroComprobante, onVerVenta, classNam
       type="button"
       variant="outline"
       aria-label={`Ver la venta del comprobante ${numeroComprobante}`}
-      className={cn('border-borde-boton bg-fondo-tarjeta hover:bg-fondo-hover', className)}
+      className={className}
       onClick={() => onVerVenta(idVenta)}
     >
       <ReceiptText aria-hidden="true" />

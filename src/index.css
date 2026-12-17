@@ -78,7 +78,7 @@ input::-ms-clear {
   /* Un solo gris para todas las lineas: tarjetas, tablas, menu y el contorno de los controles */
   --color-borde: #e9e9e9;
   --color-borde-campo: var(--color-borde);
-  /* El de un boton blanco que tiene que verse sobre una lista blanca ("Ver deuda", "Ver venta") y el de la casilla */
+  /* El de la casilla, mas marcado que el de los controles: es chica y sin relleno */
   --color-borde-boton: var(--color-neutral-300);
 
   /* Esquinas redondeadas */
@@ -413,58 +413,19 @@ input::-ms-clear {
 /* Selector partido (opciones pegadas sobre gris): la punta fuerte de lo elegido siempre queda contra las otras opciones,
    porque la tenue se confunde con el gris. La primera va de tenue a fuerte, la ultima al reves y una del medio, fuerte en
    las dos puntas */
-[data-selector-partido]> :is([data-state='on'], [data-state='active'], :has(:checked)) {
+[data-selector-partido]> :is([data-state='on'], :has(:checked)) {
   background-image: linear-gradient(90deg,
       var(--color-seleccion-fuerte),
       var(--color-seleccion-tenue) 50%,
       var(--color-seleccion-fuerte));
 }
 
-[data-selector-partido]> :is([data-state='on'], [data-state='active'], :has(:checked)):first-child {
+[data-selector-partido]> :is([data-state='on'], :has(:checked)):first-child {
   background-image: linear-gradient(90deg, var(--color-seleccion-tenue), var(--color-seleccion-fuerte));
 }
 
-[data-selector-partido]> :is([data-state='on'], [data-state='active'], :has(:checked)):last-child {
+[data-selector-partido]> :is([data-state='on'], :has(:checked)):last-child {
   background-image: linear-gradient(90deg, var(--color-seleccion-fuerte), var(--color-seleccion-tenue));
-}
-
-/* La linea que separa dos grupos de pestanas sobra al lado de la elegida */
-[data-selector-partido]>[data-state='active']+[aria-hidden='true'],
-[data-selector-partido]>[aria-hidden='true']:has(+ [data-state='active']) {
-  opacity: 0;
-}
-
-/* Pestanas subrayadas (la ficha del deudor en celular y tablet): sin capsula, para que los nombres usen todo el ancho. La
-   elegida lleva una linea lila debajo. Ganan a las reglas del selector partido, que siguen valiendo en PC */
-@media (width < 64rem) {
-  [data-pestanas-subrayadas][data-selector-partido] {
-    border-width: 0 0 1px;
-    border-color: var(--color-borde);
-    border-radius: 0;
-    background: transparent;
-  }
-
-  [data-pestanas-subrayadas][data-selector-partido] > [role='tab'] {
-    position: relative;
-    border-radius: 0;
-    background: transparent;
-  }
-
-  [data-pestanas-subrayadas][data-selector-partido] > [role='tab'][data-state='active']::after {
-    content: '';
-    position: absolute;
-    right: 0.75rem;
-    bottom: -1px;
-    left: 0.75rem;
-    height: 3px;
-    border-radius: 3px;
-    background-color: var(--color-primario);
-  }
-
-  /* La linea entre fiados y pagos es de la capsula */
-  [data-pestanas-subrayadas] > [aria-hidden='true'] {
-    display: none;
-  }
 }
 
 /* Fondo de la pantalla de inicio de sesion: el unico lugar donde hay color detras del contenido, porque no hay datos que
