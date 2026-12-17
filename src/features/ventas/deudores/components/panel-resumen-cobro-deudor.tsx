@@ -23,7 +23,10 @@ interface PanelResumenCobroDeudorProps {
   onAjustarMontosAutomaticamente: () => void
 }
 
-/** Columna derecha del cobro, como el resumen de Registrar Venta: lo que se abona, el ajuste del medio y el total. */
+/**
+ * Columna derecha del cobro, como el resumen de Registrar Venta: lo que se abona, el ajuste del medio y el total. En
+ * celular solo se ve si hay un ajuste.
+ */
 export function PanelResumenCobroDeudor({
   estadoCobro,
   totalACobrar,
@@ -35,9 +38,12 @@ export function PanelResumenCobroDeudor({
   onAjustarMontosAutomaticamente,
 }: PanelResumenCobroDeudorProps) {
   const { resumen, formaPago, puedeConfirmar } = estadoCobro
+  // En celular el resumen solo aparece si el medio de pago suma un descuento o un recargo: sin ajustes repetiria lo que ya
+  // se ve en la lista de fiados y en el pie fijo
+  const sinAjustes = resumen.montoAjusteMediosPago === 0
 
   return (
-    <Card className={cn('gap-bloque p-contorno xl:sticky', CLASE_TOP_BAJO_ETAPAS)}>
+    <Card className={cn('gap-bloque p-contorno xl:sticky', CLASE_TOP_BAJO_ETAPAS, sinAjustes && 'max-xl:hidden')}>
       {/* --- DESGLOSE --- */}
       <dl className="flex flex-col gap-interno text-cuerpo">
         <div className="flex justify-between gap-interno">

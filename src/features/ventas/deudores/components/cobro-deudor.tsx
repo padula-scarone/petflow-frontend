@@ -87,14 +87,16 @@ export function CobroDeudor({
   const puedeReintentar = error === null || error.reintentable
 
   return (
-    <section className="flex min-h-full flex-col gap-bloque">
-      <IndicadorEtapasCobro etapaActual="cobro" />
+    // En celular y tablet va plano, como el cobro de Registrar Venta: sobre el fondo de la pagina, con secciones separadas
+    // por lineas y un solo margen de 12 px
+    <section className="pantalla-plana flex min-h-full flex-col gap-bloque">
+      <IndicadorEtapasCobro etapaActual="cobro" className="max-lg:px-3" />
 
-      <h1 className="text-titulo-pagina font-bold wrap-break-word">Cobrar a {deudor.nombreCompleto}</h1>
+      <h1 className="text-titulo-pagina font-bold wrap-break-word max-lg:px-1">Cobrar a {deudor.nombreCompleto}</h1>
 
-      <div className="grid gap-bloque xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
+      <div className="secciones-planas grid gap-bloque max-lg:gap-0 xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
         {/* --- QUE SE COBRA Y CON QUE --- */}
-        <div className="flex min-w-0 flex-col gap-bloque">
+        <div className="secciones-planas flex min-w-0 flex-col gap-bloque max-lg:gap-0">
           <Card className="gap-interno p-contorno">
             <div className="flex items-center justify-between gap-interno">
               <h2 className="min-w-0 text-titulo-seccion font-bold">Fiados a cobrar</h2>
@@ -117,26 +119,28 @@ export function CobroDeudor({
               {filasACobrar.map((fila) => (
                 <li
                   key={fila.fiado.idVenta}
-                  className="flex items-start justify-between gap-interno border-t pt-interno first:border-t-0 first:pt-0"
+                  className="flex flex-col gap-1 border-t pt-interno first:border-t-0 first:pt-0"
                 >
-                  <div className="flex min-w-0 flex-col gap-1">
-                    <p className="tabular-nums">
+                  <div className="flex items-start justify-between gap-interno">
+                    <p className="min-w-0 tabular-nums">
                       <span className="font-bold">{fila.fiado.numeroComprobante}</span>{' '}
-                      <span className="whitespace-nowrap text-texto-suave">· {formatearFecha(fila.fiado.fechaHora)}</span>
+                      {/* Sin punto: el cambio de tono ya separa, y al bajar de renglon el punto quedaba colgado */}
+                      <span className="whitespace-nowrap text-texto-suave">{formatearFecha(fila.fiado.fechaHora)}</span>
                     </p>
-                    <ContenedorProductosFiado
-                      idVenta={fila.fiado.idVenta}
-                      numeroComprobante={fila.fiado.numeroComprobante}
-                    />
+                    {/* Lo que se cobra y, solo si el fiado sigue abierto, cuanto queda: el total de la venta al lado se
+                        leia como si fuera lo que debe */}
+                    <p className="flex shrink-0 flex-col items-end whitespace-nowrap tabular-nums">
+                      <span className="font-bold">{formatearMoneda(fila.montoACobrar ?? 0)}</span>
+                      {calcularRestoFiado(fila) > 0 && (
+                        <span className="text-auxiliar">Quedan {formatearMoneda(calcularRestoFiado(fila))}</span>
+                      )}
+                    </p>
                   </div>
-                  {/* Lo que se cobra y, solo si el fiado sigue abierto, cuanto queda: el total de la venta al lado se leia
-                      como si fuera lo que debe */}
-                  <p className="flex shrink-0 flex-col items-end whitespace-nowrap tabular-nums">
-                    <span className="font-bold">{formatearMoneda(fila.montoACobrar ?? 0)}</span>
-                    {calcularRestoFiado(fila) > 0 && (
-                      <span className="text-auxiliar">Quedan {formatearMoneda(calcularRestoFiado(fila))}</span>
-                    )}
-                  </p>
+                  {/* Debajo y a todo el ancho: al lado del importe se partia en dos renglones */}
+                  <ContenedorProductosFiado
+                    idVenta={fila.fiado.idVenta}
+                    numeroComprobante={fila.fiado.numeroComprobante}
+                  />
                 </li>
               ))}
             </ul>
@@ -189,7 +193,7 @@ export function CobroDeudor({
 
       {/* --- CANCELAR (MOBILE) --- */}
       {/* Al final del contenido, lejos del pulgar, como en Registrar Venta */}
-      <div className="xl:hidden">
+      <div className="max-lg:-mx-contorno max-lg:-mt-bloque max-lg:border-t max-lg:px-3 max-lg:pt-5 xl:hidden">
         <Button
           type="button"
           variant="outline"
