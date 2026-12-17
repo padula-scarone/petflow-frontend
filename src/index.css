@@ -429,6 +429,39 @@ input::-ms-clear {
   opacity: 0;
 }
 
+/* Pestanas subrayadas (la ficha del deudor en celular y tablet): sin capsula, para que los nombres usen todo el ancho. La
+   elegida lleva una linea lila debajo. Ganan a las reglas del selector partido, que siguen valiendo en PC */
+@media (width < 64rem) {
+  [data-pestanas-subrayadas][data-selector-partido] {
+    border-width: 0 0 1px;
+    border-color: var(--color-borde);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  [data-pestanas-subrayadas][data-selector-partido] > [role='tab'] {
+    position: relative;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  [data-pestanas-subrayadas][data-selector-partido] > [role='tab'][data-state='active']::after {
+    content: '';
+    position: absolute;
+    right: 0.75rem;
+    bottom: -1px;
+    left: 0.75rem;
+    height: 3px;
+    border-radius: 3px;
+    background-color: var(--color-primario);
+  }
+
+  /* La linea entre fiados y pagos es de la capsula */
+  [data-pestanas-subrayadas] > [aria-hidden='true'] {
+    display: none;
+  }
+}
+
 /* Fondo de la pantalla de inicio de sesion: el unico lugar donde hay color detras del contenido, porque no hay datos que
    leer */
 @utility degradado-acceso {
@@ -449,17 +482,17 @@ input:-webkit-autofill:focus-visible {
 }
 
 /* --- ABAJO EN CELULAR Y TABLET ---
-   La barra de modulos (data-barra-modulos) va de borde a borde. Cuando hay algo para hacer, la barra de accion de la
-   pantalla (data-pie-accion: COBRAR, REGISTRAR, Nueva venta) se apoya encima y forman un solo bloque, solido, con las
-   esquinas de arriba curvas. Al bajar, el menu se esconde y la accion baja a ocupar su lugar. --alto-menu lo mide
-   useAltoBarraModulos. Va fuera de las capas para ganarle a las clases del pie, que describen la franja que sigue
-   usandose entre lg y xl. */
+   La barra de modulos (data-barra-modulos) va de borde a borde y queda siempre a la vista. Cuando hay algo para hacer, la
+   barra de accion de la pantalla (data-pie-accion: COBRAR, REGISTRAR, Nueva venta) se apoya encima y forman un solo
+   bloque, solido, con las esquinas de arriba curvas. --alto-menu lo mide useAltoBarraModulos. Va fuera de las capas para
+   ganarle a las clases del pie, que describen la franja que sigue usandose entre lg y xl. */
 @media (width < 64rem) {
 
-  /* Lugar libre al final para que el menu no tape lo ultimo */
+  /* Lugar libre al final para que el menu no tape lo ultimo. Sin el rebote elastico del navegador al llegar a un
+     extremo: con barras fijas arriba y abajo se ve como un salto */
   main[data-contenido] {
     padding-bottom: calc(var(--alto-menu, 4rem) + var(--spacing-contorno));
-    transition: padding-bottom 200ms;
+    overscroll-behavior-y: none;
   }
 
   [data-pie-accion] {
@@ -467,17 +500,6 @@ input:-webkit-autofill:focus-visible {
     border-width: 1px 0 0;
     border-radius: var(--radius-barra) var(--radius-barra) 0 0;
     padding: 0.875rem 1rem 0.75rem;
-  }
-
-  /* Con el menu escondido su lugar se libera, en todas las pantallas: no queda un hueco al llegar al final y, si hay una
-     accion, baja a ocuparlo. El scroll que provoca ese cambio de alto lo ignora useBarrasDesplazables (ver
-     PAUSA_TRANSICION) */
-  :root:has([data-barra-modulos][inert]) main[data-contenido] {
-    padding-bottom: var(--spacing-contorno);
-  }
-
-  :root:has([data-barra-modulos][inert]) [data-pie-accion] {
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
   }
 
   /* Debajo de una accion, el menu sigue el mismo bloque: sin curva ni linea propia */

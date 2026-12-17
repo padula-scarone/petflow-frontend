@@ -108,7 +108,8 @@ export function MenuDoble({
         className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-contorno lg:ml-63 lg:[scrollbar-gutter:stable]"
       >
         {/* --- CABECERA DE MOBILE: UNA SOLA BARRA BLANCA CON LOGO, CAJA, USUARIO Y SECCIONES --- */}
-        {/* Va dentro del area con scroll y se oculta al bajar; reaparece apenas se sube un poco.
+        {/* Va dentro del area con scroll y se oculta al bajar; reaparece apenas se sube un poco. Se corre sin ocupar ni
+            liberar lugar, asi el contenido no salta.
             Los margenes negativos la llevan de borde a borde, sobre el padding del contenido; el top
             negativo compensa ese padding (sticky se mide desde el borde interno).
             El fondo blanco y la curva van en la caja de adentro: pb-contorno es el aire de abajo, parte de la cabecera y
@@ -162,7 +163,6 @@ export function MenuDoble({
         modulos={modulos}
         idModuloActivo={idModuloActivo}
         onSeleccionarModulo={onSeleccionarModulo}
-        visible={cabeceraVisible}
       />
     </div>
   )

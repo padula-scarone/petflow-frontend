@@ -9,6 +9,8 @@ import { EstadoVacioLista } from '@/features/ventas/components/estado-vacio-list
 import { CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
 import type { OrigenFicha } from '@/features/ventas/deudores/config/rutas-deudores'
 import { BarraCobroFiados } from '@/features/ventas/deudores/components/barra-cobro-fiados'
+import { FranjaDeudorFija } from '@/features/ventas/deudores/components/franja-deudor-fija'
+import { useDeudaFueraDeVista } from '@/features/ventas/deudores/hooks/use-deuda-fuera-de-vista'
 import { EncabezadoFichaDeudor } from '@/features/ventas/deudores/components/encabezado-ficha-deudor'
 import { IndicadorEtapasCobro } from '@/features/ventas/deudores/components/indicador-etapas-cobro'
 import { PieCobroFiados } from '@/features/ventas/deudores/components/pie-cobro-fiados'
@@ -32,15 +34,17 @@ function BotonVolver({ origen, onVolver }: { origen: OrigenFicha; onVolver: () =
   )
 }
 
-/** El numero de una pestana: entre parentesis y, en celular, sin ellos para que las tres pestanas entren en 320 px. */
-function ConteoPestana({ cantidad }: { cantidad: number }) {
+/** En celular cada pestana va en dos renglones, con su nombre completo, para que las tres entren en 320 px. */
+const CLASE_PESTANA = 'max-lg:min-h-13 max-sm:px-0.5 max-sm:py-1.5 max-sm:text-auxiliar'
+
+/** El nombre de una pestana, cortado en celular despues de la primera palabra, y cuantos tiene. */
+function NombrePestana({ primera, resto, cantidad }: { primera: string; resto: string; cantidad: number | null }) {
   return (
-    <>
-      {' '}
-      <span className="max-sm:hidden">(</span>
-      {cantidad}
-      <span className="max-sm:hidden">)</span>
-    </>
+    <span>
+      <span className="max-sm:block">{primera} </span>
+      {resto}
+      {cantidad !== null && ` (${cantidad})`}
+    </span>
   )
 }
 
@@ -78,6 +82,8 @@ export function FichaDeudor({
   listaSaldados,
   listaCobros,
 }: FichaDeudorProps) {
+  const { referencia: referenciaDeudor, fuera: deudaFueraDeVista } = useDeudaFueraDeVista()
+
   if (estadoFicha.tipo !== 'listo') {
     return (
       <section className="flex flex-1 flex-col gap-bloque">
@@ -112,37 +118,35 @@ export function FichaDeudor({
 
   return (
     <section className="pantalla-plana flex min-h-full flex-col gap-bloque">
+      <FranjaDeudorFija nombre={deudor.nombreCompleto} saldo={saldo} visible={deudaFueraDeVista} />
       {/* Elegir los fiados es el primer paso del cobro. Sin nada pendiente no hay cobro que recorrer */}
       {hayFiados && <IndicadorEtapasCobro etapaActual="fiados" className="max-lg:px-3" />}
 
       <BotonVolver origen={origen} onVolver={onVolver} />
 
       {/* --- QUIEN ES Y CUANTO DEBE --- */}
-      <div className="secciones-planas secciones-compactas">
+      {/* El after es la linea que la separa de la lista en celular, de borde a borde */}
+      <div
+        ref={referenciaDeudor}
+        className="secciones-planas secciones-compactas max-lg:after:-mx-contorno max-lg:after:block max-lg:after:border-b max-lg:after:border-borde"
+      >
         <EncabezadoFichaDeudor deudor={deudor} saldo={saldo} onEditarDeudor={onEditarDeudor} />
       </div>
 
       {/* --- FIADOS: UNA LISTA POR VEZ, PARA NO APILARLAS --- */}
       <Tabs value={pestana} onValueChange={(valor) => onCambiarPestana(valor as PestanaFicha)}>
-        <TabsList aria-label="Fiados y pagos del deudor" className="max-lg:mx-1 max-lg:w-auto">
-          {/* En celular, nombres cortos y menos aire a los lados: con los completos no entran en 320 px */}
-          <TabsTrigger value="pendientes" className="max-sm:px-1">
-            <span className="max-sm:hidden">Fiados pendientes</span>
-            <span className="sm:hidden">Pendientes</span>
-            <ConteoPestana cantidad={filasFiados.length} />
+        <TabsList data-pestanas-subrayadas aria-label="Fiados y pagos del deudor" className="max-lg:-mx-contorno max-lg:w-auto">
+          <TabsTrigger value="pendientes" className={CLASE_PESTANA}>
+            <NombrePestana primera="Fiados" resto="pendientes" cantidad={filasFiados.length} />
           </TabsTrigger>
-          <TabsTrigger value="saldados" className="max-sm:px-1">
-            <span className="max-sm:hidden">Fiados saldados</span>
-            <span className="sm:hidden">Saldados</span>
-            <ConteoPestana cantidad={estadoFicha.cantidadFiadosSaldados} />
+          <TabsTrigger value="saldados" className={CLASE_PESTANA}>
+            <NombrePestana primera="Fiados" resto="saldados" cantidad={estadoFicha.cantidadFiadosSaldados} />
           </TabsTrigger>
           {/* Los fiados son lo que se debe; los pagos, la plata que fue entrando: la linea los separa en dos grupos */}
           <span aria-hidden="true" className="my-2 w-px shrink-0 bg-borde-campo" />
-          <TabsTrigger value="cobros" className="max-sm:px-1">
-            <span className="max-sm:hidden">Historial de pagos</span>
-            <span className="sm:hidden">Pagos</span>
+          <TabsTrigger value="cobros" className={CLASE_PESTANA}>
             {/* Con un back que todavia no dice cuantos son, va sin numero */}
-            {estadoFicha.cantidadCobros !== null && <ConteoPestana cantidad={estadoFicha.cantidadCobros} />}
+            <NombrePestana primera="Historial" resto="de pagos" cantidad={estadoFicha.cantidadCobros} />
           </TabsTrigger>
         </TabsList>
 

@@ -1,4 +1,3 @@
-import { cn } from '@/lib/utils'
 import { useAltoBarraModulos } from '@/features/navegacion/hooks/use-alto-barra-modulos'
 import { BotonBarraInferior } from '@/features/navegacion/components/boton-barra-inferior'
 import { MenuMasModulos } from '@/features/navegacion/components/menu-mas-modulos'
@@ -10,31 +9,24 @@ interface BarraInferiorModulosProps {
   modulos: ModuloMenu[]
   idModuloActivo: string
   onSeleccionarModulo: MenuDobleProps['onSeleccionarModulo']
-  /** false mientras se desplaza el contenido hacia abajo: la barra se esconde. */
-  visible: boolean
 }
 
 export function BarraInferiorModulos({
   modulos,
   idModuloActivo,
   onSeleccionarModulo,
-  visible,
 }: BarraInferiorModulosProps) {
   const { modulosALaVista, modulosEnMas } = repartirModulosBarra(modulos)
   const referencia = useAltoBarraModulos()
 
   return (
-    // De borde a borde, abajo de todo, con las esquinas de arriba curvas como la cabecera. Al bajar se esconde
-    // corriendose hacia abajo. Con un pie de accion a la vista (COBRAR, REGISTRAR) queda debajo de el y forman un solo
-    // bloque (ver index.css). inert: escondida no recibe foco ni la lee un lector de pantalla
+    // De borde a borde, abajo de todo, con las esquinas de arriba curvas como la cabecera. Siempre a la vista: si se
+    // escondiera al desplazar, el contenido cambiaria de alto en plena marcha y rebotaria. Con un pie de accion (COBRAR,
+    // REGISTRAR) queda debajo de el y forman un solo bloque (ver index.css)
     <div
       ref={referencia}
       data-barra-modulos
-      inert={!visible}
-      className={cn(
-        'absolute inset-x-0 bottom-0 z-40 transition-transform duration-200 motion-reduce:transition-none lg:hidden',
-        !visible && 'translate-y-full',
-      )}
+      className="absolute inset-x-0 bottom-0 z-40 lg:hidden"
     >
       <nav
         aria-label="Modulos"

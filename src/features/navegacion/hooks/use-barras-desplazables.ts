@@ -5,14 +5,12 @@ const UMBRAL_OCULTAR = 12
 /** Cuanto hay que subir (en px) para que reaparezca: poco, para que se sienta inmediato. */
 const UMBRAL_MOSTRAR = 8
 /**
- * Tiempo (en ms) que se ignora el scroll despues de un cambio de visibilidad. La barra inferior sale del layout y
- * el area con scroll cambia de alto: si estaba al final, el navegador recorta su posicion contra el nuevo maximo y
- * eso se leeria como un gesto hacia arriba, que la volveria a mostrar y empezaria un parpadeo. Un poco mas que la
- * transicion de la barra (200 ms).
+ * Tiempo (en ms) que se ignora el scroll despues de un cambio de visibilidad, para que un temblor del dedo mientras la
+ * cabecera se mueve no la cambie de nuevo. Un poco mas que su transicion (200 ms).
  */
 const PAUSA_TRANSICION = 300
 
-/** Lo que devuelve el hook de la cabecera y la barra inferior que se ocultan al bajar y reaparecen al subir. */
+/** Lo que devuelve el hook de la cabecera que se oculta al bajar y reaparece al subir. */
 interface BarrasDesplazables {
   /** Asignar al elemento de la cabecera: se mide su alto y se la saca del foco cuando esta oculta. */
   cabeceraRef: RefObject<HTMLDivElement | null>
@@ -22,9 +20,8 @@ interface BarrasDesplazables {
 }
 
 /**
- * Cabecera y barra inferior de mobile que se esconden al desplazarse hacia abajo y reaparecen apenas se sube un
- * poco, sin llegar hasta el principio. `visible` es una sola senal para las dos: se mueven juntas. Siempre es
- * visible cerca del principio del contenido.
+ * La cabecera de mobile se esconde al desplazarse hacia abajo y reaparece apenas se sube un poco, sin llegar hasta el
+ * principio. Siempre es visible cerca del principio del contenido. La barra de modulos queda fija.
  * @param contenidoRef Elemento con el scroll.
  */
 export function useBarrasDesplazables(
@@ -71,7 +68,6 @@ export function useBarrasDesplazables(
       const variacion = posicionActual - posicionAnterior
       posicionAnterior = posicionActual
 
-      // Durante la pausa el scroll puede moverse solo por el cambio de alto del area: no es un gesto del usuario
       if (performance.now() < ignorarHasta) return
 
       // Cerca del principio la cabecera esta en su lugar natural: siempre visible. Ocultarla ahi dejaria un hueco
@@ -89,12 +85,7 @@ export function useBarrasDesplazables(
         Math.sign(variacion) === Math.sign(desplazadoEnLaDireccion)
           ? desplazadoEnLaDireccion + variacion
           : variacion
-      // Con poco recorrido no se ocultan: al liberar su lugar la pagina se acortaria tanto que volveria sola arriba,
-      // rebotando y dejando vacio el hueco de la cabecera. Dos veces su alto deja margen para el lugar que libera el menu
-      const recorrido = contenido.scrollHeight - contenido.clientHeight
-      const alcanzaParaOcultar = recorrido > (cabeceraRef.current?.offsetHeight ?? 0) * 2
-
-      if (desplazadoEnLaDireccion > UMBRAL_OCULTAR && alcanzaParaOcultar) cambiarVisibilidad(false)
+      if (desplazadoEnLaDireccion > UMBRAL_OCULTAR) cambiarVisibilidad(false)
       else if (desplazadoEnLaDireccion < -UMBRAL_MOSTRAR) cambiarVisibilidad(true)
     }
 
