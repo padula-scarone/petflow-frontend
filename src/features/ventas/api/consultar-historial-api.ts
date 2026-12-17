@@ -61,6 +61,7 @@ export function convertirFiltrosAConsulta(
     ...(filtros.estado !== null && { estado: filtros.estado }),
     ...(filtros.origen !== null && { origen: filtros.origen }),
     ...(filtros.modalidadEntrega !== null && { modalidadEntrega: filtros.modalidadEntrega }),
+    ...(filtros.estadoEntrega !== null && { estadoEntrega: filtros.estadoEntrega }),
     ...(filtros.medioPago !== null && { medioPago: filtros.medioPago }),
     ...(textoCliente !== '' && { textoCliente }),
     ...(numeroComprobante !== '' && { numeroComprobante }),

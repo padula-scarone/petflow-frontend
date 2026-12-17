@@ -82,7 +82,11 @@ export function useListaHistorial() {
       siguientes.estado === 'PENDIENTE_PAGO'
         ? { ...siguientes, medioPago: null }
         : { ...siguientes, textoCliente: '' }
-    lista.establecerFiltros(corregirRangoFechas(normalizados, cambios))
+    // Un retiro no tiene envio que seguir y una venta anulada tiene el envio cancelado: sin estado de entrega
+    const sinEnvioQueSeguir = siguientes.modalidadEntrega === 'RETIRO' || siguientes.estado === 'ANULADA'
+    lista.establecerFiltros(
+      corregirRangoFechas(sinEnvioQueSeguir ? { ...normalizados, estadoEntrega: null } : normalizados, cambios),
+    )
   }
 
   return {

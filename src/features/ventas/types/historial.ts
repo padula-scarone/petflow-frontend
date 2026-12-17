@@ -17,6 +17,9 @@ export type OrigenVenta = 'MOSTRADOR' | 'DIGITAL'
 /** Forma en que el cliente recibe la mercaderia. */
 export type ModalidadEntrega = 'RETIRO' | 'ENVIO'
 
+/** Estado de entrega de un envio, para filtrar: sin marca de entrega o con ella. */
+export type EstadoEntrega = 'PENDIENTE' | 'ENTREGADO'
+
 /** Unidad de venta de un producto. */
 export type FormatoVenta = 'UNIDAD' | 'GRANEL'
 
@@ -139,6 +142,8 @@ export interface FiltrosHistorial {
   origen: OrigenVenta | null
   /** Retiro en el local o envio a domicilio; null = ambas. */
   modalidadEntrega: ModalidadEntrega | null
+  /** Solo envios no anulados: pendientes de entrega o ya entregados. El hook lo fuerza a null con Retiro o con Anuladas. */
+  estadoEntrega: EstadoEntrega | null
   /** El hook lo fuerza a null con PENDIENTE_PAGO: un fiado no tiene pagos. */
   medioPago: FiltroMedioPago
   /** Solo se muestra y se usa con estado PENDIENTE_PAGO. */

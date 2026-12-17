@@ -258,6 +258,8 @@ export interface ConsultaHistorialApi {
   estado?: EstadoVentaConAnuladaApi
   origen?: OrigenApi
   modalidadEntrega?: ModalidadEntregaApi
+  /** Solo envios no anulados, sin marca de entrega (PENDIENTE) o con ella (ENTREGADO). Con PENDIENTE el back ordena por fecha y hora de entrega. */
+  estadoEntrega?: EstadoEntregaApi
   /** Id de un medio (ventas con un unico pago de ese medio) o "MIXTO" (mas de un pago). */
   medioPago?: number | 'MIXTO'
   /** Hasta 100 caracteres. */
@@ -265,6 +267,9 @@ export interface ConsultaHistorialApi {
   /** Hasta 30 caracteres. */
   numeroComprobante?: string
 }
+
+/** Estado de entrega de un envio, para filtrar el historial. */
+export type EstadoEntregaApi = 'PENDIENTE' | 'ENTREGADO'
 
 /** Fila de la grilla del historial. */
 export interface VentaHistorialApi {
