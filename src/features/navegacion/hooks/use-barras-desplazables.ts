@@ -11,10 +11,10 @@ const UMBRAL_MOSTRAR = 8
 const PAUSA_TRANSICION = 300
 
 /**
- * Cuanto antes del final (ademas del alto del menu) reaparece el menu: justo ahi, con el menu escondido, quedaria un hueco
- * entre lo ultimo de la lista y el borde.
+ * A cuantos px del final reaparece el menu: recien al llegar. Antes, al volver, el pie de accion sube y tapa lo que se
+ * estaba viendo. A cambio, en el ultimo tramo queda un espacio vacio entre lo ultimo de la lista y el pie.
  */
-const MARGEN_FINAL = 16
+const MARGEN_FINAL = 8
 
 /** Lo que devuelve el hook de la cabecera y el menu de abajo, que se ocultan al bajar y reaparecen al subir. */
 interface BarrasDesplazables {
@@ -81,8 +81,7 @@ export function useBarrasDesplazables(
       // Se esconden moviendose, sin cambiar el alto de la pagina (si no, rebota). Por eso, al llegar al final, el menu
       // vuelve a ocupar el lugar que quedaria vacio
       const restante = contenido.scrollHeight - contenido.clientHeight - posicionActual
-      const altoMenu = parseFloat(getComputedStyle(contenido).getPropertyValue('--alto-menu')) || 0
-      setCercaDelFinal(restante <= altoMenu + MARGEN_FINAL)
+      setCercaDelFinal(restante <= MARGEN_FINAL)
 
       if (performance.now() < ignorarHasta) return
 
