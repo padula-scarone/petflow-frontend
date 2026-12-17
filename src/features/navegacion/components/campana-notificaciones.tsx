@@ -4,14 +4,15 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { cn } from '@/lib/utils'
 
 /**
- * La campana de notificaciones. Sin relleno, como el resto del menu. Todavia no hay ninguna que mostrar: al tocarla dice "Muy pronto", como las demas cosas
+ * La campana de notificaciones. Sin relleno en celular, como el resto del menu; en PC (`conBorde`) lleva el estilo de los
+ * controles, porque no navega: abre un aviso. Todavia no hay ninguna que mostrar: al tocarla dice "Muy pronto", como las demas cosas
  * pendientes. Sin punto ni contador, para que no parezca que hay algo sin leer.
  */
-export function CampanaNotificaciones({ className }: { className?: string }) {
+export function CampanaNotificaciones({ className, conBorde = false }: { className?: string; conBorde?: boolean }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button type="button" variant="ghost" size="icon" aria-label="Notificaciones" className={cn('rounded-full', className)}>
+        <Button type="button" variant={conBorde ? 'outline' : 'ghost'} size="icon" aria-label="Notificaciones" className={cn('rounded-full', className)}>
           <BellIcon aria-hidden="true" className="size-5.5" />
         </Button>
       </PopoverTrigger>

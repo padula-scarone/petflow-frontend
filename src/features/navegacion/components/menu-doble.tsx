@@ -66,18 +66,19 @@ export function MenuDoble({
       />
 
       {/* --- CABECERA DE ESCRITORIO: SECCIONES, ESTADO DE LA CAJA Y NOTIFICACIONES, SIEMPRE A LA VISTA --- */}
-      {/* El logo vive en la isla lateral y en mobile la cabecera esta dentro del contenido. Son dos islas que miden lo
-          que su contenido, con la misma curva que la lateral (32 px: los 20 de las capsulas de adentro mas los 12 que las
-          separan del borde de la isla). Todo se separa con contorno (24 px): del borde de la pantalla y entre islas.
-          En pantallas anchas la fila respeta el mismo ancho maximo que las pantallas, asi las islas empiezan y terminan
-          donde el contenido. El degradado de abajo desvanece lo que se va al desplazar. */}
-      <header className="relative z-30 hidden shrink-0 after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-linear-to-b after:from-fondo-pagina after:to-transparent lg:ml-63 lg:block">
+      {/* El logo vive en el menu lateral y en mobile la cabecera esta dentro del contenido. En PC no hay tarjetas ni
+          bordes: las secciones y la caja van sueltas sobre la pagina y solo la campana, que se toca sin navegar, lleva el
+          estilo de los controles. El marco (menu, cabecera y cuenta) queda a 16 px de los bordes de la pantalla; el
+          contenido tiene su propio aire (contorno). La fila mide lo que las secciones (40 px) y respeta el mismo ancho
+          maximo que las pantallas, asi empieza y termina donde el contenido. Sin linea ni degradado debajo: el fondo
+          solido de la cabecera corta lo que se desplaza. */}
+      <header className="relative z-30 hidden shrink-0 lg:ml-58 lg:block">
         {/* Reserva el mismo lugar que la barra de desplazamiento del contenido, para quedar centrada como el */}
-        <div className="relative z-10 overflow-hidden px-contorno pt-contorno pb-4 [scrollbar-gutter:stable]">
+        <div className="relative z-10 overflow-hidden px-contorno py-4 [scrollbar-gutter:stable]">
           <div className="mx-auto flex w-full max-w-6xl items-start justify-between gap-bloque">
             {/* Un modulo sin secciones no muestra la isla vacia */}
             {seccionesDelModulo.length > 0 && (
-              <div className="flex h-16 min-w-0 items-center rounded-[2rem] border bg-fondo-tarjeta px-3 [&>nav]:px-0">
+              <div className="flex h-10 min-w-0 items-center [&>nav]:px-0">
                 <PestanasSecciones
                   secciones={seccionesDelModulo}
                   idSeccionActiva={idSeccionActiva}
@@ -85,17 +86,18 @@ export function MenuDoble({
                 />
               </div>
             )}
-            {/* La caja es un estado y la campana un boton: la caja va suelta, sin tarjeta, y solo la campana es una isla */}
-            <div className="ml-auto flex h-16 shrink-0 items-center gap-bloque">
+            {/* La caja es un estado y la campana un boton: los dos van sueltos, sin tarjeta */}
+            <div className="ml-auto flex h-10 shrink-0 items-center gap-bloque">
               <IndicadorCaja cajaAbierta={cajaAbierta} />
-              <CampanaNotificaciones className="size-16 border bg-fondo-tarjeta" />
+              <CampanaNotificaciones conBorde />
             </div>
           </div>
         </div>
       </header>
 
-      {/* --- EL USUARIO, AL PIE DE LA COLUMNA DE LA ISLA LATERAL (ESCRITORIO) --- */}
-      <div className="fixed bottom-contorno left-contorno z-40 hidden h-16 w-57 items-center rounded-full border bg-fondo-tarjeta lg:flex">
+      {/* --- EL USUARIO, AL PIE DE LA COLUMNA DEL MENU LATERAL (ESCRITORIO) --- */}
+      {/* Mismo ancho y relleno lateral que el menu, asi la pastilla mide lo que miden los modulos */}
+      <div className="fixed bottom-4 left-0 z-40 hidden h-14 w-58 items-center px-4 lg:flex">
         <MenuUsuario conNombre usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
       </div>
 
@@ -106,7 +108,7 @@ export function MenuDoble({
         // Las pantallas con elementos fijos arriba (como los filtros del Historial) se acomodan debajo
         // de la cabecera con esta variable: vale su alto mientras se ve y 0 cuando se oculta
         style={{ '--alto-cabecera': `${cabeceraVisible ? altoCabecera : 0}px` } as CSSProperties}
-        className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-contorno lg:ml-63 lg:[scrollbar-gutter:stable]"
+        className="relative flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto p-contorno lg:ml-58 lg:[scrollbar-gutter:stable]"
       >
         {/* --- CABECERA DE MOBILE: UNA SOLA BARRA BLANCA CON LOGO, CAJA, USUARIO Y SECCIONES --- */}
         {/* Va dentro del area con scroll y se oculta al bajar; reaparece apenas se sube un poco. Se corre sin ocupar ni

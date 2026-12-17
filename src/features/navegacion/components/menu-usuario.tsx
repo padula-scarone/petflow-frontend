@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils'
 /**
  * Circulo del usuario con su menu: arriba a la derecha en celular y, en PC, al pie de la columna lateral. En celular va
  * solo el circulo, que identifica de un vistazo; en PC (`conNombre`), el circulo, el nombre con el rol debajo y la
- * flecha que avisa que se toca, y toda la isla abre el menu. El usuario se ve al abrirlo.
+ * flecha que avisa que se toca, y todo el boton abre el menu. El usuario se ve al abrirlo.
  * La apertura la maneja el propio menu (es estado visual, sin reglas de negocio): Radix resuelve el teclado,
  * Escape, el toque afuera y la devolucion del foco.
  */
@@ -28,9 +28,9 @@ export function MenuUsuario({ usuario, onAbrirMiPerfil, onCerrarSesion, conNombr
           title={usuario.nombre}
           className={cn(
             'rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-foco/50',
-            // Con nombre llena la isla, para que el hover (y el menu abierto) la marquen entera
+            // Con nombre es un control mas, del ancho de la columna lateral: mismo fondo y borde que los botones
             conNombre
-              ? 'flex h-full w-full min-w-0 cursor-pointer items-center gap-interno px-3 text-left transition-colors hover:bg-fondo-hover data-[state=open]:bg-fondo-hover'
+              ? 'flex h-full w-full min-w-0 cursor-pointer items-center gap-interno border border-borde-control bg-fondo-control px-3 text-left transition-colors hover:bg-fondo-control-hover data-[state=open]:bg-fondo-control-hover'
               : 'toque-ampliado shrink-0',
           )}
         >
