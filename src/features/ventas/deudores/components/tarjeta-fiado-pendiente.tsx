@@ -9,6 +9,7 @@ import { InsigniaEstado } from '@/features/ventas/components/insignia-estado'
 import { PRESENTACION_ESTADO_DEUDOR } from '@/features/ventas/deudores/config/estados-deudor'
 import { describirFechaEstimada } from '@/features/ventas/deudores/utils/fechas-estimadas'
 import type { FilaFiadoSeleccionable } from '@/features/ventas/deudores/types/cobro-deudor'
+import { tocarFilaParaElegir } from '@/features/ventas/deudores/utils/tocar-fila-para-elegir'
 
 /** Props de la tarjeta de un fiado pendiente (mobile y pantallas medianas). */
 interface TarjetaFiadoPendienteProps {
@@ -18,7 +19,10 @@ interface TarjetaFiadoPendienteProps {
   onVerVenta: (idVenta: number) => void
 }
 
-/** Tarjeta de un fiado: tildarlo lo elige para cobrar, y aparece el monto a cobrar para poder bajarlo. */
+/**
+ * Tarjeta de un fiado: tocarla (o tildar la casilla) lo elige para cobrar, y aparece el monto a cobrar para poder
+ * bajarlo.
+ */
 export function TarjetaFiadoPendiente({
   fila,
   onAlternarFiado,
@@ -34,7 +38,11 @@ export function TarjetaFiadoPendiente({
   }, [fila.resaltado])
 
   return (
-    <Card ref={referencia} className="h-full min-w-0 gap-1 p-contorno">
+    <Card
+      ref={referencia}
+      className="h-full min-w-0 cursor-pointer gap-1 p-contorno [@media(hover:hover)]:hover:bg-fondo-hover/50"
+      onClick={(evento) => tocarFilaParaElegir(evento, () => onAlternarFiado(fiado.idVenta))}
+    >
       {/* --- CASILLA, COMPROBANTE, FECHA Y LO QUE FALTA --- */}
       {/* Todo el encabezado es un label: tocar el comprobante tilda el fiado, con un area de al menos 44 px */}
       <label className="flex min-h-11 cursor-pointer items-start gap-interno">
@@ -79,7 +87,7 @@ export function TarjetaFiadoPendiente({
 
       {/* --- MONTO A COBRAR: SOLO EN UN FIADO ELEGIDO --- */}
       {fila.seleccionado && (
-        <div className="mt-interno flex items-start justify-between gap-interno pl-7">
+        <div data-sin-seleccion className="mt-interno flex items-start justify-between gap-interno pl-7">
           <span className="pt-2 text-cuerpo font-medium">A cobrar</span>
           <CampoMontoFiado
             idCampo={`monto-fiado-tarjeta-${fiado.idVenta}`}

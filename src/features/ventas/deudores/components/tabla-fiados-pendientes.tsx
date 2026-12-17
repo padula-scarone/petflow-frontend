@@ -8,6 +8,7 @@ import { BotonVerVenta } from '@/features/ventas/deudores/components/boton-ver-v
 import { CampoMontoFiado } from '@/features/ventas/deudores/components/campo-monto-fiado'
 import { EstadoProximoPago } from '@/features/ventas/deudores/components/estado-proximo-pago'
 import type { FilaFiadoSeleccionable } from '@/features/ventas/deudores/types/cobro-deudor'
+import { tocarFilaParaElegir } from '@/features/ventas/deudores/utils/tocar-fila-para-elegir'
 import { CLASE_ENCABEZADO_TABLA } from '@/features/ventas/config/clases-lista-plana'
 
 /** Props de la tabla de fiados pendientes (desde xl). */
@@ -48,9 +49,10 @@ function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta
         ref={referencia}
         role="row"
         aria-selected={fila.seleccionado}
+        onClick={(evento) => tocarFilaParaElegir(evento, () => onAlternarFiado(fiado.idVenta))}
         className={cn(
           CLASE_FILA,
-          'min-h-[5.25rem] py-2 transition-colors hover:bg-fondo-hover/50',
+          'min-h-[5.25rem] cursor-pointer py-2 transition-colors hover:bg-fondo-hover/50',
           // Una fila tildada no cambia de fondo: ya la distinguen la casilla y el campo "A cobrar"
           'last:border-b-0',
         )}
@@ -88,7 +90,7 @@ function FilaTablaFiado({ fila, onAlternarFiado, onCambiarMontoFiado, onVerVenta
           {formatearMoneda(fiado.montoFaltante)}
         </div>
         {/* El campo aparece solo en un fiado elegido: un monto en gris en los demas parecia ya cargado */}
-        <div role="cell" className="w-32 justify-self-end">
+        <div role="cell" data-sin-seleccion className="w-32 justify-self-end">
           {fila.seleccionado ? (
             <CampoMontoFiado
               idCampo={`monto-fiado-${fiado.idVenta}`}
