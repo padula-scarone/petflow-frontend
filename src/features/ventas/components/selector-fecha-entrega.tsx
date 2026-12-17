@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { cn } from '@/lib/utils'
 import { Calendar } from '@/components/ui/calendar'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { CalendarioEmergente } from '@/features/ventas/components/calendario-emergente'
@@ -59,15 +60,17 @@ export function SelectorFechaEntrega({ id, fecha, error, deshabilitado, onCambia
           <ToggleGroup
             type="single"
             aria-labelledby={idEtiqueta}
-            className={CLASE_GRUPO_SELECTOR}
+            // Tres columnas del mismo ancho: con opciones flexibles cada una crece segun su texto y su relleno, y en un
+            // celular angosto "Otra fecha" queda distinta de las otras
+            className={cn(CLASE_GRUPO_SELECTOR, 'grid grid-cols-[repeat(3,minmax(0,1fr))]')}
             value={opcionElegida}
             disabled={deshabilitado}
             onValueChange={cambiarOpcion}
           >
-            <ToggleGroupItem id={id} value="hoy" aria-describedby={descripcion} className={CLASE_OPCION_SELECTOR}>
+            <ToggleGroupItem id={id} value="hoy" aria-describedby={descripcion} className={cn(CLASE_OPCION_SELECTOR, 'px-2')}>
               Hoy
             </ToggleGroupItem>
-            <ToggleGroupItem value="manana" aria-describedby={descripcion} className={CLASE_OPCION_SELECTOR}>
+            <ToggleGroupItem value="manana" aria-describedby={descripcion} className={cn(CLASE_OPCION_SELECTOR, 'px-2')}>
               Mañana
             </ToggleGroupItem>
             <ToggleGroupItem
@@ -75,7 +78,7 @@ export function SelectorFechaEntrega({ id, fecha, error, deshabilitado, onCambia
               aria-describedby={descripcion}
               // Abre el calendario siempre, tambien al tocar el segmento que ya esta elegido
               onClick={() => setCalendarioAbierto(true)}
-              className={`${CLASE_OPCION_SELECTOR} px-2`}
+              className={cn(CLASE_OPCION_SELECTOR, 'px-2')}
             >
               <span className="tabular-nums">
                 {opcionElegida === 'otra' && fecha !== null ? formatearFechaCalendarioCorta(fecha) : 'Otra fecha'}

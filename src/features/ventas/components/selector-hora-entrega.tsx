@@ -49,15 +49,15 @@ export function SelectorHoraEntrega({
         // Sin borde ni fondo: los del campo entero. El foco tambien se dibuja en el campo entero. Al pasar el mouse se
         // oscurece solo esta mitad
         className={cn(
-          'min-w-0 flex-1 border-0 bg-transparent tabular-nums not-disabled:hover:bg-fondo-control-hover focus-visible:border-0 focus-visible:bg-transparent focus-visible:ring-0',
+          'min-w-0 flex-1 gap-1 border-0 bg-transparent px-3 tabular-nums not-disabled:hover:bg-fondo-control-hover focus-visible:border-0 focus-visible:bg-transparent focus-visible:ring-0',
           claseForma,
         )}
         aria-label={`${etiqueta} (horario de entrega)`}
         aria-invalid={conError}
         aria-describedby={conError ? `${id}-error` : undefined}
       >
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="text-texto-suave">{etiqueta}</span>
+        <span className="flex min-w-0 items-center gap-1.5">
+          <span className="text-cuerpo text-texto-suave">{etiqueta}</span>
           <SelectValue placeholder="--:--" />
         </span>
       </SelectTrigger>

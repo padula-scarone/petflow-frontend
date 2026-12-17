@@ -143,7 +143,7 @@ export function CamposDatosEnvio({ propiedades, deshabilitado }: CamposDatosEnvi
 
       {/* --- CUANDO: fecha y horario en la misma fila; si no entran, el horario baja solo --- */}
       <div className="flex flex-wrap gap-bloque">
-        <div className="grow basis-64">
+        <div className="min-w-0 grow basis-64">
           <SelectorFechaEntrega
             id={IDS_CAMPOS.fechaEntrega}
             fecha={propiedades.fechaEntrega}
@@ -152,7 +152,7 @@ export function CamposDatosEnvio({ propiedades, deshabilitado }: CamposDatosEnvi
             onCambiarFecha={propiedades.onCambiarFechaEntrega}
           />
         </div>
-        <div className="grow basis-64">
+        <div className="min-w-0 grow basis-64">
           <SelectorHorarioEntrega
             idDesde={IDS_CAMPOS.horaEntregaDesde}
             idHasta={IDS_CAMPOS.horaEntregaHasta}
