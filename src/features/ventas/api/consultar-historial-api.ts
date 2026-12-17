@@ -87,6 +87,11 @@ function esDeudorResumidoApi(valor: unknown) {
   return esObjeto(valor) && typeof valor.idDeudor === 'number' && typeof valor.nombreCompleto === 'string'
 }
 
+/** Un dato de texto que puede venir null o faltar (un back que todavia no lo manda). */
+function esTextoOpcionalOAusente(valor: unknown) {
+  return valor === undefined || valor === null || typeof valor === 'string'
+}
+
 /** Un importe que solo trae un fiado: texto, null o ausente. */
 function esImporteOpcionalApi(valor: unknown) {
   return valor === undefined || valor === null || typeof valor === 'string'
@@ -117,6 +122,9 @@ function esVentaHistorialApi(valor: unknown): valor is VentaHistorialApi {
     // Tolerante: un back que todavia no manda el seguimiento del envio sigue sirviendo
     (valor.tipoEnvio === undefined || valor.tipoEnvio === null || esTipoEnvioApi(valor.tipoEnvio)) &&
     (valor.fechaHoraEntregado === undefined || valor.fechaHoraEntregado === null || typeof valor.fechaHoraEntregado === 'string') &&
+    esTextoOpcionalOAusente(valor.fechaEntrega) &&
+    esTextoOpcionalOAusente(valor.horaEntregaDesde) &&
+    esTextoOpcionalOAusente(valor.horaEntregaHasta) &&
     esImporteOpcionalApi(valor.montoPagado) &&
     esImporteOpcionalApi(valor.montoFaltante) &&
     esEnteroNoNegativo(valor.cantidadCambiosActivos) &&
@@ -140,7 +148,8 @@ function esConsultarHistorialResponse(valor: unknown): valor is ConsultarHistori
   )
 }
 
-function convertirProductoDeVentaApi(producto: ProductoDeVentaHistorialApi): ProductoResumidoVenta | null {
+/** Pasa un renglon de venta del back (del listado o del detalle) al del front; null si su cantidad no es valida. */
+export function convertirProductoDeVentaApi(producto: ProductoDeVentaHistorialApi): ProductoResumidoVenta | null {
   const cantidadMilesimas = convertirTextoAMilesimas(producto.cantidad)
   if (cantidadMilesimas === null) return null
   return {
@@ -171,6 +180,9 @@ function convertirVentaHistorialApi(venta: VentaHistorialApi): VentaHistorialCon
     modalidadEntrega: venta.modalidadEntrega,
     tipoEnvio: venta.tipoEnvio == null ? null : convertirTipoApiATipoEnvio(venta.tipoEnvio),
     fechaHoraEntregado: venta.fechaHoraEntregado ?? null,
+    fechaEntrega: venta.fechaEntrega ?? null,
+    horaEntregaDesde: venta.horaEntregaDesde ?? null,
+    horaEntregaHasta: venta.horaEntregaHasta ?? null,
     fechaHoraLimiteModificacion: venta.fechaHoraLimiteModificacion,
     cantidadDevolucionesActivas: venta.cantidadCambiosActivos,
     productos,

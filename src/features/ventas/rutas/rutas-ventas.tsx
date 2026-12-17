@@ -3,12 +3,14 @@ import {
   ID_MODULO_VENTAS,
   ID_SECCION_REGISTRAR_VENTA,
 } from '@/features/ventas/config/rutas-registrar-venta'
+import { ID_SECCION_ENVIOS } from '@/features/ventas/config/rutas-envios'
 import { ID_SECCION_HISTORIAL } from '@/features/ventas/config/rutas-historial'
 import { ID_SECCION_DEUDORES, SEGMENTO_COBRO_DEUDOR } from '@/features/ventas/deudores/config/rutas-deudores'
 import { LayoutFichaDeudor } from '@/features/ventas/deudores/paginas/layout-ficha-deudor'
 import { PaginaCobroDeudor } from '@/features/ventas/deudores/paginas/pagina-cobro-deudor'
 import { PaginaFichaDeudor } from '@/features/ventas/deudores/paginas/pagina-ficha-deudor'
 import { PaginaListaDeudores } from '@/features/ventas/deudores/paginas/pagina-lista-deudores'
+import { PaginaEnviosVentas } from '@/features/ventas/paginas/pagina-envios-ventas'
 import { PaginaHistorialVentas } from '@/features/ventas/paginas/pagina-historial-ventas'
 import { LayoutRegistrarVenta } from '@/features/ventas/paginas/layout-registrar-venta'
 import { PaginaRegistrarVentaCarrito } from '@/features/ventas/paginas/pagina-registrar-venta-carrito'
@@ -37,6 +39,11 @@ export const RUTAS_VENTAS: RutaSeccion[] = [
     idModulo: ID_MODULO_VENTAS,
     idSeccion: ID_SECCION_HISTORIAL,
     ruta: { element: <PaginaHistorialVentas /> },
+  },
+  {
+    idModulo: ID_MODULO_VENTAS,
+    idSeccion: ID_SECCION_ENVIOS,
+    ruta: { element: <PaginaEnviosVentas /> },
   },
   {
     idModulo: ID_MODULO_VENTAS,

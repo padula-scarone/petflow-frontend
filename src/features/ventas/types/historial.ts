@@ -4,7 +4,7 @@ import type { EstadoCargaRecurso } from '@/features/ventas/types/carga'
 import type { PropiedadesCobro } from '@/features/ventas/types/cobro'
 import type { Comprobante } from '@/features/ventas/types/comprobante'
 import type { PaginacionResultados } from '@/features/ventas/types/compartidos'
-import type { DatosEnvioGuardados, FormatoArticulo, TipoEnvio } from '@/features/ventas/types/venta'
+import type { DatosEnvioGuardados, FechaHorarioEntrega, FormatoArticulo, TipoEnvio } from '@/features/ventas/types/venta'
 
 // --- ENUMS DEL BACK ---
 
@@ -44,8 +44,8 @@ export type FiltroMedioPago = number | 'MIXTO' | null
 
 // --- LISTA (GET /api/ventas) ---
 
-/** Venta tal como la devuelve la grilla del historial. */
-export interface VentaHistorial {
+/** Venta tal como la devuelve la grilla del historial. Suma cuando quiere el cliente recibir un envio. */
+export interface VentaHistorial extends FechaHorarioEntrega {
   idVenta: number
   numeroComprobante: string
   /** Fecha y hora de la venta en formato ISO 8601. */

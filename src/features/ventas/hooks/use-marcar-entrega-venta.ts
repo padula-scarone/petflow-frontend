@@ -6,14 +6,14 @@ import { clasificarFalloAccion, traducirErrorMarcaEntrega } from '@/features/ven
 
 /** Lo que necesita el hook que marca las entregas. */
 interface OpcionesMarcarEntregaVenta {
-  /** La venta que se esta viendo; null si no hay ninguna. El error de otra venta no se muestra. */
+  /** La venta que se esta viendo; null si no hay ninguna (en una lista, se usa `errorDeVenta`). */
   idVentaAbierta: number | null
   /** El servidor cambio la venta (o no se supo): hay que volver a pedir lista y detalle. */
   alCambiarVenta: () => void
 }
 
 /** Un error y la venta a la que corresponde. */
-interface ErrorDeUnaVenta {
+export interface ErrorDeUnaVenta {
   idVenta: number
   error: ErrorAccionVenta
 }
@@ -40,8 +40,9 @@ export function useMarcarEntregaVenta({ idVentaAbierta, alCambiarVenta }: Opcion
   }
 
   // --- ACCIONES ---
-  const marcarEntrega = async (idVenta: number, entregado: boolean) => {
-    if (envioBloqueadoRef.current) return
+  /** @returns true si la marca quedo guardada; false si no se guardo o no se supo. */
+  const marcarEntrega = async (idVenta: number, entregado: boolean): Promise<boolean> => {
+    if (envioBloqueadoRef.current) return false
     envioBloqueadoRef.current = true
     setIdVentaEnviando(idVenta)
     setErrorDeVenta(null)
@@ -50,15 +51,16 @@ export function useMarcarEntregaVenta({ idVentaAbierta, alCambiarVenta }: Opcion
       const respuesta = await marcarEntregaApi(cliente, idVenta, entregado)
       if (respuesta.exitoso) {
         alCambiarVenta()
-        return
+        return true
       }
       // 401: el cliente HTTP ya cerro la sesion y la pantalla de login reemplaza a esta
-      if (clasificarFalloAccion(respuesta.error) === 'sin-sesion') return
+      if (clasificarFalloAccion(respuesta.error) === 'sin-sesion') return false
 
       const error = traducirErrorMarcaEntrega(respuesta.error)
       setErrorDeVenta({ idVenta, error })
       // Con un rechazo firme distinto de un dato invalido, o sin saber que paso, la pantalla puede estar vieja
       if (error.incierto || error.estadoHttp === 404 || error.estadoHttp === 409) alCambiarVenta()
+      return false
     } finally {
       envioBloqueadoRef.current = false
       setIdVentaEnviando(null)
@@ -68,6 +70,8 @@ export function useMarcarEntregaVenta({ idVentaAbierta, alCambiarVenta }: Opcion
   return {
     idVentaEnviando,
     error: errorDeVenta !== null && errorDeVenta.idVenta === idVentaAbierta ? errorDeVenta.error : null,
+    /** El ultimo error con su venta, para una lista donde no hay una venta abierta. */
+    errorDeVenta,
     marcarEntrega,
     descartarError: () => setErrorDeVenta(null),
   }

@@ -4,6 +4,8 @@ import type { DatosEnvioGuardados } from '@/features/ventas/types/venta'
 const CAMPOS_DATOS_ENVIO_API: (keyof DatosEnvioApi)[] = [
   'direccionEnvio',
   'destinatarioEnvio',
+  'telefonoEnvio',
+  'notasEnvio',
   'fechaEntrega',
   'horaEntregaDesde',
   'horaEntregaHasta',

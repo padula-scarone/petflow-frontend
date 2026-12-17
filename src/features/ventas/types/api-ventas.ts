@@ -121,6 +121,10 @@ export interface RegistrarVentaRequest {
 export interface DatosEnvioApi {
   direccionEnvio?: string | null
   destinatarioEnvio?: string | null
+  /** Solo digitos con codigo de pais (por ejemplo 5492214567890). Es un dato personal. */
+  telefonoEnvio?: string | null
+  /** Indicaciones para la entrega. Es un dato personal. */
+  notasEnvio?: string | null
   /** AAAA-MM-DD. */
   fechaEntrega?: string | null
   /** HH:MM. */
@@ -291,6 +295,10 @@ export interface VentaHistorialApi {
   tipoEnvio?: TipoEnvioApi | null
   /** Cuando se marco el envio como entregado (ISO 8601); null con retiro y mientras esta pendiente. */
   fechaHoraEntregado?: string | null
+  /** Cuando quiere recibirlo el cliente: AAAA-MM-DD y HH:MM; null con retiro y en las ventas anteriores. Faltan en un back sin actualizar. */
+  fechaEntrega?: string | null
+  horaEntregaDesde?: string | null
+  horaEntregaHasta?: string | null
   /** Lo cobrado y lo que falta de un fiado, texto con 2 decimales; null en contado y anulada. */
   montoPagado?: string | null
   montoFaltante?: string | null
