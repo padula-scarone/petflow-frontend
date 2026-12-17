@@ -1,5 +1,6 @@
 import type { FormEvent } from 'react'
 import { TriangleAlert } from 'lucide-react'
+import { LogoPetflow } from '@/components/logo-petflow'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { BotonIngresar } from '@/features/auth/components/boton-ingresar'
@@ -30,8 +31,7 @@ export function IniciarSesion({
       <Card className="w-full max-w-sm gap-6 py-6 lg:py-8">
         {/* --- MARCA Y TITULO --- */}
         <CardHeader className="items-center justify-items-center gap-4 px-6 text-center lg:px-8">
-          {/* Solo texto: el logotipo con su propio icono se incorporara mas adelante */}
-          <p className="text-[1.75rem] leading-9 font-bold">PetFlow</p>
+          <LogoPetflow forma="horizontal-grande" className="h-auto w-60 max-w-full" />
           {/* h1 propio: CardTitle es un div y la pantalla necesita un encabezado semantico */}
           <h1 className="text-titulo-seccion font-medium text-texto-suave">Iniciar sesión</h1>
         </CardHeader>

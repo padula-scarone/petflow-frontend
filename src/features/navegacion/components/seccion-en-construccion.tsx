@@ -1,4 +1,4 @@
-import { PawPrintIcon } from '@phosphor-icons/react'
+import { HuellaPetflow } from '@/components/ui/huella-petflow'
 
 /** Props de la pantalla de una seccion que todavia no esta hecha. */
 interface SeccionEnConstruccionProps {
@@ -11,7 +11,7 @@ export function SeccionEnConstruccion({ nombre }: SeccionEnConstruccionProps) {
   return (
     <section className="flex flex-1 flex-col items-center justify-center gap-interno py-10 text-center">
       <span className="degradado-elegido mb-interno flex size-20 items-center justify-center rounded-full bg-fondo-seleccion">
-        <PawPrintIcon aria-hidden="true" weight="fill" className="size-10" />
+        <HuellaPetflow className="size-10" />
       </span>
       <h1 className="text-titulo-pagina font-bold">Muy pronto</h1>
       <p className="text-texto-suave">Estamos preparando {nombre}.</p>

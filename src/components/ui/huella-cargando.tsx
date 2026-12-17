@@ -1,4 +1,4 @@
-import { PawPrintIcon } from '@phosphor-icons/react'
+import { HuellaPetflow } from '@/components/ui/huella-petflow'
 import { cn } from '@/lib/utils'
 
 /**
@@ -7,5 +7,5 @@ import { cn } from '@/lib/utils'
  * esta esperando (ella no se lee).
  */
 export function HuellaCargando({ className }: { className?: string }) {
-  return <PawPrintIcon aria-hidden="true" weight="fill" className={cn('animate-spin [animation-duration:1.4s]', className)} />
+  return <HuellaPetflow className={cn('animate-spin [animation-duration:1.4s]', className)} />
 }

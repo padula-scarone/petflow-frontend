@@ -1,5 +1,6 @@
-import { BellIcon, PawPrintIcon } from '@phosphor-icons/react'
+import { BellIcon } from '@phosphor-icons/react'
 import { Button } from '@/components/ui/button'
+import { HuellaPetflow } from '@/components/ui/huella-petflow'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
 
@@ -18,7 +19,7 @@ export function CampanaNotificaciones({ className, conBorde = false }: { classNa
       </PopoverTrigger>
       <PopoverContent align="end" className="flex w-64 flex-col items-center gap-interno text-center">
         <span className="degradado-elegido flex size-12 items-center justify-center rounded-full bg-fondo-seleccion">
-          <PawPrintIcon aria-hidden="true" weight="fill" className="size-6" />
+          <HuellaPetflow className="size-6" />
         </span>
         <p className="font-bold">Muy pronto</p>
         <p className="text-texto-suave">Estamos preparando las notificaciones.</p>

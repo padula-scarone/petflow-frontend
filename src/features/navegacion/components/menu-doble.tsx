@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
+import { LogoPetflow } from '@/components/logo-petflow'
 import { cn } from '@/lib/utils'
 import { IndicadorCaja } from '@/features/caja/components/indicador-caja'
 import { CampanaNotificaciones } from '@/features/navegacion/components/campana-notificaciones'
@@ -128,7 +129,8 @@ export function MenuDoble({
         >
           <div className="overflow-hidden rounded-b-barra bg-fondo-pagina pt-contorno pb-3 shadow-[0_1px_0_var(--color-borde)]">
             <div className="flex items-center justify-between gap-interno px-contorno">
-              <p className="shrink-0 text-logo font-bold">PetFlow</p>
+              {/* 28 px de alto; a 320 px se achica a 24 para no quedar pegado a "Caja abierta" */}
+              <LogoPetflow forma="horizontal-barra" className="h-6 w-auto shrink-0 min-[22.5rem]:h-7" />
               {/* El estado de la caja y el usuario juntos, igual que en PC: los dos son datos del puesto de trabajo */}
               <div className="flex min-w-0 items-center gap-interno">
                 <IndicadorCaja cajaAbierta={cajaAbierta} />

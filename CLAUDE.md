@@ -51,9 +51,9 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
   | `campo` | 16 | 14 | Texto dentro de un campo (en celular 16 px para que Safari no haga zoom) |
   | `cuerpo` | 14 | 14 | Contenido, etiquetas, botones, pestañas, valores de listas |
   | `auxiliar` | 12 | 12 | Ayudas, metadatos, contadores |
-  | `logo` | 24 | 24 | Solo la marca "PetFlow" (barras y acceso) |
   | `decorativo` | 60 | 60 | Solo el "404" |
 
+- **Marca:** el logo se pone con `LogoPetflow` (`src/components/`), nunca como texto: `horizontal-barra` en el menú lateral y la cabecera de celular, `horizontal-grande` en el acceso y `vertical-grande` en la página 404. La huella suelta es `HuellaPetflow` (`src/components/ui/`), de un solo color, que toma el del texto; la que gira para "cargando" es `HuellaCargando`. Los archivos están en `src/assets/logos/` y el favicon en `public/`; se sacó de ellos el bloque `<metadata>` de credenciales de contenido.
 - **Pesos:** solo tres. `font-normal` para texto corrido, `font-medium` para etiquetas y énfasis leve, `font-bold` para títulos y cifras. No usar `font-semibold`.
 - **Reglas:**
   - No usar números sueltos (`p-4`, `gap-3`, `h-11`, `text-sm`) para lo que ya tiene rol. Se usa el rol.
