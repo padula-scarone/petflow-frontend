@@ -54,6 +54,7 @@ Para consultar el modelo de datos relacional, los Casos de Uso Base (CUB) y las 
   | `decorativo` | 60 | 60 | Solo el "404" |
 
 - **Marca:** el logo se pone con `LogoPetflow` (`src/components/`), nunca como texto: `horizontal-barra` en el menú lateral y la cabecera de celular, `horizontal-grande` en el acceso y `vertical-grande` en la página 404. La huella suelta es `HuellaPetflow` (`src/components/ui/`), de un solo color, que toma el del texto; la que gira para "cargando" es `HuellaCargando`. Los archivos están en `src/assets/logos/` y el favicon en `public/`; se sacó de ellos el bloque `<metadata>` de credenciales de contenido.
+- **Estado de la caja:** abierta no se muestra en las barras (es lo normal y no informa nada); cerrada, `AvisoCajaCerrada` pone una franja roja suave bajo la cabecera, en su propio renglón. El menú del usuario dice siempre "Caja: abierta" o "cerrada".
 - **Pesos:** solo tres. `font-normal` para texto corrido, `font-medium` para etiquetas y énfasis leve, `font-bold` para títulos y cifras. No usar `font-semibold`.
 - **Reglas:**
   - No usar números sueltos (`p-4`, `gap-3`, `h-11`, `text-sm`) para lo que ya tiene rol. Se usa el rol.

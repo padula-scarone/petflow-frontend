@@ -41,6 +41,8 @@ export interface UsuarioMenu {
 /** Props del menu de usuario: circulo con foto o iniciales y menu desplegable. */
 export interface MenuUsuarioProps {
   usuario: UsuarioMenu
+  /** Se dice siempre en el menu desplegable; en la pantalla solo se avisa cuando esta cerrada. */
+  cajaAbierta: boolean
   /** Lleva a la pantalla de perfil del usuario. */
   onAbrirMiPerfil: () => void
   /** Sin confirmacion: se dispara de inmediato. La sesion y la navegacion las resuelve quien lo recibe. */
@@ -59,7 +61,7 @@ export interface MenuDobleProps {
   idModuloActivo: string
   idSeccionActiva: string
   usuario: UsuarioMenu
-  /** Estado de la caja: un chip al lado del usuario, arriba a la derecha en celular y en PC. */
+  /** Estado de la caja: solo se avisa, con una franja bajo la cabecera, cuando esta cerrada; el menu del usuario lo dice siempre. */
   cajaAbierta: boolean
   onSeleccionarModulo: (idModulo: string, opciones?: OpcionesSeleccionModulo) => void
   onSeleccionarSeccion: (idSeccion: string) => void

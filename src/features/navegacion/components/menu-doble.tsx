@@ -1,7 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { LogoPetflow } from '@/components/logo-petflow'
 import { cn } from '@/lib/utils'
-import { IndicadorCaja } from '@/features/caja/components/indicador-caja'
+import { AvisoCajaCerrada } from '@/features/caja/components/aviso-caja-cerrada'
 import { CampanaNotificaciones } from '@/features/navegacion/components/campana-notificaciones'
 import { useBarrasDesplazables } from '@/features/navegacion/hooks/use-barras-desplazables'
 import { useGestoSecciones } from '@/features/navegacion/hooks/use-gesto-secciones'
@@ -68,8 +68,8 @@ export function MenuDoble({
 
       {/* --- CABECERA DE ESCRITORIO: SECCIONES, ESTADO DE LA CAJA Y NOTIFICACIONES, SIEMPRE A LA VISTA --- */}
       {/* El logo vive en el menu lateral y en mobile la cabecera esta dentro del contenido. En PC no hay tarjetas ni
-          bordes: las secciones y la caja van sueltas sobre la pagina y solo la campana, que se toca sin navegar, lleva el
-          estilo de los controles. El marco (menu, cabecera y cuenta) queda a 16 px de los bordes de la pantalla; el
+          bordes: las secciones van sueltas sobre la pagina y solo la campana, que se toca sin navegar, lleva el estilo de
+          los controles. La caja solo se avisa cuando esta cerrada: una franja debajo, del ancho del contenido. El marco (menu, cabecera y cuenta) queda a 16 px de los bordes de la pantalla; el
           contenido tiene su propio aire (contorno). La fila mide lo que las secciones (40 px) y respeta el mismo ancho
           maximo que las pantallas, asi empieza y termina donde el contenido. Sin linea ni degradado debajo: el fondo
           solido de la cabecera corta lo que se desplaza. */}
@@ -87,19 +87,22 @@ export function MenuDoble({
                 />
               </div>
             )}
-            {/* La caja es un estado y la campana un boton: los dos van sueltos, sin tarjeta */}
-            <div className="ml-auto flex h-10 shrink-0 items-center gap-bloque">
-              <IndicadorCaja cajaAbierta={cajaAbierta} />
-              <CampanaNotificaciones conBorde />
-            </div>
+            <CampanaNotificaciones conBorde className="ml-auto" />
           </div>
+          <AvisoCajaCerrada cajaAbierta={cajaAbierta} className="mx-auto mt-4 max-w-6xl" />
         </div>
       </header>
 
       {/* --- EL USUARIO, AL PIE DE LA COLUMNA DEL MENU LATERAL (ESCRITORIO) --- */}
       {/* Mismo ancho y relleno lateral que el menu, asi la pastilla mide lo que miden los modulos */}
       <div className="fixed bottom-4 left-0 z-40 hidden h-14 w-58 items-center px-4 lg:flex">
-        <MenuUsuario conNombre usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
+        <MenuUsuario
+          conNombre
+          usuario={usuario}
+          cajaAbierta={cajaAbierta}
+          onAbrirMiPerfil={onAbrirMiPerfil}
+          onCerrarSesion={onCerrarSesion}
+        />
       </div>
 
       {/* --- CONTENIDO (UNICA ZONA CON SCROLL) --- */}
@@ -129,14 +132,15 @@ export function MenuDoble({
         >
           <div className="overflow-hidden rounded-b-barra bg-fondo-pagina pt-contorno pb-3 shadow-[0_1px_0_var(--color-borde)]">
             <div className="flex items-center justify-between gap-interno px-contorno">
-              {/* 28 px de alto; a 320 px se achica a 24 para no quedar pegado a "Caja abierta" */}
-              <LogoPetflow forma="horizontal-barra" className="h-6 w-auto shrink-0 min-[22.5rem]:h-7" />
-              {/* El estado de la caja y el usuario juntos, igual que en PC: los dos son datos del puesto de trabajo */}
+              <LogoPetflow forma="horizontal-barra" className="h-7 w-auto shrink-0" />
               <div className="flex min-w-0 items-center gap-interno">
-                <IndicadorCaja cajaAbierta={cajaAbierta} />
-                <span aria-hidden="true" className="h-6 w-px shrink-0 bg-borde" />
                 <CampanaNotificaciones />
-                <MenuUsuario usuario={usuario} onAbrirMiPerfil={onAbrirMiPerfil} onCerrarSesion={onCerrarSesion} />
+                <MenuUsuario
+                  usuario={usuario}
+                  cajaAbierta={cajaAbierta}
+                  onAbrirMiPerfil={onAbrirMiPerfil}
+                  onCerrarSesion={onCerrarSesion}
+                />
               </div>
             </div>
             {seccionesDelModulo.length > 0 && (
@@ -147,6 +151,12 @@ export function MenuDoble({
                   idSeccionResaltada={idSeccionResaltada}
                   onSeleccionarSeccion={onSeleccionarSeccion}
                 />
+              </div>
+            )}
+            {/* Con la caja cerrada, la franja tiene su propio renglon dentro de la cabecera: se oculta y vuelve con ella */}
+            {!cajaAbierta && (
+              <div className="px-contorno pt-interno">
+                <AvisoCajaCerrada cajaAbierta={cajaAbierta} />
               </div>
             )}
           </div>

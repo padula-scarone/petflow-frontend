@@ -17,7 +17,13 @@ import { cn } from '@/lib/utils'
  * La apertura la maneja el propio menu (es estado visual, sin reglas de negocio): Radix resuelve el teclado,
  * Escape, el toque afuera y la devolucion del foco.
  */
-export function MenuUsuario({ usuario, onAbrirMiPerfil, onCerrarSesion, conNombre = false }: MenuUsuarioProps & { conNombre?: boolean }) {
+export function MenuUsuario({
+  usuario,
+  cajaAbierta,
+  onAbrirMiPerfil,
+  onCerrarSesion,
+  conNombre = false,
+}: MenuUsuarioProps & { conNombre?: boolean }) {
   return (
     <DropdownMenu>
       {/* --- BOTON --- */}
@@ -62,6 +68,10 @@ export function MenuUsuario({ usuario, onAbrirMiPerfil, onCerrarSesion, conNombr
             <div className="flex gap-1 text-auxiliar text-texto-suave">
               <dt>Rol:</dt>
               <dd>{usuario.rol}</dd>
+            </div>
+            <div className="flex gap-1 text-auxiliar text-texto-suave">
+              <dt>Caja:</dt>
+              <dd>{cajaAbierta ? 'Abierta' : 'Cerrada'}</dd>
             </div>
           </dl>
         </div>
