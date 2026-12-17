@@ -3,6 +3,7 @@ import type {
   FormatoVentaApi,
   ModalidadEntregaApi,
   OrigenApi,
+  TipoEnvioApi,
   TipoMedioPagoApi,
 } from '@/features/ventas/types/api-ventas'
 import type { EstadoVentaRegistrada } from '@/features/ventas/types/registro-venta'
@@ -10,6 +11,7 @@ import type {
   CanalVenta,
   FormatoArticulo,
   TipoEntrega,
+  TipoEnvio,
 } from '@/features/ventas/types/venta'
 
 // El back usa MAYUSCULAS y el front minusculas. Los Record son exhaustivos: si el back suma un valor,
@@ -25,6 +27,12 @@ const ENTREGA_POR_MODALIDAD: Record<ModalidadEntregaApi, TipoEntrega> = {
 const MODALIDAD_POR_ENTREGA: Record<TipoEntrega, ModalidadEntregaApi> = {
   retiro: 'RETIRO',
   envio: 'ENVIO',
+}
+
+const TIPO_API_POR_TIPO_ENVIO: Record<TipoEnvio, TipoEnvioApi> = {
+  propio: 'PROPIO',
+  // El back solo conoce UBER para un envio de terceros: aca queda la unica referencia a ese nombre
+  tercerizado: 'UBER',
 }
 
 const FORMATO_POR_FORMATO_API: Record<FormatoVentaApi, FormatoArticulo> = {
@@ -69,6 +77,7 @@ export const convertirModalidadAEntrega = (modalidad: ModalidadEntregaApi) =>
   ENTREGA_POR_MODALIDAD[modalidad]
 export const convertirEntregaAModalidad = (tipoEntrega: TipoEntrega) =>
   MODALIDAD_POR_ENTREGA[tipoEntrega]
+export const convertirTipoEnvioATipoApi = (tipoEnvio: TipoEnvio) => TIPO_API_POR_TIPO_ENVIO[tipoEnvio]
 export const convertirFormatoApiAFormato = (formato: FormatoVentaApi) =>
   FORMATO_POR_FORMATO_API[formato]
 export const convertirEstadoApiAEstado = (estado: EstadoVentaApi) => ESTADO_POR_ESTADO_API[estado]

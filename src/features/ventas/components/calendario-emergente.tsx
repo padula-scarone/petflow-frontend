@@ -7,7 +7,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { usePantallaChica } from '@/features/ventas/hooks/use-pantalla-chica'
 
 /** Props del contenedor de un calendario que se abre desde un boton. */
@@ -18,6 +18,11 @@ interface CalendarioEmergenteProps {
   disparador?: ReactNode
   abierto?: boolean
   onCambiarAbierto?: (abierto: boolean) => void
+  /**
+   * Lo que se ve en lugar de un boton propio cuando lo abre otra cosa (un segmento de un selector partido): el desplegable
+   * se pega a todo este elemento. Se usa junto con `abierto` y `onCambiarAbierto`, y no junto con `disparador`.
+   */
+  ancla?: ReactNode
   /** El calendario (y lo que lo acompane). Recibe una funcion para cerrar el cuadro. */
   children: (cerrar: () => void) => ReactNode
 }
@@ -30,6 +35,7 @@ interface CalendarioEmergenteProps {
 export function CalendarioEmergente({
   titulo,
   disparador,
+  ancla,
   abierto: abiertoDeAfuera,
   onCambiarAbierto,
   children,
@@ -43,25 +49,29 @@ export function CalendarioEmergente({
 
   if (pantallaChica) {
     return (
-      <Dialog open={abierto} onOpenChange={setAbierto}>
-        {disparador && <DialogTrigger asChild>{disparador}</DialogTrigger>}
-        <DialogContent
-          aria-describedby={undefined}
-          // El dialogo ocupa toda la pantalla por defecto: aca se achica y se centra. z-60: queda por encima de la
-          // hoja de filtros (z-50) cuando se abre desde adentro
-          className="inset-auto top-1/2 left-1/2 z-[60] h-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-grande border"
-        >
-          <DialogHeader>
-            <DialogTitle>{titulo}</DialogTitle>
-          </DialogHeader>
-          <DialogBody className="items-center p-2">{children(cerrar)}</DialogBody>
-        </DialogContent>
-      </Dialog>
+      <>
+        {ancla}
+        <Dialog open={abierto} onOpenChange={setAbierto}>
+          {disparador && <DialogTrigger asChild>{disparador}</DialogTrigger>}
+          <DialogContent
+            aria-describedby={undefined}
+            // El dialogo ocupa toda la pantalla por defecto: aca se achica y se centra. z-60: queda por encima de la
+            // hoja de filtros (z-50) cuando se abre desde adentro
+            className="inset-auto top-1/2 left-1/2 z-[60] h-auto max-h-[calc(100dvh-1rem)] w-[calc(100vw-1rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-grande border"
+          >
+            <DialogHeader>
+              <DialogTitle>{titulo}</DialogTitle>
+            </DialogHeader>
+            <DialogBody className="items-center p-2">{children(cerrar)}</DialogBody>
+          </DialogContent>
+        </Dialog>
+      </>
     )
   }
 
   return (
     <Popover open={abierto} onOpenChange={setAbierto}>
+      {ancla && <PopoverAnchor asChild>{ancla}</PopoverAnchor>}
       {disparador && <PopoverTrigger asChild>{disparador}</PopoverTrigger>}
       <PopoverContent className="w-auto p-2">{children(cerrar)}</PopoverContent>
     </Popover>

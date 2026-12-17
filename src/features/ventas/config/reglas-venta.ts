@@ -13,6 +13,9 @@ export const DIRECCION_ENVIO_LONGITUD_MAXIMA = 200
 /** Largo maximo del destinatario del envio, sin contar los espacios de los extremos (columna VARCHAR(100) del back). */
 export const DESTINATARIO_ENVIO_LONGITUD_MAXIMA = 100
 
+/** Largo maximo de las notas del envio, sin contar los espacios de los extremos (columna VARCHAR(200) del back). */
+export const NOTAS_ENVIO_LONGITUD_MAXIMA = 200
+
 /** Franja de reparto que se puede pedir, en minutos desde la medianoche (08:00 a 21:00), y cada cuanto se ofrece. */
 export const PRIMERA_HORA_ENTREGA_MINUTOS = 8 * 60
 export const ULTIMA_HORA_ENTREGA_MINUTOS = 21 * 60

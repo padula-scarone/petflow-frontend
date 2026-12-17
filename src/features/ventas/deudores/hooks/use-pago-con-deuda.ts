@@ -237,7 +237,7 @@ export function usePagoConDeuda({
   // Sin deuda es una venta de contado: ademas se exige lo que exige el cobro real (envio posible, forma de pago valida)
   const contadoConfirmable = estadoCobro.puedeConfirmar && estadoCobro.formaPago !== 'fiado'
   const hayCanalYEntrega = canalVenta !== null && tipoEntrega !== null
-  // Con Envio, sin direccion, destinatario o fecha no se puede seguir: el boton queda apagado y el aviso dice cual falta
+  // Con Envio, sin destinatario, telefono, calle o fecha no se puede seguir: el boton queda apagado y el aviso dice cual falta
   const datoEnvioFaltante = buscarDatoEnvioFaltante(tipoEntrega, datosEnvio)
   const puedeConfirmar =
     confirmable && hayCanalYEntrega && datoEnvioFaltante === null && (hayDeuda || contadoConfirmable)
@@ -248,8 +248,9 @@ export function usePagoConDeuda({
     fechaEstimada: mostrarDeuda && deuda.fechaEstimada === null,
     canal: canalVenta === null,
     entrega: tipoEntrega === null,
-    direccionEnvio: datoEnvioFaltante === 'direccionEnvio',
     destinatarioEnvio: datoEnvioFaltante === 'destinatarioEnvio',
+    telefonoEnvio: datoEnvioFaltante === 'telefonoEnvio',
+    direccionEnvio: datoEnvioFaltante === 'direccionEnvio',
     fechaEntrega: datoEnvioFaltante === 'fechaEntrega',
   })
 

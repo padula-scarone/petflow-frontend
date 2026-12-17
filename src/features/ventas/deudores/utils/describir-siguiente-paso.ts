@@ -6,8 +6,9 @@ interface EleccionesDelCobro {
   fechaEstimada: boolean
   canal: boolean
   entrega: boolean
-  direccionEnvio: boolean
   destinatarioEnvio: boolean
+  telefonoEnvio: boolean
+  direccionEnvio: boolean
   fechaEntrega: boolean
 }
 
@@ -19,8 +20,9 @@ const PASOS: [keyof EleccionesDelCobro, string][] = [
   ['fechaEstimada', 'Elegí la fecha estimada'],
   ['canal', 'Elegí el canal'],
   ['entrega', 'Elegí la entrega'],
-  ['direccionEnvio', 'Ingresá la dirección de envío'],
   ['destinatarioEnvio', 'Ingresá el destinatario'],
+  ['telefonoEnvio', 'Ingresá el teléfono'],
+  ['direccionEnvio', 'Ingresá la calle y el número'],
   ['fechaEntrega', 'Elegí la fecha de entrega'],
 ]
 

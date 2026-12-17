@@ -7,6 +7,10 @@ export type OrigenApi = 'MOSTRADOR' | 'DIGITAL'
 /** Modalidad de entrega, tal como la manda el back. */
 export type ModalidadEntregaApi = 'RETIRO' | 'ENVIO'
 
+/** Quien lleva el envio, tal como lo nombra el back. */
+/** UBER es hoy el unico valor del back para un envio de terceros (cualquier servicio, no solo Uber). */
+export type TipoEnvioApi = 'PROPIO' | 'UBER'
+
 /** Formato de venta del producto, tal como lo manda el back. */
 export type FormatoVentaApi = 'UNIDAD' | 'GRANEL'
 
@@ -101,6 +105,12 @@ export interface RegistrarVentaRequest {
   /** HH:MM. Opcionales con ENVIO y prohibidas con RETIRO. */
   horaEntregaDesde?: string
   horaEntregaHasta?: string
+  /** Opcional con ENVIO, prohibido con RETIRO. */
+  tipoEnvio?: TipoEnvioApi
+  /** 11 a 15 digitos con codigo de pais. Opcional con ENVIO, prohibido con RETIRO. */
+  telefonoEnvio?: string
+  /** 1 a 200 caracteres. Opcionales con ENVIO, prohibidas con RETIRO. */
+  notasEnvio?: string
 }
 
 /**
