@@ -39,9 +39,10 @@ function ToggleGroup({
       style={{ "--separacion": spacing } as React.CSSProperties}
       className={cn(
         "group/toggle-group flex w-fit items-center gap-[--spacing(var(--separacion))] rounded-full",
-        // Selector partido (opciones pegadas) sin nada elegido: una linea entre las opciones muestra que son varias. Al
-        // elegir se va, porque ya las separa el relleno de la elegida
-        "data-[spacing=0]:not-has-[[data-state=on]]:[&>*+*]:border-l data-[spacing=0]:not-has-[[data-state=on]]:[&>*+*]:border-l-borde-campo",
+        // Selector partido (opciones pegadas): una linea entre cada par de opciones muestra que son varias. La que toca a
+        // la elegida se va (la separa el relleno de la elegida); la que queda entre dos sin elegir se mantiene. Con la
+        // del medio elegida se van las dos. Es transparente y no sin borde, asi el ancho de las opciones no cambia al elegir
+        "data-[spacing=0]:[&>*+*]:border-l data-[spacing=0]:[&>*+*]:border-l-borde-campo data-[spacing=0]:[&>[data-state=on]]:border-l-transparent data-[spacing=0]:[&>[data-state=on]+*]:border-l-transparent",
         className
       )}
       {...props}
