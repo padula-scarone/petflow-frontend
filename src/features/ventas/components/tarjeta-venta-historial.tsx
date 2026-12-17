@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
+import { DatosEntregaFila } from '@/features/ventas/components/datos-entrega-fila'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
 import { LineaClienteVenta } from '@/features/ventas/components/linea-cliente-venta'
 import { CLASE_TARJETA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
@@ -76,6 +77,7 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
           <p className="text-texto-suave">
             {describirOrigen(fila.origen)} · {describirEntrega(fila.modalidadEntrega)}
           </p>
+          <DatosEntregaFila fila={fila} />
           <LineaClienteVenta venta={fila} />
           <AvisoVentanaVenta fila={fila} />
         </div>

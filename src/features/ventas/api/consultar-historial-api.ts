@@ -5,10 +5,12 @@ import { descartarSiHayNulos } from '@/features/ventas/api/descartar-si-hay-nulo
 import { convertirTextoACentavos, convertirTextoAMilesimas } from '@/features/ventas/api/conversores-numericos'
 import {
   convertirFormatoApiAFormato,
+  convertirTipoApiATipoEnvio,
   esEstadoVentaApi,
   esFormatoVentaApi,
   esModalidadEntregaApi,
   esOrigenApi,
+  esTipoEnvioApi,
 } from '@/features/ventas/api/conversores-enums'
 import {
   NUMERO_COMPROBANTE_AUSENTE,
@@ -111,6 +113,9 @@ function esVentaHistorialApi(valor: unknown): valor is VentaHistorialApi {
     (valor.clienteReferencia === null || typeof valor.clienteReferencia === 'string') &&
     esOrigenApi(valor.origen) &&
     esModalidadEntregaApi(valor.modalidadEntrega) &&
+    // Tolerante: un back que todavia no manda el seguimiento del envio sigue sirviendo
+    (valor.tipoEnvio === undefined || valor.tipoEnvio === null || esTipoEnvioApi(valor.tipoEnvio)) &&
+    (valor.fechaHoraEntregado === undefined || valor.fechaHoraEntregado === null || typeof valor.fechaHoraEntregado === 'string') &&
     esImporteOpcionalApi(valor.montoPagado) &&
     esImporteOpcionalApi(valor.montoFaltante) &&
     esEnteroNoNegativo(valor.cantidadCambiosActivos) &&
@@ -163,6 +168,8 @@ function convertirVentaHistorialApi(venta: VentaHistorialApi): VentaHistorialCon
     deudor: venta.deudor ?? null,
     origen: venta.origen,
     modalidadEntrega: venta.modalidadEntrega,
+    tipoEnvio: venta.tipoEnvio == null ? null : convertirTipoApiATipoEnvio(venta.tipoEnvio),
+    fechaHoraEntregado: venta.fechaHoraEntregado ?? null,
     fechaHoraLimiteModificacion: venta.fechaHoraLimiteModificacion,
     cantidadDevolucionesActivas: venta.cantidadCambiosActivos,
     productos,

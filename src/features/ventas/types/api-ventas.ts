@@ -212,6 +212,10 @@ export interface VentaDetalleApi extends DatosEnvioApi {
   fechaHoraLimiteModificacion: string | null
   origen: OrigenApi
   modalidadEntrega: ModalidadEntregaApi
+  /** Quien lleva el envio; null con retiro o si no se eligio. Falta en un back sin actualizar. */
+  tipoEnvio?: TipoEnvioApi | null
+  /** Cuando se marco el envio como entregado (ISO 8601); null con retiro y mientras esta pendiente. */
+  fechaHoraEntregado?: string | null
   clienteReferencia: string | null
   /** El deudor del fiado, con sus cuatro datos; null en contado y en fiados anteriores al vinculo con deudores. */
   deudor?: { idDeudor: number; nombreCompleto: string; telefono: string; dni: string } | null
@@ -278,6 +282,10 @@ export interface VentaHistorialApi {
   deudor?: { idDeudor: number; nombreCompleto: string } | null
   origen: OrigenApi
   modalidadEntrega: ModalidadEntregaApi
+  /** Quien lleva el envio; null con retiro o si no se eligio. Falta en un back sin actualizar. */
+  tipoEnvio?: TipoEnvioApi | null
+  /** Cuando se marco el envio como entregado (ISO 8601); null con retiro y mientras esta pendiente. */
+  fechaHoraEntregado?: string | null
   /** Lo cobrado y lo que falta de un fiado, texto con 2 decimales; null en contado y anulada. */
   montoPagado?: string | null
   montoFaltante?: string | null
@@ -351,4 +359,20 @@ export interface CobrarFiadoResponse {
     fechaHoraPago: string
     pagos: PagoRegistradoApi[]
   }
+}
+
+// --- PATCH /api/ventas/:idVenta/entrega ---
+
+/** Body de PATCH /api/ventas/:idVenta/entrega: `true` marca el envio como entregado y `false` quita la marca. */
+export interface MarcarEntregaRequest {
+  entregado: boolean
+}
+
+/** Respuesta 200 de PATCH /api/ventas/:idVenta/entrega. */
+export interface MarcarEntregaResponse {
+  exito: true
+  mensaje: string
+  idVenta: number
+  /** ISO 8601 en UTC; null si se quito la marca. */
+  fechaHoraEntregado: string | null
 }

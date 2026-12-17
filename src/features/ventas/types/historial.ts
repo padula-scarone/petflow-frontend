@@ -4,7 +4,7 @@ import type { EstadoCargaRecurso } from '@/features/ventas/types/carga'
 import type { PropiedadesCobro } from '@/features/ventas/types/cobro'
 import type { Comprobante } from '@/features/ventas/types/comprobante'
 import type { PaginacionResultados } from '@/features/ventas/types/compartidos'
-import type { DatosEnvioGuardados, FormatoArticulo } from '@/features/ventas/types/venta'
+import type { DatosEnvioGuardados, FormatoArticulo, TipoEnvio } from '@/features/ventas/types/venta'
 
 // --- ENUMS DEL BACK ---
 
@@ -58,6 +58,10 @@ export interface VentaHistorial {
   deudor: DeudorFilaHistorial | null
   origen: OrigenVenta
   modalidadEntrega: ModalidadEntrega
+  /** Quien lleva el envio; null con retiro, si no se eligio y cuando el back no lo manda. */
+  tipoEnvio: TipoEnvio | null
+  /** Cuando se marco el envio como entregado (ISO 8601); null con retiro, mientras esta pendiente y cuando el back no lo manda. */
+  fechaHoraEntregado: string | null
   /**
    * Hasta cuando se puede anular, en ISO 8601: 15 minutos desde el pago si es un fiado saldado,
    * o desde la venta en el resto. null si la venta esta anulada. Lo calcula el back.
@@ -314,6 +318,18 @@ export interface PropiedadesFiltrosHistorial {
   onLimpiarFiltros: () => void
 }
 
+/** Marca de entrega de un envio, en el detalle de una venta. */
+export interface PropiedadesMarcaEntrega {
+  /** Id de la venta cuya marca se esta guardando; null si no hay ninguna en curso. */
+  idVentaEnviando: number | null
+  /** Por que no se pudo guardar la ultima marca; null si no hubo error o si se cerro. */
+  error: ErrorAccionVenta | null
+  /** `true` marca el envio como entregado y `false` quita la marca. */
+  onMarcarEntrega: (idVenta: number, entregado: boolean) => void
+  /** Descarta el error mostrado. */
+  onDescartarError: () => void
+}
+
 /** Callbacks de las acciones sobre una venta. */
 export interface PropiedadesAccionesVenta {
   onVerDetalle: (idVenta: number) => void
@@ -326,6 +342,8 @@ export interface HistorialVentasProps {
   estadoLista: EstadoListaHistorial
   propiedadesFiltros: PropiedadesFiltrosHistorial
   acciones: PropiedadesAccionesVenta
+  /** Marca de entrega de un envio. */
+  marcaEntrega: PropiedadesMarcaEntrega
   aviso: AvisoHistorial | null
   /** null mientras el panel de detalle esta cerrado. */
   detalle: EstadoDetalleVenta | null

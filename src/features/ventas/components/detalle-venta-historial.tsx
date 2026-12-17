@@ -20,6 +20,7 @@ import { DatosVentaComprobante } from '@/features/ventas/components/datos-venta-
 import { EncabezadoComprobante } from '@/features/ventas/components/encabezado-comprobante'
 import { PieTotalesComprobante } from '@/features/ventas/components/pie-totales-comprobante'
 import { SeccionComprobante } from '@/features/ventas/components/seccion-comprobante'
+import { SeccionEntregaEnvio } from '@/features/ventas/components/seccion-entrega-envio'
 import { SeccionProductosComprobante } from '@/features/ventas/components/seccion-productos-comprobante'
 import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-medios-pago-comprobante'
 import { VistaComprobanteCobro } from '@/features/ventas/deudores/components/vista-comprobante-cobro'
@@ -34,6 +35,7 @@ import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estad
 import type {
   EstadoDetalleVenta,
   PropiedadesAccionesVenta,
+  PropiedadesMarcaEntrega,
 } from '@/features/ventas/types/historial'
 import {
   construirEnlaceMail,
@@ -41,6 +43,7 @@ import {
 } from '@/features/ventas/utils/construir-enlaces-comprobante'
 import { convertirVentaAComprobante } from '@/features/ventas/utils/convertir-venta-a-comprobante'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
+import { describirEstadoEntrega } from '@/features/ventas/utils/describir-estado-entrega'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
 import { seRevirtioLaCaja } from '@/features/ventas/utils/se-revirtio-la-caja'
 import { describirClienteVenta } from '@/features/ventas/utils/describir-cliente-fiado'
@@ -50,6 +53,8 @@ interface DetalleVentaHistorialProps {
   /** null mientras el ventana esta cerrada. */
   detalle: EstadoDetalleVenta | null
   acciones: PropiedadesAccionesVenta
+  /** Marcar la entrega de un envio. Sin esto no se dibuja la seccion de entrega (la ficha del deudor no la tiene). */
+  marcaEntrega?: PropiedadesMarcaEntrega
   /** false en la ficha del deudor: "Ver deuda" llevaria a donde ya se esta. */
   conAccionDeuda?: boolean
   onCerrar: () => void
@@ -63,6 +68,7 @@ interface DetalleVentaHistorialProps {
 export function DetalleVentaHistorial({
   detalle,
   acciones,
+  marcaEntrega,
   conAccionDeuda = true,
   onCerrar,
   onCerrarConCobro,
@@ -245,6 +251,14 @@ export function DetalleVentaHistorial({
                     <p className="text-texto-suave">Todavía no se registró ningún pago.</p>
                   )}
                 </SeccionComprobante>
+
+                {/* --- ENTREGA DEL ENVIO: PENDIENTE O ENTREGADO, Y MARCARLO --- */}
+                {marcaEntrega !== undefined && describirEstadoEntrega(venta) !== null && (
+                  <>
+                    <Separator />
+                    <SeccionEntregaEnvio venta={venta} marcaEntrega={marcaEntrega} />
+                  </>
+                )}
 
                 {/* --- ENVIO DEL COMPROBANTE --- */}
                 {!anulada && (

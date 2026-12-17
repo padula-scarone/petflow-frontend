@@ -35,6 +35,11 @@ const TIPO_API_POR_TIPO_ENVIO: Record<TipoEnvio, TipoEnvioApi> = {
   tercerizado: 'UBER',
 }
 
+const TIPO_ENVIO_POR_TIPO_API: Record<TipoEnvioApi, TipoEnvio> = {
+  PROPIO: 'propio',
+  UBER: 'tercerizado',
+}
+
 const FORMATO_POR_FORMATO_API: Record<FormatoVentaApi, FormatoArticulo> = {
   UNIDAD: 'unidad',
   GRANEL: 'granel',
@@ -56,6 +61,8 @@ function esClaveDe<Clave extends string>(
 export const esOrigenApi = (valor: unknown): valor is OrigenApi => esClaveDe(CANAL_POR_ORIGEN, valor)
 export const esModalidadEntregaApi = (valor: unknown): valor is ModalidadEntregaApi =>
   esClaveDe(ENTREGA_POR_MODALIDAD, valor)
+export const esTipoEnvioApi = (valor: unknown): valor is TipoEnvioApi =>
+  esClaveDe(TIPO_ENVIO_POR_TIPO_API, valor)
 export const esFormatoVentaApi = (valor: unknown): valor is FormatoVentaApi =>
   esClaveDe(FORMATO_POR_FORMATO_API, valor)
 export const esEstadoVentaApi = (valor: unknown): valor is EstadoVentaApi =>
@@ -77,6 +84,7 @@ export const convertirModalidadAEntrega = (modalidad: ModalidadEntregaApi) =>
   ENTREGA_POR_MODALIDAD[modalidad]
 export const convertirEntregaAModalidad = (tipoEntrega: TipoEntrega) =>
   MODALIDAD_POR_ENTREGA[tipoEntrega]
+export const convertirTipoApiATipoEnvio = (tipoApi: TipoEnvioApi) => TIPO_ENVIO_POR_TIPO_API[tipoApi]
 export const convertirTipoEnvioATipoApi = (tipoEnvio: TipoEnvio) => TIPO_API_POR_TIPO_ENVIO[tipoEnvio]
 export const convertirFormatoApiAFormato = (formato: FormatoVentaApi) =>
   FORMATO_POR_FORMATO_API[formato]

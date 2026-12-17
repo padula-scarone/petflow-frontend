@@ -1,5 +1,9 @@
 import {
   crearMensajeSinPermiso,
+  MENSAJE_ENTREGA_FALLIDA,
+  MENSAJE_ENTREGA_INCIERTA,
+  MENSAJE_ENTREGA_SIN_ENVIO,
+  MENSAJE_ENTREGA_VENTA_ANULADA,
   MENSAJE_ANULACION_FALLIDA,
   MENSAJE_ANULACION_CAJA_DEL_PAGO_CERRADA,
   MENSAJE_ANULACION_CON_DEVOLUCION,
@@ -90,4 +94,34 @@ export function traducirRechazoAnulacion(error: ErrorApi): ErrorAccionVenta {
     return crearErrorAccionVenta(409, MENSAJE_ANULACION_SIN_CAJA)
   }
   return crearErrorAccionVenta(null, MENSAJE_ANULACION_FALLIDA)
+}
+
+/** Los 409 de la marca de entrega: cada uno dice por que no se puede y no cambia por repetir. */
+const MENSAJE_POR_CODIGO_DE_ENTREGA: Record<string, string> = {
+  VENTA_SIN_ENVIO: MENSAJE_ENTREGA_SIN_ENVIO,
+  VENTA_ANULADA: MENSAJE_ENTREGA_VENTA_ANULADA,
+}
+
+/**
+ * Traduce el fallo de marcar o quitar la entrega de un envio. Un rechazo (4xx) es firme: no se guardo nada. Sin respuesta
+ * del servidor (o un 5xx) la marca pudo guardarse, y como repetirla deja el mismo resultado se puede reintentar sin riesgo.
+ * 401 no se traduce: el cliente HTTP ya cerro la sesion.
+ */
+export function traducirErrorMarcaEntrega(error: ErrorApi): ErrorAccionVenta {
+  if (clasificarFalloAccion(error) === 'incierto') {
+    return crearErrorAccionVenta(null, MENSAJE_ENTREGA_INCIERTA, { incierto: true })
+  }
+  if (error.estado === ESTADO_NO_ENCONTRADO) {
+    return crearErrorAccionVenta(404, MENSAJE_VENTA_INEXISTENTE, { reintentable: false })
+  }
+  if (error.estado === ESTADO_CONFLICTO && (error.codigo ?? '') in MENSAJE_POR_CODIGO_DE_ENTREGA) {
+    return crearErrorAccionVenta(409, MENSAJE_POR_CODIGO_DE_ENTREGA[error.codigo ?? ''], { reintentable: false })
+  }
+  if (error.estado === ESTADO_SIN_PERMISO) {
+    return crearErrorAccionVenta(403, crearMensajeSinPermiso('marcar entregas'), { reintentable: false })
+  }
+  return crearErrorAccionVenta(
+    error.estado === ESTADO_DATOS_INVALIDOS ? 400 : null,
+    MENSAJE_ENTREGA_FALLIDA,
+  )
 }

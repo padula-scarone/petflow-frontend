@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils'
 import { formatearFecha, formatearHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
+import { DatosEntregaFila } from '@/features/ventas/components/datos-entrega-fila'
 import { LineaClienteVenta } from '@/features/ventas/components/linea-cliente-venta'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
 import {
@@ -87,7 +88,10 @@ export function TablaVentasHistorial({ filas, acciones }: TablaVentasHistorialPr
               <ProductosVentaResumidos productos={fila.productos ?? []} cantidadProductos={fila.cantidadProductos ?? 0} />
             </div>
             <div role="cell">{describirOrigen(fila.origen)}</div>
-            <div role="cell">{describirEntrega(fila.modalidadEntrega)}</div>
+            <div role="cell">
+              <p>{describirEntrega(fila.modalidadEntrega)}</p>
+              <DatosEntregaFila fila={fila} />
+            </div>
             <div role="cell" className="flex flex-col items-start gap-1">
               <InsigniaEstadoVenta estado={fila.estado} className={cn(fila.estado === 'ANULADA' && 'bg-neutral-200 text-texto-suave')} />
               <AvisoFiadoSaldado venta={fila} />
