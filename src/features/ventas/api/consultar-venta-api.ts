@@ -80,6 +80,11 @@ function esVentaDetalleApi(valor: unknown): valor is VentaDetalleApi {
     // Tolerante: un back que todavia no manda el seguimiento del envio sigue sirviendo
     (valor.tipoEnvio === undefined || valor.tipoEnvio === null || esTipoEnvioApi(valor.tipoEnvio)) &&
     (valor.fechaHoraEntregado === undefined || esTextoOpcional(valor.fechaHoraEntregado)) &&
+    (valor.usuarioEntregado === undefined ||
+      valor.usuarioEntregado === null ||
+      (esObjeto(valor.usuarioEntregado) &&
+        typeof valor.usuarioEntregado.idUsuario === 'number' &&
+        typeof valor.usuarioEntregado.nombre === 'string')) &&
     esTextoOpcional(valor.clienteReferencia) &&
     // Tolerante: si el back no manda estos campos (version vieja), el detalle sigue sirviendo
     (valor.deudor === undefined || valor.deudor === null || esDeudorApi(valor.deudor)) &&

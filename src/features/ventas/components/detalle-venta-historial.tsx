@@ -45,6 +45,7 @@ import { convertirVentaAComprobante } from '@/features/ventas/utils/convertir-ve
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
 import { describirEstadoEntrega } from '@/features/ventas/utils/describir-estado-entrega'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
+import { listarDatosInternosEnvio } from '@/features/ventas/utils/listar-datos-internos-envio'
 import { seRevirtioLaCaja } from '@/features/ventas/utils/se-revirtio-la-caja'
 import { describirClienteVenta } from '@/features/ventas/utils/describir-cliente-fiado'
 
@@ -213,7 +214,10 @@ export function DetalleVentaHistorial({
                   entrega={describirEntrega(venta.modalidadEntrega)}
                   vendedor={venta.vendedor.nombre}
                   cliente={cliente}
-                  datosEnvio={listarDatosEnvio(venta.modalidadEntrega === 'ENVIO', venta)}
+                  datosEnvio={[
+                    ...listarDatosEnvio(venta.modalidadEntrega === 'ENVIO', venta),
+                    ...listarDatosInternosEnvio(venta.modalidadEntrega === 'ENVIO', venta),
+                  ]}
                 />
 
                 <Separator />

@@ -7,6 +7,7 @@ import type {
 import type { ArticuloCarrito, CanalVenta, DatosEnvioCargados, TipoEntrega } from '@/features/ventas/types/venta'
 import { describirAjusteMedio } from '@/features/ventas/utils/describir-ajuste-medio'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
+import { listarDatosInternosEnvio } from '@/features/ventas/utils/listar-datos-internos-envio'
 
 /** Lo que hace falta para armar el resumen que se revisa antes de registrar la venta. */
 interface DatosResumenConfirmacion {
@@ -78,13 +79,16 @@ export function construirResumenConfirmacionVenta({
     })),
     canalVenta,
     tipoEntrega,
-    datosEnvio: listarDatosEnvio(tipoEntrega === 'envio', {
-      direccionEnvio: recortarOmitiendoVacio(datosEnvio.direccionEnvio),
-      destinatarioEnvio: recortarOmitiendoVacio(datosEnvio.destinatarioEnvio),
-      fechaEntrega: datosEnvio.fechaEntrega,
-      horaEntregaDesde: datosEnvio.horaEntregaDesde,
-      horaEntregaHasta: datosEnvio.horaEntregaHasta,
-    }),
+    datosEnvio: [
+      ...listarDatosEnvio(tipoEntrega === 'envio', {
+        direccionEnvio: recortarOmitiendoVacio(datosEnvio.direccionEnvio),
+        destinatarioEnvio: recortarOmitiendoVacio(datosEnvio.destinatarioEnvio),
+        fechaEntrega: datosEnvio.fechaEntrega,
+        horaEntregaDesde: datosEnvio.horaEntregaDesde,
+        horaEntregaHasta: datosEnvio.horaEntregaHasta,
+      }),
+      ...listarDatosInternosEnvio(tipoEntrega === 'envio', datosEnvio),
+    ],
     descuentoManual:
       descuentoManual === null
         ? null

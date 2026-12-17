@@ -222,8 +222,20 @@ export interface DatosAnulacion {
   fechaHora: string
 }
 
+/** Quien marco la entrega de un envio, con el mismo formato que el vendedor. */
+export interface UsuarioEntregaVenta {
+  idUsuario: number
+  nombre: string
+}
+
 /** Venta completa con sus items y pagos. */
 export interface VentaDetalle extends VentaHistorial, DatosEnvioGuardados {
+  /** Telefono del envio (solo digitos, con codigo de pais); null con retiro, si no se cargo y en las ventas anteriores. Dato personal. */
+  telefonoEnvio: string | null
+  /** Indicaciones para la entrega; null con retiro y si no se cargaron. Dato personal. */
+  notasEnvio: string | null
+  /** Quien marco la entrega; null con retiro y mientras esta pendiente. */
+  usuarioEntregado: UsuarioEntregaVenta | null
   /** null mientras la venta no esta anulada. */
   anulacion: DatosAnulacion | null
   /** null mientras el fiado no se cobro. */

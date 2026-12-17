@@ -220,6 +220,8 @@ export interface VentaDetalleApi extends DatosEnvioApi {
   tipoEnvio?: TipoEnvioApi | null
   /** Cuando se marco el envio como entregado (ISO 8601); null con retiro y mientras esta pendiente. */
   fechaHoraEntregado?: string | null
+  /** Quien marco la entrega; null con retiro y mientras esta pendiente. Una venta anulada lo conserva. Solo en el detalle. */
+  usuarioEntregado?: { idUsuario: number; nombre: string } | null
   clienteReferencia: string | null
   /** El deudor del fiado, con sus cuatro datos; null en contado y en fiados anteriores al vinculo con deudores. */
   deudor?: { idDeudor: number; nombreCompleto: string; telefono: string; dni: string } | null

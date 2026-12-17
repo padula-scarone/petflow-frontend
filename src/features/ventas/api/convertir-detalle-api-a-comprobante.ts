@@ -1,5 +1,5 @@
 import { descartarSiHayNulos } from '@/features/ventas/api/descartar-si-hay-nulos'
-import { convertirDatosEnvioApi } from '@/features/ventas/api/datos-envio-api'
+import { convertirDatosEnvioApi, convertirDatosInternosEnvioApi } from '@/features/ventas/api/datos-envio-api'
 import {
   convertirTextoABasisPoints,
   convertirTextoACentavos,
@@ -106,6 +106,7 @@ export function convertirDetalleApiAComprobante(
     canalVenta: convertirOrigenACanal(venta.origen),
     tipoEntrega: convertirModalidadAEntrega(venta.modalidadEntrega),
     ...convertirDatosEnvioApi(venta),
+    ...convertirDatosInternosEnvioApi(venta),
     nombreVendedor: venta.vendedor.nombre,
     detalles,
     descuentoManual:

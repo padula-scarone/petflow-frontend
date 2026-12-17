@@ -1,5 +1,6 @@
-import type { DatosEnvioApi } from '@/features/ventas/types/api-ventas'
-import type { DatosEnvioGuardados } from '@/features/ventas/types/venta'
+import { convertirTipoApiATipoEnvio } from '@/features/ventas/api/conversores-enums'
+import type { DatosEnvioApi, VentaDetalleApi } from '@/features/ventas/types/api-ventas'
+import type { DatosEnvioGuardados, TipoEnvio } from '@/features/ventas/types/venta'
 
 const CAMPOS_DATOS_ENVIO_API: (keyof DatosEnvioApi)[] = [
   'direccionEnvio',
@@ -27,5 +28,21 @@ export function convertirDatosEnvioApi(venta: DatosEnvioApi): DatosEnvioGuardado
     fechaEntrega: venta.fechaEntrega ?? null,
     horaEntregaDesde: venta.horaEntregaDesde ?? null,
     horaEntregaHasta: venta.horaEntregaHasta ?? null,
+  }
+}
+
+/**
+ * Quien lleva el envio, su telefono y sus notas, de una respuesta del back. Son datos internos: se muestran en pantalla y
+ * no entran en el texto que se manda al cliente. Lo que no viene equivale a "sin dato".
+ */
+export function convertirDatosInternosEnvioApi(venta: Pick<VentaDetalleApi, 'tipoEnvio' | 'telefonoEnvio' | 'notasEnvio'>): {
+  tipoEnvio: TipoEnvio | null
+  telefonoEnvio: string | null
+  notasEnvio: string | null
+} {
+  return {
+    tipoEnvio: venta.tipoEnvio == null ? null : convertirTipoApiATipoEnvio(venta.tipoEnvio),
+    telefonoEnvio: venta.telefonoEnvio ?? null,
+    notasEnvio: venta.notasEnvio ?? null,
   }
 }
