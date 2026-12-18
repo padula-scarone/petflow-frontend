@@ -14,6 +14,7 @@ export type AtajoFechaEnvios =
   | 'HOY'
   | 'MANANA'
   | 'PROXIMOS_7_DIAS'
+  | 'PROXIMOS_30_DIAS'
   | 'AYER'
   | 'ULTIMOS_7_DIAS'
   | 'ULTIMOS_30_DIAS'

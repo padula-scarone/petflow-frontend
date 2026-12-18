@@ -10,17 +10,19 @@ const ETIQUETAS: Record<Exclude<AtajoFechaEnvios, 'DIA'>, string> = {
   HOY: 'Hoy',
   MANANA: 'Mañana',
   PROXIMOS_7_DIAS: 'Próximos 7 días',
+  PROXIMOS_30_DIAS: 'Próximos 30 días',
   AYER: 'Ayer',
   ULTIMOS_7_DIAS: 'Últimos 7 días',
   ULTIMOS_30_DIAS: 'Últimos 30 días',
 }
 
 /**
- * Los atajos de cada vista, en el orden en que se ofrecen. Los pendientes miran hacia adelante (y lo que quedo atras);
- * los entregados, hacia atras.
+ * Los atajos que ofrece el desplegable de fecha en cada vista, en el orden en que se ofrecen. Los pendientes miran hacia
+ * adelante: Atrasados, Hoy y Mañana no estan aca porque ya son los contadores (en celular, el selector de la fila), y
+ * repetirlos confundia. Los entregados miran hacia atras y no tienen contadores.
  */
 export const ATAJOS_FECHA_POR_VISTA: Record<VistaEnvios, Exclude<AtajoFechaEnvios, 'DIA'>[]> = {
-  PENDIENTES: ['ATRASADOS', 'HOY', 'MANANA', 'PROXIMOS_7_DIAS'],
+  PENDIENTES: ['PROXIMOS_7_DIAS', 'PROXIMOS_30_DIAS'],
   ENTREGADOS: ['HOY', 'AYER', 'ULTIMOS_7_DIAS', 'ULTIMOS_30_DIAS'],
 }
 
@@ -39,6 +41,7 @@ export function calcularAtajoFechaEnvios(
     HOY: [hoy, hoy],
     MANANA: [sumarDiasAFecha(hoy, 1), sumarDiasAFecha(hoy, 1)],
     PROXIMOS_7_DIAS: [hoy, sumarDiasAFecha(hoy, 6)],
+    PROXIMOS_30_DIAS: [hoy, sumarDiasAFecha(hoy, 29)],
     AYER: [sumarDiasAFecha(hoy, -1), sumarDiasAFecha(hoy, -1)],
     ULTIMOS_7_DIAS: [sumarDiasAFecha(hoy, -6), hoy],
     ULTIMOS_30_DIAS: [sumarDiasAFecha(hoy, -29), hoy],
