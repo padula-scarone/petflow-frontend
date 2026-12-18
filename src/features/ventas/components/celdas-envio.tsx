@@ -15,6 +15,15 @@ export function MedioEnvio({ fila }: { fila: VentaHistorialConsultada }) {
 }
 
 /**
+ * El medio como un dato mas, para la tarjeta de celular: "Propio", "Tercerizado" o "Sin definir". El selector de la tabla
+ * esta apagado hasta que el back permita cambiar el medio despues de la venta; cuando lo permita, la tarjeta necesita su
+ * propio control para elegirlo.
+ */
+export function TextoMedioEnvio({ fila }: { fila: VentaHistorialConsultada }) {
+  return <p>Medio: {fila.tipoEnvio === null ? 'Sin definir' : describirTipoEnvio(fila.tipoEnvio)}</p>
+}
+
+/**
  * Todo lo que lleva un envio. Mientras llega el detalle (o si falla) se ven los primeros del listado, con cuantos
  * faltan; con el detalle, la lista completa.
  */

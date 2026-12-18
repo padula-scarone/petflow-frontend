@@ -1,10 +1,19 @@
 import { Card } from '@/components/ui/card'
-import { AccionEntregaEnvio } from '@/features/ventas/components/accion-entrega-envio'
+import { BotonEntregaEnvio, InsigniaEntregaEnvio } from '@/features/ventas/components/accion-entrega-envio'
 import { BotonVerDetalleEnvio } from '@/features/ventas/components/boton-ver-detalle-envio'
-import { MedioEnvio, ProductosFilaEnvio } from '@/features/ventas/components/celdas-envio'
-import { DestinatarioEnvio, DireccionEnvio, NotaEnvio } from '@/features/ventas/components/destinatario-direccion-envio'
-import { FranjaEnvio } from '@/features/ventas/components/franja-envio'
-import { TelefonoEnvio } from '@/features/ventas/components/telefono-envio'
+import { ProductosFilaEnvio, TextoMedioEnvio } from '@/features/ventas/components/celdas-envio'
+import { ContenidoRegistroLista } from '@/features/ventas/components/contenido-registro-lista'
+import {
+  DestinatarioEnvio,
+  DireccionEnvio,
+  NotaEnvio,
+} from '@/features/ventas/components/destinatario-direccion-envio'
+import {
+  DiaEntregaEnvio,
+  HorarioEntregaEnvio,
+  InsigniaAtrasadoEnvio,
+} from '@/features/ventas/components/franja-envio'
+import { BotonWhatsAppEnvio, TextoTelefonoEnvio } from '@/features/ventas/components/telefono-envio'
 import type { PropiedadesDetallesEnvios, PropiedadesMarcaEntregaEnvios } from '@/features/ventas/types/envios'
 import type { VentaHistorialConsultada } from '@/features/ventas/types/historial'
 import { esClicEnControl } from '@/features/ventas/utils/es-clic-en-control'
@@ -23,55 +32,65 @@ interface TarjetasEnviosProps {
 
 /**
  * Los envios hasta xl, donde empieza la tabla: secciones planas con linea en celular y tablet, tarjetas de lg a xl. Toda
- * la seccion abre el detalle, salvo sus botones. Cada una va en bloques separados por aire y sin titulos: el envio (cuando
- * y adonde), el cliente (a quien y como avisarle), los productos y las acciones.
+ * la seccion abre el detalle, salvo sus botones. Cada una tiene la forma de todos los registros de celular
+ * (`ContenidoRegistroLista`): el dia arriba, sus datos (horario, direccion en negrita, a quien, telefono, medio, venta y
+ * nota) con las etiquetas a la derecha, los productos en un bloque propio y los botones al pie.
  */
 export function TarjetasEnvios({ filas, marcaEntrega, detalles, hoy, onVerDetalle }: TarjetasEnviosProps) {
   return (
     // Antes de lg no hay tarjetas: cada envio es una seccion plana de borde a borde, separada por una linea (CLAUDE.md,
     // "Pantallas en Celular"). Desde lg vuelven las tarjetas, en dos columnas
     <ul className="grid grid-cols-1 gap-interno max-lg:gap-0 lg:grid-cols-2">
-      {filas.map((fila) => (
-        <li key={fila.idVenta} className="secciones-planas secciones-compactas min-w-0">
-          <Card
-            onClick={(evento) => {
-              if (!esClicEnControl(evento)) onVerDetalle(fila.idVenta)
-            }}
-            className="h-full cursor-pointer gap-bloque p-contorno lg:[@media(hover:hover)]:hover:bg-fondo-hover/50"
-          >
-            {/* --- ENVIO: cuando y adonde --- */}
-            <div className="flex items-start justify-between gap-interno">
-              <div className="flex min-w-0 flex-col gap-interno">
-                <FranjaEnvio fila={fila} atrasado={esEnvioAtrasado(fila, hoy)} hoy={hoy} />
-                <DireccionEnvio
-                  estado={detalles.detallePorVenta[fila.idVenta]}
-                  onReintentar={() => detalles.onReintentar(fila.idVenta)}
-                />
-              </div>
-              <BotonVerDetalleEnvio
-                numeroComprobante={fila.numeroComprobante}
-                onVerDetalle={() => onVerDetalle(fila.idVenta)}
+      {filas.map((fila) => {
+        const estadoDetalle = detalles.detallePorVenta[fila.idVenta]
+        const accion = prepararAccionEnvio(fila, marcaEntrega)
+
+        return (
+          <li key={fila.idVenta} className="secciones-planas secciones-compactas min-w-0">
+            <Card
+              onClick={(evento) => {
+                if (!esClicEnControl(evento)) onVerDetalle(fila.idVenta)
+              }}
+              className="h-full cursor-pointer gap-1 p-contorno lg:[@media(hover:hover)]:hover:bg-fondo-hover/50"
+            >
+              <ContenidoRegistroLista
+                titulo={<DiaEntregaEnvio fila={fila} hoy={hoy} />}
+                extremo={
+                  <BotonVerDetalleEnvio
+                    numeroComprobante={fila.numeroComprobante}
+                    onVerDetalle={() => onVerDetalle(fila.idVenta)}
+                    pequeno
+                  />
+                }
+                etiquetas={
+                  <>
+                    {esEnvioAtrasado(fila, hoy) && <InsigniaAtrasadoEnvio />}
+                    <InsigniaEntregaEnvio fila={fila} />
+                  </>
+                }
+                datos={
+                  <>
+                    <HorarioEntregaEnvio fila={fila} />
+                    <DireccionEnvio estado={estadoDetalle} onReintentar={() => detalles.onReintentar(fila.idVenta)} />
+                    <DestinatarioEnvio estado={estadoDetalle} />
+                    <TextoTelefonoEnvio estado={estadoDetalle} />
+                    <TextoMedioEnvio fila={fila} />
+                    <p>{fila.numeroComprobante}</p>
+                    <NotaEnvio estado={estadoDetalle} />
+                  </>
+                }
+                elementos={<ProductosFilaEnvio fila={fila} detalles={detalles} />}
+                botones={
+                  <>
+                    <BotonWhatsAppEnvio estado={estadoDetalle} className="min-w-0 flex-1" />
+                    <BotonEntregaEnvio {...accion} className="min-w-0 flex-1" />
+                  </>
+                }
               />
-            </div>
-
-            {/* --- CLIENTE: a quien y como avisarle --- */}
-            <div className="flex flex-col gap-1">
-              <DestinatarioEnvio estado={detalles.detallePorVenta[fila.idVenta]} />
-              <TelefonoEnvio estado={detalles.detallePorVenta[fila.idVenta]} />
-              <NotaEnvio estado={detalles.detallePorVenta[fila.idVenta]} />
-            </div>
-
-            {/* --- PRODUCTOS --- */}
-            <ProductosFilaEnvio fila={fila} detalles={detalles} />
-
-            {/* --- ACCIONES: el medio y marcar la entrega --- */}
-            <div className="flex flex-col gap-interno">
-              <MedioEnvio fila={fila} />
-              <AccionEntregaEnvio {...prepararAccionEnvio(fila, marcaEntrega)} />
-            </div>
-          </Card>
-        </li>
-      ))}
+            </Card>
+          </li>
+        )
+      })}
     </ul>
   )
 }

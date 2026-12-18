@@ -48,7 +48,7 @@ export function DestinatarioDireccionEnvio({ estado, onReintentar, conNota = tru
 /** La nota de un envio, cuando se dibuja separada de la direccion. Sin detalle cargado o sin nota no dibuja nada. */
 export function NotaEnvio({ estado }: { estado: EstadoDetalleEnvio | undefined }) {
   if (estado?.tipo !== 'listo' || estado.detalle.notasEnvio === null) return null
-  return <p className="text-auxiliar text-texto-suave wrap-break-word">Nota: {estado.detalle.notasEnvio}</p>
+  return <p className="wrap-break-word">Nota: {estado.detalle.notasEnvio}</p>
 }
 
 /**

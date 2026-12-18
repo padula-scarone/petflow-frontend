@@ -1,6 +1,7 @@
 import { CircleCheck, PackageCheck, Undo2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { InsigniaEstado } from '@/features/ventas/components/insignia-estado'
+import { cn } from '@/lib/utils'
 import { formatearFecha, formatearHora } from '@/lib/formatear-fecha-hora'
 import type { ErrorAccionVenta, VentaHistorialConsultada } from '@/features/ventas/types/historial'
 
@@ -21,52 +22,83 @@ function describirEntrega(fechaHoraEntregado: string) {
   return `Entregado ${fueHoy ? formatearHora(fechaHoraEntregado) : formatearFecha(fechaHoraEntregado)}`
 }
 
-/**
- * Lo que se hace con un envio: pendiente, "Marcar entregado"; entregado, una insignia con cuando fue y "Deshacer". Si no
- * se pudo guardar, el motivo queda debajo, en la misma fila.
- */
-export function AccionEntregaEnvio({ fila, guardando, error, onMarcarEntrega }: AccionEntregaEnvioProps) {
-  const { fechaHoraEntregado } = fila
+/** "Entregado 09:12" en verde, con cuando fue. Solo existe una vez entregado; pendiente no dibuja nada. */
+export function InsigniaEntregaEnvio({ fila }: { fila: VentaHistorialConsultada }) {
+  if (fila.fechaHoraEntregado === null) return null
 
   return (
-    <div className="flex flex-col items-stretch gap-1.5">
-      {fechaHoraEntregado === null ? (
-        <Button type="button" variant="outline" enCurso={guardando} onClick={() => onMarcarEntrega(true)}>
-          {guardando ? (
-            'Guardando…'
-          ) : (
-            <>
-              <PackageCheck aria-hidden="true" />
-              Marcar entregado
-            </>
-          )}
-        </Button>
-      ) : (
-        <>
-          <InsigniaEstado
-            presentacion={{
-              etiqueta: describirEntrega(fechaHoraEntregado),
-              icono: CircleCheck,
-              claseInsignia: 'bg-green-200',
-            }}
-          />
-          <Button type="button" variant="outline" size="compacto" enCurso={guardando} onClick={() => onMarcarEntrega(false)}>
-            {guardando ? (
-              'Guardando…'
-            ) : (
-              <>
-                <Undo2 aria-hidden="true" />
-                Deshacer
-              </>
-            )}
-          </Button>
-        </>
-      )}
+    <InsigniaEstado
+      presentacion={{
+        etiqueta: describirEntrega(fila.fechaHoraEntregado),
+        icono: CircleCheck,
+        claseInsignia: 'bg-green-200',
+      }}
+    />
+  )
+}
+
+/** Props del boton de entrega de un envio. */
+interface BotonEntregaEnvioProps extends AccionEntregaEnvioProps {
+  /** 32 px en la tabla de PC; el alto de siempre (40 px) en la tarjeta. */
+  compacto?: boolean
+  className?: string
+}
+
+/**
+ * El boton de un envio: pendiente, "Marcar entregado"; entregado, "Deshacer". Si no se pudo guardar, el motivo queda
+ * debajo.
+ */
+export function BotonEntregaEnvio({
+  fila,
+  guardando,
+  error,
+  onMarcarEntrega,
+  compacto = false,
+  className,
+}: BotonEntregaEnvioProps) {
+  const entregado = fila.fechaHoraEntregado !== null
+
+  return (
+    <div className={cn('flex flex-col items-stretch gap-1.5', className)}>
+      <Button
+        type="button"
+        variant="outline"
+        size={entregado && compacto ? 'compacto' : 'default'}
+        enCurso={guardando}
+        onClick={() => onMarcarEntrega(!entregado)}
+      >
+        {guardando ? (
+          'Guardando…'
+        ) : entregado ? (
+          <>
+            <Undo2 aria-hidden="true" />
+            Deshacer
+          </>
+        ) : (
+          <>
+            <PackageCheck aria-hidden="true" />
+            Marcar entregado
+          </>
+        )}
+      </Button>
       {error !== null && (
         <p role="alert" className="text-auxiliar font-medium text-peligro">
           {error.mensaje}
         </p>
       )}
+    </div>
+  )
+}
+
+/**
+ * Lo que se hace con un envio en la tabla de PC: pendiente, "Marcar entregado"; entregado, una insignia con cuando fue y
+ * "Deshacer". En la tarjeta de celular la insignia va con las demas etiquetas y el boton al pie, por separado.
+ */
+export function AccionEntregaEnvio(propiedades: AccionEntregaEnvioProps) {
+  return (
+    <div className="flex flex-col items-stretch gap-1.5">
+      <InsigniaEntregaEnvio fila={propiedades.fila} />
+      <BotonEntregaEnvio {...propiedades} compacto />
     </div>
   )
 }
