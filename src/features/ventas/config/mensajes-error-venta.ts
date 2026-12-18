@@ -80,3 +80,12 @@ export function crearMensajeYaAnulada(nombreUsuario: string | null) {
     ? 'La venta ya estaba anulada. Actualizá el listado.'
     : `La venta ya la anuló ${nombreUsuario}. Actualizá el listado.`
 }
+
+// --- ERRORES DE LA MARCA DE ENTREGA ---
+/** 409 VENTA_SIN_ENVIO. */
+export const MENSAJE_ENTREGA_SIN_ENVIO = 'Esta venta es con retiro: no tiene un envío para marcar.'
+/** 409 VENTA_ANULADA. */
+export const MENSAJE_ENTREGA_VENTA_ANULADA = 'La venta está anulada: ya no se puede cambiar su entrega.'
+export const MENSAJE_ENTREGA_FALLIDA = 'No se pudo guardar la entrega. Intentá de nuevo.'
+export const MENSAJE_ENTREGA_INCIERTA =
+  'No pudimos confirmar si se guardó la entrega. Te mostramos cómo está ahora: si no cambió, intentá de nuevo (repetirlo no tiene riesgo).'

@@ -53,7 +53,7 @@ export function TablaPagosFiadoComprobante({ pagos, onVerCobro }: TablaPagosFiad
               <span className="hidden items-center gap-1 whitespace-nowrap tabular-nums sm:flex">
                 {numero}
                 {!sinCobro && <ChevronRight aria-hidden="true" className="size-4 text-texto-suave" />}
-                {medios !== '' && <span className="text-texto-suave">· {medios}</span>}
+                {medios !== '' && <span className="ml-1 text-texto-suave">{medios}</span>}
               </span>
               <span className={cn('text-right font-bold whitespace-nowrap tabular-nums', pago.anulado && 'font-normal line-through')}>
                 {formatearMoneda(pago.monto)}

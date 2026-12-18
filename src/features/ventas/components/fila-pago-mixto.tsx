@@ -45,8 +45,9 @@ export function FilaPagoMixto({
         <div className="min-w-0 flex-1">
           <p className="font-bold">{medio.nombre}</p>
           <p className="text-cuerpo text-texto-suave tabular-nums">
-            {describirAjusteMedio(medio)}
-            {linea.montoAjuste !== 0 && ` · ${formatearMonedaConSigno(linea.montoAjuste)}`}
+            {linea.montoAjuste === 0
+              ? describirAjusteMedio(medio)
+              : `Ajuste ${describirAjusteMedio(medio)}: ${formatearMonedaConSigno(linea.montoAjuste)}`}
           </p>
         </div>
         <Button

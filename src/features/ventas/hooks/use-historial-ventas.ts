@@ -5,6 +5,7 @@ import { useDetalleVenta } from '@/features/ventas/hooks/use-detalle-venta'
 import { useListaHistorial } from '@/features/ventas/hooks/use-lista-historial'
 import { useMediosPago } from '@/features/ventas/hooks/use-medios-pago'
 import { useAnularVenta } from '@/features/ventas/hooks/use-anular-venta'
+import { useMarcarEntregaVenta } from '@/features/ventas/hooks/use-marcar-entrega-venta'
 import { usePlazoModificacionVenta } from '@/features/ventas/hooks/use-plazo-modificacion-venta'
 import type { MedioPago } from '@/features/ventas/types/cobro'
 import type {
@@ -29,7 +30,7 @@ const SIN_MEDIOS: MedioPago[] = []
 const SIN_PRODUCTOS: ProductoCatalogo[] = []
 
 /**
- * Orquesta el Historial de ventas contra el back: lista paginada con filtros, detalle y anular. El cobro de
+ * Orquesta el Historial de ventas contra el back: lista paginada con filtros, detalle, anular y marcar la entrega de un envio. El cobro de
  * un fiado ya no vive aca: "Ver deuda" lleva a la ficha del deudor. Cada parte vive en su propio hook; aca solo se conectan y se arma lo que consume la vista.
  */
 export function useHistorialVentas() {
@@ -112,6 +113,16 @@ export function useHistorialVentas() {
     },
   })
 
+  // --- MARCAR LA ENTREGA DE UN ENVIO ---
+  const marcaEntrega = useMarcarEntregaVenta({
+    idVentaAbierta: detalle.idVentaAbierta,
+    // Se vuelve a pedir la pagina actual y el detalle abierto: el estado de entrega se ve en los dos
+    alCambiarVenta: () => {
+      lista.refrescar()
+      if (detalle.idVentaAbierta !== null) detalle.recargar()
+    },
+  })
+
   // --- ACCIONES ---
   const seleccionarProducto = (producto: ProductoFiltro | null) => {
     lista.cambiarFiltros({ productoSeleccionado: producto })
@@ -150,6 +161,12 @@ export function useHistorialVentas() {
     acciones: {
       onVerDetalle: detalle.abrir,
       onSolicitarAnulacion: anulacion.solicitarAnulacion,
+    },
+    marcaEntrega: {
+      idVentaEnviando: marcaEntrega.idVentaEnviando,
+      error: marcaEntrega.error,
+      onMarcarEntrega: (idVenta, entregado) => void marcaEntrega.marcarEntrega(idVenta, entregado),
+      onDescartarError: marcaEntrega.descartarError,
     },
     aviso: anulacion.aviso,
     detalle: estadoDetalle,

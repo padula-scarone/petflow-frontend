@@ -66,6 +66,9 @@ export interface ProductoCatalogo extends ResultadoBusqueda {
   bolsaAbierta?: DatosBolsaAbierta | null
 }
 
+/** Quien lleva el envio: el negocio (propio) o un tercero (Uber, Didi, remis, etc.). El back lo guarda como UBER. */
+export type TipoEnvio = 'propio' | 'tercerizado'
+
 /** Cuando quiere el cliente recibir el envio. */
 export interface FechaHorarioEntrega {
   /** AAAA-MM-DD; null si no se eligio (o no corresponde). Con Envio es obligatoria. */
@@ -78,12 +81,18 @@ export interface FechaHorarioEntrega {
 
 /**
  * Datos del envio tal como los carga el vendedor, con los textos sin recortar. Solo se usan con Envio: al pasar a
- * Retiro se vacian. La direccion y el destinatario son datos personales: nunca van en un log ni en un mensaje.
+ * Retiro se vacian. La direccion, el destinatario, el telefono y las notas son datos personales: nunca van en un log ni en un mensaje.
  */
 export interface DatosEnvioCargados extends FechaHorarioEntrega {
   direccionEnvio: string
   /** Quien recibe el envio. Opcional. */
   destinatarioEnvio: string
+  /** Quien lleva el envio; null si no se eligio. Opcional. */
+  tipoEnvio: TipoEnvio | null
+  /** Telefono de contacto del envio, tal como lo escribe el vendedor (10 digitos). Opcional: vacio si no se cargo. */
+  telefonoEnvio: string
+  /** Indicaciones para la entrega. Opcional: vacio si no se cargaron. */
+  notasEnvio: string
 }
 
 /**
@@ -110,6 +119,10 @@ export interface PropiedadesEntrega extends DatosEnvioCargados {
   /** null quita el limite. Si "hasta" queda antes que la nueva hora, tambien se quita. */
   onCambiarHoraEntregaDesde: (hora: string | null) => void
   onCambiarHoraEntregaHasta: (hora: string | null) => void
+  /** null deja el tipo sin elegir. */
+  onCambiarTipoEnvio: (tipoEnvio: TipoEnvio | null) => void
+  onCambiarTelefonoEnvio: (telefonoEnvio: string) => void
+  onCambiarNotasEnvio: (notasEnvio: string) => void
 }
 
 /**

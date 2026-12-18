@@ -18,9 +18,10 @@ interface ListaFiadosSaldadosProps {
   onVerVenta: (idVenta: number) => void
 }
 
-// Las mismas columnas en el encabezado y en cada fila. En celular, cuando se saldo va debajo del comprobante
+// Las mismas columnas en el encabezado y en cada fila. En celular no hay encabezado y la fila es como las demas listas:
+// comprobante y total arriba, y cuando se saldo debajo del comprobante
 const COLUMNAS =
-  'grid grid-cols-[minmax(0,1fr)_7rem_1.25rem] items-center gap-x-interno px-contorno max-lg:px-3 sm:grid-cols-[minmax(0,1fr)_9rem_9rem_9rem_1.25rem]'
+  'grid grid-cols-[minmax(0,1fr)_auto_1.25rem] items-center gap-x-interno px-contorno max-lg:px-3 max-sm:items-start sm:grid-cols-[minmax(0,1fr)_9rem_9rem_9rem_1.25rem]'
 
 /** Una fila: se toca entera y abre el comprobante de la venta, donde estan sus pagos. */
 function FilaFiadoSaldado({ fiado, onVerVenta }: { fiado: FiadoSaldado; onVerVenta: (idVenta: number) => void }) {
@@ -39,11 +40,11 @@ function FilaFiadoSaldado({ fiado, onVerVenta }: { fiado: FiadoSaldado; onVerVen
       >
         <span className="min-w-0">
           <span className="block font-bold tabular-nums">{fiado.numeroComprobante}</span>
-          <span className="block text-auxiliar text-texto-suave tabular-nums sm:hidden">Saldado {saldado}</span>
+          <span className="mt-1 block tabular-nums sm:hidden">Saldado el {saldado}</span>
         </span>
         <span className="hidden tabular-nums sm:block">{formatearFecha(fiado.fechaHora)}</span>
         <span className="hidden tabular-nums sm:block">{saldado}</span>
-        <span className="text-right whitespace-nowrap tabular-nums">{formatearMoneda(fiado.total)}</span>
+        <span className="text-right font-bold whitespace-nowrap tabular-nums sm:font-normal">{formatearMoneda(fiado.total)}</span>
         <ChevronRight aria-hidden="true" className="size-5 text-texto-suave" />
       </button>
     </li>
@@ -78,8 +79,8 @@ export function ListaFiadosSaldados({ cantidad, estado, onCambiarPagina, onReint
   return (
     <>
       <div className="secciones-planas secciones-compactas">
-        <Card className="gap-0 overflow-clip p-0 text-cuerpo">
-          <div aria-hidden="true" className={cn(COLUMNAS, CLASE_ENCABEZADO_TABLA, 'min-h-control border-b font-medium text-texto-suave')}>
+        <Card className="gap-0 overflow-clip p-0 text-cuerpo max-lg:p-0!">
+          <div aria-hidden="true" className={cn(COLUMNAS, CLASE_ENCABEZADO_TABLA, 'min-h-control border-b font-medium text-texto-suave max-sm:hidden')}>
             <span>Comprobante</span>
             <span className="hidden sm:block">Fecha</span>
             <span className="hidden sm:block">Saldado el</span>

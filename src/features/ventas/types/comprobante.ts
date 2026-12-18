@@ -1,6 +1,12 @@
 import type { AnulacionVentaRegistrada } from '@/features/ventas/hooks/use-anulacion-venta-registrada'
 import type { RegistroVenta } from '@/features/ventas/types/registro-venta'
-import type { CanalVenta, DatosEnvioGuardados, FormatoArticulo, TipoEntrega } from '@/features/ventas/types/venta'
+import type {
+  CanalVenta,
+  DatosEnvioGuardados,
+  FormatoArticulo,
+  TipoEntrega,
+  TipoEnvio,
+} from '@/features/ventas/types/venta'
 
 /** Renglon de producto del comprobante. */
 export interface DetalleComprobante {
@@ -56,6 +62,13 @@ export type PagoComprobante = PagoConVueltoComprobante | PagoSinVueltoComprobant
 
 /** Datos comunes a toda venta registrada, cobrada o fiada. */
 interface ComprobanteBase extends DatosEnvioGuardados {
+  /**
+   * Quien lleva el envio, su telefono y sus notas: datos internos, solo para la pantalla. No entran en el texto que se
+   * manda al cliente (ver `listarDatosInternosEnvio`).
+   */
+  tipoEnvio: TipoEnvio | null
+  telefonoEnvio: string | null
+  notasEnvio: string | null
   idVenta: string
   numeroComprobante: string
   /** Fecha y hora de la venta en formato ISO 8601. */

@@ -51,11 +51,11 @@ export function TarjetaFiadoPendiente({
           aria-label={`Cobrar el fiado ${fiado.numeroComprobante}`}
           onCheckedChange={() => onAlternarFiado(fiado.idVenta)}
         />
-        <span className="min-w-0 flex-1">
+        <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="flex flex-wrap items-baseline justify-between gap-x-interno">
             <span className="font-bold tabular-nums">{fiado.numeroComprobante}</span>
             <span className="ml-auto text-cuerpo whitespace-nowrap">
-              Falta <b className="text-cifra-secundaria tabular-nums">{formatearMoneda(fiado.montoFaltante)}</b>
+              Falta <b className="tabular-nums">{formatearMoneda(fiado.montoFaltante)}</b>
             </span>
           </span>
           <span className="flex min-h-6 items-center justify-between gap-interno">
@@ -65,24 +65,20 @@ export function TarjetaFiadoPendiente({
         </span>
       </label>
 
-      {/* --- DATOS, UNO POR RENGLON, Y "VER VENTA" ABAJO A LA DERECHA --- */}
+      {/* --- DATOS, UNO POR RENGLON, Y "VER VENTA" AL PIE, A TODO EL ANCHO --- */}
       {/* pl-7: alineados con el comprobante, despues de la casilla y su separacion */}
-      <div className="pl-7 text-cuerpo tabular-nums">
-        {/* A todo el ancho: con el boton al lado no entraria en un celular angosto */}
+      <div className="flex flex-col gap-1 pl-7 text-cuerpo tabular-nums">
         <p>Pago estimado: {describirFechaEstimada(fiado.fechaEstimadaPago)}</p>
-        <div className="flex flex-wrap items-end justify-between gap-interno">
-          <div>
-            <p>Total: {formatearMoneda(fiado.importeAdeudado)}</p>
-            <p>Pagado: {formatearMoneda(fiado.montoPagado)}</p>
-          </div>
-          <BotonVerVenta
-            idVenta={fiado.idVenta}
-            numeroComprobante={fiado.numeroComprobante}
-            onVerVenta={onVerVenta}
-            // En un celular de 320 px va sin icono: con el, no entra al lado de los importes
-            className="ml-auto max-[22rem]:[&>svg]:hidden"
-          />
-        </div>
+        <p>Total: {formatearMoneda(fiado.importeAdeudado)}</p>
+        <p>Pagado: {formatearMoneda(fiado.montoPagado)}</p>
+      </div>
+      <div className="mt-interno flex pl-7">
+        <BotonVerVenta
+          idVenta={fiado.idVenta}
+          numeroComprobante={fiado.numeroComprobante}
+          onVerVenta={onVerVenta}
+          className="min-w-0 flex-1"
+        />
       </div>
 
       {/* --- MONTO A COBRAR: SOLO EN UN FIADO ELEGIDO --- */}

@@ -71,6 +71,14 @@ export function construirChipsFiltrosHistorial(
       onQuitar: () => onCambiarFiltros({ modalidadEntrega: null }),
     })
   }
+  if (filtros.estadoEntrega) {
+    chips.push({
+      clave: 'estado-entrega',
+      etiqueta: filtros.estadoEntrega === 'PENDIENTE' ? 'Entrega pendiente' : 'Entregados',
+      descripcion: 'el estado de la entrega',
+      onQuitar: () => onCambiarFiltros({ estadoEntrega: null }),
+    })
+  }
   if (filtros.medioPago !== null) {
     chips.push({
       clave: 'medio-pago',

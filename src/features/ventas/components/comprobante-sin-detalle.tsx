@@ -33,9 +33,8 @@ export function ComprobanteSinDetalle({
         </span>
         <div className="min-w-0">
           <h1 className="text-titulo-pagina font-bold">Venta registrada</h1>
-          <p className="text-texto-suave tabular-nums">
-            {registro.numeroComprobante} · {formatearMoneda(registro.montoTotal)}
-          </p>
+          <p className="text-texto-suave tabular-nums">{registro.numeroComprobante}</p>
+          <p className="text-texto-suave tabular-nums">Total: {formatearMoneda(registro.montoTotal)}</p>
         </div>
       </header>
 

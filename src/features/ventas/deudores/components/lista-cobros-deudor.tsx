@@ -25,7 +25,7 @@ interface ListaCobrosDeudorProps {
 
 // Las mismas columnas en el encabezado y en cada fila
 const COLUMNAS =
-  'grid grid-cols-[minmax(0,1fr)_auto_1.25rem] items-center gap-x-interno px-contorno max-lg:px-3 sm:grid-cols-[minmax(0,1fr)_11rem_8rem_9rem_1.25rem]'
+  'grid grid-cols-[minmax(0,1fr)_auto_1.25rem] items-center gap-x-interno px-contorno max-lg:px-3 max-sm:items-start sm:grid-cols-[minmax(0,1fr)_11rem_8rem_9rem_1.25rem]'
 
 /**
  * Una fila: se toca entera y abre el comprobante del cobro. El total es lo que el cliente pago de verdad: lo cobrado menos
@@ -57,8 +57,8 @@ function FilaCobro({ cobro, onVerCobro }: { cobro: CobroDeDeudor; onVerCobro: (i
       >
         <span className="min-w-0">
           <span className={cn('block font-bold tabular-nums', cobro.anulado && 'font-normal')}>{cobro.numeroRecibo}</span>
-          <span className="block text-auxiliar text-texto-suave tabular-nums sm:hidden">{fecha}</span>
-          {devuelto !== null && <span className="block text-auxiliar text-texto-suave sm:hidden">{devuelto}</span>}
+          <span className="mt-1 block tabular-nums sm:hidden">{fecha}</span>
+          {devuelto !== null && <span className="mt-1 block sm:hidden">{devuelto}</span>}
         </span>
         <span className="hidden sm:block">
           <span className="block tabular-nums">{fecha}</span>
@@ -68,7 +68,7 @@ function FilaCobro({ cobro, onVerCobro }: { cobro: CobroDeDeudor; onVerCobro: (i
           <InsigniaEstado presentacion={presentacionEstado} className={claseInsignia} />
         </span>
         <span className="flex flex-col items-end gap-1">
-          <span className={cn('whitespace-nowrap tabular-nums', cobro.anulado && 'line-through')}>{total}</span>
+          <span className={cn('whitespace-nowrap tabular-nums', cobro.anulado ? 'line-through' : 'max-sm:font-bold')}>{total}</span>
           {/* En celular no hay columna de estado: va debajo del total */}
           <InsigniaEstado presentacion={presentacionEstado} className={cn(claseInsignia, 'sm:hidden')} />
         </span>
@@ -106,8 +106,8 @@ export function ListaCobrosDeudor({ estado, onCambiarPagina, onReintentar, onVer
   return (
     <>
       <div className="secciones-planas secciones-compactas">
-        <Card className="gap-0 overflow-clip p-0 text-cuerpo">
-          <div aria-hidden="true" className={cn(COLUMNAS, CLASE_ENCABEZADO_TABLA, 'min-h-control border-b font-medium text-texto-suave')}>
+        <Card className="gap-0 overflow-clip p-0 text-cuerpo max-lg:p-0!">
+          <div aria-hidden="true" className={cn(COLUMNAS, CLASE_ENCABEZADO_TABLA, 'min-h-control border-b font-medium text-texto-suave max-sm:hidden')}>
             <span>Comprobante</span>
             <span className="hidden sm:block">Fecha</span>
             <span className="hidden sm:block">Estado</span>

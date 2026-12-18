@@ -11,6 +11,7 @@ export function HistorialVentas({
   estadoLista,
   propiedadesFiltros,
   acciones,
+  marcaEntrega,
   aviso,
   detalle,
   confirmacion,
@@ -59,6 +60,7 @@ export function HistorialVentas({
       <DetalleVentaHistorial
         detalle={detalle}
         acciones={acciones}
+        marcaEntrega={marcaEntrega}
         onCerrar={onCerrarDetalle}
         onCerrarConCobro={onCerrarDetalleConCobro}
         onReintentar={onReintentarDetalle}

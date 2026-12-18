@@ -12,12 +12,15 @@ const SIN_DATOS_ENVIO: DatosEnvioCargados = {
   fechaEntrega: null,
   horaEntregaDesde: null,
   horaEntregaHasta: null,
+  tipoEnvio: null,
+  telefonoEnvio: '',
+  notasEnvio: '',
 }
 
 /**
- * Entrega de la venta en curso: Retiro o Envio y, con Envio, a donde, para quien y cuando. Se define en el cobro,
- * al final de la charla con el cliente. Vive en el contexto de Registrar Venta, asi sobrevive a la navegacion entre
- * pantallas. La direccion y el destinatario son personales: nunca se escriben en un log ni en un mensaje.
+ * Entrega de la venta en curso: Retiro o Envio y, con Envio, a donde, para quien, cuando y, si se quiere, quien lo lleva,
+ * un telefono y notas. Se define en el cobro, al final de la charla con el cliente. Vive en el contexto de Registrar
+ * Venta, asi sobrevive a la navegacion entre pantallas. La direccion, el destinatario, el telefono y las notas son personales: nunca se escriben en un log ni en un mensaje.
  * Arranca sin modalidad ni fecha: las elige el vendedor, asi un envio no se registra como retiro por pasarlo por alto.
  */
 export function useEntregaVenta() {
@@ -92,6 +95,9 @@ export function useEntregaVenta() {
     onCambiarFechaEntrega: (fechaEntrega) => cambiarDatosEnvio({ fechaEntrega }),
     onCambiarHoraEntregaDesde: cambiarHoraEntregaDesde,
     onCambiarHoraEntregaHasta: (horaEntregaHasta) => cambiarDatosEnvio({ horaEntregaHasta }),
+    onCambiarTipoEnvio: (tipoEnvio) => cambiarDatosEnvio({ tipoEnvio }),
+    onCambiarTelefonoEnvio: (telefonoEnvio) => cambiarDatosEnvio({ telefonoEnvio }),
+    onCambiarNotasEnvio: (notasEnvio) => cambiarDatosEnvio({ notasEnvio }),
   }
 
   return {

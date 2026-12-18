@@ -5,13 +5,17 @@ import type {
   DetalleComprobante,
   PagoComprobante,
 } from '@/features/ventas/types/comprobante'
-import type { CanalVenta, DatosEnvioGuardados, TipoEntrega } from '@/features/ventas/types/venta'
+import type { CanalVenta, DatosEnvioGuardados, TipoEntrega, TipoEnvio } from '@/features/ventas/types/venta'
 
 /** TOTAL: no pago nada ahora. PARCIAL: pago una parte y el resto queda como deuda. */
 export type TipoDeudaComprobante = 'TOTAL' | 'PARCIAL'
 
 /** Comprobante de una venta con deuda, que queda en PENDIENTE_PAGO. */
 export interface ComprobanteConDeuda extends DatosEnvioGuardados {
+  /** Quien lleva el envio, su telefono y sus notas: datos internos, solo para la pantalla. */
+  tipoEnvio: TipoEnvio | null
+  telefonoEnvio: string | null
+  notasEnvio: string | null
   idVenta: number
   numeroComprobante: string
   /** Fecha y hora de la venta en formato ISO 8601. */

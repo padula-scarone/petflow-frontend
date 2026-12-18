@@ -11,6 +11,7 @@ import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-m
 import type { Comprobante } from '@/features/ventas/types/comprobante'
 import { construirPieTotales } from '@/features/ventas/utils/construir-pie-totales-comprobante'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
+import { listarDatosInternosEnvio } from '@/features/ventas/utils/listar-datos-internos-envio'
 
 /** Props de la tarjeta con todo el desglose de la venta. */
 interface TarjetaComprobanteProps {
@@ -36,7 +37,10 @@ export function TarjetaComprobante({ comprobante, anulada = false, children }: T
         origen={comprobante.canalVenta === 'mostrador' ? 'Mostrador' : 'Digital'}
         entrega={comprobante.tipoEntrega === 'retiro' ? 'Retiro' : 'Envío'}
         vendedor={comprobante.nombreVendedor}
-        datosEnvio={listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante)}
+        datosEnvio={[
+          ...listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante),
+          ...listarDatosInternosEnvio(comprobante.tipoEntrega === 'envio', comprobante),
+        ]}
       />
 
       <Separator />

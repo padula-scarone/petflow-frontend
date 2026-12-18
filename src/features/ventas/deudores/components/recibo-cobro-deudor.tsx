@@ -19,6 +19,7 @@ import {
 import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-medios-pago-comprobante'
 import type { ReciboCobroMostrable } from '@/features/ventas/deudores/types/cobro-deudor'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
+import { describirFechaHoraYUsuario } from '@/features/ventas/utils/describir-fecha-hora-y-usuario'
 
 /** Props del contenido del comprobante consolidado de un cobro. */
 interface ContenidoReciboCobroProps {
@@ -97,9 +98,9 @@ export function ContenidoReciboCobro({ recibo, enVentana = false }: ContenidoRec
                 <dd className="font-medium wrap-break-word">{anulacion.motivo}</dd>
               </div>
               <div>
-                <dt className="text-texto-suave">Anulado por</dt>
+                <dt className="text-texto-suave">Anulado</dt>
                 <dd className="font-medium tabular-nums">
-                  {anulacion.nombreUsuario} · {formatearFechaHora(anulacion.fechaHora)}
+                  {describirFechaHoraYUsuario(anulacion.fechaHora, anulacion.nombreUsuario)}
                 </dd>
               </div>
             </dl>

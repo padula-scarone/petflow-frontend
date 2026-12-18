@@ -25,10 +25,9 @@ export function ResumenVentaVinculada({ venta, onDesvincularVenta, etiquetaQuita
       <div className="min-w-0">
         <p className="text-auxiliar text-texto-suave">Venta vinculada</p>
         <p className="font-bold tabular-nums">{venta.numeroComprobante}</p>
-        <p className="text-cuerpo text-texto-suave tabular-nums">
-          {formatearFechaHora(venta.fechaHora)} · {describirOrigen(venta.origen)} · Total{' '}
-          {formatearMoneda(venta.montoTotal)}
-        </p>
+        <p className="text-cuerpo text-texto-suave tabular-nums">{formatearFechaHora(venta.fechaHora)}</p>
+        <p className="text-cuerpo text-texto-suave">Origen: {describirOrigen(venta.origen)}</p>
+        <p className="text-cuerpo text-texto-suave tabular-nums">Total: {formatearMoneda(venta.montoTotal)}</p>
         {datosEnvio.map((dato) => (
           <p key={dato.etiqueta} className="break-words text-cuerpo text-texto-suave">
             {dato.etiqueta}: {dato.valor}

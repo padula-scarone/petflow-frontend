@@ -32,6 +32,7 @@ import { NombreProducto } from '@/features/ventas/components/nombre-producto'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
+import { describirFechaHoraYUsuario } from '@/features/ventas/utils/describir-fecha-hora-y-usuario'
 
 /** Props de la ventana con el detalle de una devolución. */
 interface DetalleDevolucionProps {
@@ -162,9 +163,9 @@ export function DetalleDevolucion({ detalle, acciones, onCerrar, onReintentar }:
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-texto-suave">Anulada por</dt>
+                            <dt className="text-texto-suave">Anulada</dt>
                             <dd className="font-medium tabular-nums">
-                              {devolucion.anulacion.nombreUsuario} · {formatearFechaHora(devolucion.anulacion.fechaHora)}
+                              {describirFechaHoraYUsuario(devolucion.anulacion.fechaHora, devolucion.anulacion.nombreUsuario)}
                             </dd>
                           </div>
                         </dl>

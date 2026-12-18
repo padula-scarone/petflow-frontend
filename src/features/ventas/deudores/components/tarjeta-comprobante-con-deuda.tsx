@@ -17,6 +17,7 @@ import { describirFechaEstimada } from '@/features/ventas/deudores/utils/fechas-
 import { formatearTelefonoDeudor } from '@/features/ventas/deudores/utils/validar-datos-deudor'
 import { construirFilasDescuentoManual } from '@/features/ventas/utils/construir-pie-totales-comprobante'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
+import { listarDatosInternosEnvio } from '@/features/ventas/utils/listar-datos-internos-envio'
 
 /** Props de la tarjeta con todo el desglose de una venta con deuda. */
 interface TarjetaComprobanteConDeudaProps {
@@ -46,7 +47,10 @@ export function TarjetaComprobanteConDeuda({ comprobante, anulada = false, child
         entrega={comprobante.tipoEntrega === 'retiro' ? 'Retiro' : 'Envío'}
         vendedor={comprobante.nombreVendedor}
         cliente={{ etiqueta: 'Deudor', nombre: deudor.nombreCompleto }}
-        datosEnvio={listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante)}
+        datosEnvio={[
+          ...listarDatosEnvio(comprobante.tipoEntrega === 'envio', comprobante),
+          ...listarDatosInternosEnvio(comprobante.tipoEntrega === 'envio', comprobante),
+        ]}
       >
         <DatoComprobante etiqueta="DNI">{deudor.dni}</DatoComprobante>
         <DatoComprobante etiqueta="Teléfono">{formatearTelefonoDeudor(deudor.telefono)}</DatoComprobante>

@@ -8,14 +8,20 @@ export const FILTROS_HISTORIAL_VACIOS: FiltrosHistorial = {
   estado: null,
   origen: null,
   modalidadEntrega: null,
+  estadoEntrega: null,
   medioPago: null,
   textoCliente: '',
   numeroComprobante: '',
 }
 
-/** Cuenta los filtros que viven dentro de "Mas filtros": origen, entrega y medio de pago. */
+/** Cuenta los filtros que viven dentro de "Mas filtros": origen, entrega, estado de la entrega y medio de pago. */
 export function contarFiltrosAdicionales(filtros: FiltrosHistorial) {
-  return [filtros.origen !== null, filtros.modalidadEntrega !== null, filtros.medioPago !== null].filter(Boolean).length
+  return [
+    filtros.origen !== null,
+    filtros.modalidadEntrega !== null,
+    filtros.estadoEntrega !== null,
+    filtros.medioPago !== null,
+  ].filter(Boolean).length
 }
 
 /**

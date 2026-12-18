@@ -1,6 +1,7 @@
 import { convertirPagoDeFiadoApi, esPagoDeFiadoApi } from '@/features/ventas/deudores/api/conversores-deudores'
 import type { PagoFiado } from '@/features/ventas/deudores/types/cuenta-corriente'
 import { descartarSiHayNulos } from '@/features/ventas/api/descartar-si-hay-nulos'
+import { convertirTipoApiATipoEnvio } from '@/features/ventas/api/conversores-enums'
 import { convertirDatosEnvioApi } from '@/features/ventas/api/datos-envio-api'
 import {
   convertirTextoABasisPoints,
@@ -111,8 +112,13 @@ export function convertirDetalleApiAVentaDetalle(
         : { idDeudor: venta.deudor.idDeudor, nombreCompleto: venta.deudor.nombreCompleto },
     fechaEstimadaPago: venta.fechaEstimadaPago ?? null,
     ...convertirDatosEnvioApi(venta),
+    telefonoEnvio: venta.telefonoEnvio ?? null,
+    notasEnvio: venta.notasEnvio ?? null,
+    usuarioEntregado: venta.usuarioEntregado ?? null,
     origen: venta.origen,
     modalidadEntrega: venta.modalidadEntrega,
+    tipoEnvio: venta.tipoEnvio == null ? null : convertirTipoApiATipoEnvio(venta.tipoEnvio),
+    fechaHoraEntregado: venta.fechaHoraEntregado ?? null,
     fechaHoraLimiteModificacion: venta.fechaHoraLimiteModificacion,
     anulacion:
       venta.anulacion === null

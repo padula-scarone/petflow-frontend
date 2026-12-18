@@ -1,4 +1,4 @@
-import type { CanalVenta, TipoEntrega } from '@/features/ventas/types/venta'
+import type { CanalVenta, TipoEntrega, TipoEnvio } from '@/features/ventas/types/venta'
 
 // La solicitud ya usa los tipos del front (ids string, enums en minusculas) pero con los montos en
 // centavos enteros. La capa api la convierte al body que espera el back.
@@ -53,4 +53,13 @@ export interface SolicitudVenta extends DatosCobroSolicitud {
   /** HH:MM. Opcionales, prohibidas con Retiro; si se omiten, no hay ese limite. */
   horaEntregaDesde?: string
   horaEntregaHasta?: string
+  /** Quien lleva el envio. Opcional con Envio (si no se eligio se omite) y prohibido con Retiro. */
+  tipoEnvio?: TipoEnvio
+  /**
+   * Telefono de contacto del envio, solo digitos y con el 549 por delante (como el de un deudor). Opcional con Envio y
+   * prohibido con Retiro. Es un dato personal: nunca va en un mensaje ni en un log.
+   */
+  telefonoEnvio?: string
+  /** Indicaciones para la entrega, de 1 a 200 caracteres, ya recortadas. Opcionales con Envio y prohibidas con Retiro. */
+  notasEnvio?: string
 }

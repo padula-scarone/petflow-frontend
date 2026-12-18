@@ -82,7 +82,7 @@ export function DialogoConfirmarCobroDeudor({
             Volver y corregir
           </Button>
           <Button type="button" variant="exito" enCurso={enviando} onClick={onConfirmar}>
-            {enviando ? 'Registrando…' : `Confirmar · ${formatearMoneda(total)}`}
+            {enviando ? 'Registrando…' : `Confirmar ${formatearMoneda(total)}`}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -14,7 +14,7 @@ interface EncabezadoAltaDevolucionProps {
   paso: PasoAltaDevolucion
 }
 
-/** Titulo del modal y "Paso 2 de 3 · Artículos", con una barra por paso (la actual, resaltada). */
+/** Titulo del modal y "Paso 2 de 3: Artículos", con una barra por paso (la actual, resaltada). */
 export function EncabezadoAltaDevolucion({ paso }: EncabezadoAltaDevolucionProps) {
   const indiceActual = PASOS.findIndex((candidato) => candidato.paso === paso)
 
@@ -22,7 +22,7 @@ export function EncabezadoAltaDevolucion({ paso }: EncabezadoAltaDevolucionProps
     <DialogHeader>
       <DialogTitle>Cargar nueva devolución</DialogTitle>
       <DialogDescription className="tabular-nums">
-        Paso {indiceActual + 1} de {PASOS.length} · {PASOS[indiceActual].nombre}
+        Paso {indiceActual + 1} de {PASOS.length}: {PASOS[indiceActual].nombre}
       </DialogDescription>
       {/* Decorativo: el texto de arriba ya dice en que paso se esta */}
       <ol aria-hidden="true" className="mt-2 grid grid-cols-4 gap-1.5">

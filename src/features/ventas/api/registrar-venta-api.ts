@@ -7,6 +7,7 @@ import {
   convertirCanalAOrigen,
   convertirEntregaAModalidad,
   convertirEstadoApiAEstado,
+  convertirTipoEnvioATipoApi,
   esEstadoVentaApi,
 } from '@/features/ventas/api/conversores-enums'
 import type {
@@ -47,6 +48,9 @@ export function convertirSolicitudACuerpo(solicitud: SolicitudVenta): RegistrarV
     ...(solicitud.fechaEntrega !== undefined && { fechaEntrega: solicitud.fechaEntrega }),
     ...(solicitud.horaEntregaDesde !== undefined && { horaEntregaDesde: solicitud.horaEntregaDesde }),
     ...(solicitud.horaEntregaHasta !== undefined && { horaEntregaHasta: solicitud.horaEntregaHasta }),
+    ...(solicitud.tipoEnvio !== undefined && { tipoEnvio: convertirTipoEnvioATipoApi(solicitud.tipoEnvio) }),
+    ...(solicitud.telefonoEnvio !== undefined && { telefonoEnvio: solicitud.telefonoEnvio }),
+    ...(solicitud.notasEnvio !== undefined && { notasEnvio: solicitud.notasEnvio }),
   }
 }
 

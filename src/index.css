@@ -408,13 +408,11 @@ input::-ms-clear {
 }
 
 /* Selector partido (opciones pegadas sobre gris): la punta fuerte de lo elegido siempre queda contra las otras opciones,
-   porque la tenue se confunde con el gris. La primera va de tenue a fuerte, la ultima al reves y una del medio, fuerte en
-   las dos puntas */
+   porque la tenue se confunde con el gris. La primera va de tenue a fuerte, la ultima al reves. Una del medio no tiene una
+   punta que mire a las otras: va de arriba (fuerte) hacia abajo (tenue), asi no queda mas clara en el centro que en
+   sus bordes */
 [data-selector-partido]> :is([data-state='on'], :has(:checked)) {
-  background-image: linear-gradient(90deg,
-      var(--color-seleccion-fuerte),
-      var(--color-seleccion-tenue) 50%,
-      var(--color-seleccion-fuerte));
+  background-image: linear-gradient(180deg, var(--color-seleccion-fuerte), var(--color-seleccion-tenue));
 }
 
 [data-selector-partido]> :is([data-state='on'], :has(:checked)):first-child {

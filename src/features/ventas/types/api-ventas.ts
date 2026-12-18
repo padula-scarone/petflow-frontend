@@ -7,6 +7,10 @@ export type OrigenApi = 'MOSTRADOR' | 'DIGITAL'
 /** Modalidad de entrega, tal como la manda el back. */
 export type ModalidadEntregaApi = 'RETIRO' | 'ENVIO'
 
+/** Quien lleva el envio, tal como lo nombra el back. */
+/** UBER es hoy el unico valor del back para un envio de terceros (cualquier servicio, no solo Uber). */
+export type TipoEnvioApi = 'PROPIO' | 'UBER'
+
 /** Formato de venta del producto, tal como lo manda el back. */
 export type FormatoVentaApi = 'UNIDAD' | 'GRANEL'
 
@@ -101,6 +105,12 @@ export interface RegistrarVentaRequest {
   /** HH:MM. Opcionales con ENVIO y prohibidas con RETIRO. */
   horaEntregaDesde?: string
   horaEntregaHasta?: string
+  /** Opcional con ENVIO, prohibido con RETIRO. */
+  tipoEnvio?: TipoEnvioApi
+  /** 11 a 15 digitos con codigo de pais. Opcional con ENVIO, prohibido con RETIRO. */
+  telefonoEnvio?: string
+  /** 1 a 200 caracteres. Opcionales con ENVIO, prohibidas con RETIRO. */
+  notasEnvio?: string
 }
 
 /**
@@ -111,6 +121,10 @@ export interface RegistrarVentaRequest {
 export interface DatosEnvioApi {
   direccionEnvio?: string | null
   destinatarioEnvio?: string | null
+  /** Solo digitos con codigo de pais (por ejemplo 5492214567890). Es un dato personal. */
+  telefonoEnvio?: string | null
+  /** Indicaciones para la entrega. Es un dato personal. */
+  notasEnvio?: string | null
   /** AAAA-MM-DD. */
   fechaEntrega?: string | null
   /** HH:MM. */
@@ -202,6 +216,12 @@ export interface VentaDetalleApi extends DatosEnvioApi {
   fechaHoraLimiteModificacion: string | null
   origen: OrigenApi
   modalidadEntrega: ModalidadEntregaApi
+  /** Quien lleva el envio; null con retiro o si no se eligio. Falta en un back sin actualizar. */
+  tipoEnvio?: TipoEnvioApi | null
+  /** Cuando se marco el envio como entregado (ISO 8601); null con retiro y mientras esta pendiente. */
+  fechaHoraEntregado?: string | null
+  /** Quien marco la entrega; null con retiro y mientras esta pendiente. Una venta anulada lo conserva. Solo en el detalle. */
+  usuarioEntregado?: { idUsuario: number; nombre: string } | null
   clienteReferencia: string | null
   /** El deudor del fiado, con sus cuatro datos; null en contado y en fiados anteriores al vinculo con deudores. */
   deudor?: { idDeudor: number; nombreCompleto: string; telefono: string; dni: string } | null
@@ -233,6 +253,9 @@ export interface ConsultarVentaResponse {
 
 // --- GET /api/ventas ---
 
+/** Valores de `tipoEnvio` como filtro: los dos tipos del alta mas SIN_DEFINIR (el tipo nulo, que solo existe como filtro). */
+export type TipoEnvioFiltroApi = TipoEnvioApi | 'SIN_DEFINIR'
+
 /** Query del historial. Todo es opcional y se combina con AND; la capa api omite lo vacio. */
 export interface ConsultaHistorialApi {
   pagina: number
@@ -244,13 +267,27 @@ export interface ConsultaHistorialApi {
   estado?: EstadoVentaConAnuladaApi
   origen?: OrigenApi
   modalidadEntrega?: ModalidadEntregaApi
+  /** Solo envios no anulados, sin marca de entrega (PENDIENTE) o con ella (ENTREGADO). Con PENDIENTE el back ordena por fecha y hora de entrega. */
+  estadoEntrega?: EstadoEntregaApi
   /** Id de un medio (ventas con un unico pago de ese medio) o "MIXTO" (mas de un pago). */
   medioPago?: number | 'MIXTO'
   /** Hasta 100 caracteres. */
   textoCliente?: string
   /** Hasta 30 caracteres. */
   numeroComprobante?: string
+  // --- Filtros de envio: se combinan con AND y dejan solo envios no anulados ---
+  /** AAAA-MM-DD, inclusiva: el dia de entrega del envio (no la fecha de la venta). Un envio sin fecha de entrega no entra en ningun rango. */
+  fechaEntregaDesde?: string
+  fechaEntregaHasta?: string
+  tipoEnvio?: TipoEnvioFiltroApi
+  /** Busca dentro del destinatario o la direccion; hasta 100 caracteres, sin distinguir mayusculas pero si acentos. */
+  textoEnvio?: string
+  /** Suma a cada venta los datos del envio y todos sus productos. Solo admite `true`, y solo con `modalidadEntrega=ENVIO` o con `estadoEntrega`. */
+  incluirDatosEnvio?: true
 }
+
+/** Estado de entrega de un envio, para filtrar el historial. */
+export type EstadoEntregaApi = 'PENDIENTE' | 'ENTREGADO'
 
 /** Fila de la grilla del historial. */
 export interface VentaHistorialApi {
@@ -268,6 +305,14 @@ export interface VentaHistorialApi {
   deudor?: { idDeudor: number; nombreCompleto: string } | null
   origen: OrigenApi
   modalidadEntrega: ModalidadEntregaApi
+  /** Quien lleva el envio; null con retiro o si no se eligio. Falta en un back sin actualizar. */
+  tipoEnvio?: TipoEnvioApi | null
+  /** Cuando se marco el envio como entregado (ISO 8601); null con retiro y mientras esta pendiente. */
+  fechaHoraEntregado?: string | null
+  /** Cuando quiere recibirlo el cliente: AAAA-MM-DD y HH:MM; null con retiro y en las ventas anteriores. Faltan en un back sin actualizar. */
+  fechaEntrega?: string | null
+  horaEntregaDesde?: string | null
+  horaEntregaHasta?: string | null
   /** Lo cobrado y lo que falta de un fiado, texto con 2 decimales; null en contado y anulada. */
   montoPagado?: string | null
   montoFaltante?: string | null
@@ -277,6 +322,14 @@ export interface VentaHistorialApi {
   productos?: ProductoDeVentaHistorialApi[]
   /** Cuantos renglones tiene la venta en total. */
   cantidadProductos?: number
+  // --- Solo con `incluirDatosEnvio=true`: son datos personales, nunca se escriben en un log ni en un mensaje de error ---
+  destinatarioEnvio?: string | null
+  direccionEnvio?: string | null
+  /** Solo digitos con codigo de pais. */
+  telefonoEnvio?: string | null
+  notasEnvio?: string | null
+  /** TODOS los renglones de la venta (`productos` trae hasta 2). */
+  items?: ProductoDeVentaHistorialApi[]
 }
 
 /** Renglon resumido de una venta del historial. */
@@ -341,4 +394,39 @@ export interface CobrarFiadoResponse {
     fechaHoraPago: string
     pagos: PagoRegistradoApi[]
   }
+}
+
+// --- PATCH /api/ventas/:idVenta/entrega ---
+
+/** Body de PATCH /api/ventas/:idVenta/entrega: `true` marca el envio como entregado y `false` quita la marca. */
+export interface MarcarEntregaRequest {
+  entregado: boolean
+}
+
+/** Respuesta 200 de PATCH /api/ventas/:idVenta/entrega. */
+export interface MarcarEntregaResponse {
+  exito: true
+  mensaje: string
+  idVenta: number
+  /** ISO 8601 en UTC; null si se quito la marca. */
+  fechaHoraEntregado: string | null
+}
+
+// --- GET /api/ventas/envios/resumen ---
+
+/** Query del resumen de envios: `tipoEnvio` es opcional. */
+export interface ConsultaResumenEnviosApi {
+  tipoEnvio?: TipoEnvioFiltroApi
+}
+
+/** Respuesta 200: cuantos envios no anulados hay en cada situacion. */
+export interface ResumenEnviosResponse {
+  /** Sin marca de entrega, con o sin fecha de entrega. */
+  pendientes: number
+  /** Pendientes con fecha de entrega anterior a hoy (hora de Argentina). Los pendientes sin fecha no cuentan en estos tres. */
+  atrasados: number
+  paraHoy: number
+  paraManana: number
+  /** Con marca de entrega. */
+  entregados: number
 }

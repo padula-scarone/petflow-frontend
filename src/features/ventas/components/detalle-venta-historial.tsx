@@ -12,7 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { Skeleton } from '@/components/ui/skeleton'
 import { AccionesVentaHistorial } from '@/features/ventas/components/acciones-venta-historial'
 import { BotonesEnvioComprobante } from '@/features/ventas/components/botones-envio-comprobante'
@@ -20,6 +19,7 @@ import { DatosVentaComprobante } from '@/features/ventas/components/datos-venta-
 import { EncabezadoComprobante } from '@/features/ventas/components/encabezado-comprobante'
 import { PieTotalesComprobante } from '@/features/ventas/components/pie-totales-comprobante'
 import { SeccionComprobante } from '@/features/ventas/components/seccion-comprobante'
+import { SeccionEntregaEnvio } from '@/features/ventas/components/seccion-entrega-envio'
 import { SeccionProductosComprobante } from '@/features/ventas/components/seccion-productos-comprobante'
 import { TablaMediosPagoComprobante } from '@/features/ventas/components/tabla-medios-pago-comprobante'
 import { VistaComprobanteCobro } from '@/features/ventas/deudores/components/vista-comprobante-cobro'
@@ -34,6 +34,7 @@ import { InsigniaEstadoVenta } from '@/features/ventas/components/insignia-estad
 import type {
   EstadoDetalleVenta,
   PropiedadesAccionesVenta,
+  PropiedadesMarcaEntrega,
 } from '@/features/ventas/types/historial'
 import {
   construirEnlaceMail,
@@ -41,15 +42,20 @@ import {
 } from '@/features/ventas/utils/construir-enlaces-comprobante'
 import { convertirVentaAComprobante } from '@/features/ventas/utils/convertir-venta-a-comprobante'
 import { describirEntrega, describirOrigen } from '@/features/ventas/utils/describir-origen-entrega'
+import { describirEstadoEntrega } from '@/features/ventas/utils/describir-estado-entrega'
 import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
+import { listarDatosInternosEnvio } from '@/features/ventas/utils/listar-datos-internos-envio'
 import { seRevirtioLaCaja } from '@/features/ventas/utils/se-revirtio-la-caja'
 import { describirClienteVenta } from '@/features/ventas/utils/describir-cliente-fiado'
+import { describirFechaHoraYUsuario } from '@/features/ventas/utils/describir-fecha-hora-y-usuario'
 
 /** Props de la ventana con el detalle de una venta. */
 interface DetalleVentaHistorialProps {
   /** null mientras el ventana esta cerrada. */
   detalle: EstadoDetalleVenta | null
   acciones: PropiedadesAccionesVenta
+  /** Marcar la entrega de un envio. Sin esto no se dibuja la seccion de entrega (la ficha del deudor no la tiene). */
+  marcaEntrega?: PropiedadesMarcaEntrega
   /** false en la ficha del deudor: "Ver deuda" llevaria a donde ya se esta. */
   conAccionDeuda?: boolean
   onCerrar: () => void
@@ -63,6 +69,7 @@ interface DetalleVentaHistorialProps {
 export function DetalleVentaHistorial({
   detalle,
   acciones,
+  marcaEntrega,
   conAccionDeuda = true,
   onCerrar,
   onCerrarConCobro,
@@ -188,9 +195,9 @@ export function DetalleVentaHistorial({
                             <dd className="font-medium wrap-break-word">{venta.anulacion.motivo}</dd>
                           </div>
                           <div>
-                            <dt className="text-texto-suave">Anulada por</dt>
+                            <dt className="text-texto-suave">Anulada</dt>
                             <dd className="font-medium tabular-nums">
-                              {venta.anulacion.nombreUsuario} · {formatearFechaHora(venta.anulacion.fechaHora)}
+                              {describirFechaHoraYUsuario(venta.anulacion.fechaHora, venta.anulacion.nombreUsuario)}
                             </dd>
                           </div>
                         </dl>
@@ -207,7 +214,10 @@ export function DetalleVentaHistorial({
                   entrega={describirEntrega(venta.modalidadEntrega)}
                   vendedor={venta.vendedor.nombre}
                   cliente={cliente}
-                  datosEnvio={listarDatosEnvio(venta.modalidadEntrega === 'ENVIO', venta)}
+                  datosEnvio={[
+                    ...listarDatosEnvio(venta.modalidadEntrega === 'ENVIO', venta),
+                    ...listarDatosInternosEnvio(venta.modalidadEntrega === 'ENVIO', venta),
+                  ]}
                 />
 
                 <Separator />
@@ -245,6 +255,14 @@ export function DetalleVentaHistorial({
                     <p className="text-texto-suave">Todavía no se registró ningún pago.</p>
                   )}
                 </SeccionComprobante>
+
+                {/* --- ENTREGA DEL ENVIO: PENDIENTE O ENTREGADO, Y MARCARLO --- */}
+                {marcaEntrega !== undefined && describirEstadoEntrega(venta) !== null && (
+                  <>
+                    <Separator />
+                    <SeccionEntregaEnvio venta={venta} marcaEntrega={marcaEntrega} />
+                  </>
+                )}
 
                 {/* --- ENVIO DEL COMPROBANTE --- */}
                 {!anulada && (

@@ -4,7 +4,7 @@ import type { EstadoCargaRecurso } from '@/features/ventas/types/carga'
 import type { PropiedadesCobro } from '@/features/ventas/types/cobro'
 import type { Comprobante } from '@/features/ventas/types/comprobante'
 import type { PaginacionResultados } from '@/features/ventas/types/compartidos'
-import type { DatosEnvioGuardados, FormatoArticulo } from '@/features/ventas/types/venta'
+import type { DatosEnvioGuardados, FechaHorarioEntrega, FormatoArticulo, TipoEnvio } from '@/features/ventas/types/venta'
 
 // --- ENUMS DEL BACK ---
 
@@ -16,6 +16,9 @@ export type OrigenVenta = 'MOSTRADOR' | 'DIGITAL'
 
 /** Forma en que el cliente recibe la mercaderia. */
 export type ModalidadEntrega = 'RETIRO' | 'ENVIO'
+
+/** Estado de entrega de un envio, para filtrar: sin marca de entrega o con ella. */
+export type EstadoEntrega = 'PENDIENTE' | 'ENTREGADO'
 
 /** Unidad de venta de un producto. */
 export type FormatoVenta = 'UNIDAD' | 'GRANEL'
@@ -41,8 +44,8 @@ export type FiltroMedioPago = number | 'MIXTO' | null
 
 // --- LISTA (GET /api/ventas) ---
 
-/** Venta tal como la devuelve la grilla del historial. */
-export interface VentaHistorial {
+/** Venta tal como la devuelve la grilla del historial. Suma cuando quiere el cliente recibir un envio. */
+export interface VentaHistorial extends FechaHorarioEntrega {
   idVenta: number
   numeroComprobante: string
   /** Fecha y hora de la venta en formato ISO 8601. */
@@ -58,6 +61,10 @@ export interface VentaHistorial {
   deudor: DeudorFilaHistorial | null
   origen: OrigenVenta
   modalidadEntrega: ModalidadEntrega
+  /** Quien lleva el envio; null con retiro, si no se eligio y cuando el back no lo manda. */
+  tipoEnvio: TipoEnvio | null
+  /** Cuando se marco el envio como entregado (ISO 8601); null con retiro, mientras esta pendiente y cuando el back no lo manda. */
+  fechaHoraEntregado: string | null
   /**
    * Hasta cuando se puede anular, en ISO 8601: 15 minutos desde el pago si es un fiado saldado,
    * o desde la venta en el resto. null si la venta esta anulada. Lo calcula el back.
@@ -135,6 +142,8 @@ export interface FiltrosHistorial {
   origen: OrigenVenta | null
   /** Retiro en el local o envio a domicilio; null = ambas. */
   modalidadEntrega: ModalidadEntrega | null
+  /** Solo envios no anulados: pendientes de entrega o ya entregados. El hook lo fuerza a null con Retiro o con Anuladas. */
+  estadoEntrega: EstadoEntrega | null
   /** El hook lo fuerza a null con PENDIENTE_PAGO: un fiado no tiene pagos. */
   medioPago: FiltroMedioPago
   /** Solo se muestra y se usa con estado PENDIENTE_PAGO. */
@@ -213,8 +222,20 @@ export interface DatosAnulacion {
   fechaHora: string
 }
 
+/** Quien marco la entrega de un envio, con el mismo formato que el vendedor. */
+export interface UsuarioEntregaVenta {
+  idUsuario: number
+  nombre: string
+}
+
 /** Venta completa con sus items y pagos. */
 export interface VentaDetalle extends VentaHistorial, DatosEnvioGuardados {
+  /** Telefono del envio (solo digitos, con codigo de pais); null con retiro, si no se cargo y en las ventas anteriores. Dato personal. */
+  telefonoEnvio: string | null
+  /** Indicaciones para la entrega; null con retiro y si no se cargaron. Dato personal. */
+  notasEnvio: string | null
+  /** Quien marco la entrega; null con retiro y mientras esta pendiente. */
+  usuarioEntregado: UsuarioEntregaVenta | null
   /** null mientras la venta no esta anulada. */
   anulacion: DatosAnulacion | null
   /** null mientras el fiado no se cobro. */
@@ -314,6 +335,18 @@ export interface PropiedadesFiltrosHistorial {
   onLimpiarFiltros: () => void
 }
 
+/** Marca de entrega de un envio, en el detalle de una venta. */
+export interface PropiedadesMarcaEntrega {
+  /** Id de la venta cuya marca se esta guardando; null si no hay ninguna en curso. */
+  idVentaEnviando: number | null
+  /** Por que no se pudo guardar la ultima marca; null si no hubo error o si se cerro. */
+  error: ErrorAccionVenta | null
+  /** `true` marca el envio como entregado y `false` quita la marca. */
+  onMarcarEntrega: (idVenta: number, entregado: boolean) => void
+  /** Descarta el error mostrado. */
+  onDescartarError: () => void
+}
+
 /** Callbacks de las acciones sobre una venta. */
 export interface PropiedadesAccionesVenta {
   onVerDetalle: (idVenta: number) => void
@@ -326,6 +359,8 @@ export interface HistorialVentasProps {
   estadoLista: EstadoListaHistorial
   propiedadesFiltros: PropiedadesFiltrosHistorial
   acciones: PropiedadesAccionesVenta
+  /** Marca de entrega de un envio. */
+  marcaEntrega: PropiedadesMarcaEntrega
   aviso: AvisoHistorial | null
   /** null mientras el panel de detalle esta cerrado. */
   detalle: EstadoDetalleVenta | null
