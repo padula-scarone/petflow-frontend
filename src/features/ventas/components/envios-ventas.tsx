@@ -1,5 +1,4 @@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { AvisoFuncionesPendientesEnvios } from '@/features/ventas/components/aviso-funciones-pendientes-envios'
 import { FranjaContadoresEnvios } from '@/features/ventas/components/franja-contadores-envios'
 import { FiltroFechaEntregaEnvios } from '@/features/ventas/components/filtro-fecha-entrega-envios'
 import { FiltroMedioEnvios } from '@/features/ventas/components/filtro-medio-envios'
@@ -22,7 +21,7 @@ const OPCIONES_VISTA: { valor: VistaEnvios; etiqueta: string }[] = [
 
 /**
  * Pantalla de Envios: lo que hay que llevar, el proximo primero, y el boton para marcar cada envio como entregado. El
- * cambio de medio esta apagado hasta que el back lo permita (ver `AvisoFuncionesPendientesEnvios`).
+ * cambio de medio esta apagado hasta que el back lo permita (el selector de la tabla; en la tarjeta, texto).
  */
 export function EnviosVentas({
   vista,
@@ -139,8 +138,6 @@ export function EnviosVentas({
         onCambiarNumeroComprobante={onCambiarNumeroComprobante}
         onLimpiarFiltros={onLimpiarFiltros}
       />
-
-      <AvisoFuncionesPendientesEnvios />
 
       <ListaEnvios
         vista={vista}
