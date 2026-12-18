@@ -79,6 +79,9 @@ export interface EnviosVentasProps {
   cantidadEnVista: number | null
   /** Pendientes atrasados, de hoy y de mañana (con el filtro de medio, sin el de fecha); null en Entregados o mientras carga. */
   contadores: ContadoresEnvios | null
+  /** Lo escrito en el buscador por numero de comprobante (tambien lo llena "Ver envio" del Historial). */
+  numeroComprobante: string
+  onCambiarNumeroComprobante: (numeroComprobante: string) => void
   estadoLista: EstadoListaEnvios
   marcaEntrega: PropiedadesMarcaEntregaEnvios
   detalles: PropiedadesDetallesEnvios

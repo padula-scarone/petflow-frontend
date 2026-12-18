@@ -19,6 +19,7 @@ type ListaEnviosProps = Pick<
   | 'marcaEntrega'
   | 'detalles'
   | 'onCambiarFiltros'
+  | 'onCambiarNumeroComprobante'
   | 'onVerDetalle'
   | 'onCambiarPagina'
   | 'onReintentar'
@@ -31,6 +32,7 @@ export function ListaEnvios({
   marcaEntrega,
   detalles,
   onCambiarFiltros,
+  onCambiarNumeroComprobante,
   onVerDetalle,
   onCambiarPagina,
   onReintentar,
@@ -50,12 +52,15 @@ export function ListaEnvios({
           <EstadoVacioLista
             icono={FilterX}
             titulo="No hay envíos con estos filtros"
-            descripcion="Probá con otra fecha o con otro medio."
+            descripcion="Probá con otra fecha, con otro medio o con otro número de comprobante."
             accion={
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => onCambiarFiltros({ fecha: { atajo: null, fechaDesde: null, fechaHasta: null }, medio: 'TODOS' })}
+                onClick={() => {
+                  onCambiarFiltros({ fecha: { atajo: null, fechaDesde: null, fechaHasta: null }, medio: 'TODOS' })
+                  onCambiarNumeroComprobante('')
+                }}
               >
                 Limpiar filtros
               </Button>

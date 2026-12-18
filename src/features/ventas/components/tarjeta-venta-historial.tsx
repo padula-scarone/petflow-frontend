@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils'
 import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { formatearMoneda } from '@/lib/formatear-moneda'
 import { AvisoFiadoSaldado } from '@/features/ventas/components/aviso-fiado-saldado'
+import { BotonVerEnvio } from '@/features/ventas/components/boton-ver-envio'
 import { DatosEntregaFila } from '@/features/ventas/components/datos-entrega-fila'
 import { AvisoVentanaVenta } from '@/features/ventas/components/aviso-ventana-venta'
 import { LineaClienteVenta } from '@/features/ventas/components/linea-cliente-venta'
@@ -24,7 +25,8 @@ interface TarjetaVentaHistorialProps {
 /**
  * Resumen compacto de una venta, en tres bloques: identificacion (comprobante, total, fecha y estado), productos y
  * contexto (origen, entrega y lo que solo algunas ventas tienen). Se toca entero para abrir el detalle, que es donde
- * esta Anular. La unica accion propia es "Ver deuda", en un fiado: es algo que se quiere ver rapido.
+ * esta Anular. Las unicas acciones propias son "Ver deuda", en un fiado, y "Ver envio", en una venta con envio: son cosas
+ * que se quieren ver rapido.
  */
 export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialProps) {
   // Una anulada ya no cuenta: toda en gris y con el total tachado, para que no compita con las demas
@@ -82,7 +84,10 @@ export function TarjetaVentaHistorial({ fila, acciones }: TarjetaVentaHistorialP
           <AvisoVentanaVenta fila={fila} />
         </div>
         {/* z-10: por encima del area de toque de la tarjeta */}
-        <AccionDeudaFiado fila={fila} className="relative z-10 shrink-0" />
+        <div className="relative z-10 flex shrink-0 flex-col items-end gap-interno empty:hidden">
+          <BotonVerEnvio fila={fila} />
+          <AccionDeudaFiado fila={fila} />
+        </div>
       </div>
     </Card>
   )
