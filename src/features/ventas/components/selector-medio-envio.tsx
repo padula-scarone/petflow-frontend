@@ -12,7 +12,12 @@ interface SelectorMedioEnvioProps {
   onCambiarTipoEnvio?: (tipoEnvio: TipoEnvio) => void
 }
 
-/** El medio del envio, Propio o Tercerizado, elegido de una lista. Mientras no se defina dice "Sin definir". */
+/**
+ * SIN USO por ahora: el back todavia no permite cambiar el medio despues de la venta, asi que la tabla y las tarjetas de Envios
+ * lo muestran como texto (`MedioEnvio`, `TextoMedioEnvio`). Se vuelve a usar cuando exista ese pedido.
+ *
+ * El medio del envio, Propio o Tercerizado, elegido de una lista. Mientras no se defina dice "Sin definir".
+ */
 export function SelectorMedioEnvio({ tipoEnvio, onCambiarTipoEnvio }: SelectorMedioEnvioProps) {
   return (
     <Select

@@ -21,7 +21,7 @@ const OPCIONES_VISTA: { valor: VistaEnvios; etiqueta: string }[] = [
 
 /**
  * Pantalla de Envios: lo que hay que llevar, el proximo primero, y el boton para marcar cada envio como entregado. El
- * cambio de medio esta apagado hasta que el back lo permita (el selector de la tabla; en la tarjeta, texto).
+ * medio se ve solo como texto hasta que el back permita cambiarlo despues de la venta.
  */
 export function EnviosVentas({
   vista,
