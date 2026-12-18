@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { RUTA_ENVIOS, type EstadoAbrirEnvios } from '@/features/ventas/config/rutas-envios'
 import type { FilaHistorial } from '@/features/ventas/types/historial'
+import { tieneEnvioParaVer } from '@/features/ventas/utils/tiene-envio-para-ver'
 
 /** Props del boton que lleva al envio de una venta. */
 interface BotonVerEnvioProps {
@@ -16,10 +17,10 @@ interface BotonVerEnvioProps {
  * de Envios, que es lo que el back filtra hoy; cuando permita buscar por destinatario se podra llevar ese dato.
  */
 export function BotonVerEnvio({ fila, className }: BotonVerEnvioProps) {
-  if (fila.modalidadEntrega !== 'ENVIO' || fila.estado === 'ANULADA') return null
+  if (!tieneEnvioParaVer(fila)) return null
 
   return (
-    <Button asChild variant="outline" size="compacto" className={className}>
+    <Button asChild variant="outline" className={className}>
       <Link
         to={RUTA_ENVIOS}
         state={
