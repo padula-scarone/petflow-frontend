@@ -51,11 +51,13 @@ export function EnviosVentas({
       <ContenedorFiltrosFijos className="franja-fija max-lg:px-3">
         {/* --- ESCRITORIO: LA BARRA COMPLETA --- */}
         <div className="hidden lg:block">
-          <div className="flex flex-col gap-interno md:flex-row md:flex-wrap md:items-center">
+          {/* Como la barra del Historial: columnas parejas (auto-fit) que bajan de renglon cuando no alcanzan. Desde 83 rem
+              (1328 px) son los cinco controles en una fila, cada columna segun lo que mide su texto para que ninguno se corte */}
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(12.5rem,1fr))] items-center gap-interno min-[83rem]:grid-cols-[minmax(0,296fr)_minmax(0,168fr)_minmax(0,160fr)_minmax(0,204fr)_minmax(0,184fr)]">
             <ToggleGroup
               type="single"
               aria-label="Qué envíos ver"
-              className={cn(CLASE_GRUPO_SELECTOR, 'md:w-90 md:shrink-0')}
+              className={cn(CLASE_GRUPO_SELECTOR, 'col-span-2 min-[83rem]:col-span-1')}
               value={vista}
               // Radix emite '' al des-seleccionar: se ignora, siempre hay una vista elegida
               onValueChange={(valor) => {
@@ -75,28 +77,26 @@ export function EnviosVentas({
             <FiltroFechaEntregaEnvios
               vista={vista}
               filtro={filtros.fecha}
+              className="md:w-full"
               onCambiarFiltro={(fecha) => onCambiarFiltros({ fecha })}
             />
-            <FiltroMedioEnvios medio={filtros.medio} onCambiarMedio={(medio) => onCambiarFiltros({ medio })} />
+            <FiltroMedioEnvios
+              medio={filtros.medio}
+              className="md:w-full"
+              onCambiarMedio={(medio) => onCambiarFiltros({ medio })}
+            />
 
-            {/* Los dos buscadores que tiene el back, juntos y en su propia fila, a todo el ancho: por destinatario o calle y
-                por numero de comprobante. Con los tres filtros de arriba no entran en una sola fila sin cortar el texto */}
-            <div className="flex w-full gap-interno">
-              <div className="min-w-44 flex-1">
-                <CampoFiltroTextoEnvio
-                  idCampo="envios-texto"
-                  textoEnvio={textoEnvio}
-                  onCambiarTextoEnvio={onCambiarTextoEnvio}
-                />
-              </div>
-              <div className="w-48 shrink-0">
-                <CampoFiltroComprobante
-                  idCampo="envios-comprobante"
-                  numeroComprobante={numeroComprobante}
-                  onCambiarNumeroComprobante={onCambiarNumeroComprobante}
-                />
-              </div>
-            </div>
+            {/* Los dos buscadores que tiene el back: por destinatario o calle y por numero de comprobante */}
+            <CampoFiltroTextoEnvio
+              idCampo="envios-texto"
+              textoEnvio={textoEnvio}
+              onCambiarTextoEnvio={onCambiarTextoEnvio}
+            />
+            <CampoFiltroComprobante
+              idCampo="envios-comprobante"
+              numeroComprobante={numeroComprobante}
+              onCambiarNumeroComprobante={onCambiarNumeroComprobante}
+            />
           </div>
           {/* Cuantos hay atrasados, para hoy y para mañana; cada uno filtra por ese dia */}
           {contadores !== null && (
