@@ -16,7 +16,7 @@ export function ResumenDevolucion({ borrador, resumenSaldo }: ResumenDevolucionP
   if (!articuloDevuelto || !articuloEntregado) return null
 
   const cantidadDevuelta = articuloDevuelto.esBolsaAbierta
-    ? `Bolsa abierta · ${describirPesoKg(articuloDevuelto.pesoDevueltoKg ?? 0)}`
+    ? `Bolsa abierta: ${describirPesoKg(articuloDevuelto.pesoDevueltoKg ?? 0)}`
     : describirCantidadArticulo(articuloDevuelto.cantidad ?? 0, articuloDevuelto.formatoVenta)
 
   return (

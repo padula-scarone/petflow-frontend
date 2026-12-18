@@ -34,7 +34,7 @@ export function TextoVentaVinculada({ fila, className }: { fila: FilaDevolucion;
 interface ArticuloListadoProps {
   nombreProducto: string
   formatoVenta: FormatoVenta
-  /** Ya descrita: "2 u", "2,5 kg" o "Bolsa abierta · 7,2 kg". */
+  /** Ya descrita: "2 u", "2,5 kg" o "Bolsa abierta: 7,2 kg". */
   descripcionCantidad: string
   className?: string
 }

@@ -33,8 +33,13 @@ export function DetalleConfirmacionVenta({ resumen, children }: DetalleConfirmac
         {productos.map((producto) => (
           <FilaDetalleConfirmacion
             key={producto.idProducto}
-            etiqueta={<NombreProducto nombre={producto.nombreProducto} formato={producto.formato} />}
-            dato={`${formatearCantidad(producto.cantidad, producto.formato)} · ${formatearMoneda(producto.montoTotal)}`}
+            etiqueta={
+              <>
+                {formatearCantidad(producto.cantidad, producto.formato)}{' '}
+                <NombreProducto nombre={producto.nombreProducto} formato={producto.formato} />
+              </>
+            }
+            dato={formatearMoneda(producto.montoTotal)}
           />
         ))}
       </Grupo>

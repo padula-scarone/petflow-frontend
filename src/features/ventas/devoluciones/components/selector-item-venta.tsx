@@ -45,8 +45,10 @@ export function SelectorItemVenta({ venta, idProductoSeleccionado, onSeleccionar
                 <span className="shrink-0 tabular-nums">{formatearMoneda(item.precioUnitario)}</span>
               </span>
               <span className="text-auxiliar text-texto-suave tabular-nums">
-                Vendido: {describirCantidadArticulo(item.cantidad, item.formatoVenta)} · Ya devuelto:{' '}
-                {describirCantidadArticulo(item.cantidadYaDevuelta, item.formatoVenta)}
+                Vendido: {describirCantidadArticulo(item.cantidad, item.formatoVenta)}
+              </span>
+              <span className="text-auxiliar text-texto-suave tabular-nums">
+                Ya devuelto: {describirCantidadArticulo(item.cantidadYaDevuelta, item.formatoVenta)}
               </span>
               <span className={cn('text-auxiliar tabular-nums', agotado ? 'text-peligro' : 'text-texto-suave')}>
                 {agotado

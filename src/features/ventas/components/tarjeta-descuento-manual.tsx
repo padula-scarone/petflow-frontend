@@ -214,7 +214,9 @@ export function TarjetaDescuentoManual({
               {descuentoManual.tipo === 'porcentaje'
                 ? `${descuentoManual.valor} % de descuento`
                 : `${formatearMoneda(descuentoManual.valor)} de descuento`}
-              {' · '}
+            </p>
+            <p className="text-cuerpo text-texto-suave tabular-nums">
+              Descontado:{' '}
               <span className="font-medium whitespace-nowrap text-texto-principal">
                 −&nbsp;{formatearMoneda(descuentoManual.montoDescontado)}
               </span>

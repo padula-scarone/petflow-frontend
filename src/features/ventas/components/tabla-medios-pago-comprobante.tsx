@@ -44,9 +44,14 @@ export function TablaMediosPagoComprobante({
           {pago.nombreMedioPago}
           {/* Sin vuelto, "Recibido" repetiria el mismo importe */}
           {pago.admiteVuelto && pago.montoRecibido !== null && pago.vuelto !== null && pago.vuelto !== 0 && (
-            <span className="block text-auxiliar font-normal text-texto-suave tabular-nums">
-              Recibido {formatearMoneda(pago.montoRecibido)} · Vuelto {formatearMoneda(pago.vuelto)}
-            </span>
+            <>
+              <span className="block text-auxiliar font-normal text-texto-suave tabular-nums">
+                Recibido {formatearMoneda(pago.montoRecibido)}
+              </span>
+              <span className="block text-auxiliar font-normal text-texto-suave tabular-nums">
+                Vuelto {formatearMoneda(pago.vuelto)}
+              </span>
+            </>
           )}
         </DatoComprobante>
       </DatosComprobante>
@@ -67,17 +72,24 @@ export function TablaMediosPagoComprobante({
               <span className="font-bold whitespace-nowrap tabular-nums">{formatearMoneda(pago.montoFinal)}</span>
             </p>
             {pago.montoAjuste !== 0 && (
-              <p className="text-auxiliar text-texto-suave tabular-nums">
-                Parte del total {formatearMoneda(pago.montoBase)}
-                {explicarAjuste &&
-                  ` · ${pago.montoAjuste < 0 ? 'Descuento' : 'Recargo'} ${describirPorcentaje(pago.porcentajeAjuste)}: ${formatearMonedaConSigno(pago.montoAjuste)}`}
-              </p>
+              <>
+                <p className="text-auxiliar text-texto-suave tabular-nums">
+                  Parte del total {formatearMoneda(pago.montoBase)}
+                </p>
+                {explicarAjuste && (
+                  <p className="text-auxiliar text-texto-suave tabular-nums">
+                    {pago.montoAjuste < 0 ? 'Descuento' : 'Recargo'} {describirPorcentaje(pago.porcentajeAjuste)}:{' '}
+                    {formatearMonedaConSigno(pago.montoAjuste)}
+                  </p>
+                )}
+              </>
             )}
             {/* Sin "Paga con" el back no registra recibido ni vuelto: no hay nada que mostrar */}
             {pago.admiteVuelto && pago.montoRecibido !== null && pago.vuelto !== null && (
-              <p className="text-auxiliar text-texto-suave tabular-nums">
-                Recibido {formatearMoneda(pago.montoRecibido)} · Vuelto {formatearMoneda(pago.vuelto)}
-              </p>
+              <>
+                <p className="text-auxiliar text-texto-suave tabular-nums">Recibido {formatearMoneda(pago.montoRecibido)}</p>
+                <p className="text-auxiliar text-texto-suave tabular-nums">Vuelto {formatearMoneda(pago.vuelto)}</p>
+              </>
             )}
             {pago.montoRevertido !== undefined && (
               <p className="text-auxiliar text-texto-suave tabular-nums">

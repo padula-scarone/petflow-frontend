@@ -12,7 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { formatearFechaHora } from '@/lib/formatear-fecha-hora'
 import { Skeleton } from '@/components/ui/skeleton'
 import { AccionesVentaHistorial } from '@/features/ventas/components/acciones-venta-historial'
 import { BotonesEnvioComprobante } from '@/features/ventas/components/botones-envio-comprobante'
@@ -48,6 +47,7 @@ import { listarDatosEnvio } from '@/features/ventas/utils/listar-datos-envio'
 import { listarDatosInternosEnvio } from '@/features/ventas/utils/listar-datos-internos-envio'
 import { seRevirtioLaCaja } from '@/features/ventas/utils/se-revirtio-la-caja'
 import { describirClienteVenta } from '@/features/ventas/utils/describir-cliente-fiado'
+import { describirFechaHoraYUsuario } from '@/features/ventas/utils/describir-fecha-hora-y-usuario'
 
 /** Props de la ventana con el detalle de una venta. */
 interface DetalleVentaHistorialProps {
@@ -195,9 +195,9 @@ export function DetalleVentaHistorial({
                             <dd className="font-medium wrap-break-word">{venta.anulacion.motivo}</dd>
                           </div>
                           <div>
-                            <dt className="text-texto-suave">Anulada por</dt>
+                            <dt className="text-texto-suave">Anulada</dt>
                             <dd className="font-medium tabular-nums">
-                              {venta.anulacion.nombreUsuario} · {formatearFechaHora(venta.anulacion.fechaHora)}
+                              {describirFechaHoraYUsuario(venta.anulacion.fechaHora, venta.anulacion.nombreUsuario)}
                             </dd>
                           </div>
                         </dl>

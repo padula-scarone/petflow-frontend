@@ -219,7 +219,7 @@ export function DialogoResumenVentaConDeuda({
                     deuda es lo que se cobra; con deuda, el importe de la venta */}
                 {enviando
                   ? "Registrando…"
-                  : `Confirmar · ${formatearMoneda(conDeuda ? resumen.importeVenta : resumen.cobradoAhora)}`}
+                  : `Confirmar ${formatearMoneda(conDeuda ? resumen.importeVenta : resumen.cobradoAhora)}`}
               </Button>
             </>
           )}
