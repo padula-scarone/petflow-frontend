@@ -79,7 +79,7 @@ export function convertirConsultaAParametros(consulta: object): Record<string, s
 
 // --- RESPONSE ---
 
-const esEnteroNoNegativo = (valor: unknown) =>
+export const esEnteroNoNegativo = (valor: unknown) =>
   typeof valor === 'number' && Number.isInteger(valor) && valor >= 0
 
 /** El deudor de una fila del historial viene reducido a su id y su nombre (nunca DNI ni telefono). */
@@ -88,7 +88,7 @@ function esDeudorResumidoApi(valor: unknown) {
 }
 
 /** Un dato de texto que puede venir null o faltar (un back que todavia no lo manda). */
-function esTextoOpcionalOAusente(valor: unknown) {
+export function esTextoOpcionalOAusente(valor: unknown) {
   return valor === undefined || valor === null || typeof valor === 'string'
 }
 
@@ -97,7 +97,7 @@ function esImporteOpcionalApi(valor: unknown) {
   return valor === undefined || valor === null || typeof valor === 'string'
 }
 
-function esProductoDeVentaApi(valor: unknown) {
+export function esProductoDeVentaApi(valor: unknown) {
   return (
     esObjeto(valor) &&
     typeof valor.nombreProducto === 'string' &&
@@ -133,7 +133,7 @@ function esVentaHistorialApi(valor: unknown): valor is VentaHistorialApi {
   )
 }
 
-function esConsultarHistorialResponse(valor: unknown): valor is ConsultarHistorialResponse {
+export function esConsultarHistorialResponse(valor: unknown): valor is ConsultarHistorialResponse {
   return (
     esObjeto(valor) &&
     typeof valor.fechaHoraServidor === 'string' &&
@@ -159,7 +159,7 @@ export function convertirProductoDeVentaApi(producto: ProductoDeVentaHistorialAp
   }
 }
 
-function convertirVentaHistorialApi(venta: VentaHistorialApi): VentaHistorialConsultada | null {
+export function convertirVentaHistorialApi(venta: VentaHistorialApi): VentaHistorialConsultada | null {
   const montoTotalCentavos = convertirTextoACentavos(venta.montoTotal)
   if (montoTotalCentavos === null) return null
   const productos = descartarSiHayNulos((venta.productos ?? []).map(convertirProductoDeVentaApi))

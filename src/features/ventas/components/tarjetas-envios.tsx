@@ -14,17 +14,15 @@ import {
   InsigniaAtrasadoEnvio,
 } from '@/features/ventas/components/franja-envio'
 import { BotonWhatsAppEnvio, TextoTelefonoEnvio } from '@/features/ventas/components/telefono-envio'
-import type { PropiedadesDetallesEnvios, PropiedadesMarcaEntregaEnvios } from '@/features/ventas/types/envios'
-import type { VentaHistorialConsultada } from '@/features/ventas/types/historial'
+import type { EnvioConsultado, PropiedadesMarcaEntregaEnvios } from '@/features/ventas/types/envios'
 import { esClicEnControl } from '@/features/ventas/utils/es-clic-en-control'
-import { esEnvioAtrasado } from '@/features/ventas/utils/filtrar-envios'
+import { esEnvioAtrasado } from '@/features/ventas/utils/es-envio-atrasado'
 import { prepararAccionEnvio } from '@/features/ventas/utils/preparar-accion-envio'
 
 /** Props de las tarjetas de envios. */
 interface TarjetasEnviosProps {
-  filas: VentaHistorialConsultada[]
+  filas: EnvioConsultado[]
   marcaEntrega: PropiedadesMarcaEntregaEnvios
-  detalles: PropiedadesDetallesEnvios
   /** Fecha de hoy en Argentina como AAAA-MM-DD: de ahi salen "Hoy" y cual esta atrasado. */
   hoy: string
   onVerDetalle: (idVenta: number) => void
@@ -36,13 +34,12 @@ interface TarjetasEnviosProps {
  * (`ContenidoRegistroLista`): el dia arriba, sus datos (horario, direccion en negrita, a quien, telefono, medio, venta y
  * nota) con las etiquetas a la derecha, los productos en un bloque propio y los botones al pie.
  */
-export function TarjetasEnvios({ filas, marcaEntrega, detalles, hoy, onVerDetalle }: TarjetasEnviosProps) {
+export function TarjetasEnvios({ filas, marcaEntrega, hoy, onVerDetalle }: TarjetasEnviosProps) {
   return (
     // Antes de lg no hay tarjetas: cada envio es una seccion plana de borde a borde, separada por una linea (CLAUDE.md,
     // "Pantallas en Celular"). Desde lg vuelven las tarjetas, en dos columnas
     <ul className="grid grid-cols-1 gap-interno max-lg:gap-0 lg:grid-cols-2">
       {filas.map((fila) => {
-        const estadoDetalle = detalles.detallePorVenta[fila.idVenta]
         const accion = prepararAccionEnvio(fila, marcaEntrega)
 
         return (
@@ -71,18 +68,18 @@ export function TarjetasEnvios({ filas, marcaEntrega, detalles, hoy, onVerDetall
                 datos={
                   <>
                     <HorarioEntregaEnvio fila={fila} />
-                    <DireccionEnvio estado={estadoDetalle} onReintentar={() => detalles.onReintentar(fila.idVenta)} />
-                    <DestinatarioEnvio estado={estadoDetalle} />
-                    <TextoTelefonoEnvio estado={estadoDetalle} />
+                    <DireccionEnvio envio={fila} />
+                    <DestinatarioEnvio envio={fila} />
+                    <TextoTelefonoEnvio envio={fila} />
                     <TextoMedioEnvio fila={fila} />
                     <p>{fila.numeroComprobante}</p>
-                    <NotaEnvio estado={estadoDetalle} />
+                    <NotaEnvio envio={fila} />
                   </>
                 }
-                elementos={<ProductosFilaEnvio fila={fila} detalles={detalles} />}
+                elementos={<ProductosFilaEnvio fila={fila} />}
                 botones={
                   <>
-                    <BotonWhatsAppEnvio estado={estadoDetalle} className="min-w-0 flex-1" />
+                    <BotonWhatsAppEnvio envio={fila} className="min-w-0 flex-1" />
                     <BotonEntregaEnvio {...accion} className="min-w-0 flex-1" />
                   </>
                 }

@@ -56,18 +56,11 @@ export const NUMERO_COMPROBANTE_AUSENTE = 'Sin número'
 /** Ventas por pagina del historial: el valor por defecto del back (maximo 100). */
 export const CANTIDAD_POR_PAGINA_HISTORIAL = 20
 
-/**
- * Envios por pagina que muestra la pantalla de Envios. Son pocos porque el detalle de cada uno se pide aparte (un
- * pedido por envio) y el back tarda: con 20 la pagina completa demoraria demasiado. Subirlo cuando el listado lo traiga.
- */
-export const CANTIDAD_POR_PAGINA_ENVIOS = 10
+/** Envios por pagina de la pantalla de Envios, igual que el Historial: el back ya trae todo lo de cada envio en el listado. */
+export const CANTIDAD_POR_PAGINA_ENVIOS = 20
 
-/**
- * Cuantos envios trae la pantalla de Envios de una sola vez (el maximo que admite el back). Los filtros por fecha de
- * entrega y por medio, las cantidades por dia y la paginacion se resuelven en el front sobre estos, porque el back todavia
- * no filtra envios por fecha de entrega ni por medio. Si hay mas, la pantalla avisa.
- */
-export const CANTIDAD_MAXIMA_ENVIOS_CONSULTADOS = 100
+/** Largo maximo de la busqueda por destinatario o calle de un envio; mas que eso el back responde 400. */
+export const TEXTO_ENVIO_LONGITUD_MAXIMA = 100
 
 /** Largo maximo de la busqueda por cliente; mas que eso el back responde 400. */
 export const TEXTO_CLIENTE_LONGITUD_MAXIMA = 100

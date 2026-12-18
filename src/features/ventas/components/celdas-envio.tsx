@@ -1,6 +1,6 @@
 import { ProductosEnvio } from '@/features/ventas/components/productos-envio'
 import { SelectorMedioEnvio } from '@/features/ventas/components/selector-medio-envio'
-import type { PropiedadesDetallesEnvios } from '@/features/ventas/types/envios'
+import type { EnvioConsultado } from '@/features/ventas/types/envios'
 import type { VentaHistorialConsultada } from '@/features/ventas/types/historial'
 import { describirTipoEnvio } from '@/features/ventas/utils/describir-estado-entrega'
 
@@ -23,19 +23,7 @@ export function TextoMedioEnvio({ fila }: { fila: VentaHistorialConsultada }) {
   return <p>Medio: {fila.tipoEnvio === null ? 'Sin definir' : describirTipoEnvio(fila.tipoEnvio)}</p>
 }
 
-/**
- * Todo lo que lleva un envio. Mientras llega el detalle (o si falla) se ven los primeros del listado, con cuantos
- * faltan; con el detalle, la lista completa.
- */
-export function ProductosFilaEnvio({
-  fila,
-  detalles,
-}: {
-  fila: VentaHistorialConsultada
-  detalles: PropiedadesDetallesEnvios
-}) {
-  const estado = detalles.detallePorVenta[fila.idVenta]
-  const completos = estado?.tipo === 'listo' ? estado.detalle.productos : null
-  if (completos !== null) return <ProductosEnvio productos={completos} />
-  return <ProductosEnvio productos={fila.productos} restantes={fila.cantidadProductos - fila.productos.length} />
+/** Todo lo que lleva un envio, como lo trae el listado: sin "y N mas", porque quien lo lleva tiene que ver todo. */
+export function ProductosFilaEnvio({ fila }: { fila: EnvioConsultado }) {
+  return <ProductosEnvio productos={fila.productos} />
 }

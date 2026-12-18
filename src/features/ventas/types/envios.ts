@@ -1,4 +1,3 @@
-import type { EstadoDetalleEnvio } from '@/features/ventas/hooks/use-detalles-envios'
 import type { ErrorDeUnaVenta } from '@/features/ventas/hooks/use-marcar-entrega-venta'
 import type { PaginacionHistorial, VentaHistorialConsultada } from '@/features/ventas/types/historial'
 
@@ -33,6 +32,29 @@ export interface FiltrosEnvios {
   medio: MedioFiltroEnvios
 }
 
+/**
+ * Un envio de la lista de Envios: la venta con a quien y adonde va. `productos` trae TODOS los renglones de la venta y
+ * `cantidadProductos` es su cantidad. Los cuatro datos son personales: nunca se escriben en un log ni en un mensaje de
+ * error, y los de contacto no van en el texto que se le manda al cliente.
+ */
+export interface EnvioConsultado extends VentaHistorialConsultada {
+  destinatarioEnvio: string | null
+  direccionEnvio: string | null
+  /** Solo digitos con codigo de pais. */
+  telefonoEnvio: string | null
+  notasEnvio: string | null
+}
+
+/** Todo lo que se le pide al back para armar la lista de Envios: la vista, los filtros y los dos buscadores. */
+export interface ConsultaEnvios {
+  vista: VistaEnvios
+  fecha: FiltroFechaEnvios
+  medio: MedioFiltroEnvios
+  /** Busca dentro del destinatario o la direccion. */
+  textoEnvio: string
+  numeroComprobante: string
+}
+
 /** Cuantos envios pendientes hay atrasados, para hoy y para mañana. */
 export interface ContadoresEnvios {
   /** Todos los pendientes, sin importar su dia. */
@@ -49,11 +71,9 @@ export type EstadoListaEnvios =
   | { tipo: 'sin-envios'; hayFiltros: boolean }
   | {
       tipo: 'con-envios'
-      /** Los envios de la pagina, en el orden en que se muestran. */
-      filas: VentaHistorialConsultada[]
+      /** Los envios de la pagina, en el orden en que los manda el back. */
+      filas: EnvioConsultado[]
       paginacion: PaginacionHistorial
-      /** Si hay mas envios que los que trae la pantalla de una vez: cuantos hay en total. null si estan todos. */
-      totalNoMostrado: number | null
     }
 
 /** Marcar o deshacer la entrega desde la lista. */
@@ -66,22 +86,17 @@ export interface PropiedadesMarcaEntregaEnvios {
   onMarcarEntrega: (idVenta: number, entregado: boolean) => void
 }
 
-/** El detalle de los envios a la vista, que se pide aparte porque el listado no lo trae. */
-export interface PropiedadesDetallesEnvios {
-  /** Por id de venta. Un envio sin entrada todavia se esta pidiendo. */
-  detallePorVenta: Record<number, EstadoDetalleEnvio>
-  /** Repite el pedido de un envio cuyo detalle no se pudo cargar. */
-  onReintentar: (idVenta: number) => void
-}
-
 /** Props de la pantalla de Envios. */
 export interface EnviosVentasProps {
   vista: VistaEnvios
   filtros: FiltrosEnvios
   /** Cuantos envios tiene la vista elegida con los filtros aplicados; null mientras no se sabe. */
   cantidadEnVista: number | null
-  /** Pendientes atrasados, de hoy y de mañana (con el filtro de medio, sin el de fecha); null en Entregados o mientras carga. */
+  /** Pendientes atrasados, de hoy y de mañana, que cuenta el back (con el filtro de medio; sin la fecha ni los buscadores); null en Entregados o mientras carga. */
   contadores: ContadoresEnvios | null
+  /** Lo escrito en el buscador por destinatario o calle. */
+  textoEnvio: string
+  onCambiarTextoEnvio: (textoEnvio: string) => void
   /** Lo escrito en el buscador por numero de comprobante (tambien lo llena "Ver envio" del Historial). */
   numeroComprobante: string
   onCambiarNumeroComprobante: (numeroComprobante: string) => void
@@ -89,7 +104,6 @@ export interface EnviosVentasProps {
   onLimpiarFiltros: () => void
   estadoLista: EstadoListaEnvios
   marcaEntrega: PropiedadesMarcaEntregaEnvios
-  detalles: PropiedadesDetallesEnvios
   onCambiarVista: (vista: VistaEnvios) => void
   onCambiarFiltros: (cambios: Partial<FiltrosEnvios>) => void
   /** Abre el detalle de la venta de un envio. */

@@ -7,7 +7,6 @@ import { PaginacionLista } from '@/features/ventas/components/paginacion-lista'
 import { TablaEnvios } from '@/features/ventas/components/tabla-envios'
 import { TarjetasEnvios } from '@/features/ventas/components/tarjetas-envios'
 import { CLASE_VACIO_SIN_MARCO } from '@/features/ventas/config/clases-lista-plana'
-import { CANTIDAD_MAXIMA_ENVIOS_CONSULTADOS } from '@/features/ventas/config/reglas-venta'
 import { obtenerFechaHoy } from '@/features/ventas/deudores/utils/fechas-estimadas'
 import type { EnviosVentasProps } from '@/features/ventas/types/envios'
 
@@ -17,8 +16,8 @@ type ListaEnviosProps = Pick<
   | 'vista'
   | 'estadoLista'
   | 'marcaEntrega'
-  | 'detalles'
   | 'onCambiarFiltros'
+  | 'onCambiarTextoEnvio'
   | 'onCambiarNumeroComprobante'
   | 'onVerDetalle'
   | 'onCambiarPagina'
@@ -30,8 +29,8 @@ export function ListaEnvios({
   vista,
   estadoLista,
   marcaEntrega,
-  detalles,
   onCambiarFiltros,
+  onCambiarTextoEnvio,
   onCambiarNumeroComprobante,
   onVerDetalle,
   onCambiarPagina,
@@ -52,13 +51,14 @@ export function ListaEnvios({
           <EstadoVacioLista
             icono={FilterX}
             titulo="No hay envíos con estos filtros"
-            descripcion="Probá con otra fecha, con otro medio o con otro número de comprobante."
+            descripcion="Probá con otra fecha, con otro medio, con otro destinatario o calle o con otro número de comprobante."
             accion={
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => {
                   onCambiarFiltros({ fecha: { atajo: null, fechaDesde: null, fechaHasta: null }, medio: 'TODOS' })
+                  onCambiarTextoEnvio('')
                   onCambiarNumeroComprobante('')
                 }}
               >
@@ -81,25 +81,20 @@ export function ListaEnvios({
     )
   }
 
-  const { filas, paginacion, totalNoMostrado } = estadoLista
+  const { filas, paginacion } = estadoLista
   const hoy = obtenerFechaHoy()
 
   return (
     <div className="flex flex-col gap-bloque">
-      {totalNoMostrado !== null && (
-        <p className="text-cuerpo text-texto-suave max-lg:px-1">
-          Hay {totalNoMostrado} envíos: se muestran los primeros {CANTIDAD_MAXIMA_ENVIOS_CONSULTADOS}.
-        </p>
-      )}
 
       {/* --- TARJETAS (HASTA XL) --- */}
       <div className="xl:hidden">
-        <TarjetasEnvios filas={filas} marcaEntrega={marcaEntrega} detalles={detalles} hoy={hoy} onVerDetalle={onVerDetalle} />
+        <TarjetasEnvios filas={filas} marcaEntrega={marcaEntrega} hoy={hoy} onVerDetalle={onVerDetalle} />
       </div>
 
       {/* --- TABLA (DESDE XL) --- */}
       <div className="hidden xl:block">
-        <TablaEnvios filas={filas} marcaEntrega={marcaEntrega} detalles={detalles} hoy={hoy} onVerDetalle={onVerDetalle} />
+        <TablaEnvios filas={filas} marcaEntrega={marcaEntrega} hoy={hoy} onVerDetalle={onVerDetalle} />
       </div>
 
       <div className="empty:hidden max-lg:px-1">

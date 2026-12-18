@@ -6,6 +6,7 @@ import { FiltroMedioEnvios } from '@/features/ventas/components/filtro-medio-env
 import { FilaFiltrosMovilEnvios } from '@/features/ventas/components/filtros-movil-envios'
 import { ResumenResultadosEnvios } from '@/features/ventas/components/resumen-resultados-envios'
 import { CampoFiltroComprobante } from '@/features/ventas/components/campo-filtro-comprobante'
+import { CampoFiltroTextoEnvio } from '@/features/ventas/components/campo-filtro-texto-envio'
 import { ContenedorFiltrosFijos } from '@/features/ventas/components/contenedor-filtros-fijos'
 import { ListaEnvios } from '@/features/ventas/components/lista-envios'
 import { CLASE_GRUPO_SELECTOR, CLASE_OPCION_SELECTOR } from '@/features/ventas/config/clases-selector-opciones'
@@ -20,19 +21,20 @@ const OPCIONES_VISTA: { valor: VistaEnvios; etiqueta: string }[] = [
 ]
 
 /**
- * Pantalla de Envios: lo que hay que llevar, el proximo primero, y el boton para marcar cada envio como entregado. La
- * busqueda por destinatario o calle y el cambio de medio estan apagados hasta que el back los permita (ver `AvisoFuncionesPendientesEnvios`).
+ * Pantalla de Envios: lo que hay que llevar, el proximo primero, y el boton para marcar cada envio como entregado. El
+ * cambio de medio esta apagado hasta que el back lo permita (ver `AvisoFuncionesPendientesEnvios`).
  */
 export function EnviosVentas({
   vista,
   filtros,
   cantidadEnVista,
   contadores,
+  textoEnvio,
+  onCambiarTextoEnvio,
   numeroComprobante,
   onCambiarNumeroComprobante,
   estadoLista,
   marcaEntrega,
-  detalles,
   onCambiarVista,
   onCambiarFiltros,
   onLimpiarFiltros,
@@ -77,13 +79,23 @@ export function EnviosVentas({
             />
             <FiltroMedioEnvios medio={filtros.medio} onCambiarMedio={(medio) => onCambiarFiltros({ medio })} />
 
-            {/* Por numero de comprobante, que es lo que el back filtra hoy. Buscar por destinatario o calle falta en el back */}
-            <div className="md:min-w-48 md:flex-1">
-              <CampoFiltroComprobante
-                idCampo="envios-comprobante"
-                numeroComprobante={numeroComprobante}
-                onCambiarNumeroComprobante={onCambiarNumeroComprobante}
-              />
+            {/* Los dos buscadores que tiene el back, juntos y en su propia fila, a todo el ancho: por destinatario o calle y
+                por numero de comprobante. Con los tres filtros de arriba no entran en una sola fila sin cortar el texto */}
+            <div className="flex w-full gap-interno">
+              <div className="min-w-44 flex-1">
+                <CampoFiltroTextoEnvio
+                  idCampo="envios-texto"
+                  textoEnvio={textoEnvio}
+                  onCambiarTextoEnvio={onCambiarTextoEnvio}
+                />
+              </div>
+              <div className="w-48 shrink-0">
+                <CampoFiltroComprobante
+                  idCampo="envios-comprobante"
+                  numeroComprobante={numeroComprobante}
+                  onCambiarNumeroComprobante={onCambiarNumeroComprobante}
+                />
+              </div>
             </div>
           </div>
           {/* Cuantos hay atrasados, para hoy y para mañana; cada uno filtra por ese dia */}
@@ -106,9 +118,11 @@ export function EnviosVentas({
           filtros={filtros}
           cantidadEnVista={cantidadEnVista}
           contadores={contadores}
+          textoEnvio={textoEnvio}
           numeroComprobante={numeroComprobante}
           onCambiarVista={onCambiarVista}
           onCambiarFiltros={onCambiarFiltros}
+          onCambiarTextoEnvio={onCambiarTextoEnvio}
           onCambiarNumeroComprobante={onCambiarNumeroComprobante}
           onLimpiarFiltros={onLimpiarFiltros}
         />
@@ -118,8 +132,10 @@ export function EnviosVentas({
         vista={vista}
         filtros={filtros}
         cantidadEnVista={cantidadEnVista}
+        textoEnvio={textoEnvio}
         numeroComprobante={numeroComprobante}
         onCambiarFiltros={onCambiarFiltros}
+        onCambiarTextoEnvio={onCambiarTextoEnvio}
         onCambiarNumeroComprobante={onCambiarNumeroComprobante}
         onLimpiarFiltros={onLimpiarFiltros}
       />
@@ -130,8 +146,8 @@ export function EnviosVentas({
         vista={vista}
         estadoLista={estadoLista}
         marcaEntrega={marcaEntrega}
-        detalles={detalles}
         onCambiarFiltros={onCambiarFiltros}
+        onCambiarTextoEnvio={onCambiarTextoEnvio}
         onCambiarNumeroComprobante={onCambiarNumeroComprobante}
         onVerDetalle={onVerDetalle}
         onCambiarPagina={onCambiarPagina}

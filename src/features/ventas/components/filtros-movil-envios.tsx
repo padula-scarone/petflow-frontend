@@ -9,9 +9,11 @@ type FilaFiltrosMovilEnviosProps = Pick<
   | 'filtros'
   | 'cantidadEnVista'
   | 'contadores'
+  | 'textoEnvio'
   | 'numeroComprobante'
   | 'onCambiarVista'
   | 'onCambiarFiltros'
+  | 'onCambiarTextoEnvio'
   | 'onCambiarNumeroComprobante'
   | 'onLimpiarFiltros'
 >

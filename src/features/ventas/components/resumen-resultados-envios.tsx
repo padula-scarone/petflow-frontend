@@ -9,8 +9,10 @@ type ResumenResultadosEnviosProps = Pick<
   | 'vista'
   | 'filtros'
   | 'cantidadEnVista'
+  | 'textoEnvio'
   | 'numeroComprobante'
   | 'onCambiarFiltros'
+  | 'onCambiarTextoEnvio'
   | 'onCambiarNumeroComprobante'
   | 'onLimpiarFiltros'
 >
@@ -24,12 +26,14 @@ export function ResumenResultadosEnvios({
   vista,
   filtros,
   cantidadEnVista,
+  textoEnvio,
   numeroComprobante,
   onCambiarFiltros,
+  onCambiarTextoEnvio,
   onCambiarNumeroComprobante,
   onLimpiarFiltros,
 }: ResumenResultadosEnviosProps) {
-  const cantidadFiltrosActivos = contarFiltrosAplicadosEnvios(filtros, numeroComprobante)
+  const cantidadFiltrosActivos = contarFiltrosAplicadosEnvios(filtros, textoEnvio, numeroComprobante)
 
   return (
     <ResumenResultados
@@ -44,8 +48,10 @@ export function ResumenResultadosEnvios({
       chipsTodos={construirChipsFiltrosEnvios(
         vista,
         filtros,
+        textoEnvio,
         numeroComprobante,
         onCambiarFiltros,
+        onCambiarTextoEnvio,
         onCambiarNumeroComprobante,
       )}
       onLimpiarFiltros={onLimpiarFiltros}

@@ -8,17 +8,15 @@ import { FranjaEnvio } from '@/features/ventas/components/franja-envio'
 import { TelefonoEnvio } from '@/features/ventas/components/telefono-envio'
 import { CLASE_COLUMNAS_ENVIOS } from '@/features/ventas/config/clases-envios'
 import { CLASE_ENCABEZADO_TABLA, CLASE_FILA_TABLA_TOCABLE } from '@/features/ventas/config/clases-lista-plana'
-import type { PropiedadesDetallesEnvios, PropiedadesMarcaEntregaEnvios } from '@/features/ventas/types/envios'
-import type { VentaHistorialConsultada } from '@/features/ventas/types/historial'
+import type { EnvioConsultado, PropiedadesMarcaEntregaEnvios } from '@/features/ventas/types/envios'
 import { esClicEnControl } from '@/features/ventas/utils/es-clic-en-control'
-import { esEnvioAtrasado } from '@/features/ventas/utils/filtrar-envios'
+import { esEnvioAtrasado } from '@/features/ventas/utils/es-envio-atrasado'
 import { prepararAccionEnvio } from '@/features/ventas/utils/preparar-accion-envio'
 
 /** Props de la tabla de envios. */
 interface TablaEnviosProps {
-  filas: VentaHistorialConsultada[]
+  filas: EnvioConsultado[]
   marcaEntrega: PropiedadesMarcaEntregaEnvios
-  detalles: PropiedadesDetallesEnvios
   /** Fecha de hoy en Argentina como AAAA-MM-DD: de ahi salen "Hoy" y cual esta atrasado. */
   hoy: string
   onVerDetalle: (idVenta: number) => void
@@ -29,7 +27,7 @@ interface TablaEnviosProps {
  * entrega, destinatario y direccion, telefono, que lleva, medio y accion. Toda la fila abre el detalle de la venta,
  * salvo sus propios botones.
  */
-export function TablaEnvios({ filas, marcaEntrega, detalles, hoy, onVerDetalle }: TablaEnviosProps) {
+export function TablaEnvios({ filas, marcaEntrega, hoy, onVerDetalle }: TablaEnviosProps) {
   return (
     <Card className="gap-0 overflow-clip p-0">
       <div role="table" aria-label="Envíos, del más próximo al más lejano" className="text-cuerpo">
@@ -67,16 +65,13 @@ export function TablaEnvios({ filas, marcaEntrega, detalles, hoy, onVerDetalle }
               <FranjaEnvio fila={fila} atrasado={esEnvioAtrasado(fila, hoy)} hoy={hoy} />
             </div>
             <div role="cell">
-              <DestinatarioDireccionEnvio
-                estado={detalles.detallePorVenta[fila.idVenta]}
-                onReintentar={() => detalles.onReintentar(fila.idVenta)}
-              />
+              <DestinatarioDireccionEnvio envio={fila} />
             </div>
             <div role="cell">
-              <TelefonoEnvio estado={detalles.detallePorVenta[fila.idVenta]} />
+              <TelefonoEnvio envio={fila} />
             </div>
             <div role="cell">
-              <ProductosFilaEnvio fila={fila} detalles={detalles} />
+              <ProductosFilaEnvio fila={fila} />
             </div>
             <div role="cell">
               <MedioEnvio fila={fila} />

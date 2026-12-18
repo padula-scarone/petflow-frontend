@@ -4,6 +4,7 @@ import type {
   ModalidadEntregaApi,
   OrigenApi,
   TipoEnvioApi,
+  TipoEnvioFiltroApi,
   TipoMedioPagoApi,
 } from '@/features/ventas/types/api-ventas'
 import type { EstadoVentaRegistrada } from '@/features/ventas/types/registro-venta'
@@ -86,6 +87,15 @@ export const convertirEntregaAModalidad = (tipoEntrega: TipoEntrega) =>
   MODALIDAD_POR_ENTREGA[tipoEntrega]
 export const convertirTipoApiATipoEnvio = (tipoApi: TipoEnvioApi) => TIPO_ENVIO_POR_TIPO_API[tipoApi]
 export const convertirTipoEnvioATipoApi = (tipoEnvio: TipoEnvio) => TIPO_API_POR_TIPO_ENVIO[tipoEnvio]
+
+/** El valor del filtro `tipoEnvio` del back para el medio elegido en la pantalla de Envios; undefined con "Todos". */
+export function convertirMedioFiltroATipoEnvioFiltroApi(
+  medio: 'TODOS' | 'PROPIO' | 'TERCERIZADO' | 'SIN_DEFINIR',
+): TipoEnvioFiltroApi | undefined {
+  if (medio === 'TODOS') return undefined
+  if (medio === 'SIN_DEFINIR') return 'SIN_DEFINIR'
+  return TIPO_API_POR_TIPO_ENVIO[medio === 'PROPIO' ? 'propio' : 'tercerizado']
+}
 export const convertirFormatoApiAFormato = (formato: FormatoVentaApi) =>
   FORMATO_POR_FORMATO_API[formato]
 export const convertirEstadoApiAEstado = (estado: EstadoVentaApi) => ESTADO_POR_ESTADO_API[estado]

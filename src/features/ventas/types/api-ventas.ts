@@ -253,6 +253,9 @@ export interface ConsultarVentaResponse {
 
 // --- GET /api/ventas ---
 
+/** Valores de `tipoEnvio` como filtro: los dos tipos del alta mas SIN_DEFINIR (el tipo nulo, que solo existe como filtro). */
+export type TipoEnvioFiltroApi = TipoEnvioApi | 'SIN_DEFINIR'
+
 /** Query del historial. Todo es opcional y se combina con AND; la capa api omite lo vacio. */
 export interface ConsultaHistorialApi {
   pagina: number
@@ -272,6 +275,15 @@ export interface ConsultaHistorialApi {
   textoCliente?: string
   /** Hasta 30 caracteres. */
   numeroComprobante?: string
+  // --- Filtros de envio: se combinan con AND y dejan solo envios no anulados ---
+  /** AAAA-MM-DD, inclusiva: el dia de entrega del envio (no la fecha de la venta). Un envio sin fecha de entrega no entra en ningun rango. */
+  fechaEntregaDesde?: string
+  fechaEntregaHasta?: string
+  tipoEnvio?: TipoEnvioFiltroApi
+  /** Busca dentro del destinatario o la direccion; hasta 100 caracteres, sin distinguir mayusculas pero si acentos. */
+  textoEnvio?: string
+  /** Suma a cada venta los datos del envio y todos sus productos. Solo admite `true`, y solo con `modalidadEntrega=ENVIO` o con `estadoEntrega`. */
+  incluirDatosEnvio?: true
 }
 
 /** Estado de entrega de un envio, para filtrar el historial. */
@@ -310,6 +322,14 @@ export interface VentaHistorialApi {
   productos?: ProductoDeVentaHistorialApi[]
   /** Cuantos renglones tiene la venta en total. */
   cantidadProductos?: number
+  // --- Solo con `incluirDatosEnvio=true`: son datos personales, nunca se escriben en un log ni en un mensaje de error ---
+  destinatarioEnvio?: string | null
+  direccionEnvio?: string | null
+  /** Solo digitos con codigo de pais. */
+  telefonoEnvio?: string | null
+  notasEnvio?: string | null
+  /** TODOS los renglones de la venta (`productos` trae hasta 2). */
+  items?: ProductoDeVentaHistorialApi[]
 }
 
 /** Renglon resumido de una venta del historial. */
@@ -390,4 +410,23 @@ export interface MarcarEntregaResponse {
   idVenta: number
   /** ISO 8601 en UTC; null si se quito la marca. */
   fechaHoraEntregado: string | null
+}
+
+// --- GET /api/ventas/envios/resumen ---
+
+/** Query del resumen de envios: `tipoEnvio` es opcional. */
+export interface ConsultaResumenEnviosApi {
+  tipoEnvio?: TipoEnvioFiltroApi
+}
+
+/** Respuesta 200: cuantos envios no anulados hay en cada situacion. */
+export interface ResumenEnviosResponse {
+  /** Sin marca de entrega, con o sin fecha de entrega. */
+  pendientes: number
+  /** Pendientes con fecha de entrega anterior a hoy (hora de Argentina). Los pendientes sin fecha no cuentan en estos tres. */
+  atrasados: number
+  paraHoy: number
+  paraManana: number
+  /** Con marca de entrega. */
+  entregados: number
 }
