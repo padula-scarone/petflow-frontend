@@ -51,11 +51,16 @@ export function ContenidoRegistroLista({
       {/* mt-4 sobre el gap de 4 px de la tarjeta: un renglon entero de aire */}
       {elementos !== undefined && <div className={cn('mt-4 flex flex-col gap-1 empty:hidden', className)}>{elementos}</div>}
 
-      {/* relative z-10: por encima del area de toque de la tarjeta. Columnas iguales (y no flex-1): un boton con borde y
-          relleno junto a un contenedor sin ellos no se repartiria por igual */}
+      {/* Columnas iguales (y no flex-1): un boton con borde y relleno junto a un contenedor sin ellos no se repartiria por
+          igual. Con dos botones, si el renglon mide menos de 19,75 rem (el texto mas largo, "Marcar entregado", necesita
+          154 px con su icono) los dos pierden el icono, para que ninguno se salga de la pantalla. Un contenedor de
+          consulta no se puede consultar a si mismo: por eso la grilla va dentro de el */}
       {botones !== undefined && (
-        <div className={cn('relative z-10 mt-interno grid auto-cols-fr grid-flow-col gap-2 empty:hidden', className)}>
-          {botones}
+        <div className={cn('@container mt-interno has-[>div:empty]:hidden', className)}>
+          {/* relative z-10: por encima del area de toque de la tarjeta */}
+          <div className="relative z-10 grid auto-cols-fr grid-flow-col gap-2 empty:hidden @max-[19.75rem]:[&:has(>:nth-child(2))_svg]:hidden">
+            {botones}
+          </div>
         </div>
       )}
     </>
