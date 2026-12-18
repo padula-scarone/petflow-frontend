@@ -55,13 +55,15 @@ export interface ConsultaEnvios {
   numeroComprobante: string
 }
 
-/** Cuantos envios pendientes hay atrasados, para hoy y para mañana. */
+/** Cuantos envios hay pendientes (en total, atrasados, para hoy y para mañana) y cuantos entregados, segun cuenta el back. */
 export interface ContadoresEnvios {
   /** Todos los pendientes, sin importar su dia. */
   total: number
   atrasados: number
   hoy: number
   manana: number
+  /** Todos los entregados. */
+  entregados: number
 }
 
 /** Los estados de la lista de envios; "sin-envios" es la lista vacia de la vista y los filtros elegidos. */
@@ -90,9 +92,9 @@ export interface PropiedadesMarcaEntregaEnvios {
 export interface EnviosVentasProps {
   vista: VistaEnvios
   filtros: FiltrosEnvios
-  /** Cuantos envios tiene la vista elegida con los filtros aplicados; null mientras no se sabe. */
+  /** Cuantos envios tiene la vista elegida con los filtros aplicados (el texto "N envios encontrados" de arriba de la lista); null mientras no se sabe. */
   cantidadEnVista: number | null
-  /** Pendientes atrasados, de hoy y de mañana, que cuenta el back (con el filtro de medio; sin la fecha ni los buscadores); null en Entregados o mientras carga. */
+  /** Lo que cuenta el back, con el filtro de medio y sin la fecha ni los buscadores: los pendientes (en total, atrasados, de hoy y de mañana) y los entregados; null mientras carga. */
   contadores: ContadoresEnvios | null
   /** Lo escrito en el buscador por destinatario o calle. */
   textoEnvio: string

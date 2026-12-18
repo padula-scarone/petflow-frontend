@@ -117,8 +117,7 @@ export function useEnviosVentas() {
     vista,
     filtros,
     cantidadEnVista,
-    // Solo los pendientes tienen contadores por dia
-    contadores: vista === 'PENDIENTES' ? resumen.contadores : null,
+    contadores: resumen.contadores,
     textoEnvio,
     onCambiarTextoEnvio: (texto) => lista.establecerFiltros({ ...lista.filtros, textoEnvio: texto }),
     numeroComprobante,

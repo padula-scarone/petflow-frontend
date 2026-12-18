@@ -25,20 +25,20 @@ const ATAJOS_EN_FILA = ['ATRASADOS', 'HOY', 'MANANA'] as const
 interface SelectorVistaEnviosMovilProps {
   vista: VistaEnvios
   fecha: FiltroFechaEnvios
-  /** Cuantos pendientes hay en total, atrasados, de hoy y de mañana; null en Entregados y mientras no se sabe. */
+  /** Cuantos pendientes hay en total, atrasados, de hoy y de mañana, y cuantos entregados; null mientras no se sabe. */
   contadores: ContadoresEnvios | null
   onCambiarVista: (vista: VistaEnvios) => void
   onCambiarFecha: (fecha: FiltroFechaEnvios) => void
 }
 
-/** El numero que acompana a una opcion de pendientes, si se sabe. */
+/** El numero que acompana a una opcion, si se sabe. */
 function buscarCantidad(opcion: OpcionVista, contadores: ContadoresEnvios | null) {
   if (contadores === null) return null
   if (opcion === 'PENDIENTES') return contadores.total
   if (opcion === 'ATRASADOS') return contadores.atrasados
   if (opcion === 'HOY') return contadores.hoy
   if (opcion === 'MANANA') return contadores.manana
-  return null
+  return contadores.entregados
 }
 
 /** Las opciones de los pendientes, con su texto dentro del grupo "Pendientes" del menu. */
@@ -114,7 +114,10 @@ export function SelectorVistaEnviosMovil({
           })}
         </SelectGroup>
         <SelectSeparator />
-        <SelectItem value="ENTREGADOS">Entregados</SelectItem>
+        <SelectItem value="ENTREGADOS">
+          Entregados
+          {contadores !== null && <span className="tabular-nums text-texto-suave"> {contadores.entregados}</span>}
+        </SelectItem>
       </SelectContent>
     </Select>
   )

@@ -20,8 +20,8 @@ function esResumenEnviosResponse(valor: unknown): valor is ResumenEnviosResponse
 }
 
 /**
- * GET /api/ventas/envios/resumen: cuantos envios pendientes hay en total, atrasados, para hoy y para mañana, contados
- * por el back con el "hoy" de Argentina. Solo se puede acotar por medio: no mira la fecha ni los buscadores.
+ * GET /api/ventas/envios/resumen: cuantos envios pendientes hay en total, atrasados, para hoy y para mañana, y cuantos
+ * entregados, contados por el back con el "hoy" de Argentina. Solo se puede acotar por medio: no mira la fecha ni los buscadores.
  */
 export async function consultarResumenEnviosApi(
   cliente: ClienteHttp,
@@ -35,6 +35,6 @@ export async function consultarResumenEnviosApi(
   if (!resultado.exitoso) return resultado
   if (!esResumenEnviosResponse(resultado.datos)) return crearFalloRespuestaInvalida(200)
 
-  const { pendientes, atrasados, paraHoy, paraManana } = resultado.datos
-  return { exitoso: true, datos: { total: pendientes, atrasados, hoy: paraHoy, manana: paraManana } }
+  const { pendientes, atrasados, paraHoy, paraManana, entregados } = resultado.datos
+  return { exitoso: true, datos: { total: pendientes, atrasados, hoy: paraHoy, manana: paraManana, entregados } }
 }

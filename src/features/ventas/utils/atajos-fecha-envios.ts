@@ -19,7 +19,7 @@ const ETIQUETAS: Record<Exclude<AtajoFechaEnvios, 'DIA'>, string> = {
 /**
  * Los atajos que ofrece el desplegable de fecha en cada vista, en el orden en que se ofrecen. Los pendientes miran hacia
  * adelante: Atrasados, Hoy y Mañana no estan aca porque ya son los contadores (en celular, el selector de la fila), y
- * repetirlos confundia. Los entregados miran hacia atras y no tienen contadores.
+ * repetirlos confundia. Los entregados miran hacia atras y no tienen atajos contadores (su total va en la opcion).
  */
 export const ATAJOS_FECHA_POR_VISTA: Record<VistaEnvios, Exclude<AtajoFechaEnvios, 'DIA'>[]> = {
   PENDIENTES: ['PROXIMOS_7_DIAS', 'PROXIMOS_30_DIAS'],

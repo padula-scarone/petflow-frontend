@@ -4,7 +4,8 @@ import { consultarResumenEnviosApi } from '@/features/ventas/api/consultar-resum
 import type { ContadoresEnvios, MedioFiltroEnvios } from '@/features/ventas/types/envios'
 
 /**
- * Cuantos envios pendientes hay en total, atrasados, para hoy y para mañana, que cuenta el back (una sola consulta).
+ * Cuantos envios pendientes (en total, atrasados, para hoy y para mañana) y entregados hay, que cuenta el back (una sola
+ * consulta).
  * Se acotan por medio y por nada mas: ni la fecha ni los buscadores. Al cambiar el medio se muestran los numeros
  * anteriores hasta que llegan los nuevos, y si el pedido falla simplemente no se actualizan: son un atajo, no un dato
  * del que dependa la lista. `refrescar` vuelve a pedirlos (despues de marcar una entrega).

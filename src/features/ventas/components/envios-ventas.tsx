@@ -66,8 +66,12 @@ export function EnviosVentas({
               {OPCIONES_VISTA.map((opcion) => (
                 <ToggleGroupItem key={opcion.valor} value={opcion.valor} className={CLASE_OPCION_SELECTOR}>
                   {opcion.etiqueta}
-                  {opcion.valor === vista && cantidadEnVista !== null && (
-                    <span className="tabular-nums"> {cantidadEnVista}</span>
+                  {/* El total de cada vista, de las dos a la vez: es lo que cuenta el back, sin la fecha ni los buscadores */}
+                  {contadores !== null && (
+                    <span className="tabular-nums">
+                      {' '}
+                      {opcion.valor === 'PENDIENTES' ? contadores.total : contadores.entregados}
+                    </span>
                   )}
                 </ToggleGroupItem>
               ))}
@@ -98,7 +102,7 @@ export function EnviosVentas({
             />
           </div>
           {/* Cuantos hay atrasados, para hoy y para mañana; cada uno filtra por ese dia */}
-          {contadores !== null && (
+          {contadores !== null && vista === 'PENDIENTES' && (
             <div className="mt-bloque">
               <FranjaContadoresEnvios
                 contadores={contadores}
