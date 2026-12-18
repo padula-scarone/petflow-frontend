@@ -3,7 +3,8 @@ import { AvisoFuncionesPendientesEnvios } from '@/features/ventas/components/avi
 import { FranjaContadoresEnvios } from '@/features/ventas/components/franja-contadores-envios'
 import { FiltroFechaEntregaEnvios } from '@/features/ventas/components/filtro-fecha-entrega-envios'
 import { FiltroMedioEnvios } from '@/features/ventas/components/filtro-medio-envios'
-import { FilaFiltrosMovilEnvios, ResumenFiltrosMovilEnvios } from '@/features/ventas/components/filtros-movil-envios'
+import { FilaFiltrosMovilEnvios } from '@/features/ventas/components/filtros-movil-envios'
+import { ResumenResultadosEnvios } from '@/features/ventas/components/resumen-resultados-envios'
 import { CampoFiltroComprobante } from '@/features/ventas/components/campo-filtro-comprobante'
 import { ContenedorFiltrosFijos } from '@/features/ventas/components/contenedor-filtros-fijos'
 import { ListaEnvios } from '@/features/ventas/components/lista-envios'
@@ -113,13 +114,14 @@ export function EnviosVentas({
         />
       </ContenedorFiltrosFijos>
 
-      <ResumenFiltrosMovilEnvios
+      <ResumenResultadosEnvios
         vista={vista}
         filtros={filtros}
         cantidadEnVista={cantidadEnVista}
         numeroComprobante={numeroComprobante}
         onCambiarFiltros={onCambiarFiltros}
         onCambiarNumeroComprobante={onCambiarNumeroComprobante}
+        onLimpiarFiltros={onLimpiarFiltros}
       />
 
       <AvisoFuncionesPendientesEnvios />

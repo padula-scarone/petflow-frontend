@@ -14,9 +14,17 @@ export function contarFiltrosEnvios(vista: VistaEnvios, filtros: FiltrosEnvios, 
   ].filter(Boolean).length
 }
 
-/** El texto de cuantos envios se ven, por ejemplo "4 envíos pendientes" o "1 envío entregado". */
-export function describirCantidadEnvios(vista: VistaEnvios, cantidad: number) {
+/** Cuantos filtros hay puestos en total, los que se ven en la barra de PC: la fecha (con sus atajos), el medio y el comprobante. */
+export function contarFiltrosAplicadosEnvios(filtros: FiltrosEnvios, numeroComprobante: string) {
+  return [filtros.fecha.atajo !== null, filtros.medio !== 'TODOS', numeroComprobante.trim() !== ''].filter(Boolean).length
+}
+
+/**
+ * Cuantos envios hay, igual que en el Historial: sin filtros dice a que vista pertenecen ("4 envíos pendientes" o
+ * "1 envío entregado") y con filtros "3 envíos encontrados", para que no se crea que son todos.
+ */
+export function describirCantidadEnvios(vista: VistaEnvios, cantidad: number, conFiltros: boolean) {
   const sustantivo = cantidad === 1 ? 'envío' : 'envíos'
-  const estado = vista === 'PENDIENTES' ? 'pendiente' : 'entregado'
+  const estado = conFiltros ? 'encontrado' : vista === 'PENDIENTES' ? 'pendiente' : 'entregado'
   return `${cantidad} ${sustantivo} ${cantidad === 1 ? estado : `${estado}s`}`
 }
