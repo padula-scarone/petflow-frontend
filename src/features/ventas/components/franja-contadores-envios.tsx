@@ -1,3 +1,4 @@
+import { cn } from '@/lib/utils'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { CLASE_CONTROL_FILTRO } from '@/features/ventas/config/clases-control-filtro'
 import type { AtajoFechaEnvios, ContadoresEnvios } from '@/features/ventas/types/envios'
@@ -18,13 +19,20 @@ interface FranjaContadoresEnviosProps {
   atajoElegido: AtajoFechaEnvios | null
   /** null quita el filtro de fecha. */
   onElegirAtajo: (atajo: 'ATRASADOS' | 'HOY' | 'MANANA' | null) => void
+  /** Por ejemplo `flex-nowrap w-max` para dejarlos en una sola fila que se desliza. */
+  className?: string
 }
 
 /**
  * Cuantos envios pendientes hay atrasados, para hoy y para mañana. Cada uno es tambien un atajo: un toque filtra por
  * ese dia y otro toque lo quita. Mismo estilo que las opciones de los filtros del Historial.
  */
-export function FranjaContadoresEnvios({ contadores, atajoElegido, onElegirAtajo }: FranjaContadoresEnviosProps) {
+export function FranjaContadoresEnvios({
+  contadores,
+  atajoElegido,
+  onElegirAtajo,
+  className,
+}: FranjaContadoresEnviosProps) {
   const valorElegido = OPCIONES.find((opcion) => opcion.atajo === atajoElegido)?.atajo ?? ''
 
   return (
@@ -32,7 +40,7 @@ export function FranjaContadoresEnvios({ contadores, atajoElegido, onElegirAtajo
       type="single"
       spacing={2}
       aria-label="Envíos pendientes por día"
-      className="flex flex-wrap"
+      className={cn('flex flex-wrap', className)}
       value={valorElegido}
       // Radix emite '' al volver a tocar la opcion elegida: es quitar el filtro
       onValueChange={(valor) => onElegirAtajo(OPCIONES.find((opcion) => opcion.atajo === valor)?.atajo ?? null)}

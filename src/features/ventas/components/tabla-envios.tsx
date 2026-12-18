@@ -42,7 +42,7 @@ export function TablaEnvios({ filas, marcaEntrega, detalles, hoy, onVerDetalle }
           )}
         >
           <span role="columnheader">Entrega</span>
-          <span role="columnheader">Entregar a</span>
+          <span role="columnheader">Dirección</span>
           <span role="columnheader">Teléfono</span>
           <span role="columnheader">Lleva</span>
           <span role="columnheader">Medio</span>

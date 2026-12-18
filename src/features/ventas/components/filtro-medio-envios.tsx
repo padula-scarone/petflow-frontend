@@ -7,13 +7,15 @@ import type { MedioFiltroEnvios } from '@/features/ventas/types/envios'
 interface FiltroMedioEnviosProps {
   medio: MedioFiltroEnvios
   onCambiarMedio: (medio: MedioFiltroEnvios) => void
+  /** Ancho y demas del selector; en la hoja de celular, `md:w-full`. */
+  className?: string
 }
 
 /** Medio del envio: todos, Propio, Tercerizado o los que todavia no tienen medio definido. */
-export function FiltroMedioEnvios({ medio, onCambiarMedio }: FiltroMedioEnviosProps) {
+export function FiltroMedioEnvios({ medio, onCambiarMedio, className }: FiltroMedioEnviosProps) {
   return (
     <Select value={medio} onValueChange={(valor) => onCambiarMedio(valor as MedioFiltroEnvios)}>
-      <SelectTrigger aria-label="Filtrar por medio" className={cn(CLASE_CONTROL_FILTRO, 'w-full md:w-48')}>
+      <SelectTrigger aria-label="Filtrar por medio" className={cn(CLASE_CONTROL_FILTRO, 'w-full md:w-48', className)}>
         <span className="flex min-w-0 items-center gap-1.5">
           <span className="text-texto-suave">Medio</span>
           <SelectValue />

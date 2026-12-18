@@ -23,6 +23,8 @@ interface FiltroFechaEntregaEnviosProps {
   vista: VistaEnvios
   filtro: FiltroFechaEnvios
   onCambiarFiltro: (filtro: FiltroFechaEnvios) => void
+  /** Ancho y demas del boton; en la hoja de celular, `md:w-full`. */
+  className?: string
 }
 
 /** Lo que se ofrece al abrir el filtro: los atajos de la vista y, a pedido, un calendario donde un toque elige el dia. */
@@ -31,7 +33,7 @@ function OpcionesFechaEnvios({
   filtro,
   onCambiarFiltro,
   onCerrar,
-}: FiltroFechaEntregaEnviosProps & { onCerrar: () => void }) {
+}: Omit<FiltroFechaEntregaEnviosProps, 'className'> & { onCerrar: () => void }) {
   // Solo estado de presentacion; se monta con el cuadro, asi que cada vez que se abre arranca de nuevo
   const [calendarioPedido, setCalendarioPedido] = useState(false)
   const diaElegido = filtro.atajo === 'DIA' ? filtro.fechaDesde : null
@@ -87,7 +89,7 @@ function OpcionesFechaEnvios({
 }
 
 /** Fecha de entrega de los envios: atajos propios de la vista y un dia puntual. */
-export function FiltroFechaEntregaEnvios({ vista, filtro, onCambiarFiltro }: FiltroFechaEntregaEnviosProps) {
+export function FiltroFechaEntregaEnvios({ vista, filtro, onCambiarFiltro, className }: FiltroFechaEntregaEnviosProps) {
   const descripcion = describirFiltroFechaEnvios(filtro)
 
   return (
@@ -98,7 +100,7 @@ export function FiltroFechaEntregaEnvios({ vista, filtro, onCambiarFiltro }: Fil
           type="button"
           variant="outline"
           aria-label={`Fecha de entrega: ${descripcion}`}
-          className={cn(CLASE_CONTROL_FILTRO, 'w-full justify-start gap-2 px-3 font-normal md:w-52')}
+          className={cn(CLASE_CONTROL_FILTRO, 'w-full justify-start gap-2 px-3 font-normal md:w-52', className)}
         >
           <CalendarDays aria-hidden="true" className="shrink-0 text-texto-suave" />
           <span className="truncate tabular-nums">{descripcion}</span>

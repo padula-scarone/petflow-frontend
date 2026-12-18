@@ -23,7 +23,8 @@ export function TelefonoEnvio({ estado }: TelefonoEnvioProps) {
   return (
     <div className="flex items-center gap-interno">
       <span className="tabular-nums">{describirTelefonoEnvio(telefonoEnvio)}</span>
-      <Button asChild variant="outline" size="icon" className="shrink-0">
+      {/* -my-1.5: el area de toque sigue en 40 px, pero el renglon del telefono no queda mas alto que su texto */}
+      <Button asChild variant="outline" size="icon" className="-my-1.5 shrink-0">
         <a
           href={construirEnlaceWhatsAppTelefono(telefonoEnvio)}
           target="_blank"

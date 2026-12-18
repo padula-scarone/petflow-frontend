@@ -145,6 +145,13 @@ export function useEnviosVentas() {
     if (state !== null) navegar(RUTA_ENVIOS, { replace: true, state: null })
   }
 
+  const limpiarFiltros = () => {
+    lista.establecerFiltros(FILTROS_PENDIENTES)
+    setFiltros(FILTROS_ENVIOS_VACIOS)
+    setPagina(1)
+    if (state !== null) navegar(RUTA_ENVIOS, { replace: true, state: null })
+  }
+
   const propiedadesEnvios: EnviosVentasProps = {
     vista,
     filtros,
@@ -152,6 +159,7 @@ export function useEnviosVentas() {
     contadores,
     numeroComprobante,
     onCambiarNumeroComprobante: cambiarNumeroComprobante,
+    onLimpiarFiltros: limpiarFiltros,
     estadoLista: calcularEstadoLista(),
     marcaEntrega: {
       idVentaEnviando: marca.idVentaEnviando,

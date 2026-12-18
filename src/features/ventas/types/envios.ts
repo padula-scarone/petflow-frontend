@@ -34,6 +34,8 @@ export interface FiltrosEnvios {
 
 /** Cuantos envios pendientes hay atrasados, para hoy y para mañana. */
 export interface ContadoresEnvios {
+  /** Todos los pendientes, sin importar su dia. */
+  total: number
   atrasados: number
   hoy: number
   manana: number
@@ -82,6 +84,8 @@ export interface EnviosVentasProps {
   /** Lo escrito en el buscador por numero de comprobante (tambien lo llena "Ver envio" del Historial). */
   numeroComprobante: string
   onCambiarNumeroComprobante: (numeroComprobante: string) => void
+  /** Quita todos los filtros y vuelve a ver los pendientes. */
+  onLimpiarFiltros: () => void
   estadoLista: EstadoListaEnvios
   marcaEntrega: PropiedadesMarcaEntregaEnvios
   detalles: PropiedadesDetallesEnvios
